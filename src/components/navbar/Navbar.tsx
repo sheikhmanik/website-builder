@@ -1,13 +1,33 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 export default function Navbar() {
+    
+    const pathname = usePathname();
+
+    const links = [
+        { href: "/referral", label: "Referral" },
+        { href: "/review-feedback", label: "Review & Feedback" },
+        { href: "/marketing", label: "Marketing" },
+        { href: "/pricing", label: "Pricing" },
+        { href: "/online-ordering", label: "Online Ordering" },
+    ];
+
     return (
-        <div className="w-full py-5 px-10 flex items-center justify-between bg-white shadow-md fixed top-0 left-0 z-50">
-            <div className="text-2xl font-bold">Fuvii</div>
-            <div className="flex items-center gap-7">
-                <a href="/referral" className="text-lg hover:text-green-600 transition">Referral</a>
-                <a href="/review-feedback" className="text-lg hover:text-green-600 transition">Review & Feedback</a>
-                <a href="/marketing" className="text-lg hover:text-green-600 transition">Marketing</a>
-                <a href="/pricing" className="text-lg hover:text-green-600 transition">Pricing</a>
-                <button className="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">Get Started</button>
+        <div className="bg-blue-600 text-white">
+            <div className="container mx-auto p-5 flex flex-wrap items-center gap-5">
+                {links.map((link) => (
+                    <a
+                        key={link.href}
+                        href={link.href}
+                        className={`text-lg hover:text-green-600 transition ${
+                            pathname === link.href ? "underline" : ""
+                        }`}
+                    >
+                        {link.label}
+                    </a>
+                ))}
             </div>
         </div>
     )
