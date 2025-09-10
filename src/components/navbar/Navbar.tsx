@@ -12,6 +12,7 @@ export default function Navbar() {
         { href: "/marketing", label: "Marketing" },
         { href: "/pricing", label: "Pricing" },
         { href: "/online-ordering", label: "Online Ordering" },
+        { href: "/dine-in", label: "Dine In" },
     ];
 
     return (
