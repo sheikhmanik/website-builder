@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export default function Hero() {
     return (
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-center gap-10">
+        <div className="container mx-auto flex flex-col lg:flex-row gap-10">
             
             {/* Left text section */}
-            <div className="flex-1 flex flex-col items-start justify-center gap-5 sm:gap-7 px-4 sm:px-6 md:px-0">
+            <div className="flex-1 flex flex-col  gap-5 sm:gap-7 px-4 sm:px-6 md:px-0">
                 <p className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900">
                     Turn Guest Voices into Review & Feedback Management
                 </p>
@@ -64,7 +64,7 @@ export default function Hero() {
             </div>
 
             {/* Right image section */}
-            <div className="flex-1 flex flex-col items-center justify-center gap-5 sm:gap-7">
+            <div className="flex-1 flex flex-col items-center justify-center gap-5 sm:gap-7 w-full">
                 <div className="flex items-center justify-between gap-5 sm:gap-7 w-full">
                     <Image
                         src="/images/review1.png"

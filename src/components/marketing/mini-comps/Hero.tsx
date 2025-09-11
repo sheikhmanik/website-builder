@@ -64,7 +64,7 @@ export default function Hero() {
             </div>
 
             {/* Right image section */}
-            <div className="flex-1 flex flex-col lg:flex-row items-center justify-center gap-5 sm:gap-7">
+            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7">
                 <div className="flex flex-row lg:flex-col items-center justify-between gap-5 sm:gap-7 w-full">
                     <Image
                         src="/images/marketing1.png"

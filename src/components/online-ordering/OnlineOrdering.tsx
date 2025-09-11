@@ -82,7 +82,7 @@ export default function OnlineOrdering() {
                             Make online ordering as smooth as the big brands but without the high costs. With Fuvii, your customers can order directly from your website or app in seconds.
                         </p>
         
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2 w-full sm:w-auto">
                             <button className="bg-[#285241] text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-[#1f4033] cursor-pointer">
                                 Get a Free Demo
                             </button>
@@ -92,8 +92,8 @@ export default function OnlineOrdering() {
                         </div>
                     </div>
                     {/* Right image section */}
-                    <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 h-full items-center justify-center gap-5 sm:gap-7">
-                        <div className="flex flex-row lg:flex-col items-center justify-between gap-5 sm:gap-7 w-full">
+                    <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 h-full gap-5 sm:gap-7">
+                        <div className=" flex flex-row lg:flex-col items-center justify-between gap-5 sm:gap-7 w-full">
                             <Image
                                 src="/images/online-ordering-2.jpg"
                                 alt=""
@@ -109,7 +109,7 @@ export default function OnlineOrdering() {
                                 className="w-full h-full rounded-4xl shadow-md object-cover"
                             />
                         </div>
-                        <div className="w-full h-full">
+                        <div className=" col-span-1 w-full h-full">
                             <Image
                                 src="/images/marketing3.png"
                                 alt=""
@@ -310,36 +310,39 @@ export default function OnlineOrdering() {
                 <p className="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl max-w-xl leading-tight">
                     Online Ordering That Helps You Grow
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-7 w-full justify-self-start">
-                    <div className="col-span-1 bg-[#FFEEEE] rounded-4xl">
-                        <div className="flex gap-3 p-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-7 w-full justify-self-start overflow-hidden">
+                    <div className="col-span-1 bg-[#FFEEEE] rounded-4xl p-5 flex flex-col justify-between">
+                        <div className="flex gap-3">
                             <Image src="/images/tick.png" alt="" width={250} height={250} className="w-5 h-5 sm:w-6 sm:h-6" />
                             <p className="font-semibold text-lg text-start sm:text-xl text-gray-800">
                                 Feels like the apps - so customers switch easily
                             </p>
                         </div>
+                        <div className="flex items-center justify-center py-5 pt-10">
+                            <img src="/images/online-ordering-11.png" alt="" className="w-full h-auto object-contain" />
+                        </div>
                     </div>
-                    <div className="col-span-1 rounded-4xl flex flex-col gap-7">
-                        <div className="flex flex-col gap-7 bg-[#F3FFF6] rounded-4xl p-5">
-                            <div className="flex gap-3">
+                    <div className="col-span-1 flex flex-col gap-7">
+                        <div className="flex-1 flex flex-col gap-7 bg-[#F3FFF6] rounded-4xl">
+                            <div className="flex gap-3 p-5">
                                 <Image src="/images/tick.png" alt="" width={250} height={250} className="w-5 h-5 sm:w-6 sm:h-6" />
                                 <p className="font-semibold text-lg text-start sm:text-xl text-gray-800">
                                     Grow your customer list - own your data, boost retention
                                 </p>
                             </div>
-                            <div>
-                                <img src="/images/online-ordering-8.png" alt="" className="w-[180px]" />
+                            <div className="flex items-center justify-center">
+                                <img src="/images/online-ordering-8.png" alt="" className="w-full h-auto object-contain" />
                             </div>
                         </div>
-                        <div className="flex flex-col gap-7 bg-[#eef8ec] rounded-4xl p-5">
+                        <div className="flex-1 flex flex-col gap-7 bg-[#eef8ec] rounded-4xl p-5">
                             <div className="flex gap-3">
                                 <Image src="/images/tick.png" alt="" width={250} height={250} className="w-5 h-5 sm:w-6 sm:h-6" />
                                 <p className="font-semibold text-lg text-start sm:text-xl text-gray-800">
                                     Save on fees - no commissions, no hidden charges
                                 </p>
                             </div>
-                            <div>
-                                <img src="/images/online-ordering-9.png" alt="" className="w-full" />
+                            <div className="flex items-center justify-center">
+                                <img src="/images/online-ordering-9.png" alt="" className="w-full h-auto object-contain" />
                             </div>
                         </div>
                     </div>

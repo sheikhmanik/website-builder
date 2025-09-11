@@ -13,6 +13,9 @@ export default function Navbar() {
         { href: "/pricing", label: "Pricing" },
         { href: "/online-ordering", label: "Online Ordering" },
         { href: "/dine-in", label: "Dine In" },
+        { href: "/table-reservation", label: "Table Reservation" },
+        { href: "/loyalty-program", label: "Loyalty Program" },
+        { href: "/bill-upsell", label: "Bill Upsell" },
     ];
 
     return (
