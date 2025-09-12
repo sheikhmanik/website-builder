@@ -16,6 +16,8 @@ export default function Navbar() {
         { href: "/table-reservation", label: "Table Reservation" },
         { href: "/loyalty-program", label: "Loyalty Program" },
         { href: "/bill-upsell", label: "Bill Upsell" },
+        { href: "/website-builder", label: "Website Builder" },
+        { href: "/ai-agent", label: "Ai Agent" },
     ];
 
     return (
