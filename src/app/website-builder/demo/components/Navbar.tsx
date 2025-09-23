@@ -1,0 +1,659 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useTheme } from "./theme/ThemeContext";
+import {
+  Menu,
+  SquarePen,
+  X,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
+  Plus,
+  RotateCw,
+  Phone,
+  Settings,
+} from "lucide-react";
+import Image from "next/image";
+import axios from "axios";
+import { debounce } from "lodash";
+import EditModal from "./ui/EditModal";
+import ImageBoard from "./ui/ImageBoard";
+
+export default function Navbar() {
+  // ===== Hooks & Theme =====
+  const pathname = usePathname();
+  const { theme } = useTheme();
+
+  // ===== States =====
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [navbarEdit, setNavbarEdit] = useState(false);
+  const [logo, setLogo] = useState(
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a71ceb06c6a748908c528ba091a6f48b.png"
+  );
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [phone, setPhone] = useState("+1234567890");
+  const [layout, setLayout] = useState<number>(1);
+  const [callUs, setCallUs] = useState({
+    title: "Call Us",
+    number: "+1234567890",
+  });
+  const [navbarItems, setNavbarItems] = useState([
+    { href: "/website-builder/demo", label: "Home" },
+    { href: "/website-builder/demo/menu", label: "Menu" },
+    { href: "/website-builder/demo/gallery", label: "Gallery" },
+    { href: "/website-builder/demo/map", label: "Map" },
+    { href: "/website-builder/demo/blogs", label: "Blogs" },
+    { href: "/website-builder/demo/about", label: "About" },
+    { href: "/website-builder/demo/contact", label: "Contact" },
+    { href: "/website-builder/demo/testimonials", label: "Testimonials" },
+  ]);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const handleChange = (
+    index: number,
+    field: "label" | "href",
+    value: string
+  ) => {
+    const updatedItems = [...navbarItems];
+    updatedItems[index][field] = value;
+    setNavbarItems(updatedItems);
+  };
+
+  const [deletedItems, setDeletedItems] = useState<
+    { href: string; label: string }[]
+  >([]);
+  const [editingField, setEditingField] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // ===== Refs =====
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // ===== Handlers =====
+  function regenerate() {
+    setLayout((prevLayout) => (prevLayout % 2) + 1);
+  }
+
+  const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => reader.result && setLogo(reader.result.toString());
+    reader.readAsDataURL(file);
+  };
+
+  const moveItem = (index: number, direction: "up" | "down") => {
+    setNavbarItems((prev) => {
+      const copy = [...prev];
+      if (direction === "up" && index > 0) {
+        [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
+      } else if (direction === "down" && index < copy.length - 1) {
+        [copy[index + 1], copy[index]] = [copy[index], copy[index + 1]];
+      }
+      return copy;
+    });
+  };
+
+  const deleteItem = (index: number) => {
+    const itemToDelete = navbarItems[index];
+    setNavbarItems((prev) => prev.filter((_, i) => i !== index));
+    setDeletedItems((prevDeleted) => [...prevDeleted, itemToDelete]);
+  };
+
+  const restoreItem = (index: number) => {
+    const itemToRestore = deletedItems[index];
+    setDeletedItems((prev) => prev.filter((_, i) => i !== index));
+    setNavbarItems((prev) => [...prev, itemToRestore]);
+  };
+
+  function handleEditClick(field: string) {
+    setEditingField(field);
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+    if (editingField === "phone") {
+      const rawText = newValue.replace(/<[^>]+>/g, ""); // strip HTML
+      setPhone(rawText);
+    }
+    setIsModalOpen(false);
+  }
+
+  async function sendNavbarData() {
+    const payload = {
+      content: {
+        sectionName: "navbardata",
+        layout,
+        logo,
+        navbarItems,
+        callUs,
+      },
+    };
+    try {
+      await axios.post(
+        "https://api.fuvii.com/website/content/update",
+        payload,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error sending data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error sending data:", error.message);
+      }
+    }
+  }
+
+  const debouncedSave = useCallback(debounce(sendNavbarData, 1000), [
+    layout,
+    logo,
+    navbarItems,
+    callUs,
+  ]);
+
+  // ===== Effects =====
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    debouncedSave();
+  }, [layout, logo, navbarItems, callUs]);
+
+  // =========================================================
+  // ======================== RETURN =========================
+  // =========================================================
+
+  return (
+    <>
+      {layout === 1 && (
+        <header
+          style={{
+            backgroundColor: theme["--navbar-bg"],
+            color: theme["--navbar-text"],
+            borderColor: theme["--border"],
+          }}
+          className={`px-4 py-3 shadow-md sticky top-14 z-40`}
+        >
+          <nav className="container mx-auto mt-2 w-full">
+            {/* ================= Mobile Navbar ================= */}
+            <div className="flex lg:hidden items-center justify-between">
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="focus:outline-none"
+              >
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  width={120}
+                  height={50}
+                  className="h-10 sm:h-12 lg:h-14 object-cover cursor-pointer"
+                  onClick={() => setIsImageModalOpen(true)}
+                />
+              </button>
+              <div className="flex items-center gap-3">
+                {/* Call Button */}
+                <button
+                  className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg shadow-md transition"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                  <span className="font-semibold">{callUs.title}</span>
+                </button>
+
+                {/* Mobile Menu Toggle */}
+                <button
+                  className="cursor-pointer"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                >
+                  {mobileOpen ? <X /> : <Menu />}
+                </button>
+
+                {/* Controls */}
+                <div className="flex items-center justify-center">
+                  {[
+                    {
+                      icon: <RotateCw size={15} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={15} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-orange-500 hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-2 text-xs text-white bg-gray-700 rounded shadow-md opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition duration-200 whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {mobileOpen && (
+              <div className="flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
+                {navbarItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="hover:underline px-2 py-1"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* ================= Desktop Navbar ================= */}
+            <div className="lg:flex hidden items-center justify-between">
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="focus:outline-none"
+              >
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  width={120}
+                  height={50}
+                  className="h-10 sm:h-12 lg:h-14 object-cover cursor-pointer"
+                  onClick={() => setIsImageModalOpen(true)}
+                />
+              </button>
+
+              <ul className="flex gap-5">
+                {navbarItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className={`hover:underline ${
+                        pathname === item.href ? "font-semibold" : ""
+                      }`}
+                      style={{
+                        color:
+                          pathname === item.href
+                            ? theme["--navbar-active-text"]
+                            : "",
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex items-center justify-center gap-2">
+                {/* Call Button */}
+                <button
+                  className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                  <span className="font-semibold">{callUs.title}</span>
+                </button>
+
+                {/* Controls */}
+                <div className="flex items-center justify-center">
+                  {[
+                    {
+                      icon: <RotateCw size={15} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={15} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-orange-500 hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-2 text-xs text-white bg-gray-700 rounded shadow-md opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition duration-200 whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+      )}
+
+      {layout === 2 && (
+        <header
+          style={{
+            backgroundColor: "transparent",
+            borderColor: theme["--border"],
+          }}
+          className="px-4 py-4 sticky top-14 z-40"
+        >
+          <nav className="container mx-auto">
+            {/* ================= Mobile Navbar ================= */}
+            <div
+              className="flex lg:hidden items-center justify-between px-5 py-3 rounded-xl"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Floating menu toggle (left) */}
+              <button
+                className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-lg shadow-lg"
+                onClick={() => setMobileOpen((prev) => !prev)}
+              >
+                {mobileOpen ? <X /> : <Menu />}
+              </button>
+
+              {/* Logo in center */}
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="focus:outline-none"
+              >
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  width={140}
+                  height={55}
+                  className="h-10 object-contain cursor-pointer"
+                  onClick={() => setIsImageModalOpen(true)}
+                />
+              </button>
+
+              {/* Call button on right */}
+              <button
+                className="p-2 rounded-full shadow-lg transition"
+                style={{
+                  backgroundColor: theme["--button-bg"],
+                  color: theme["--button-text"],
+                }}
+              >
+                <Phone size={18} />
+              </button>
+            </div>
+
+            {mobileOpen && (
+              <div className="flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-4">
+                {navbarItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+
+                {/* Controls */}
+                <div className="bg-orange-500">
+                  {[
+                    {
+                      icon: <RotateCw size={16} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={16} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ================= Desktop Navbar ================= */}
+            <div
+              className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-2xl shadow-lg px-6 py-3"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Logo left */}
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="focus:outline-none"
+              >
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  width={150}
+                  height={60}
+                  className="h-12 object-contain cursor-pointer"
+                  onClick={() => setIsImageModalOpen(true)}
+                />
+              </button>
+
+              {/* Centered nav links */}
+              <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
+                {navbarItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className={`px-2 py-1 rounded-md transition ${
+                        pathname === item.href
+                          ? "bg-orange-500 text-white shadow-md"
+                          : "hover:text-orange-600"
+                      }`}
+                      style={{
+                        color:
+                          pathname === item.href
+                            ? theme["--navbar-active-text"]
+                            : theme["--navbar-text"],
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Right controls */}
+              <div className="flex items-center gap-3">
+                {/* Call button */}
+                <button
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl shadow-md transition font-semibold"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                  <span>{callUs.title}</span>
+                </button>
+
+                {/* Controls */}
+                <div className="bg-orange-500">
+                  {[
+                    {
+                      icon: <RotateCw size={16} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={16} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+      )}
+
+      {/* ================ Sidebar edit ================= */}
+      <>
+        <div
+          className={`fixed inset-0 transition-opacity z-50 bg-black/40 ${
+            navbarEdit ? "opacity-100 visible" : "opacity-0 invisible"
+          }`}
+          onClick={() => setNavbarEdit(false)}
+        />
+        <div
+          className={`fixed top-0 right-0 h-full overflow-y-auto bg-white shadow-xl transform transition-transform duration-300 ease-in-out z-50 w-64 sm:w-96 rounded-l-xl ${
+            navbarEdit ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="w-full py-5 pt-7 pl-5 bg-gray-200 text-black flex items-start justify-between px-5">
+            <p className="text-xl font-semibold">Edit navbar</p>
+            <button onClick={() => setNavbarEdit(false)}>
+              <X />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-2 p-5">
+            {navbarItems.map((item, index) => (
+              <div
+                key={item.href}
+                className="flex flex-col items-center bg-gray-100 text-black p-2 rounded"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="font-semibold">{item.label}</span>
+                  <div className="flex gap-3">
+                    <button onClick={() => moveItem(index, "up")}>
+                      <ArrowUp size={16} />
+                    </button>
+                    <button onClick={() => moveItem(index, "down")}>
+                      <ArrowDown size={16} />
+                    </button>
+                    <button onClick={() => deleteItem(index)}>
+                      <Trash2 size={16} />
+                    </button>
+                    <button
+                      onClick={() =>
+                        setEditingIndex(editingIndex === index ? null : index)
+                      }
+                    >
+                      <Settings size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Dropdown editor */}
+                {editingIndex === index && (
+                  <div className="mt-2 flex flex-col gap-2 bg-white border p-2 rounded shadow-sm w-full">
+                    <input
+                      type="text"
+                      value={item.label}
+                      onChange={(e) =>
+                        handleChange(index, "label", e.target.value)
+                      }
+                      className="border px-2 py-1 rounded"
+                      placeholder="Label"
+                    />
+                    {/* <input
+                    type="text"
+                    value={item.href}
+                    onChange={(e) => handleChange(index, "href", e.target.value)}
+                    className="border px-2 py-1 rounded"
+                    placeholder="Href"
+                  /> */}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {deletedItems.length > 0 && (
+            <div className="px-2 pb-3">
+              {deletedItems.map((item, index) => (
+                <div
+                  key={item.href}
+                  className="flex justify-between items-center bg-red-100 text-black p-2 rounded m-3"
+                >
+                  <span className="font-semibold">{item.label}</span>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => restoreItem(index)}
+                      className="text-green-500 font-semibold flex items-center justify-center"
+                    >
+                      <p>Add</p>
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="px-5 flex flex-col gap-1 mt-3">
+            <span className="font-semibold">Phone Number:</span>
+            <input
+              type="text"
+              value={callUs.number}
+              onChange={(e) => setCallUs({ ...callUs, number: e.target.value })}
+              className="w-full border px-3 py-2 rounded mb-3"
+              placeholder="Phone Number"
+            />
+          </div>
+        </div>
+      </>
+
+      <EditModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+        value={editingField === "phone" ? phone : ""}
+      />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(logo) => setLogo(logo)}
+      />
+    </>
+  );
+}

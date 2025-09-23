@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Margherita Pizza",
+    "description": "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+    "price": "$9.99"
+  },
+  {
+    "id": 2,
+    "title": "Grilled Chicken Salad",
+    "description": "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+    "price": "$11.50"
+  },
+  {
+    "id": 3,
+    "title": "Spaghetti Carbonara",
+    "description": "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+    "price": "$13.75"
+  },
+  {
+    "id": 4,
+    "title": "Cheeseburger",
+    "description": "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+    "price": "$10.25"
+  },
+  {
+    "id": 5,
+    "title": "Vegetable Stir-Fry",
+    "description": "Assorted fresh vegetables stir-fried with garlic soy sauce and served with steamed rice.",
+    "price": "$9.50"
+  },
+  {
+    "id": 6,
+    "title": "Tandoori Chicken",
+    "description": "Chicken marinated in yogurt and spices, roasted in a traditional clay oven.",
+    "price": "$12.99"
+  },
+  {
+    "id": 7,
+    "title": "Chocolate Lava Cake",
+    "description": "Warm chocolate cake with a gooey molten center, served with vanilla ice cream.",
+    "price": "$6.75"
+  },
+  {
+    "id": 8,
+    "title": "Mango Lassi",
+    "description": "Refreshing yogurt-based drink blended with ripe mango pulp.",
+    "price": "$3.99"
+  }
+]

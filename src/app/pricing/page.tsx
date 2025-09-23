@@ -1,9 +1,12 @@
-import PricingPage from '@/components/pricing/Pricing';
+import MetaTags from "@/components/meta_tags";
+import PricingPage from "@/components/pricing/Pricing";
 
 export default function Pricing() {
-    return (
-        <div>
-            <PricingPage/>
-        </div>
-    )
+  return (
+    <>
+      <MetaTags title="Simple Pricing | Fuvii" descrition="" keywords="" />
+
+      <PricingPage />
+    </>
+  );
 }
