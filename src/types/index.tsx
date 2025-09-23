@@ -634,3 +634,97 @@ export type BusinessTax = {
   taxType: string;
   percentage: number;
 };
+
+export type NewMenuItemType = {
+  id?: string;
+  name: string;
+  alias: string;
+  description?: string;
+  type: string;
+  categoryId?: string;
+  subCategoryId?: string;
+  marginPricing?: boolean;
+  costPrice?: number;
+  sellingMargin?: number;
+  isInventoryItem?: boolean;
+  prices: Record<
+    string,
+    {
+      orderTypeId: string;
+      orderTypeName: string;
+      enabled: boolean;
+      price: number;
+      inclTaxes: boolean;
+      basePrice: number;
+      taxes: Record<
+        string,
+        {
+          taxId: string;
+          taxName: string;
+          percentage: number;
+          enabled: boolean;
+        }
+      >;
+      sellingPrice: number;
+    }
+  >;
+  photoUpload?: never;
+  photos?: string[];
+  hasModifiers: boolean;
+  modifiers?: Record<
+    string,
+    Record<
+      string,
+      {
+        groupId?: string;
+        groupName?: string;
+        id?: string;
+        variantId?: string;
+        variantName?: string;
+        name?: string;
+        enabled: boolean;
+        prices: Record<
+          string,
+          {
+            itemBasePrice: number;
+            orderTypeId: string;
+            enabled: boolean;
+            inclTaxes: boolean;
+            price: number;
+            basePrice: number;
+            sellingPrice: number;
+          }
+        >;
+      }
+    >
+  >;
+  addons?: Record<
+    string,
+    Record<
+      string,
+      {
+        groupId?: string;
+        groupName?: string;
+        id?: string;
+        variantId?: string;
+        variantName?: string;
+        name?: string;
+        enabled: boolean;
+        prices: Record<
+          string,
+          {
+            itemBasePrice: number;
+            orderTypeId: string;
+            enabled: boolean;
+            inclTaxes: boolean;
+            price: number;
+            basePrice: number;
+            sellingPrice: number;
+          }
+        >;
+      }
+    >
+  >;
+  hasAddons: boolean;
+  copyTo?: string[];
+};

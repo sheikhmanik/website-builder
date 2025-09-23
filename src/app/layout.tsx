@@ -51,10 +51,10 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {/* <Navbar /> */}
-        <AlertProvider>
-          <LocationContextProvider>
-            <UserContextProvider>
-              <SessionProvider>
+        <SessionProvider>
+          <AlertProvider>
+            <LocationContextProvider>
+              <UserContextProvider>
                 <FirebaseContextProvider>
                   <DineinContextProvider>
                     <ModalProvider>
@@ -66,10 +66,10 @@ export default function RootLayout({
                     </ModalProvider>
                   </DineinContextProvider>
                 </FirebaseContextProvider>
-              </SessionProvider>
-            </UserContextProvider>
-          </LocationContextProvider>
-        </AlertProvider>
+              </UserContextProvider>
+            </LocationContextProvider>
+          </AlertProvider>
+        </SessionProvider>
         <ToastContainer />
       </body>
     </html>

@@ -32,6 +32,7 @@ const MenuItemCardEdit: FC<Props> = ({
   location,
   onChooseOrderType,
 }) => {
+  const [menuItem, setMenuItem] = useState(item);
   const [isItemClicked, setIsItemClicked] = useState(false);
   const [editItem, setEditItem] = useState(false);
   const [editWhat, setEditwhat] = useState<string | null>(null);
@@ -113,18 +114,18 @@ const MenuItemCardEdit: FC<Props> = ({
       userId,
       userName: userName ?? "",
       role: isHostUser ? "Host" : "Guest",
-      itemKey: item.id,
+      itemKey: menuItem.id,
       item: {
         ...item,
-        itemTaxes: item.taxes.map((tx) => ({
+        itemTaxes: menuItem.taxes.map((tx) => ({
           taxId: tx.tax.id,
           taxName: tx.tax.name,
           taxType: tx.tax.taxType,
           taxValue: tx.tax.percentage,
           taxAmount: 0,
         })),
-        itemType: item.type,
-        categoryId: item.category.id,
+        itemType: menuItem.type,
+        categoryId: menuItem.category.id,
       },
       modifiers: {},
       action: isQtyAdded ? "added" : "removed",
@@ -140,11 +141,15 @@ const MenuItemCardEdit: FC<Props> = ({
     });
 
     if (isQtyAdded) {
-      sendCartUpdateNotification(`${userName} added ${item.name}, 1 qty(s)`);
-      setToastMsg(`You added ${item.name}, 1 qty(s)`);
+      sendCartUpdateNotification(
+        `${userName} added ${menuItem.name}, 1 qty(s)`
+      );
+      setToastMsg(`You added ${menuItem.name}, 1 qty(s)`);
     } else {
-      sendCartUpdateNotification(`${userName} removed ${item.name}, 1 qty(s)`);
-      setToastMsg(`You removed ${item.name}, 1 qty(s)`);
+      sendCartUpdateNotification(
+        `${userName} removed ${menuItem.name}, 1 qty(s)`
+      );
+      setToastMsg(`You removed ${menuItem.name}, 1 qty(s)`);
     }
   };
 
@@ -179,18 +184,18 @@ const MenuItemCardEdit: FC<Props> = ({
           userId,
           userName: userName ?? "",
           role: isHostUser ? "Host" : "Guest",
-          itemKey: item.id,
+          itemKey: menuItem.id,
           item: {
             ...item,
-            itemTaxes: item.taxes.map((tx) => ({
+            itemTaxes: menuItem.taxes.map((tx) => ({
               taxId: tx.tax.id,
               taxName: tx.tax.name,
               taxType: tx.tax.taxType,
               taxValue: tx.tax.percentage,
               taxAmount: 0,
             })),
-            itemType: item.type,
-            categoryId: item.category.id,
+            itemType: menuItem.type,
+            categoryId: menuItem.category.id,
           },
           modifiers: {},
           action: "added",
@@ -205,7 +210,9 @@ const MenuItemCardEdit: FC<Props> = ({
           lng: longitude ?? 0,
         });
 
-        sendCartUpdateNotification(`${userName} added ${item.name}, 1 qty(s)`);
+        sendCartUpdateNotification(
+          `${userName} added ${menuItem.name}, 1 qty(s)`
+        );
       })();
     }
   }, [groupId]);
@@ -222,7 +229,9 @@ const MenuItemCardEdit: FC<Props> = ({
           >
             <img
               src={
-                item.type == "veg" ? "/images/veg.png" : "/images/nonveg.png"
+                menuItem.type == "veg"
+                  ? "/images/veg.png"
+                  : "/images/nonveg.png"
               }
               alt=""
               className="w-[12px] h-[12px]"
@@ -247,7 +256,7 @@ const MenuItemCardEdit: FC<Props> = ({
           }}
         >
           <h3 className="text-base font-semibold capitalize">
-            {item.name.toLowerCase()}
+            {menuItem.name.toLowerCase()}
           </h3>
         </EditableWrapper>
 
@@ -257,29 +266,29 @@ const MenuItemCardEdit: FC<Props> = ({
             setEditItem(true);
           }}
         >
-          <p className="text-base text-fuviigreen">₹{item.price}</p>
+          <p className="text-base text-fuviigreen">₹{menuItem.price}</p>
         </EditableWrapper>
 
-        {item.description && (
+        {menuItem.description && (
           <EditableWrapper
             onEdit={() => {
               setEditwhat("description");
               setEditItem(true);
             }}
           >
-            <p className="text-xs mt-1">{item.description}</p>
+            <p className="text-xs mt-1">{menuItem.description}</p>
           </EditableWrapper>
         )}
-        {/* {item.videoUrl && (
+        {/* {menuItem.videoUrl && (
           <button className="bg-black px-3 py-2 rounded-full text-xs font-normal text-white w-fit">
             Dish Video
           </button>
         )} */}
-        {(item.videos?.length ?? 0) > 0 && (
+        {(menuItem.videos?.length ?? 0) > 0 && (
           <button
             onClick={() => {
-              if (item.videos) {
-                setVideoUrl(item.videos[0]);
+              if (menuItem.videos) {
+                setVideoUrl(menuItem.videos[0]);
                 setPlayVideo(true);
               }
             }}
@@ -290,7 +299,7 @@ const MenuItemCardEdit: FC<Props> = ({
           </button>
         )}
       </div>
-      {item.photoUrl ? (
+      {menuItem.photoUrl ? (
         <div className="relative w-[120px]">
           <EditableWrapper
             onEdit={() => {
@@ -300,7 +309,7 @@ const MenuItemCardEdit: FC<Props> = ({
           >
             <div className="relative w-[120px] h-[120px] overflow-hidden rounded-md">
               <Image
-                src={item.photoUrl}
+                src={menuItem.photoUrl}
                 width={100}
                 height={100}
                 alt=""
@@ -310,12 +319,12 @@ const MenuItemCardEdit: FC<Props> = ({
             </div>
           </EditableWrapper>
           <div className="flex flex-row items-center justify-center relative -top-5">
-            {cartItems[item.id] ? (
+            {cartItems[menuItem.id] ? (
               <>
                 {isPosOrder ? (
                   <div className="flex flex-row items-center border-solid border-[1px] border-fuviigreen rounded-md py-2 w-[80%] bg-white">
                     <p className="flex-[1.5] text-center text-base font-bold text-fuviigreen">
-                      {cartItems[item.id].quantity}
+                      {cartItems[menuItem.id].quantity}
                     </p>
                   </div>
                 ) : (
@@ -328,7 +337,7 @@ const MenuItemCardEdit: FC<Props> = ({
                       />
                     </button>
                     <p className="flex-[1.5] text-center text-base font-bold text-fuviigreen">
-                      {cartItems[item.id].quantity}
+                      {cartItems[menuItem.id].quantity}
                     </p>
                     <button className="flex-1">
                       <FaPlus
@@ -352,12 +361,12 @@ const MenuItemCardEdit: FC<Props> = ({
         </div>
       ) : (
         <div className="relative w-[120px] flex flex-col items-center">
-          {cartItems[item.id] ? (
+          {cartItems[menuItem.id] ? (
             <>
               {isPosOrder ? (
                 <div className="flex flex-row items-center border-solid border-[1px] border-fuviigreen rounded-md py-2 w-[80%] bg-white">
                   <p className="flex-[1.5] text-center text-base font-bold text-fuviigreen">
-                    {cartItems[item.id].quantity}
+                    {cartItems[menuItem.id].quantity}
                   </p>
                 </div>
               ) : (
@@ -370,7 +379,7 @@ const MenuItemCardEdit: FC<Props> = ({
                     />
                   </button>
                   <p className="flex-[1.5] text-center text-base font-bold text-fuviigreen">
-                    {cartItems[item.id].quantity}
+                    {cartItems[menuItem.id].quantity}
                   </p>
                   <button className="flex-1">
                     <FaPlus
@@ -413,7 +422,9 @@ const MenuItemCardEdit: FC<Props> = ({
         <div className="fixed w-full h-dvh left-0 top-0 bg-black/50 z-50 flex flex-col items-end justify-end">
           <div className=" bg-white w-full sm:max-w-3xl mx-auto p-5 max-h-[85%] flex flex-col">
             <div className="flex flex-row items-center">
-              <h2 className="flex-1 text-base font-semibold">{item.name}</h2>
+              <h2 className="flex-1 text-base font-semibold">
+                {menuItem.name}
+              </h2>
               <IoClose
                 size={20}
                 color="#000"
@@ -440,11 +451,14 @@ const MenuItemCardEdit: FC<Props> = ({
         <div className="fixed w-full h-dvh left-0 top-0 bg-black/50 z-50 flex flex-col items-center justify-center">
           <div className="bg-white w-[90%] max-w-[450px] h-[80%] overflow-auto rounded-md p-5">
             <EditMenuItem
-              item={item}
+              item={menuItem}
               restaurantId={restaurantId}
               brandId={brandId}
               editWhat={editWhat}
-              onClose={() => {
+              onClose={(updatedItem?: RestaurantMenu["items"][0]) => {
+                if (updatedItem) {
+                  setMenuItem(updatedItem);
+                }
                 setEditwhat(null);
                 setEditItem(false);
               }}

@@ -8,9 +8,11 @@ import { RestaurantItem, RestaurantMenu } from "@/types";
 import { getRestaurantMenu } from "@/api";
 import Loading from "./loading";
 import MenuItemCardEdit from "./menu_item_card_edit";
+import useStateProvider from "@/store/state_provider";
 import { useUser } from "@/context/user_context";
 import Auth from "../auth";
 import { IoClose } from "react-icons/io5";
+import OrderTypeCard from "./order_type_card";
 //import WebsiteHeader from "@/components/website_header";
 
 type Props = {
@@ -24,7 +26,10 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
   const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
   const [items, setItems] = useState<RestaurantMenu[]>([]);
   const [filtered, setFiltered] = useState<RestaurantMenu[]>([]);
+  const [showOrderTypeCard, setShowOrderTypeCard] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
+  const cartTotal = useStateProvider((state) => state.total);
+  const cartItemCount = useStateProvider((state) => state.itemCount);
   const [query, setQuery] = useState("");
   const { userId } = useUser();
 
@@ -71,31 +76,71 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
       {/* <WebsiteHeader /> */}
       <div className="flex flex-col w-full">
         <div className="w-[92%] sm:w-full max-w-4xl mx-auto flex flex-col">
-          <div className="flex flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-            <div className="flex flex-row items-center flex-1">
+          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+            <div className="flex flex-row flex-1">
               <p className="text-lg font-medium text-white">
                 You are in preview mode
               </p>
             </div>
-            {userId ? (
-              <button className="bg-fuviiblue text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer">
-                Edit Menu & other settigs
-              </button>
-            ) : (
-              <button
-                onClick={() => setShowSignup(true)}
-                className="bg-fuviiblue text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-              >
-                Signup
-              </button>
-            )}
-            <IoClose
-              size={27}
-              color="#fff"
-              className="ml-5"
-              onClick={() => onClose()}
-            />
+            <div className="flex flex-row items-center mt-2">
+              {userId ? (
+                <Link
+                  href={"#"}
+                  className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                >
+                  Edit Menu & other settigs
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setShowSignup(true)}
+                  className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                >
+                  Signup
+                </button>
+              )}
+              <IoClose
+                size={27}
+                color="#fff"
+                className="ml-5"
+                onClick={() => onClose()}
+              />
+            </div>
           </div>
+          {restaurant && (
+            <div className="flex flex-col sm:flex-row sm:items-end gap-5 sm:mb-5">
+              <div className="flex-1">
+                <h2 className="text-base font-medium">
+                  Choose an Order Type to Order
+                </h2>
+                <div className="mt-3">
+                  <OrderTypeCard
+                    restaurant={restaurant}
+                    fullButtonStyle={true}
+                  />
+                </div>
+              </div>
+              <div className="flex-1">
+                {cartItemCount > 0 && cartTotal > 0 && (
+                  <a
+                    href={`/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}
+                    className="w-full flex flex-row bg-[#329552] text-left items-center py-2 px-3 rounded-md fixed left-0 bottom-0 sm:relative sm:left-0 sm:bottom-0 z-50"
+                  >
+                    <div className="flex flex-col flex-1">
+                      <p className="text-xs font-normal text-white">
+                        {cartItemCount} Item(s)
+                      </p>
+                      <p className="text-sm font-semibold text-white">
+                        ₹{cartTotal}
+                      </p>
+                    </div>
+                    <p className="text-base text-white font-semibold">
+                      View Cart
+                    </p>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
           <div className="flex flex-row items-start gap-5">
             <div className="hidden sm:block sm:flex-1">
               <div className="flex flex-col border-solid border-r-[2px] border-r-black/20 pr-3">
@@ -148,6 +193,26 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
           </div>
         </div>
       </div>
+
+      {/* {showOrderTypeCard && restaurant && (
+        <div className="fixed w-full h-dvh left-0 bottom-0 bg-black/50">
+          <div className="bg-white absolute left-0 bottom-0 w-full p-5">
+            <div className="flex flex-row items-center">
+              <h3 className="flex-1 text-base font-semibold">
+                Choose an Ordertype
+              </h3>
+              <IoClose
+                size={25}
+                color="#000"
+                onClick={() => setShowOrderTypeCard(false)}
+              />
+            </div>
+            <div className="mt-5">
+              <OrderTypeCard restaurant={restaurant} />
+            </div>
+          </div>
+        </div>
+      )} */}
 
       {showSignup && <Auth onClose={() => setShowSignup(false)} />}
     </div>

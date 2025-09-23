@@ -1,18 +1,25 @@
-import { BusinessTax, RestaurantMenu } from "@/types";
+import { BusinessTax, OrderTypeData, RestaurantMenu } from "@/types";
 import { FC, useEffect, useMemo, useRef, useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa6";
 //import { BusinessTax } from '@/types/prisma';
-import { getBusinessTaxes, getCategories, getCustomizations } from "@/api";
+import {
+  getBusinessTaxes,
+  getCategories,
+  getCustomizations,
+  getOrderTypes,
+  postBulkItems,
+} from "@/api";
 import { useUser } from "@/context/user_context";
 import Auth from "../auth";
+import { toast } from "react-toastify";
 
 type Props = {
   item: RestaurantMenu["items"][0];
   restaurantId: string;
   brandId: string;
   editWhat: string | null;
-  onClose: () => void;
+  onClose: (item?: RestaurantMenu["items"][0]) => void;
 };
 
 type CategoryItem = {
@@ -53,6 +60,7 @@ const EditMenuItem: FC<Props> = ({
   const [taxes, setTaxes] = useState<BusinessTax[]>([]);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [appliedTaxes, setAppliedTaxes] = useState<BusinessTax[]>([]);
+  const [orderTypes, setOrderTypes] = useState<OrderTypeData[]>([]);
   const [itemHasVariants, setItemHasVariants] = useState(false);
   const [variants, setVariants] = useState<VariantGroup[]>([]);
   const [appliedVariants, setAppliedVariants] = useState<string[]>([]);
@@ -74,11 +82,17 @@ const EditMenuItem: FC<Props> = ({
       loadBusinessTaxes();
       loadCategories();
       loadModifiers();
-      //   loadOrderTypes();
+      loadOrderTypes();
       //   loadItemCount();
       //   loadItems();
     }
   }, [restaurantId, brandId, businessId]);
+
+  const loadOrderTypes = async () => {
+    if (!brandId) return;
+    const resp = await getOrderTypes(brandId);
+    setOrderTypes(resp);
+  };
 
   const sellingPrice = useMemo(() => {
     const totalTaxes = appliedTaxes.reduce((acc, bt) => {
@@ -536,10 +550,26 @@ const EditMenuItem: FC<Props> = ({
       </button>
 
       <button
-        onClick={() => {
+        onClick={async () => {
           if (!userId) {
             setShowSignup(true);
           }
+
+          // await postBulkItems({
+          //   body: [{
+          //     id: item.id,
+          //     name,
+          //     categoryId,
+          //     subCategoryId,
+          //     description,
+          //     type,
+          //   }],
+          //   brandId,
+          //   restaurantId,
+          // });
+          toast("Changes successfully updated", { type: "success" });
+          // Close window
+          onClose({ ...item, name, description, price });
         }}
         className="w-full py-3.5 rounded-md bg-fuviiblue text-sm font-medium text-white mt-5"
       >

@@ -1,4 +1,5 @@
-import { createOrderInput, RestaurantMenu } from "@/types";
+import { createOrderInput, NewMenuItemType, RestaurantMenu } from "@/types";
+import { Item } from "@/types/prisma";
 import axios from "axios";
 
 const API = axios.create({
@@ -342,5 +343,22 @@ export const getCustomizations = async (
   const { data } = await API.post(`/brand/${brandId}/customizations`, {
     type: variantType,
   });
+  return data;
+};
+
+// Save item updates
+export const postBulkItems = async ({
+  body,
+  brandId,
+  restaurantId,
+}: {
+  brandId: string;
+  restaurantId: string;
+  body: NewMenuItemType[];
+}): Promise<Item> => {
+  const { data } = await API.post(
+    `/brands/${brandId}/restaurants/${restaurantId}/bulk/items`,
+    body
+  );
   return data;
 };
