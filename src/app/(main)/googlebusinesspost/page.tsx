@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Plus, SquarePen, X } from "lucide-react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css"; // import default styles
+import { format } from "date-fns";
 
 export default function GoogleBusinessPost() {
 
@@ -18,6 +21,16 @@ export default function GoogleBusinessPost() {
   const [selectedTimeForMiniSchedule, setSelectedTimeForMiniSchedule] = useState<"12AM" | "1AM" | null>(null);
   const [numberOfPosts, setNumberOfPosts] = useState<number>(2);
 
+  const [selectedDayForQuickPost, setSelectedDayForQuickPost] = useState<Date | null>(null);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [selectedTimeForQuickPost, setSelectedTimeForQuickPost] = useState<string | null>(null);
+  const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
+  const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
+    const hour = i % 12 === 0 ? 12 : i % 12;
+    const period = i < 12 ? "AM" : "PM";
+    return `${hour}:00 ${period}`;
+  });
+
   const dayAndDate = ["Sept 22, Mon", "Sept 23, Tue", "Sept 24, Wed", "Sept 25, Thu", "Sept 26, Fri", "Sept 27, Sat", "Sept 28, Sun"];
   const [selectedDayAndDate, setSelectedDayAndDate] = useState<string>(dayAndDate[0]);
 
@@ -33,6 +46,8 @@ export default function GoogleBusinessPost() {
       setIsAddingNewTopic(false);
     }
   }
+
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   return (
     <div className="container mx-auto">
@@ -231,7 +246,7 @@ export default function GoogleBusinessPost() {
                     </div>
                     <div className="flex flex-col items-start gap-5 bg-white rounded-xl px-2 md:px-5 py-10 w-full">
                       <p className="text-[#4A4D50] text-lg md:text-xl font-semibold text-center lg:text-start w-full">Our Ai Agent has drafted 2 post updates for your business</p>
-                      <div className="space-y-10">
+                      <div className="space-y-10 w-full">
                         <div className="flex flex-col lg:flex-row items-center lg:items-start shadow-lg p-2 lg:p-7 rounded-2xl gap-10 w-full">
                           <div className="space-y-5 lg:min-w-[300px]">
                             <div className="bg-white flex flex-col items-start w-full max-w-[315px] rounded-xl p-5 gap-3 border border-[#D2D2D2]">
@@ -281,12 +296,42 @@ export default function GoogleBusinessPost() {
                                 Post on Time
                               </p>
                               <div className="space-y-2 sm:space-y-3">
+                                {/* Top button showing selected time */}
                                 <button className="bg-[#1E73E8] text-white px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base">
-                                  9:00 AM
+                                  {selectedTimeForQuickPost ?? "9:00 AM"}
                                 </button>
-                                <button className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base">
-                                  Select custom time
-                                </button>
+
+                                {/* Button to open custom time picker */}
+                                <div className="relative w-full">
+                                  <button
+                                    className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base"
+                                    onClick={() => setIsTimePickerOpen((prev) => !prev)}
+                                  >
+                                    Select custom time
+                                  </button>
+
+                                  {/* Dropdown */}
+                                  {isTimePickerOpen && (
+                                    <div className="absolute z-10 mt-2 max-h-60 overflow-y-auto bg-white border border-gray-300 rounded-xl shadow-lg w-full max-w-[200px]">
+                                      {hourlyTimes.map((time) => (
+                                        <button
+                                          key={time}
+                                          className={`w-full text-left px-4 py-2 rounded-lg ${
+                                            selectedTimeForQuickPost === time
+                                              ? "bg-[#1E73E8] text-white"
+                                              : "bg-white text-gray-700 hover:bg-[#1E73E8] hover:text-white"
+                                          }`}
+                                          onClick={() => {
+                                            setSelectedTimeForQuickPost(time); // update top button
+                                            setIsTimePickerOpen(false); // close dropdown
+                                          }}
+                                        >
+                                          {time}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -340,12 +385,42 @@ export default function GoogleBusinessPost() {
                                 Post on Time
                               </p>
                               <div className="space-y-2 sm:space-y-3">
+                                {/* Top button showing selected time */}
                                 <button className="bg-[#1E73E8] text-white px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base">
-                                  9:00 AM
+                                  {selectedTimeForQuickPost ?? "9:00 AM"}
                                 </button>
-                                <button className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base">
-                                  Select custom time
-                                </button>
+
+                                {/* Button to open custom time picker */}
+                                <div className="relative w-full">
+                                  <button
+                                    className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base"
+                                    onClick={() => setIsTimePickerOpen((prev) => !prev)}
+                                  >
+                                    Select custom time
+                                  </button>
+
+                                  {/* Dropdown */}
+                                  {isTimePickerOpen && (
+                                    <div className="absolute z-10 mt-2 max-h-60 overflow-y-auto bg-white border border-gray-300 rounded-xl shadow-lg w-full max-w-[200px]">
+                                      {hourlyTimes.map((time) => (
+                                        <button
+                                          key={time}
+                                          className={`w-full text-left px-4 py-2 rounded-lg ${
+                                            selectedTimeForQuickPost === time
+                                              ? "bg-[#1E73E8] text-white"
+                                              : "bg-white text-gray-700 hover:bg-[#1E73E8] hover:text-white"
+                                          }`}
+                                          onClick={() => {
+                                            setSelectedTimeForQuickPost(time); // update top button
+                                            setIsTimePickerOpen(false); // close dropdown
+                                          }}
+                                        >
+                                          {time}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -388,29 +463,88 @@ export default function GoogleBusinessPost() {
                 >
                   Tomorrow
                 </button>
-                <button className="flex-1 sm:flex-none min-w-[110px] px-3 py-2 rounded-lg border-2 border-[#1E73E8] text-[#1E73E8] font-semibold">
-                  Select date
-                </button>
+                <div className="flex w-full sm:w-auto gap-2">
+                  <button
+                    className="flex-1 sm:flex-none min-w-[110px] px-3 py-2 rounded-lg border-2 border-[#1E73E8] text-[#1E73E8] font-semibold"
+                    onClick={() => setIsDatePickerOpen((prev) => !prev)}
+                  >
+                    {selectedDayForQuickPost
+                      ? format(selectedDayForQuickPost, "MMM dd, EEE") // Sept 25, Thu
+                      : "Select date"}
+                  </button>
+                </div>
+              </div>
+              <div className="flex items-center justify-center w-full">
+                {isDatePickerOpen && (
+                  <DatePicker
+                    selected={selectedDayForQuickPost}
+                    onChange={(date: Date) => {
+                      setSelectedDayForQuickPost(date);
+                      setIsDatePickerOpen(false);
+                    }}
+                    inline // shows the calendar inline instead of a popup
+                  />
+                )}
               </div>
             </div>
             <div className="flex flex-col items-start gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl">
               <p className="text-lg sm:text-xl font-medium">Select Time</p>
               <div className="flex flex-wrap gap-2 w-full">
                 <button
-                  className={`${selectedTimeForMiniSchedule === "12AM" ? "bg-[#1E73E8] text-white" : "border border-[#D2D2D2] text-[#979797]"} flex-1 sm:flex-none min-w-[90px] px-3 py-2 rounded-lg font-semibold`}
-                  onClick={() => selectedTimeForMiniSchedule ? setSelectedTimeForMiniSchedule(null) : setSelectedTimeForMiniSchedule("12AM")}
+                  className={`${
+                    selectedTime === "12:00 AM"
+                      ? "bg-[#1E73E8] text-white"
+                      : "border border-[#D2D2D2] text-[#979797]"
+                  } flex-1 sm:flex-none min-w-[90px] px-3 py-2 rounded-lg font-semibold`}
+                  onClick={() => setSelectedTime("12:00 AM")}
                 >
                   12:00 AM
                 </button>
+
                 <button
-                  className={`${selectedTimeForMiniSchedule === "1AM" ? "bg-[#1E73E8] text-white" : "border border-[#D2D2D2] text-[#979797]"} flex-1 sm:flex-none min-w-[90px] px-3 py-2 rounded-lg font-semibold`}
-                  onClick={() => selectedTimeForMiniSchedule ? setSelectedTimeForMiniSchedule(null) : setSelectedTimeForMiniSchedule("1AM")}
+                  className={`${
+                    selectedTime === "1:00 AM"
+                      ? "bg-[#1E73E8] text-white"
+                      : "border border-[#D2D2D2] text-[#979797]"
+                  } flex-1 sm:flex-none min-w-[90px] px-3 py-2 rounded-lg font-semibold`}
+                  onClick={() => setSelectedTime("1:00 AM")}
                 >
                   1:00 AM
                 </button>
-                <button className="flex-1 sm:flex-none min-w-[110px] px-3 py-2 rounded-lg border-2 border-[#1E73E8] text-[#1E73E8] font-semibold">
-                  Select time
-                </button>
+                <div className="relative flex flex-col w-full max-w-[150px]">
+                  <div className="relative w-full sm:w-auto">
+                    <button
+                      className="flex-1 sm:flex-none min-w-[110px] px-3 py-2 rounded-lg border-2 border-[#1E73E8] text-[#1E73E8] font-semibold"
+                      onClick={() => setIsTimePickerOpen((prev) => !prev)}
+                    >
+                      {(selectedTime === "12:00 AM" || selectedTime === "1:00 AM" || !selectedTime)
+                        ? "Select time"
+                        : selectedTime
+                      }
+                    </button>
+
+                    {isTimePickerOpen && (
+                      <div className="absolute top-full left-0 z-50 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-gray-300 rounded-xl shadow-lg">
+                        {hourlyTimes.map((time) => (
+                          <button
+                            key={time}
+                            className={`w-full text-left px-4 py-2 rounded-lg ${
+                              selectedTime === time
+                                ? "bg-[#1E73E8] text-white"
+                                : "bg-white text-gray-700 hover:bg-[#1E73E8] hover:text-white"
+                            }`}
+                            onClick={() => {
+                              setSelectedTime(time);
+                              setIsTimePickerOpen(false);
+                            }}
+                          >
+                            {time}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row justify-end gap-3">
@@ -420,7 +554,10 @@ export default function GoogleBusinessPost() {
               >
                 Cancel
               </button>
-              <button className="px-4 py-2 rounded-lg bg-[#7061F0] text-white w-full sm:w-auto">
+              <button
+                className="px-4 py-2 rounded-lg bg-[#7061F0] text-white w-full sm:w-auto"
+                onClick={() => setSchedule(false)}
+              >
                 Save
               </button>
             </div>
