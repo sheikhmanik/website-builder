@@ -51,7 +51,7 @@ export default function Navbar() {
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
     { href: "/testimonials", label: "Testimonials" },
-    { href: "/orderonline", label: "Order Online" },
+    { href: "/order-online", label: "Order Online" },
     { href: "/reserve-table", label: "Book a Table" },
   ]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);

@@ -15,7 +15,13 @@ import { toast } from "react-toastify";
 import Loading from "./loading";
 import Link from "next/link";
 
-export default function BookaTable() {
+export default function BookaTable({
+  restaurantId,
+  brandId,
+}: {
+  restaurantId: string;
+  brandId: string;
+}) {
   const [loading, setLoading] = useState(true);
   const [loadingTimeSlots, setLoadingTimeSlots] = useState(false);
   const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
@@ -28,9 +34,6 @@ export default function BookaTable() {
   const [guestCount, setGuestCount] = useState(2);
   const { userId, setPopupLogin } = useUser();
   const { back } = useRouter();
-
-  const restaurantId = "cm2yr7k0b05lzu078hao7ngxv";
-  const brandId = "cm1wdlft100a5u0j8w7dke35y";
 
   const intervalSlots: Record<number, string> = {
     0: "12:00 am",

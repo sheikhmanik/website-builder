@@ -1,4 +1,4 @@
-import { BookingSettingData } from "@/types";
+import { BookingSettingData } from "../types";
 import axios from "axios";
 
 const API = axios.create({
@@ -168,6 +168,14 @@ export const getUploadUrl = async (ext: string) => {
     params: {
       ext,
     },
+  });
+  return data;
+};
+
+// Get restaurant by slug
+export const getRestaurantBySlug = async (slug: string) => {
+  const { data } = await API.post("/restaurant/slug/get", {
+    slug,
   });
   return data;
 };

@@ -327,3 +327,11 @@ export const getOrderTypes = async (brandId: string) => {
   const { data } = await API.get(`/brand/${brandId}/ordertypes`);
   return data;
 };
+
+// Get restaurant by slug
+export const getRestaurantBySlug = async (slug: string) => {
+  const { data } = await API.post("/restaurant/slug/get", {
+    slug,
+  });
+  return data;
+};
