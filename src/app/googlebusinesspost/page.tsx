@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Plus, SquarePen, X } from "lucide-react";
 
-export default function DashboardDesign() {
+export default function GoogleBusinessPost() {
 
   const [isOnlineOrderingOpen, setIsOnlineOrderingOpen] = useState(true);
   const [isTableBookingOpen, setIsTableBookingOpen] = useState(false);
@@ -16,6 +16,10 @@ export default function DashboardDesign() {
   const [inputValue, setInputValue] = useState("");
   const [selectedDayForMiniSchedule, setSelectedDayForMiniSchedule] = useState<"Today" | "Tomorrow" | null>(null);
   const [selectedTimeForMiniSchedule, setSelectedTimeForMiniSchedule] = useState<"12AM" | "1AM" | null>(null);
+  const [numberOfPosts, setNumberOfPosts] = useState<number>(2);
+
+  const dayAndDate = ["Sept 22, Mon", "Sept 23, Tue", "Sept 24, Wed", "Sept 25, Thu", "Sept 26, Fri", "Sept 27, Sat", "Sept 28, Sun"];
+  const [selectedDayAndDate, setSelectedDayAndDate] = useState<string>(dayAndDate[0]);
 
   type Item = "Mutton" | "Chicken" | "Panneer" | "Mushroom";
   const [selectedItem, setSelectedItem] = useState<Item>("Mushroom");
@@ -126,7 +130,7 @@ export default function DashboardDesign() {
             <p className="text-lg text-[#4A4D50]">Post Updates for your Business</p>
             <div className="space-y-5">
               <div className="pt-7">
-                <div className="flex gap-5 text-sm md:text-lg">
+                <div className="flex gap-5 md:gap-10 text-sm md:text-lg">
                   <button
                     className={`${postTime === "now" ? "text-[#1E73E8] border-[#1E73E8] border-b-2" : "text-[#4A4D50]"} font-semibold cursor-pointer pb-1`}
                     onClick={() => setPostTime("now")}
@@ -178,7 +182,189 @@ export default function DashboardDesign() {
                   </div>
                 </div>
               ) : (
-                <div>Schedule a post</div>
+                <div className="flex flex-col gap-5">
+                  <div className="flex flex-col items-start w-full gap-10 bg-[#F4F6F9] px-3 md:px-7 py-10 rounded-xl">
+                    <div className="bg-white p-3 rounded-xl flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                      <button className="bg-[#1E73E8] text-white px-4 py-3 sm:py-4 rounded-xl font-bold cursor-pointer w-full sm:w-auto">
+                        Post Weekly
+                      </button>
+                      <button className="text-[#4A4D50] px-4 py-3 sm:py-4 rounded-xl font-bold cursor-pointer w-full sm:w-auto">
+                        Post monthly
+                      </button>
+                    </div>
+                    <div className="bg-white rounded-xl px-4 sm:px-5 py-5 sm:py-6 space-y-4 sm:space-y-5 flex flex-col items-start w-full sm:w-auto">
+                      <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                        Post between
+                      </p>
+
+                      <div className="flex flex-col sm:flex-row items-center justify-center p-3 sm:p-4 border border-[#D2D2D2] rounded-xl gap-3 sm:gap-7 w-full">
+                        <p className="text-[#1E73E8] font-semibold text-sm sm:text-base md:text-lg">
+                          Sept 22, Mon
+                        </p>
+                        <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                          To
+                        </p>
+                        <p className="text-[#1E73E8] font-semibold text-sm sm:text-base md:text-lg">
+                          Sept 28, Sun
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-4 sm:gap-5 bg-white rounded-xl p-5 sm:p-7 w-full sm:w-auto">
+                      <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                        Select number of posts per week
+                      </p>
+                      <div className="flex flex-wrap items-center md:items-start justify-center lg:justify-start gap-3 sm:gap-4">
+                        {[1, 2, 3, 4, 5, 6, 7].map((number, idx) => (
+                          <div
+                            key={idx}
+                            className={`${
+                              numberOfPosts === number
+                                ? "bg-[#1E73E8] text-white"
+                                : "bg-[#E9E9E9] text-black"
+                            } w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full font-bold flex items-center justify-center cursor-pointer text-sm sm:text-base md:text-lg`}
+                            onClick={() => setNumberOfPosts(number)}
+                          >
+                            {number}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-5 bg-white rounded-xl px-2 md:px-5 py-10 w-full">
+                      <p className="text-[#4A4D50] text-lg md:text-xl font-semibold text-center lg:text-start w-full">Our Ai Agent has drafted 2 post updates for your business</p>
+                      <div className="space-y-10">
+                        <div className="flex flex-col lg:flex-row items-center lg:items-start shadow-lg p-2 lg:p-7 rounded-2xl gap-10 w-full">
+                          <div className="space-y-5 lg:min-w-[300px]">
+                            <div className="bg-white flex flex-col items-start w-full max-w-[315px] rounded-xl p-5 gap-3 border border-[#D2D2D2]">
+                              <div className="flex items-center justify-center gap-3">
+                                <img src="/images/google.png" alt="Google Icon" className="w-7" />
+                                <p className="text-[#3D3D3D] text-sm">Today, 11:30 AM</p>
+                              </div>
+                              <p className="text-sm">Introducing our Lotus Stem Manji 🥢 golden-crisp lotus stems tossed in a rich, spicy-tangy sauce that’s bursting with flavor. Come taste the crunch at Seb’s Café today!</p>
+                              <p className="text-sm text-[#1E73E8]">#SebsCafe #LotusStemManchurian #LotusStemManji #CrispyDelights #FoodieLove #SpicyAndCrispy #Foodinspire</p>
+                              <img src="/images/postfood.png" alt="" />
+                            </div>
+                            <div className="p-5 bg-white rounded-xl w-full max-w-[315px] flex items-center justify-center gap-5 border border-[#D2D2D2]">
+                              <p className="font-bold text-lg">Post is about <a href="#" className="underline">Lotus stem manji</a></p>
+                              <div
+                                className="flex items-center justify-center text-[#1E73E8] gap-1 text-xl cursor-pointer"
+                                onClick={() => setIsChoosingItem(true)}
+                              >
+                                <SquarePen size={20}/>
+                                <p>Edit</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-col items-start gap-8 sm:gap-10 w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-[350px] mx-auto">
+                            <div className="space-y-4 sm:space-y-5 w-full">
+                              <p className="text-[#4A4D50] font-semibold text-base sm:text-lg md:text-xl">
+                                Post on Date
+                              </p>
+                              <div className="grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-3 w-full">
+                                {dayAndDate.map((day, idx) => (
+                                  <div key={idx}>
+                                    <button
+                                      className={`${
+                                        selectedDayAndDate === day
+                                          ? "bg-[#1E73E8] text-white"
+                                          : "bg-[#F4F6F9] text-[#3D3D3D]"
+                                      } px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base`}
+                                      onClick={() => setSelectedDayAndDate(day)}
+                                    >
+                                      {day}
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                            <div className="space-y-4 sm:space-y-5 w-full">
+                              <p className="text-[#4A4D50] font-semibold text-base sm:text-lg md:text-xl">
+                                Post on Time
+                              </p>
+                              <div className="space-y-2 sm:space-y-3">
+                                <button className="bg-[#1E73E8] text-white px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base">
+                                  9:00 AM
+                                </button>
+                                <button className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base">
+                                  Select custom time
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex flex-col lg:flex-row items-center lg:items-start shadow-lg p-2 lg:p-7 rounded-2xl gap-10 w-full">
+                          <div className="space-y-5 lg:min-w-[300px]">
+                            <div className="bg-white flex flex-col items-start w-full max-w-[315px] rounded-xl p-5 gap-3 border border-[#D2D2D2]">
+                              <div className="flex items-center justify-center gap-3">
+                                <img src="/images/google.png" alt="Google Icon" className="w-7" />
+                                <p className="text-[#3D3D3D] text-sm">Today, 11:30 AM</p>
+                              </div>
+                              <p className="text-sm">Introducing our Lotus Stem Manji 🥢 golden-crisp lotus stems tossed in a rich, spicy-tangy sauce that’s bursting with flavor. Come taste the crunch at Seb’s Café today!</p>
+                              <p className="text-sm text-[#1E73E8]">#SebsCafe #LotusStemManchurian #LotusStemManji #CrispyDelights #FoodieLove #SpicyAndCrispy #Foodinspire</p>
+                              <img src="/images/postfood.png" alt="" />
+                            </div>
+                            <div className="p-5 bg-white rounded-xl w-full max-w-[315px] flex items-center justify-center gap-5 border border-[#D2D2D2]">
+                              <p className="font-bold text-lg">Post is about <a href="#" className="underline">Lotus stem manji</a></p>
+                              <div
+                                className="flex items-center justify-center text-[#1E73E8] gap-1 text-xl cursor-pointer"
+                                onClick={() => setIsChoosingItem(true)}
+                              >
+                                <SquarePen size={20}/>
+                                <p>Edit</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-col items-start gap-8 sm:gap-10 w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-[350px] mx-auto">
+                            <div className="space-y-4 sm:space-y-5 w-full">
+                              <p className="text-[#4A4D50] font-semibold text-base sm:text-lg md:text-xl">
+                                Post on Date
+                              </p>
+                              <div className="grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-3 w-full">
+                                {dayAndDate.map((day, idx) => (
+                                  <div key={idx}>
+                                    <button
+                                      className={`${
+                                        selectedDayAndDate === day
+                                          ? "bg-[#1E73E8] text-white"
+                                          : "bg-[#F4F6F9] text-[#3D3D3D]"
+                                      } px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base`}
+                                      onClick={() => setSelectedDayAndDate(day)}
+                                    >
+                                      {day}
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                            <div className="space-y-4 sm:space-y-5 w-full">
+                              <p className="text-[#4A4D50] font-semibold text-base sm:text-lg md:text-xl">
+                                Post on Time
+                              </p>
+                              <div className="space-y-2 sm:space-y-3">
+                                <button className="bg-[#1E73E8] text-white px-4 sm:px-5 py-2.5 sm:py-3 font-semibold rounded-xl w-full text-sm sm:text-base">
+                                  9:00 AM
+                                </button>
+                                <button className="bg-[#F4F6F9] text-[#3D3D3D] px-4 sm:px-5 py-2.5 sm:py-3 font-medium rounded-xl w-full text-sm sm:text-base">
+                                  Select custom time
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-end">
+                    <div className="flex gap-3 text-sm md:text-lg">
+                      <button
+                        className="py-2 px-10 rounded-lg bg-[#E9E9E9] text-[#4A4D50] font-semibold cursor-pointer"
+                        onClick={() => setSchedule(true)}
+                      >
+                        Schedule later
+                      </button>
+                      <button className="py-2 px-10 rounded-lg bg-[#7061F0] text-white font-semibold cursor-pointer">Post now</button>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           </div>
