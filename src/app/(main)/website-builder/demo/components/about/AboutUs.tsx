@@ -8,10 +8,12 @@ import axios from "axios";
 import { useTheme } from "../theme/ThemeContext";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
+import { usePageContent } from "../store/PageContent";
 
 export default function AboutUs() {
 
     const { theme } = useTheme();
+    const { updateSection } = usePageContent();
 
     const [layout, setLayout] = useState<number>(1);
 
@@ -54,57 +56,17 @@ export default function AboutUs() {
         setEditingField(null);
     }
 
-    async function sendAboutUsData() {
-        
-        const payload = {
-            content: {
-                sectionName: "aboutus",
-                layout,
-                header,
-                subHeader,
-                image,
-                foundingHeader,
-                foundingStory1,
-                foundingStory2,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendAboutUsData, 1000), [
-        layout,
-        header,
-        subHeader,
-        image,
-        foundingHeader,
-        foundingStory1,
-        foundingStory2,
-    ]);
-
     useEffect(() => {
-        debouncedSave();
+        updateSection("about", "aboutus", {
+            layout,
+            header,
+            subHeader,
+            image,
+            foundingHeader,
+            foundingStory1,
+            foundingStory2,
+        });
     }, [layout, header, subHeader, image, foundingHeader, foundingStory1, foundingStory2]);
-    
 
     return (
         <div style={{ backgroundColor: theme["--background"], color: theme["--text"] }}>

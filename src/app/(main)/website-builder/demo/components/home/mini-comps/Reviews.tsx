@@ -23,6 +23,7 @@ import { debounce } from "lodash";
 import { useTheme } from "../../theme/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 type CustomButton = {
   id: number;
@@ -142,52 +143,16 @@ export default function Reviews({
     setReviewsData([...reviewsData, newReview]);
   }
 
-  async function sendReviewsData() {
-    const payload = {
-      content: {
-        sectionName: "reviews",
+  const { updateSection } = usePageContent();
+
+  useEffect(() => {
+      updateSection("homepage", "reviews", {
         layout,
         headline,
         reviewsData,
         buttons,
-      },
-    };
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/update",
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error sending data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error sending data:", error.message);
-      }
-    }
-  }
-
-  const debouncedSave = useCallback(debounce(sendReviewsData, 1000), [
-    layout,
-    headline,
-    rating,
-    title,
-    review,
-    reviewsData,
-    buttons,
-  ]);
-
-  useEffect(() => {
-    debouncedSave();
-  }, [layout, headline, rating, title, review, reviewsData, buttons]);
+      });
+  }, [layout, headline, reviewsData, buttons]);
 
   return (
     <div className="relative container mx-auto px-4 py-10">

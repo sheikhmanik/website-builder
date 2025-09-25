@@ -11,6 +11,7 @@ import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 type CustomButton = {
     id: number;
@@ -145,38 +146,18 @@ export default function Homemenu({ openModalButton, movePosition, deleteComponen
         setMenusData([...menusData, newMenu]);
     }
 
-    // Normal save function
-    const saveData = async () => {
-        const payload = {
-            content: {
-                sectionName: "homemenu",
-                layout,
-                header,
-                subHeader,
-                menuImg,
-                menusData,
-                buttons,
-            }
-        };
-
-        try {
-            await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                { headers: { "Content-Type": "application/json" } }
-            );
-        } catch (error) {
-            console.error("Autosave failed:", error);
-        }
-    };
-
-    const debouncedSave = useCallback(debounce(saveData, 1000), [
-        layout, header, subHeader, menuImg, menusData, buttons
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
-    }, [layout, header, subHeader, menuImg, menusData, debouncedSave, buttons]);
+        updateSection("homepage", "menu", {
+        layout,
+        header,
+        subHeader,
+        menuImg,
+        menusData,
+        buttons,
+        });
+    }, [layout, header, subHeader, menuImg, menusData, buttons]);
     
 
     return (

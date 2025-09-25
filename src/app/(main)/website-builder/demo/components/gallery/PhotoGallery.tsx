@@ -6,12 +6,9 @@ import { ArrowDown, ArrowUp, Plus, RotateCw, Save, SquarePen, Trash, Upload } fr
 import EditModal from "../ui/EditModal";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
+import { usePageContent } from "../store/PageContent";
 
-interface GalleryProps {
-    onSend: (data: {layout: number, header: string, subHeader: string, photos: (string | StaticImageData)[]}) => void
-}
-
-export default function PhotoGallery({ onSend }: GalleryProps) {
+export default function PhotoGallery() {
     
     const [layout, setLayout] = useState<number>(1);
 
@@ -87,24 +84,17 @@ export default function PhotoGallery({ onSend }: GalleryProps) {
         setIsImageModalOpen(true);
     }    
 
-    async function sendPhotosData() {
-        onSend({
-            layout,
-            header,
-            subHeader,
-            photos
-        })
-    }
+    const { updateSection } = usePageContent();
 
-    const debouncedSave = useCallback(debounce(sendPhotosData, 1000), [
-        layout,
-        header,
-        subHeader,
-        photos
-    ]);
+    const sendGalleryData = useCallback(
+        debounce(() => {
+        updateSection("gallery", "gallerySection", { layout, header, subHeader, photos });
+        }, 1000),
+        [layout, header, subHeader, photos]
+    );
 
     useEffect(() => {
-        debouncedSave();
+        sendGalleryData();
     }, [layout, header, subHeader, photos]);
 
     return (

@@ -17,6 +17,7 @@ import { debounce } from "lodash";
 import { useTheme } from "../../components/theme/ThemeContext";
 import EditModal from "../..//components/ui/EditModal";
 import AddItemButton from "../../components/ui/AddItemButton";
+import { usePageContent } from "../store/PageContent";
 
 interface Blog {
   title: string;
@@ -26,6 +27,7 @@ interface Blog {
 
 export default function Blogs() {
   const { theme } = useTheme();
+  const { updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
   const [header, setHeader] = useState("Latest Blogs");
@@ -108,43 +110,14 @@ export default function Blogs() {
     setLayout((prevLayout) => (prevLayout % 2) + 1);
   }
 
-  async function sendBlogsData() {
-    const payload = {
-      content: {
-        sectionName: "blogs",
-        layout,
-        header,
-        subHeader,
-        blogs,
-      },
-    };
-    try {
-      await axios.post(
-        "https://api.fuvii.com/website/content/update",
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-    } catch (error: any) {
-      console.error(
-        "Error sending data:",
-        error.response?.data || error.message
-      );
-    }
-  }
-
-  const debouncedSave = useCallback(debounce(sendBlogsData, 1000), [
-    layout,
-    header,
-    blogs,
-  ]);
-
   useEffect(() => {
-    debouncedSave();
-  }, [layout, header, blogs]);
+    updateSection("blog", "blogsSection", {
+      layout,
+      header,
+      subHeader,
+      blogs,
+    });
+  }, [layout, header, subHeader, blogs]);
 
   return (
     <div

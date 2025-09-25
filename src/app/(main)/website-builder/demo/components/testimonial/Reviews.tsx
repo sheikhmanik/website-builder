@@ -4,11 +4,12 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import reviews from "./data/review.json";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddItemButton from "../ui/AddItemButton";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw } from "lucide-react";
+import { usePageContent } from "../store/PageContent";
 
 export default function Reviews() {
   const [layout, setLayout] = useState<number>(1);
@@ -86,6 +87,18 @@ export default function Reviews() {
     }
     setIsModalOpen(false);
   }
+
+  const { updateSection } = usePageContent();
+
+  useEffect(() => {
+    updateSection("testimonial", "reviewsSection", {
+      layout,
+      headline1,
+      headline2,
+      headline3,
+      reviewsData,
+    });
+  }, [layout, headline1, headline2, headline3, reviewsData]);
 
   return (
     <div className="relative container mx-auto my-10 px-4 mt-32">

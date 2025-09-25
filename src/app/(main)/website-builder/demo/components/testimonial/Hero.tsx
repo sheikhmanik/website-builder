@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 //import food from "@/public/images/foods.png"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw } from "lucide-react";
+import { usePageContent } from "../store/PageContent";
 
 export default function Hero() {
   const [layout, setLayout] = useState<number>(1);
@@ -33,6 +34,16 @@ export default function Hero() {
       setSubHeader(newValue);
     }
   }
+
+  const { updateSection } = usePageContent();
+
+  useEffect(() => {
+    updateSection("testimonial", "heroSection", {
+      layout,
+      header,
+      subHeader,
+    });
+  }, [layout, header, subHeader]);
 
   return (
     <div className="relative">

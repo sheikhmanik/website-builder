@@ -11,6 +11,7 @@ import AddItemButton from "../ui/AddItemButton";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw } from "lucide-react";
+import { usePageContent } from "../store/PageContent";
 
 export default function Testimonials() {
     
@@ -106,6 +107,18 @@ export default function Testimonials() {
         }
         setIsModalOpen(false);
     }
+
+    const { updateSection } = usePageContent();
+
+    useEffect(() => {
+        updateSection("testimonial", "testimonialsSection", {
+          layout,
+          headline,
+          testimonialsData,
+          slidesToShow,
+          slidesToScroll,
+        });
+    }, [layout, headline, testimonialsData, slidesToShow, slidesToScroll]);
 
     return (
         <div className="relative container mx-auto my-10 px-4">

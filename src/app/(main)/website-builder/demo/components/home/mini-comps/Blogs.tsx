@@ -12,6 +12,7 @@ import AddItemButton from "../../ui/AddItemButton";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 interface Blog {
   title: string;
@@ -125,31 +126,15 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
     ]);
   }
 
-  async function sendBlogsData() {
-    const payload = {
-      content: {
-        sectionName: "miniBlogs",
-        layout,
-        header,
-        blogs,
-        buttons,
-      },
-    };
-    try {
-      await axios.post("https://api.fuvii.com/website/content/update", payload, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-    } catch (error: any) {
-      console.error("Error sending data:", error.response?.data || error.message);
-    }
-  }
-
-  const debouncedSave = useCallback(debounce(sendBlogsData, 1000), [layout, header, blogs, buttons]);
+  const { updateSection } = usePageContent();
 
   useEffect(() => {
-    debouncedSave();
+    updateSection("homepage", "blogs", {
+      layout,
+      header,
+      blogs,
+      buttons,
+    });
   }, [layout, header, blogs, buttons]);
 
   return (

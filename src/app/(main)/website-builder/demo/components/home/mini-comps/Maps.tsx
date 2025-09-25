@@ -20,6 +20,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import { SectionProps } from "../Homepage";
 import EditModal from "../../ui/EditModal";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 type CustomButton = {
   id: number;
@@ -175,48 +176,15 @@ export default function HomeMap({
     setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
   }
 
-  async function sendMapsData() {
-    const payload = {
-      content: {
-        sectionName: "homepagemap",
-        layout,
-        header,
-        addressData,
-        buttons,
-      },
-    };
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/update",
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error sending data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error sending data:", error.message);
-      }
-    }
-  }
-
-  const debouncedSave = useCallback(debounce(sendMapsData, 1000), [
-    layout,
-    header,
-    addressData,
-    buttons,
-  ]);
+  const { updateSection } = usePageContent();
 
   useEffect(() => {
-    debouncedSave();
+    updateSection("homepage", "map", {
+      layout,
+      header,
+      addressData,
+      buttons,
+    });
   }, [layout, header, addressData, buttons]);
 
   return (

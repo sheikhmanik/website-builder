@@ -21,6 +21,7 @@ import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 interface FAQItem {
     question: string;
@@ -131,47 +132,15 @@ export default function FAQ({ openModalButton, movePosition, deleteComponent }: 
         }
     }
 
-    async function sendFAQData() {
-
-        const payload = {
-            content: {
-                sectionName: "faq",
-                layout,
-                header,
-                faqs,
-                buttons,
-            },
-        };
-
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendFAQData, 1000), [
-        layout, header, faqs, buttons
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
+        updateSection("homepage", "faq", {
+          layout,
+          header,
+          faqs,
+          buttons,
+        });
     }, [layout, header, faqs, buttons]);
 
     return (

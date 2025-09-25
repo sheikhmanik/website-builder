@@ -11,6 +11,7 @@ import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 type CustomButton = {
     id: number;
@@ -72,46 +73,16 @@ export default function AboutUs({ openModalButton, movePosition, deleteComponent
         setIsModalOpen(false);
     }
 
-    async function sendHomeAboutData() {
-        const payload = {
-            content: {
-                sectionName: "homeabout",
-                layout,
-                header,
-                subHeader,
-                image,
-                buttons,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendHomeAboutData, 1000), [
-        layout, header, subHeader, image, buttons
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
+        updateSection("homepage", "about", {
+        layout,
+        header,
+        subHeader,
+        image,
+        buttons,
+        });
     }, [layout, header, subHeader, image, buttons]);
 
     return (

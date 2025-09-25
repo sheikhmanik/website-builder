@@ -10,6 +10,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 type CustomButton = {
     id: number;
@@ -114,46 +115,16 @@ export default function HomepageGallery({ openModalButton, movePosition, deleteC
         setIsImageModalOpen(true);
     }
 
-    async function sendHomeGalleryData() {
-        const payload = {
-            content: {
-                sectionName: "homepagegallery",
-                layout,
-                header,
-                photos,
-                buttons,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendHomeGalleryData, 1000), [
-        layout, photos, buttons
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
-    }, [layout, photos, buttons]);
+        updateSection("homepage", "gallery", {
+        layout,
+        header,
+        photos,
+        buttons,
+        });
+    }, [layout, header, photos, buttons]);
     
     return (
         <div className="container mx-auto pt-15 px-3" style={{ color: theme["--text"] }}>

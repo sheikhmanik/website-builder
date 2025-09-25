@@ -9,6 +9,7 @@ import { debounce } from "lodash";
 import { useTheme } from "../../theme/ThemeContext";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
+import { usePageContent } from "../../store/PageContent";
 
 export default function Commitment({ openModalButton, movePosition, deleteComponent }: SectionProps) {
 
@@ -41,45 +42,15 @@ export default function Commitment({ openModalButton, movePosition, deleteCompon
         setIsModalOpen(false);
     }
 
-    async function sendCommitmentData() {
-        const payload = {
-            content: {
-                sectionName: "commitment",
-                layout,
-                header,
-                subHeader,
-                image,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendCommitmentData, 1000), [
-        layout, header, subHeader, image
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
+        updateSection("homepage", "commitment", {
+          layout,
+          header,
+          subHeader,
+          image,
+        });
     }, [layout, header, subHeader, image]);
 
     return (

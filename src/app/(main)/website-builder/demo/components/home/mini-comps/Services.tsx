@@ -9,6 +9,7 @@ import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
+import { usePageContent } from "../../store/PageContent";
 
 interface Component {
     header: string;
@@ -128,48 +129,18 @@ export default function Services({ openModalButton, movePosition, deleteComponen
         setIsModalOpen(false);
     }
 
-    async function sendHighlightsData() {
-        const payload = {
-            content: {
-                sectionName: "services",
-                layout,
-                header,
-                component1,
-                component2,
-                component3,     
-                buttons,        
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendHighlightsData, 1000), [
-        layout, header, component1, component2, component3, buttons
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
-    }, [layout, header, component1, component2, component3,  buttons]);
+        updateSection("homepage", "services", {
+            layout,
+            header,
+            component1,
+            component2,
+            component3,
+            buttons,
+        });
+    }, [layout, header, component1, component2, component3, buttons]);
     
     return (
         <div className="relative container mx-auto pt-15 px-5"

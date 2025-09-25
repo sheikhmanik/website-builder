@@ -10,10 +10,12 @@ import axios from "axios";
 import { useTheme } from "../theme/ThemeContext";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
+import { usePageContent } from "../store/PageContent";
 
 export default function ContactUs() {
 
     const { theme } = useTheme();
+    const { updateSection } = usePageContent();
 
     const [layout, setLayout] = useState<number>(1);
 
@@ -53,55 +55,17 @@ export default function ContactUs() {
         setIsModalOpen(false);
     }
 
-    async function sendContactUsData() {
-        const payload = {
-            content: {
-                sectionName: "contactus",
-                layout,
-                header,
-                subHeader,
-                email,
-                address,
-                number,
-                image,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendContactUsData, 1000), [
-        layout,
-        header,
-        subHeader,
-        email,
-        address,
-        number,
-        image,
-    ]);
-
     useEffect(() => {
-        debouncedSave();
-    }, [layout, header, subHeader, email, address, number, image]);
+        updateSection("contact", "contactus", {
+          layout,
+          header,
+          subHeader,
+          email,
+          address,
+          number,
+          image,
+        });
+      }, [layout, header, subHeader, email, address, number, image]);
 
     return (
         <div style={{ backgroundColor: theme["--background"], color: theme["--text"] }}>

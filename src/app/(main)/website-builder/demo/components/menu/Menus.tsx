@@ -10,6 +10,7 @@ import AddItemButton from "../ui/AddItemButton";
 import { useTheme } from "../theme/ThemeContext";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
+import { usePageContent } from "../store/PageContent";
 
 export default function Menus() {
 
@@ -87,53 +88,16 @@ export default function Menus() {
         setMenusData([...menusData, newMenu]);
     }
 
-    async function sendMenuData() {
-        const payload = {
-            content: {
-                sectionName: "menu",
-                layout,
-                header,
-                subHeader,
-                menuImg,
-                menusData,
-            }
-        }
+    const { updateSection } = usePageContent();
 
-        console.log("Payload being sent:", payload);
-
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json"
-                    }
-                }
-            )
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendMenuData, 1000), [
-        layout,
-        header,
-        subHeader,
-        menuImg,
-        menusData,
-    ]);
-    
     useEffect(() => {
-        debouncedSave();
+        updateSection("menu", "menuSection", {
+            layout,
+            header,
+            subHeader,
+            menuImg,
+            menusData,
+        });
     }, [layout, header, subHeader, menuImg, menusData]);
 
     return (

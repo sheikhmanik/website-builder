@@ -7,6 +7,7 @@ import axios from "axios";
 import Maps from "./address.json";
 import { useTheme } from "../theme/ThemeContext";
 import { debounce } from "lodash";
+import { usePageContent } from "../store/PageContent";
 
 export default function Map() {
 
@@ -121,50 +122,15 @@ export default function Map() {
         setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
     }
 
-    async function sendMapsData() {
-        
-        const payload = {
-            content: {
-                sectionName: "mapdata",
-                layout,
-                header,
-                subHeader,
-                addressData,
-            },
-        };
+    const { updateSection } = usePageContent();
 
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendMapsData, 1000), [
+    useEffect(() => {
+    updateSection("map", "mapSection", {
         layout,
         header,
         subHeader,
         addressData,
-    ]);
-    
-    useEffect(() => {
-        debouncedSave();
+    });
     }, [layout, header, subHeader, addressData]);
 
     return (

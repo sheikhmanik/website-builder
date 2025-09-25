@@ -6,12 +6,9 @@ import EditModal from "../ui/EditModal";
 import { ArrowDown, ArrowUp, Plus, RotateCw, Save, SquarePen, Trash, Upload } from "lucide-react";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
+import { usePageContent } from "../store/PageContent";
 
-interface heroProps {
-    onSend: (data: { layout: number, header: string; subHeader: string; image: string }) => void;
-}
-
-export default function Hero({ onSend }: heroProps ) {
+export default function Hero() {
 
     const [layout, setLayout] = useState<number>(1);
 
@@ -39,24 +36,17 @@ export default function Hero({ onSend }: heroProps ) {
         }
     }
 
-    function sendHeroData() {
-        onSend({
-            layout,
-            header,
-            subHeader,
-            image,
-        })
-    }
+    const { updateSection } = usePageContent();
 
-    const debouncedSave = useCallback(debounce(sendHeroData, 1000), [
-        layout,
-        header,
-        subHeader,
-        image,
-    ]);
+    const sendHeroData = useCallback(
+        debounce(() => {
+        updateSection("gallery", "hero", { layout, header, subHeader, image });
+        }, 1000),
+        [layout, header, subHeader, image]
+    );
 
     useEffect(() => {
-        debouncedSave();
+        sendHeroData();
     }, [layout, header, subHeader, image]);
 
     return (
