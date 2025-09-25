@@ -162,55 +162,80 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
         <h2 className="text-sm font-semibold text-white">{restaurant?.name}</h2>
         <p className="text-xs text-white">{restaurant?.location}</p>
       </div> */}
-        <div className="flex flex-col gap-3 w-full">
-          <p
-            className={`text-sm font-bold ${
-              orderTypeError ? "text-red-500" : "text-black  "
-            }`}
-          >
-            Choose an ordertype below
-          </p>
-          <div className="bg-white w-full rounded-md">
-            {restaurant && (
-              <OrderTypeCard restaurant={restaurant} fullButtonStyle={true} />
-            )}
+        <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-5 w-full sm:w-[75%] mx-auto">
+          <div className="flex-1">
+            <p
+              className={`text-base font-normal ${
+                orderTypeError ? "text-red-500" : "text-black  "
+              }`}
+            >
+              Choose an ordertype below
+            </p>
+            <div className="bg-white w-full rounded-md mt-1">
+              {restaurant && (
+                <OrderTypeCard restaurant={restaurant} fullButtonStyle={true} />
+              )}
+            </div>
           </div>
           <input
             type="text"
             placeholder="Search Menu"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full p-3 text-sm border border-black/30 rounded-md bg-white sticky top-0 z-10 bg-white"
+            className="flex-1 px-3 py-2.5 text-sm border border-black/30 rounded-md bg-white sticky top-0 z-10"
           />
-          {filtered.map((item) => (
-            <div
-              className="bg-white w-full p-3 rounded-md"
-              key={item.id}
-              id={item.id}
-            >
-              <h2 className="text-xl font-semibold capitalize">
-                {item.name.toLowerCase()}
-              </h2>
-              {item.items.map((mi) => (
-                <MenuItemCard
+        </div>
+        <div className="flex flex-row gap-5 w-full sm:w-[75%] mx-auto mt-1 sm:mt-2">
+          <div className="hidden sm:block sm:flex-1 sm:max-w-[250px]">
+            <div className="bg-white flex flex-col border-solid border-r-[2px] border-r-black/20 p-5 rounded-md">
+              {items.map((mi) => (
+                <button
+                  className="text-left bg-transparent w-full border-solid border-b-[1px] border-b-[#ccc] capitalize text-base text-black py-3 cursor-pointer hover:font-bold"
                   key={mi.id}
-                  {...{
-                    item: mi,
-                    restaurantId: restaurant?.id ?? "",
-                    restaurantName: restaurant?.name ?? "",
-                    brandId: restaurant?.brandId ?? "",
-                    location: restaurant?.location ?? "",
-                    onChooseOrderType: () => {
-                      //setShowOrderTypeCard(true);
-                      setOrderTypeError(true);
-                      alert("Please choose an order type");
-                    },
+                  onClick={() => {
+                    const el = document.getElementById(mi.id);
+                    if (el) {
+                      el.scrollIntoView({ behavior: "smooth" });
+                    }
                   }}
-                />
+                >
+                  {mi.name.toLowerCase()}
+                </button>
               ))}
             </div>
-          ))}
+          </div>
+          <div className="flex flex-col gap-3 w-full flex-1">
+            {filtered.map((item) => (
+              <div
+                className="bg-white w-full p-5 rounded-md"
+                key={item.id}
+                id={item.id}
+              >
+                <h2 className="text-xl font-semibold capitalize">
+                  {item.name.toLowerCase()}
+                </h2>
+                {item.items.map((mi) => (
+                  <MenuItemCard
+                    key={mi.id}
+                    {...{
+                      item: mi,
+                      restaurantId: restaurant?.id ?? "",
+                      restaurantName: restaurant?.name ?? "",
+                      brandId: restaurant?.brandId ?? "",
+                      location: restaurant?.location ?? "",
+                      onChooseOrderType: () => {
+                        //setShowOrderTypeCard(true);
+                        setOrderTypeError(true);
+                        alert("Please choose an order type");
+                      },
+                    }}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
+
         {cartItemCount > 0 && cartTotal > 0 && (
           <a
             href={`orderonline/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}

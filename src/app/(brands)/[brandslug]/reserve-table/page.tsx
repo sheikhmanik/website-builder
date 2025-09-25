@@ -8,8 +8,8 @@ export default function Home() {
   // );
 
   return (
-    <>
+    <div className="w-full sm:max-w-[50%] mx-auto">
       <BookaTable />
-    </>
+    </div>
   );
 }
