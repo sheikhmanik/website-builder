@@ -1,21 +1,5 @@
 "use client";
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-import WebsiteFooter from "@/components/footer";
-import WebsiteHeader from "@/components/header";
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { SessionProvider } from "next-auth/react";
-import { ToastContainer } from "react-toastify";
-import { UserContextProvider } from "@/context/user_context";
-import { AlertProvider } from "@/context/alert_context";
-import { FirebaseContextProvider } from "@/context/firebase_context";
-import { LocationContextProvider } from "@/context/location_context";
-import { DineinContextProvider } from "@/context/dinein_order";
-import { ThemeProvider } from "./website-builder/demo/components/theme/ThemeContext";
-import { ModalProvider } from "./website-builder/demo/components/store/Modal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,39 +22,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
-  const isSiteBuildeDemo = pathname === "/website-builder/demo";
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [pathname]);
-
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* <Navbar /> */}
-        <SessionProvider>
-          <AlertProvider>
-            <LocationContextProvider>
-              <UserContextProvider>
-                <FirebaseContextProvider>
-                  <DineinContextProvider>
-                    <ModalProvider>
-                      <ThemeProvider>
-                        {!isSiteBuildeDemo && <WebsiteHeader />}
-                        <div className="">{children}</div>
-                        {!isSiteBuildeDemo && <WebsiteFooter />}
-                      </ThemeProvider>
-                    </ModalProvider>
-                  </DineinContextProvider>
-                </FirebaseContextProvider>
-              </UserContextProvider>
-            </LocationContextProvider>
-          </AlertProvider>
-        </SessionProvider>
-        <ToastContainer />
+        {children}
       </body>
     </html>
   );

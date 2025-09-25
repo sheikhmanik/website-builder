@@ -1,0 +1,243 @@
+"use client";
+//import Logo from "@/assets/images/logo.svg";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { IoIosMenu } from "react-icons/io";
+import { IoClose } from "react-icons/io5";
+
+export default function AdminNavigation() {
+  const [showMenu, setShowMenu] = useState(false);
+
+  return (
+    <div className="bg-fuviiblue px-5 py-3 overflow-auto sm:flex-1 sm:max-w-[250px]">
+      <div className="flex flex-row items-center gap-3">
+        {showMenu ? (
+          <IoClose
+            size={30}
+            color="#fff"
+            className="block"
+            onClick={() => setShowMenu((prev) => !prev)}
+          />
+        ) : (
+          <IoIosMenu
+            size={30}
+            color="#fff"
+            className="block"
+            onClick={() => setShowMenu((prev) => !prev)}
+          />
+        )}
+
+        <Link href={"/"}>
+          <img
+            src="/images/logo_white.svg"
+            alt="Fuvii"
+            width={100}
+            height={100}
+            className="w-[60px] h-auto"
+          />
+        </Link>
+      </div>
+      <div
+        className={`${
+          showMenu ? "flex" : "hidden"
+        } sm:flex flex-col gap-3 mt-6`}
+      >
+        <Link
+          href={"/dashboard/"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline"
+        >
+          Dashboard
+        </Link>
+        <Link
+          href={"/dashboard/business"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline"
+        >
+          Manage Business
+        </Link>
+        <Link
+          href={"/dashboard/website-builder"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline"
+        >
+          Website Builder
+        </Link>
+        <div className="flex flex-col">
+          <Link
+            href={"#"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Online Ordering
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"/dashboard/onlineorder/manage"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Orders
+            </Link>
+            <Link
+              href={"/dashboard/onlineorder/ordertypes"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Order Types
+            </Link>
+            <Link
+              href={"/dashboard/onlineorder/settings"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Online Order Settings
+            </Link>
+            <Link
+              href={"/dashboard/onlineorder/menu"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Menu
+            </Link>
+            <Link
+              href={"/dashboard/onlineorder/category"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Categories
+            </Link>
+            <Link
+              href={"/dashboard/onlineorder/staff"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Your Drivers
+            </Link>
+          </div>
+        </div>
+        <div className="flex flex-col">
+          <Link
+            href={"#"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Table Booking
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"/dashboard/booking/floorview"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Floor View
+            </Link>
+            <Link
+              href={"/dashboard/booking/tables"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Floors & Tables
+            </Link>
+            <Link
+              href={"/dashboard/booking/settings"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Booking Settings
+            </Link>
+          </div>
+        </div>
+        <div>
+          <Link
+            href={"/dashboard/interactive-dining"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Interactive Dine-in
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Manage Staff
+            </Link>
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Download Apps (Interactive dining captain apps)
+            </Link>
+          </div>
+        </div>
+        <div className="flex flex-col">
+          <Link
+            href={"#"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Loyalty Program
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"/dashboard/loyalty/spendbased"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Spend Based Loyalty
+            </Link>
+            <Link
+              href={"/dashboard/loyalty/tierbased"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Tier Based Loyalty
+            </Link>
+          </div>
+        </div>
+        <div>
+          <Link
+            href={"#"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Reviews & Feedback
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Latest Reviews
+            </Link>
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Auto Reply Settings
+            </Link>
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Settings
+            </Link>
+          </div>
+        </div>
+        <button
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline text-left cursor-pointer"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  );
+}

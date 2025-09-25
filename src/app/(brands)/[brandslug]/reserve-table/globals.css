@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --fuviigreen: #329552;
+  --fuviiblue: #7061f0;
+  --fuviired: #f6415e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-fuviigreen: var(--fuviigreen);
+  --color-fuviiblue: var(--fuviiblue);
+  --color-fuviired: var(--fuviired);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+#pricing,
+#whyfuvii,
+#features {
+  @apply scroll-mt-[160px] sm:scroll-mt-[120px];
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* font-family: Arial, Helvetica, sans-serif; */
+}
+
+@layer base {
+  input:focus {
+    @apply outline-none ring-0 border-transparent;
+  }
+}
+
+.fuvii-blue {
+  color: #7061f0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 26px;
+  /* Hide default HTML checkbox */
+  /* The slider */
+  /* Rounded sliders */
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider.round {
+  border-radius: 500px;
+}
+.switch .slider.round:before {
+  border-radius: 500px;
+}
+.switch input:checked + .slider {
+  background-color: var(--fuviigreen);
+}
+.switch input:focus + .slider {
+  box-shadow: 0 0 1px var(--fuviigreen);
+}
+.switch input:checked + .slider:before {
+  -webkit-transform: translateX(30px);
+  -ms-transform: translateX(30px);
+  transform: translateX(30px);
+}
+.float-label-input:focus-within label,
+.float-label-input input:not(:placeholder-shown) + label {
+  transform: translateY(-1.4rem) scale(0.85);
+  background-color: white;
+}
+.float-label-input:focus-within label,
+.float-label-input select:not(:placeholder-shown) + label {
+  transform: translateY(-1.4rem) scale(0.85);
+  background-color: white;
+}
+
+.pricing-table th,
+.pricing-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0);
+  pointer-events: none;
+}
+.overlay::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  background: transparent;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.3);
+  /* border: 2px solid #000; */
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% {
+    scale: 1;
+  }
+  50% {
+    scale: 0.7;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.animate-scan {
+  animation: scan 2s ease-in-out infinite;
+  position: absolute;
+}
+
+@keyframes toastanim {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast {
+  animation: toastanim 0.5s ease-in-out;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fff !important; /* or any color */
+}
+
+.swiper-pagination-bullet {
+  background-color: #ccc;
+  opacity: 1;
+}
+
+/* Change active bullet color */
+.swiper-pagination-bullet-active {
+  background-color: #7061f0 !important; /* Tailwind's red-400 */
+}
+#resto_header .swiper-pagination-bullet {
+  display: none;
+}
+.html-content p {
+  @apply text-sm mt-3;
+}
+.html-content h1 {
+  @apply text-lg font-bold mt-3;
+}
+.html-content h2 {
+  @apply text-base font-semibold mt-3;
+}
+.html-content h3 {
+  @apply text-sm font-semibold mt-3;
+}
+
+.sigdiv {
+  @apply w-full;
+}
+.float-input-div {
+  @apply relative w-full border-solid border-[1px] border-black/30 rounded-md mt-4 px-3;
+}
+.float-input-label {
+  @apply absolute top-3 left-1 text-gray-400 pointer-events-none transition duration-200 ease-in-out bg-white px-2;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.data-table th {
+  @apply border-solid border-[1px] border-black/20 p-3.5 text-base;
+}
+.data-table td {
+  @apply border-solid border-[1px] border-black/20 p-3.5 text-base;
+}

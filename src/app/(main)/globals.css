@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --fuviigreen: #329552;
+  --fuviiblue: #7061f0;
+  --fuviired: #f6415e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-fuviigreen: var(--fuviigreen);
+  --color-fuviiblue: var(--fuviiblue);
+  --color-fuviired: var(--fuviired);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-solid outline-black/30 ring-0 border-transparent;
+}
+
+.float-label-input:focus-within label,
+.float-label-input input:not(:placeholder-shown) + label {
+  transform: translateY(-1.4rem) scale(0.85);
+  background-color: white;
+}
+.float-label-input:focus-within label,
+.float-label-input select:not(:placeholder-shown) + label {
+  transform: translateY(-1.4rem) scale(0.85);
+  background-color: white;
+}
+.float-label-input:focus-within label,
+.float-label-input textarea:not(:placeholder-shown) + label {
+  transform: translateY(-1.4rem) scale(0.85);
+  background-color: white;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 26px;
+  /* Hide default HTML checkbox */
+  /* The slider */
+  /* Rounded sliders */
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider.round {
+  border-radius: 500px;
+}
+.switch .slider.round:before {
+  border-radius: 500px;
+}
+.switch input:checked + .slider {
+  background-color: var(--fuviigreen);
+}
+.switch input:focus + .slider {
+  box-shadow: 0 0 1px var(--fuviigreen);
+}
+.switch input:checked + .slider:before {
+  -webkit-transform: translateX(30px);
+  -ms-transform: translateX(30px);
+  transform: translateX(30px);
+}
+
+.data-table th {
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-weight: 600;
+  background: #eee;
+  padding: 7px;
+}
+.data-table td {
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-weight: normal;
+  padding: 10px 7px;
+}

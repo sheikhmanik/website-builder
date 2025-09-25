@@ -1,10 +1,10 @@
 import { FC, useEffect, useState } from "react";
-import { RestaurantMenu } from "@/types";
+import { RestaurantMenu } from "../../types";
 import { FaPlus, FaMinus, FaS } from "react-icons/fa6";
-import { useUser } from "@/context/user_context";
-import useStateProvider from "@/store/state_provider";
-import { useFirebase } from "@/context/firebase_context";
-import { updateItem } from "@/api";
+import { useUser } from "../../context/user_context";
+import useStateProvider from "../../store/state_provider";
+import { useFirebase } from "../../context/firebase_context";
+import { updateItem } from "../../api";
 import LargeMenuItemCard from "./large_menu_item_card";
 import { FaPlay } from "react-icons/fa6";
 import { IoClose } from "react-icons/io5";

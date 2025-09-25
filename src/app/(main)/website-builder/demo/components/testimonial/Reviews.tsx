@@ -1,0 +1,320 @@
+"use client";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+import reviews from "./data/review.json";
+import { useState } from "react";
+import AddItemButton from "../ui/AddItemButton";
+import AddDashedButton from "../ui/CustomButton";
+import EditModal from "../ui/EditModal";
+import { RotateCw } from "lucide-react";
+
+export default function Reviews() {
+  const [layout, setLayout] = useState<number>(1);
+
+  const [reviewsData, setReviewsData] = useState(reviews);
+
+  function regenerate() {
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
+  }
+
+  type EditingField =
+    | "headline1"
+    | "headline2"
+    | "headline3"
+    | "rating"
+    | "title"
+    | "review"
+    | null;
+
+  const [headline1, setHeadline1] = useState("Reviews");
+  const [headline2, setHeadline2] = useState(
+    "Welcome to Your Ultimate Destination for Delectable Dining Experiences!"
+  );
+  const [headline3, setHeadline3] = useState(
+    "Creating Memorable Moments, One Bite at a Time"
+  );
+  const [rating, setRating] = useState<number | null>(null);
+  const [title, setTitle] = useState("");
+  const [review, setReview] = useState("");
+
+  const [editingField, setEditingField] = useState<EditingField>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  function handleEditClick(field: EditingField, id?: number) {
+    if (id !== undefined) {
+      const reviewData = reviewsData.find((t) => t.id === id);
+      if (reviewData) {
+        setRating(reviewData.rating);
+        setTitle(reviewData.title);
+        setReview(reviewData.review);
+        setEditingId(id);
+      }
+    }
+    setEditingField(field);
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+    if (editingField === "headline1") {
+      setHeadline1(newValue);
+    } else if (editingField === "headline2") {
+      setHeadline2(newValue);
+    } else if (editingField === "headline3") {
+      setHeadline3(newValue);
+    } else if (editingField === "review") {
+      const updatedReviews = reviewsData.map((t) =>
+        t.id === editingId ? { ...t, review: newValue } : t
+      );
+      setReviewsData(updatedReviews);
+      setEditingId(null);
+    } else if (editingField === "title") {
+      const updatedReviews = reviewsData.map((t) =>
+        t.id === editingId ? { ...t, title: newValue } : t
+      );
+      setReviewsData(updatedReviews);
+      setEditingId(null);
+    } else if (editingField === "rating") {
+      const numericValue = parseFloat(newValue.replace(/<[^>]*>?/gm, ""));
+      const updatedReviews = reviewsData.map((t) =>
+        t.id === editingId ? { ...t, rating: numericValue } : t
+      );
+      setReviewsData(updatedReviews);
+      setEditingId(null);
+    }
+    setIsModalOpen(false);
+  }
+
+  return (
+    <div className="relative container mx-auto my-10 px-4 mt-32">
+      <div className="absolute right-4 z-40">
+        <button
+          onClick={regenerate}
+          className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"
+        >
+          <RotateCw size={16} />
+        </button>
+      </div>
+
+      <div className="flex flex-col items-start gap-4 mb-10">
+        <p
+          className="text-lg border border-transparent hover:border-dashed hover:border-gray-400"
+          onClick={() => handleEditClick("headline1")}
+          dangerouslySetInnerHTML={{ __html: headline1 }}
+        />
+        <p
+          className="text-3xl font-bold text-gray-600 max-w-xl border border-transparent hover:border-dashed hover:border-gray-400"
+          onClick={() => handleEditClick("headline2")}
+          dangerouslySetInnerHTML={{ __html: headline2 }}
+        />
+        <p
+          className="text-xl font-semibold text-gray-500 border border-transparent hover:border-dashed hover:border-gray-400"
+          onClick={() => handleEditClick("headline3")}
+          dangerouslySetInnerHTML={{ __html: headline3 }}
+        />
+      </div>
+
+      {layout == 1 && (
+        <div className="px-5">
+          <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {reviewsData.map((t) => (
+              <div key={t.id} className="px-2 pb-2">
+                <div className="bg-gray-100 shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full">
+                  <div className="flex items-center gap-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="#FBBF24"
+                      viewBox="0 0 24 24"
+                      stroke="#FBBF24"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.946a1 1 0 00.95.69h4.148c.969 0 1.371 1.24.588 1.81l-3.36 2.44a1 1 0 00-.364 1.118l1.286 3.946c.3.921-.755 1.688-1.538 1.118l-3.36-2.44a1 1 0 00-1.176 0l-3.36 2.44c-.783.57-1.838-.197-1.538-1.118l1.286-3.946a1 1 0 00-.364-1.118L2.027 9.373c-.783-.57-.38-1.81.588-1.81h4.148a1 1 0 00.95-.69l1.286-3.946z"
+                      />
+                    </svg>
+                    <span
+                      className="text-sm font-semibold text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
+                      onClick={() => handleEditClick("rating", t.id)}
+                    >
+                      {t.rating.toFixed(1)}
+                    </span>
+                  </div>
+                  <small
+                    className="text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                    onClick={() => handleEditClick("title", t.id)}
+                    dangerouslySetInnerHTML={{ __html: t.title }}
+                  />
+                  <p
+                    className="text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
+                    onClick={() => handleEditClick("review", t.id)}
+                    dangerouslySetInnerHTML={{ __html: t.review }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout == 2 && (
+        <div className="px-5">
+          <div className="flex flex-col gap-6">
+            {reviewsData.map((t) => (
+              <div
+                key={t.id}
+                className="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition"
+              >
+                <div className="flex-1 text-gray-700 italic">
+                  <p
+                    className="border border-transparent hover:border-dashed hover:border-gray-400"
+                    onClick={() => handleEditClick("review", t.id)}
+                    dangerouslySetInnerHTML={{ __html: t.review }}
+                  />
+                </div>
+                <div className="flex flex-col items-start md:items-end gap-2">
+                  <div className="flex items-center gap-2">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="#FBBF24"
+                      viewBox="0 0 24 24"
+                      stroke="#FBBF24"
+                      className="w-6 h-6"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.946a1 1 0 00.95.69h4.148c.969 0 1.371 1.24.588 1.81l-3.36 2.44a1 1 0 00-.364 1.118l1.286 3.946c.3.921-.755 1.688-1.538 1.118l-3.36-2.44a1 1 0 00-1.176 0l-3.36 2.44c-.783.57-1.838-.197-1.538-1.118l1.286-3.946a1 1 0 00-.364-1.118L2.027 9.373c-.783-.57-.38-1.81.588-1.81h4.148a1 1 0 00.95-.69l1.286-3.946z"
+                      />
+                    </svg>
+                    <span
+                      className="text-lg font-semibold text-gray-800 border border-transparent hover:border-dashed hover:border-gray-400"
+                      onClick={() => handleEditClick("rating", t.id)}
+                    >
+                      {t.rating.toFixed(1)}
+                    </span>
+                  </div>
+                  <small
+                    className="text-gray-900 font-bold border border-transparent hover:border-dashed hover:border-gray-400"
+                    onClick={() => handleEditClick("title", t.id)}
+                    dangerouslySetInnerHTML={{ __html: t.title }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout == 3 && (
+        <div className="px-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {reviewsData.map((t) => (
+              <div
+                key={t.id}
+                className="relative bg-gradient-to-br from-orange-100 to-yellow-50 rounded-3xl p-6 shadow-lg hover:scale-105 transition transform"
+              >
+                <div
+                  className="absolute -top-4 -left-4 bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold border border-transparent hover:border-dashed hover:border-gray-400"
+                  onClick={() => handleEditClick("rating", t.id)}
+                >
+                  {t.rating.toFixed(1)}
+                </div>
+
+                <p
+                  className="text-gray-800 italic text-lg mb-4 border border-transparent hover:border-dashed hover:border-gray-400"
+                  onClick={() => handleEditClick("review", t.id)}
+                  dangerouslySetInnerHTML={{ __html: t.review }}
+                />
+
+                <small
+                  className="text-gray-900 font-bold block text-right border border-transparent hover:border-dashed hover:border-gray-400"
+                  onClick={() => handleEditClick("title", t.id)}
+                  dangerouslySetInnerHTML={{ __html: t.title }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout == 4 && (
+        <div className="px-5 py-10 relative">
+          <div className="relative max-w-4xl mx-auto">
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full border-l-2 border-orange-300"></div>
+
+            {reviewsData.map((t, idx) => {
+              const isLeft = idx % 2 === 0;
+
+              return (
+                <div
+                  key={t.id}
+                  className={`relative mb-12 flex flex-col lg:flex-row items-center lg:justify-${
+                    isLeft ? "start" : "end"
+                  } w-full`}
+                >
+                  <div
+                    className="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 border border-transparent hover:border-dashed hover:border-gray-400"
+                    onClick={() => handleEditClick("rating", t.id)}
+                  >
+                    {t.rating.toFixed(1)}
+                  </div>
+
+                  <div
+                    className={`bg-white shadow-md rounded-xl p-6 lg:max-w-md w-full hover:shadow-lg transition ${
+                      isLeft
+                        ? "lg:mr-auto lg:ml-0 mt-6 lg:mt-0"
+                        : "lg:ml-auto lg:mr-0 mt-6 lg:mt-0"
+                    }`}
+                  >
+                    <p
+                      className="text-gray-800 italic border border-transparent hover:border-dashed hover:border-gray-400"
+                      onClick={() => handleEditClick("review", t.id)}
+                      dangerouslySetInnerHTML={{ __html: t.review }}
+                    />
+                    <small
+                      className="block mt-3 text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                      onClick={() => handleEditClick("title", t.id)}
+                      dangerouslySetInnerHTML={{ __html: t.title }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col items-center justify-center mt-10 gap-2">
+        <AddItemButton />
+        <AddDashedButton isOpen={false} onClose={() => {}} onSave={() => {}} />
+      </div>
+
+      <EditModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+        value={
+          editingField === "headline1"
+            ? headline1
+            : editingField === "headline2"
+            ? headline2
+            : editingField === "headline3"
+            ? headline3
+            : editingField === "rating"
+            ? rating?.toString() || ""
+            : editingField === "review"
+            ? review
+            : editingField === "title"
+            ? title
+            : ""
+        }
+      />
+    </div>
+  );
+}

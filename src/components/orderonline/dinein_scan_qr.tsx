@@ -1,5 +1,5 @@
 "use client";
-import { RestaurantItem } from "@/types";
+import { RestaurantItem } from "../../types";
 import { BrowserMultiFormatReader, IScannerControls } from "@zxing/browser";
 import { FC, useEffect, useRef, useState } from "react";
 import { IoClose } from "react-icons/io5";

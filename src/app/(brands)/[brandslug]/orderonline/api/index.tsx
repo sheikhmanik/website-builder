@@ -1,0 +1,329 @@
+import { createOrderInput, RestaurantMenu } from "../types";
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "https://api.fuvii.com",
+  withCredentials: false,
+  headers: {
+    "Access-Control-Allow-Origin": "*",
+    "Content-Type": "application/json",
+  },
+});
+
+API.interceptors.request.use((req) => {
+  const user = localStorage.getItem("user") || "null";
+
+  req.headers!["Authorization"] = `Bearer ${JSON.parse(user)?.token || ""}`;
+  return req;
+});
+
+// Get restaurant menu
+export const getRestaurantMenu = async (
+  restaurantId: string,
+  brandId: string,
+  userId?: string
+) => {
+  const { data } = await API.post("/restaurants/menu", {
+    restaurantId,
+    brandId,
+    userId,
+  });
+
+  return data;
+};
+
+export const getServiceTerms = async () => {
+  const { data } = await API.post("/terms", {});
+  return data;
+};
+
+// Get country phone code
+export const getCountryPhoneCode = async () => {
+  const { data } = await API.post("/signup/phonecode/get", {});
+  return data;
+};
+
+// Send OTP for login
+export const sendLoginOtp = async (username: string, code: string) => {
+  const { data } = await API.post("/fuvii/signup", {
+    code,
+    phone: username,
+  });
+
+  return data;
+};
+
+export const resendLoginOtp = async (username: string) => {
+  const { data } = await API.post("/fuvii/signup/otp/resend", {
+    code: "91",
+    phone: username,
+  });
+
+  return data;
+};
+
+export const getUserCountryCode = async (userId: string) => {
+  const { data } = await API.post("/fuvii/user/phonecode", {
+    userId,
+  });
+
+  return data;
+};
+
+export const verifyOtp = async (username: string, otpCode: string) => {
+  const { data } = await API.post("/fuvii/signup/verify", {
+    otp: otpCode,
+    phone: username,
+  });
+
+  return data;
+};
+
+export const updateProfile = async (payload: {
+  id: string;
+  name: string;
+  email?: string;
+  dob?: string;
+  channelName: string;
+}) => {
+  const { data } = await API.post("/fuvii/signup/update", payload);
+
+  return data;
+};
+
+export const addToGroupOrdering = async (payload: {
+  userId: string;
+  groupId: number;
+}) => {
+  const { data } = await API.post("/connection/grouporder/update", payload);
+  return data;
+};
+
+export const removeFromGroupOrdering = async (payload: {
+  userId: string;
+  groupId: number;
+}) => {
+  const { data } = await API.post("/connection/grouporder/remove", payload);
+  return data;
+};
+
+export const addToInteractiveOrdering = async (payload: {
+  userId: string;
+  groupId: number;
+}) => {
+  const { data } = await API.post("/connection/interactive/update", payload);
+  return data;
+};
+
+export const cancelOrder = async (groupId: number, userId: string) => {
+  const { data } = await API.post("/connection/order/cancel", {
+    groupId,
+    userId,
+  });
+  return data;
+};
+
+export const completeOrder = async (payload: {
+  groupId: number;
+  userId: string;
+  paymode: string;
+  deliveryAddress?: string;
+  redeemAmount: number;
+  usedLoyaltyPoints: number;
+  loyaltyRedeemAmount: number;
+  redeemMode?: string;
+}) => {
+  const { data } = await API.post("/connection/order/complete", {});
+  return data;
+};
+
+export const refreshCart = async (groupId: number, userId: string) => {
+  const { data } = await API.post("/connection/cart/get", {
+    groupId,
+    userId,
+  });
+
+  return data;
+};
+
+export const getConnections = async (userId: string) => {
+  const { data } = await API.post("/connection/get", {
+    status: "running",
+    userId,
+  });
+
+  return data;
+};
+
+export const connectToPosOrder = async (userId: string, posOrder: any) => {
+  const { data } = await API.post("/connection/create/from/pos", {
+    userId,
+    item: posOrder,
+  });
+
+  return data;
+};
+
+export const createConnection = async (payload: {
+  userId: string;
+  restaurantId: string;
+  brandId: string;
+  merchants: string[];
+  tableName?: string;
+  guestCount?: number;
+  orderType: string;
+  deliveryAddress?: string;
+  deliveryLocation?: string;
+}) => {
+  const { data } = await API.post("/connection/create", payload);
+  return data;
+};
+
+export const getMerchants = async (restaurantId: string) => {
+  const { data } = await API.post("/merchant/list", {
+    restaurantId,
+  });
+  return data;
+};
+
+export const updateItem = async (payload: {
+  groupId: number;
+  userId: string;
+  userName: string;
+  role: string;
+  itemKey: string;
+  item: RestaurantMenu["items"][0];
+  modifiers: any;
+  action: string;
+  groupOrder: boolean;
+  groupUserId?: string;
+  offers: any;
+  offerId?: string;
+  offerType?: string;
+  notes?: string;
+  lat: number;
+  lng: number;
+}) => {
+  const { data } = await API.post("/connection/cart/updateitem", payload);
+  return data;
+};
+
+export const updateCart = async (payload: {
+  groupId: number;
+  userId: string;
+  groupOrder: boolean;
+  offers: any;
+}) => {
+  const { data } = await API.post("/connection/cart/updateitem", payload);
+  return data;
+};
+
+// Save order in Fuvii server
+export const saveOrder = async (payload: createOrderInput) => {
+  const { data } = await API.post("/order/create", payload);
+  return data;
+};
+
+// Send ordder to merchanr for approval
+export const sendOrderToMerchant = async (groupId: number, userId: string) => {
+  const { data } = await API.post("/connection/order/send", {
+    groupId,
+    userId,
+  });
+  return data;
+};
+
+export const sendNotificationToPOS = async (
+  orderId: string,
+  restaurantId: string,
+  reqAction: string
+) => {
+  const { data } = await API.post("/pos/order/actionrequest", {
+    restaurantId,
+    orderId,
+    reqAction,
+  });
+
+  return data;
+};
+
+export const getAddressFromLatLng = async (payload: {
+  lat: number;
+  lng: number;
+}) => {
+  const { data } = await API.post("/places/address", payload);
+  return data;
+};
+
+// Get dine-in settings
+export const getDeliverySettings = async (restaurantId: string) => {
+  const { data } = await API.post(`/delivery/settings/get`, {
+    restaurantId,
+  });
+  return data;
+};
+
+// Check existing POS orders
+export const getExistingOrder = async (
+  restaurantId: string,
+  tableName: string
+) => {
+  const { data } = await API.post("/pos/table/order/check", {
+    restaurantId,
+    tableName,
+  });
+  return data;
+};
+
+// Search address
+export const searchPlace = async (payload: {
+  input: string;
+  sessiontoken: string;
+}) => {
+  const { data } = await API.post("/places/search", payload);
+  return data;
+};
+
+// Search address
+export const getPlaceDetails = async (payload: {
+  place_id: string;
+  sessiontoken: string;
+}) => {
+  const { data } = await API.post("/places/get", payload);
+  return data;
+};
+
+export const followRestaurant = async (
+  restaurantId: string,
+  userId: string
+) => {
+  const { data } = await API.post("/follow/restaurant", {
+    restaurantId,
+    userId,
+  });
+  return data;
+};
+
+export const getPaymentCredentials = async () => {
+  const { data } = await API.post("/payment/credentials", {});
+  return data;
+};
+
+export const createPaymentOrder = async (amount: number) => {
+  const { data } = await API.post("/payment/credentials", {});
+  return data;
+};
+
+export const getOnlinePaymentStatus = async (restaurantId: string) => {
+  const { data } = await API.post("/fuvii/restaurant/onlinepayment/check", {
+    restaurantId,
+  });
+
+  return data;
+};
+
+// Get order types list
+export const getOrderTypes = async (brandId: string) => {
+  const { data } = await API.get(`/brand/${brandId}/ordertypes`);
+  return data;
+};

@@ -1,0 +1,238 @@
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --fuviigreen: #329552;
+  --fuviiblue: #7061f0;
+  --fuviired: #f6415e;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215 16% 46%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-fuviigreen: var(--fuviigreen);
+  --color-fuviiblue: var(--fuviiblue);
+  --color-fuviired: var(--fuviired);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "AndersonGrotesk";
+  src: url("/fonts/anderson_grotesk/AndersonGrotesk-Bold.otf")
+    format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "AndersonGrotesk";
+  src: url("/fonts/anderson_grotesk/AndersonGrotesk-Ultrabold.otf")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  color: #000;
+  background: #fff;
+  font-family: Satoshi, Helvetica, sans-serif;
+}
+
+.font-bold {
+  font-family: AndersonGrotesk;
+  font-weight: 700;
+}
+.font-semibold {
+  font-family: AndersonGrotesk;
+  font-weight: normal;
+}
+.data-table th {
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-weight: 600;
+  background: #eee;
+  padding: 7px;
+}
+.data-table td {
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-weight: normal;
+  padding: 10px 7px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 26px;
+  /* Hide default HTML checkbox */
+  /* The slider */
+  /* Rounded sliders */
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.switch .slider.round {
+  border-radius: 500px;
+}
+.switch .slider.round:before {
+  border-radius: 500px;
+}
+.switch input:checked + .slider {
+  background-color: var(--fuviigreen);
+}
+.switch input:focus + .slider {
+  box-shadow: 0 0 1px var(--fuviigreen);
+}
+.switch input:checked + .slider:before {
+  -webkit-transform: translateX(30px);
+  -ms-transform: translateX(30px);
+  transform: translateX(30px);
+}
+
+.float-label-input input {
+  font-size: 16px;
+}
+
+.float-label-input:focus-within label,
+.float-label-input input:not(:placeholder-shown) + label {
+  transform: translateY(-1.9rem) scale(1);
+  background-color: white;
+}
+.float-label-input:focus-within label,
+.float-label-input select:not(:placeholder-shown) + label {
+  transform: translateY(-1.9rem) scale(0.85);
+  background-color: white;
+}
+select.custom_indent {
+  border-right: 8px solid transparent !important;
+}
+
+.slick-next {
+  right: 10px;
+  background: rgb(243, 243, 243) !important;
+  border-radius: 100%;
+}
+
+.slick-prev {
+  left: 10px;
+  z-index: 2;
+  background: rgb(243, 243, 243) !important;
+  border-radius: 100%;
+}
+
+/* Make slick dots white */
+.slick-dots li button:before {
+  color: rgb(184, 184, 184) !important;
+  opacity: 1 !important;
+}
+
+/* Active dot color */
+.slick-dots li.slick-active button:before {
+  color: #1a1a1a !important;
+}
+
+.w-slide [aria-hidden="true"] {
+  height: 0px;
+}
+
+.testimonial-content {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+}
+
+.ql-container {
+  display: flex;
+  flex-direction: column;
+  height: 24rem;
+}
+
+.ql-toolbar {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+.ql-editor {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.slick-slide {
+  height: auto;
+}
+.slick-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}

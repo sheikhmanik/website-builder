@@ -1,4 +1,4 @@
-import { BusinessTax, OrderTypeData, RestaurantMenu } from "@/types";
+import { BusinessTax, OrderTypeData, RestaurantMenu } from "../../types";
 import { FC, useEffect, useMemo, useRef, useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa6";

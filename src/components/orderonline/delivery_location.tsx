@@ -4,7 +4,7 @@ import { IoArrowBackOutline } from "react-icons/io5";
 import { IoIosSearch } from "react-icons/io";
 import { MdGpsFixed } from "react-icons/md";
 import Script from "next/script";
-import { useLocation } from "@/context/location_context";
+import { useLocation } from "../../context/location_context";
 import LocationSearchPopup from "./place_search";
 
 declare global {
