@@ -20,6 +20,7 @@ import Reviews from "./mini-comps/Reviews";
 import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
 import { useModalContext } from "../store/Modal";
+import { usePageContent } from "../store/PageContent";
 
 type Comp =
   | "aboutus"
@@ -161,7 +162,7 @@ export default function Homepage() {
 
   const sendHomepageDataDebounced = useCallback(
     debounce(() => {
-      sendHomepageData();
+      sendHomepageOrder();
     }, 500),
     [sections, hiddenSections]
   );
@@ -170,32 +171,13 @@ export default function Homepage() {
     sendHomepageDataDebounced();
   }, [sections, hiddenSections]);
 
-  async function sendHomepageData() {
-    const payload = {
-      content: {
-        sectionName: "homepage",
-        homepageData: {
-          sections: sections.map((s) => s.type),
-        },
-      },
-    };
+  const { updateSection } = usePageContent();
 
-    try {
-      await axios.post("https://api.fuvii.com/website/content/update", payload, {
-        headers: { "Content-Type": "application/json" },
-      });
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error sending data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error sending data:", error.message);
-      }
-    }
-  }
+  useEffect(() => {
+    updateSection("homepage", "homepageSections", {
+      sections: sections.map((s) => s.type),
+    });
+  }, [sections]);
 
   return (
     <div style={{ backgroundColor: theme["--background"], color: theme["--text"] }}>
