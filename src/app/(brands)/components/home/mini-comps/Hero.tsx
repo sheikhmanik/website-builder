@@ -31,9 +31,10 @@ export default function Hero() {
                 }
             );
 
-            const homepageHeroData = res.data.find(
-                (section: any) => section.sectionName === "homepageHero"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const homepageHeroData = homepage.data.hero;
 
             if (homepageHeroData) {
                 setLayout(homepageHeroData.layout);

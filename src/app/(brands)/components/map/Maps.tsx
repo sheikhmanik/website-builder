@@ -23,10 +23,12 @@ export default function Map() {
             );
             
             console.log("Response status:", res.status);
-
-            const mapData = res.data.find(
-                (section: any) => section.sectionName === "mapdata"
+            
+            const map = res.data.find(
+                (section: any) => section.sectionName === "map"
             )
+            
+            const mapData = map.data.mapSection;
 
             if (mapData) {
                 setLayout(mapData.layout);

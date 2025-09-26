@@ -36,9 +36,12 @@ export default function Reviews() {
                     },
                 }
             );
-            const reviewsData = res.data.find(
-                (section: any) => section.sectionName === "reviews"
+
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const reviewsData = homepage.data.reviews;
+
             if (reviewsData) {
                 setLayout(reviewsData.layout);
                 setHeadline(reviewsData.headline);

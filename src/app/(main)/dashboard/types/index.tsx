@@ -1,4 +1,5 @@
 import {
+  Brand,
   BusinessTax,
   Category,
   ChildCategory,
@@ -1208,4 +1209,33 @@ export type RestaurantType = Restaurant & {
       name: string;
     };
   };
+};
+
+export type HourInput = {
+  day: string;
+  opening: string;
+  closing: string;
+};
+
+export type RestaurantEditData = Restaurant & {
+  brand: Brand & {
+    business: Business & {
+      brands: Brand[];
+    };
+  };
+};
+
+export type RestaurantInput = {
+  id?: string;
+  name: string;
+  code?: string;
+  address: string;
+  area: string;
+  city: string;
+  pincode: string;
+  upi?: string;
+  fssai?: string;
+  gst?: string;
+  contact?: string;
+  hours: HourInput[];
 };

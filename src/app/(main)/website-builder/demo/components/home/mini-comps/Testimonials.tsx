@@ -63,6 +63,44 @@ export default function Testimonials({
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
 
+  async function fetchTestimonialsData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const testimonialsData = homepage.data.testimonials;
+
+      if (testimonialsData) {
+        setLayout(testimonialsData.layout);
+        setHeadline(testimonialsData.headline);
+        setTestimonialsData(testimonialsData.testimonialsData || []);
+        setButtons(testimonialsData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+  }
+
+  useEffect(() => {
+    fetchTestimonialsData();
+  }, []);
+
   function handleAddButton() {
     const newButton: CustomButton = {
       id: Date.now(),

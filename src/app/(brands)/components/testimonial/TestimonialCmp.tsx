@@ -6,8 +6,8 @@ export default function TestimonialComponent() {
     return (
         <div>
             <Hero/>
-            <Testimonials/>
-            <Reviews/>
+            {/* <Testimonials/>
+            <Reviews/> */}
         </div>
     )
 }

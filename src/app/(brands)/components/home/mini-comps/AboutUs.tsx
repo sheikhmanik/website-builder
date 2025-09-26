@@ -31,9 +31,10 @@ export default function HomeAbout() {
                 }
             );
 
-            const homeabout = res.data.find(
-                (section: any) => section.sectionName === "homeabout"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const homeabout = homepage.data.about;
 
             if (homeabout) {
                 setLayout(homeabout.layout);

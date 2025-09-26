@@ -63,6 +63,45 @@ export default function Reviews({
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
 
+  async function fetchReviewsData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const reviewsData = homepage.data.reviews;
+
+      if (reviewsData) {
+        setLayout(reviewsData.layout);
+        setHeadline(reviewsData.headline);
+        setReviewsData(reviewsData.reviewsData || []);
+        setButtons(reviewsData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+  }
+
+  useEffect(() => {
+    fetchReviewsData();
+  }, []);
+
   function handleAddButton() {
     const newButton: CustomButton = {
       id: Date.now(),
@@ -146,12 +185,12 @@ export default function Reviews({
   const { updateSection } = usePageContent();
 
   useEffect(() => {
-      updateSection("homepage", "reviews", {
-        layout,
-        headline,
-        reviewsData,
-        buttons,
-      });
+    updateSection("homepage", "reviews", {
+      layout,
+      headline,
+      reviewsData,
+      buttons,
+    });
   }, [layout, headline, reviewsData, buttons]);
 
   return (

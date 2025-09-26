@@ -3,10 +3,11 @@
 import { useUser } from "@/context/user_context";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import { IoClose } from "react-icons/io5";
 import Auth from "../auth";
+import axios from "axios";
 
 interface FaqItem {
   Question: string;
@@ -14,6 +15,18 @@ interface FaqItem {
 }
 
 export default function WebsiteBuilder() {
+  const [query, setQuery] = useState("");
+  const [description, setDescription] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [place, setPlace] = useState<{
+    description: string;
+    place_id: string;
+  } | null>(null);
+
+  const [results, setResults] = useState<
+    Array<{ description: string; place_id: string }>
+  >([]);
+
   const [showDemo, setShowDemo] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const { userId } = useUser();
@@ -130,6 +143,331 @@ export default function WebsiteBuilder() {
     setOpenIndex(openIndex === index ? null : index);
   }
 
+  useEffect(() => {
+    // Search via API with debounce
+    const delayDebounceFn = setTimeout(() => {
+      if (query.length > 2) {
+        doAutoComplete(query);
+      } else {
+        doAutoComplete(null);
+      }
+    }, 300);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [query]);
+
+  const doAutoComplete = async (input: string | null) => {
+    if (!input) {
+      setResults([]);
+      return;
+    }
+
+    try {
+      const { data } = await axios.get(
+        `https://aiagent.fuvii.com/autocomplete?input_text=${input}`,
+        {
+          headers: { "ngrok-skip-browser-warning": "1" },
+        }
+      );
+      if (data) {
+        setResults(data);
+      } else {
+        setResults([]);
+      }
+    } catch (error) {
+      console.error("Error fetching autocomplete results:", error);
+    }
+  };
+
+  const getRestaurantDetails = async () => {
+    setLoading(true);
+    const { data } = await axios.get(
+      `https://aiagent.fuvii.com/restaurant-details?place_id=${place?.place_id}`
+    );
+
+    if (data.additional_info) {
+      const payload: any = [];
+      if (data.additional_info.what_we_stand_for) {
+        payload.push({
+          sectionName: "aboutus",
+          layout: 1,
+          header: "What we stand for?",
+          subHeader: data.additional_info.description,
+          image:
+            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+          foundingHeader: "📜 The Beginning",
+          foundingStory1: data.additional_info.what_we_stand_for,
+          foundingStory2: "",
+        });
+
+        payload.push({
+          sectionName: "about",
+          layout: 1,
+          header: "What we stand for?",
+          subHeader: data.additional_info.description,
+          image:
+            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+          foundingHeader: "📜 The Beginning",
+          foundingStory1: data.additional_info.what_we_stand_for,
+          foundingStory2: "",
+        });
+      }
+
+      // Contact
+      payload.push({
+        sectionName: "contactus",
+        layout: 1,
+        header: "Get in Touch With Us",
+        subHeader:
+          "Contact for a delightful dining experience. We are here to answer your queries.",
+        email: "info@restaurant.com",
+        address: data.additional_info.formatted_address,
+        number: data.additional_info.formatted_phone_number,
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+      });
+
+      payload.push({
+        sectionName: "contact",
+        layout: 1,
+        header: "Get in Touch With Us",
+        subHeader:
+          "Contact for a delightful dining experience. We are here to answer your queries.",
+        email: "info@restaurant.com",
+        address: data.additional_info.formatted_address,
+        number: data.additional_info.formatted_phone_number,
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+      });
+
+      // Menu
+      payload.push({
+        sectionName: "menu",
+        data: {
+          menuSection: {
+            layout: 1,
+            header: "Menu",
+            subHeader: "Tantalizing Menu",
+            menuImg:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg",
+            menusData: data.additional_info?.dishes_list?.map(
+              (d: any, idx: number) => ({
+                id: idx + 1,
+                title: d.dish,
+                description: d.description,
+                price: d.price,
+              })
+            ),
+          },
+        },
+      });
+
+      payload.push({
+        sectionName: "homepage",
+        data: {
+          hero: {
+            layout: 1,
+            header: "Welcome to your restaurant!",
+            subHeader: "Explore Exquisite Cuisine",
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg",
+            buttons: [],
+          },
+          about: {
+            layout: 1,
+            header: "What we stand for?",
+            subHeader: data.additional_info.description,
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+            buttons: [],
+          },
+          highlights: {
+            layout: 1,
+            header: "Why us?",
+            component1: {
+              header: data.additional_info.why_us?.[0]?.title,
+              subHeader: data.additional_info.why_us?.[0]?.description,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+            },
+            component2: {
+              header: data.additional_info.why_us?.[1]?.title,
+              subHeader: data.additional_info.why_us?.[1]?.description,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+            },
+            component3: {
+              header: data.additional_info.why_us?.[2]?.title,
+              subHeader: data.additional_info.why_us?.[2]?.description,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
+            },
+            buttons: [],
+          },
+          menu: {
+            layout: 1,
+            header: "Menu",
+            subHeader: "Exquisite Menu Selection",
+            menuImg:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/54321d72b3f041e59f1d546e29f2e5c9.jpg",
+            menusData: data.additional_info?.dishes_list?.map(
+              (d: any, idx: number) => ({
+                id: idx,
+                title: d.dish,
+                description: d.description,
+                price: d.price,
+              })
+            ),
+            buttons: [],
+          },
+          gallery: {
+            layout: 1,
+            header: "Our Gallery",
+            photos: [
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c99f825fddb544b0b97bcc6714b39e84.jpg",
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b3f8cb17b6774082bd72f777bf8ee9c5.jpg",
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+            ],
+            buttons: [],
+          },
+          contactus: {
+            layout: 1,
+            header: "Get in Touch With Us",
+            subHeader:
+              "Contact for a delightful dining experience. We are here to answer your queries.",
+            email: "info@restaurant.com",
+            address: data.additional_info.formatted_address,
+            number: data.additional_info.formatted_phone_number,
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+          },
+          services: {
+            layout: 1,
+            header: "Our Services",
+            component1: {
+              header: "Fine Dining Experience",
+              subHeader:
+                "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
+              src: "/images/gallery-3.webp",
+            },
+            component2: {
+              header: "Event & Catering Services",
+              subHeader:
+                "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
+              src: "/images/gallery-8.webp",
+            },
+            component3: {
+              header: "Dedicated Customer Care",
+              subHeader:
+                "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
+              src: "/images/gallery-6.jpg",
+            },
+            buttons: [],
+          },
+          map: {
+            layout: 1,
+            header: "Where to Find Us",
+            addressData: [
+              {
+                id: 1,
+                street: data.additional_info.formatted_address,
+                location: "",
+                mapUrl:
+                  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.8831059005!2d81.640!3d21.230!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x2f2!2sBhilai!5e0!3m2!1sen!2sin!4v1698234567890",
+              },
+            ],
+            buttons: [],
+          },
+          commitment: {
+            layout: 1,
+            header: "Our Commitment to Excellence",
+            subHeader:
+              "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart.",
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+          },
+          faq: {
+            layout: 1,
+            header: "Frequently Asked Questions",
+            faqs: data.additional_info?.faq?.map((f: any) => ({
+              question: f.question,
+              answer: f.answer,
+            })),
+
+            buttons: [],
+          },
+          reviews: {
+            layout: 1,
+            headline: "Reviews",
+            reviewsData: data.additional_info?.reviews?.map(
+              (r: any, idx: number) => ({
+                id: idx + 1,
+                rating: r.rating,
+                title: r.author_name,
+                review: r.text,
+              })
+            ),
+
+            buttons: [],
+          },
+          testimonials: {
+            headline: "What Our Customers Say",
+            layout: 1,
+            testimonialsData: data.additional_info?.reviews?.map(
+              (r: any, idx: number) => ({
+                id: 1,
+                name: r.author_name,
+                role: "Customer",
+                testimonial: r.text,
+                image: r.profile_photo_url,
+              })
+            ),
+            buttons: [],
+          },
+          blogs: {
+            layout: 1,
+            header: "Latest Blogs",
+            blogs: [
+              {
+                title: "How to Enjoy Fine Dining",
+                excerpt:
+                  "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
+                image:
+                  "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+              },
+              {
+                title: "Catering Trends 2025",
+                excerpt:
+                  "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
+                image:
+                  "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9153542ab3684476a4ce0899eb9a6b45.jpg",
+              },
+              {
+                title: "The Future of Customer Care",
+                excerpt:
+                  "A look at how businesses are evolving customer care for a more personalized and human touch.",
+                image:
+                  "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/269cbaae5b71447087294d6f3df9d600.jpg",
+              },
+            ],
+            buttons: [],
+          },
+        },
+      });
+
+      // Save to website contect
+      await axios.post("https://api.fuvii.com/website/content/update", {
+        content: payload,
+      });
+
+      setShowDemo(true);
+    } else {
+      alert("Something went wrong. Please try again.");
+      setPlace(null);
+    }
+    setLoading(false);
+  };
+
   return (
     <div className="container mx-auto flex flex-col items-center justify-center pb-10 px-5 gap-15">
       <div className="flex flex-col items-center justify-center text-center gap-5 sm:gap-7 px-4 sm:px-6 md:px-0">
@@ -142,21 +480,59 @@ export default function WebsiteBuilder() {
           </p>
         </div>
         <div className="flex flex-col items-center justify-center w-full max-w-2xl gap-5 p-7 rounded-2xl shadow-2xl">
-          <input
-            type="text"
-            placeholder="Enter Your Restaurant Name"
-            className="px-4 py-3 rounded-xl border outline-0 w-full"
-          />
-          <textarea
+          {place ? (
+            <div>
+              <p className="text-left text-base font-medium">
+                Selected Restaurant:
+              </p>
+              <p className="text-left text-base">{place.description}</p>
+              <button
+                onClick={() => setPlace(null)}
+                className="text-sm text-fuviiblue underline text-left block mt-2"
+              >
+                Change Restaurant
+              </button>
+            </div>
+          ) : (
+            <input
+              type="text"
+              placeholder="Enter Your Restaurant Name"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="px-4 py-3 rounded-xl border outline-0 w-full"
+            />
+          )}
+          {results.length > 0 && (
+            <div className="w-full max-h-72 overflow-y-auto border border-[#999999] rounded-xl">
+              {results.map((item) => (
+                <div
+                  key={item.place_id}
+                  onClick={async () => {
+                    setQuery("");
+                    setPlace(item);
+                  }}
+                  className="p-4 border-b border-[#999999] cursor-pointer hover:bg-gray-300 "
+                >
+                  {item.description}
+                </div>
+              ))}
+            </div>
+          )}
+          {/* <textarea
             placeholder="Describe Your Restaurant e.g. Fine dining restaurant, Casual dining restaurant, Cloud Kitchen etc."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
             className="px-4 py-2 rounded-xl border outline-0 w-full resize-none h-32"
-          />
+          /> */}
           <button
             //href="/website-builder/demo"
-            onClick={() => setShowDemo(true)}
+            onClick={() => {
+              if (loading) return;
+              getRestaurantDetails();
+            }}
             className="flex items-center justify-center w-full py-3 bg-[#7061F0] text-white rounded-xl font-bold text-xl"
           >
-            Build Now
+            {loading ? "Building your website..." : "Build My Website Now"}
           </button>
         </div>
       </div>

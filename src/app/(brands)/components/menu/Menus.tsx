@@ -31,9 +31,11 @@ export default function Menus() {
                 }
             );
 
-            const menu = res.data.find(
+            const menuData = res.data.find(
                 (section: any) => section.sectionName === "menu"
             )
+            
+            const menu = menuData.data.menuSection;
 
             if (menu) {
                 setLayout(menu.layout);

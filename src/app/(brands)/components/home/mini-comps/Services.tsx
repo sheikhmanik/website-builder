@@ -1,6 +1,5 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Plus, RotateCw, Save, SquarePen, Trash, Upload } from "lucide-react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 interface Component {
@@ -37,9 +36,10 @@ export default function Services() {
                 }
             );
 
-            const servicesData = res.data.find(
-                (section: any) => section.sectionName === "services"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const servicesData = homepage.data.services;
 
             if (servicesData) {
                 setLayout(servicesData.layout);

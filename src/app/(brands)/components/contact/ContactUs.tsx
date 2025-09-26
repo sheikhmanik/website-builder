@@ -27,11 +27,11 @@ export default function ContactUs() {
                 }
             );
             
-            console.log("Response status:", res.status);
-
-            const contactUsSection = res.data.find(
-                (section: any) => section.sectionName === "contactus"
+            const contact = res.data.find(
+                (section: any) => section.sectionName === "contact"
             )
+            
+            const contactUsSection = contact.data.contactus;
 
 
             if (contactUsSection) {

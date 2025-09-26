@@ -29,7 +29,7 @@ const componentMap: Record<string, React.ComponentType> = {
   blogs: Blogs,
 };
 
-export default function Homepage(payload: { slug: string }) {
+export default function Homepage({ slug }: { slug: string }) {
   const [sections, setSections] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -46,8 +46,10 @@ export default function Homepage(payload: { slug: string }) {
           (section: any) => section.sectionName === "homepage"
         );
 
-        if (homepage?.homepageData?.sections) {
-          setSections(homepage.homepageData.sections);
+        const homepageSections = homepage.data.homepageSections.sections;
+
+        if (homepageSections) {
+          setSections(homepageSections);
         } else {
           setSections([
             "homeabout",

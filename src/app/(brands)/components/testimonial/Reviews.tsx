@@ -3,105 +3,74 @@
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-import reviews from "./data/review.json";
-import { useState } from "react";
-import AddItemButton from "../ui/AddItemButton";
-import AddDashedButton from "../ui/AddDashedButton";
-import { RotateCw } from "lucide-react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function Reviews() {
     
     const [layout, setLayout] = useState<number>(1);
 
-    const [reviewsData, setReviewsData] = useState(reviews);
+    const [reviewsData, setReviewsData] = useState([]);
 
-    function regenerate() {
-        setLayout(prevLayout => (prevLayout % 4) + 1);
-    }
-
-    type EditingField = "headline1" | "headline2" | "headline3" | "rating" | "title" | "review" | null;
-
-    const [headline1, setHeadline1] = useState("Reviews");
-    const [headline2, setHeadline2] = useState("Welcome to Your Ultimate Destination for Delectable Dining Experiences!");
-    const [headline3, setHeadline3] = useState("Creating Memorable Moments, One Bite at a Time");
+    const [headline1, setHeadline1] = useState("");
+    const [headline2, setHeadline2] = useState("");
+    const [headline3, setHeadline3] = useState("");
     const [rating, setRating] = useState<number | null>(null);
     const [title, setTitle] = useState("");
     const [review, setReview] = useState("");
 
-    const [editingField, setEditingField] = useState<EditingField>(null);
-    const [editingId, setEditingId] = useState<number | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    async function fetchTestimonialData() {
+        try {
+            const res = await axios.post(
+                "https://api.fuvii.com/website/content/get",
+                {},
+                {
+                  headers: { "Content-Type": "application/json" },
+                }
+            );
+      
+            const testimonialPage = res.data.find((section: any) => section.sectionName === "testimonial");
+            const reviewsSection = testimonialPage.data.reviewsSection;
 
-    function handleEditClick(field: EditingField, id?: number) {
-        if (id !== undefined) {
-            const reviewData = reviewsData.find(t => t.id === id);
-            if (reviewData) {
-                setRating(reviewData.rating);
-                setTitle(reviewData.title);
-                setReview(reviewData.review);
-                setEditingId(id);
+            console.log(reviewsSection);
+
+            if (reviewsSection) {
+                setLayout(reviewsSection.layout);
+                setHeadline1(reviewsSection.headline1);
+                setHeadline2(reviewsSection.headline2);
+            }
+
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                );
+            } else {
+                console.error("Error fetching data:", error.message);
             }
         }
-        setEditingField(field);
-        setIsModalOpen(true);
     }
 
-    function handleSave(newValue: string) {
-        if (editingField === "headline1") {
-            setHeadline1(newValue);
-        } else if (editingField === "headline2") {
-            setHeadline2(newValue);
-        } else if (editingField === "headline3") {
-            setHeadline3(newValue);
-        } else if (editingField === "review") {
-            const updatedReviews = reviewsData.map(t => 
-                t.id === editingId ? { ...t, review: newValue } : t
-            );
-            setReviewsData(updatedReviews);
-            setEditingId(null);
-        } else if (editingField === "title") {
-            const updatedReviews = reviewsData.map(t => 
-                t.id === editingId ? { ...t, title: newValue } : t
-            );
-            setReviewsData(updatedReviews);
-            setEditingId(null);
-        } else if (editingField === "rating") {
-            const numericValue = parseFloat(newValue.replace(/<[^>]*>?/gm, ""));
-            const updatedReviews = reviewsData.map(t =>
-                t.id === editingId ? { ...t, rating: numericValue } : t
-            );
-            setReviewsData(updatedReviews);
-            setEditingId(null);
-        }
-        setIsModalOpen(false);
-    }
+    useEffect(() => {
+        fetchTestimonialData();
+    }, []);
 
     return (
         <div className="relative container mx-auto my-10 px-4 mt-32">
-
-            <div className="absolute right-4 z-40">
-                <button
-                    onClick={regenerate}
-                    className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"
-                >
-                    <RotateCw size={16} />
-                </button>
-            </div>
             
             <div className="flex flex-col items-start gap-4 mb-10">
                 <p
-                    className="text-lg border border-transparent hover:border-dashed hover:border-gray-400"
-                    onClick={() => handleEditClick("headline1")}
+                    className="text-lg border border-transparent"
                     dangerouslySetInnerHTML={{ __html: headline1 }}
                 />
                 <p
-                    className="text-3xl font-bold text-gray-600 max-w-xl border border-transparent hover:border-dashed hover:border-gray-400"
-                    onClick={() => handleEditClick("headline2")}
+                    className="text-3xl font-bold text-gray-600 max-w-xl "
                     dangerouslySetInnerHTML={{ __html: headline2 }}
                 />
                 <p
-                    className="text-xl font-semibold text-gray-500 border border-transparent hover:border-dashed hover:border-gray-400"
-                    onClick={() => handleEditClick("headline3")}
+                    className="text-xl font-semibold text-gray-500 "
                     dangerouslySetInnerHTML={{ __html: headline3 }}
                 />
             </div>
@@ -128,20 +97,17 @@ export default function Reviews() {
                                             />
                                         </svg>
                                         <span
-                                            className="text-sm font-semibold text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
-                                            onClick={() => handleEditClick("rating", t.id)}
+                                            className="text-sm font-semibold text-gray-700 "
                                         >
                                             {t.rating.toFixed(1)}
                                         </span>
                                     </div>
                                     <small
-                                        className="text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
-                                        onClick={() => handleEditClick("title", t.id)}
+                                        className="text-gray-900 font-semibold "
                                         dangerouslySetInnerHTML={{ __html: t.title }}
                                     />
                                     <p
-                                        className="text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
-                                        onClick={() => handleEditClick("review", t.id)}
+                                        className="text-gray-700 "
                                         dangerouslySetInnerHTML={{ __html: t.review }}
                                     />
                                 </div>
@@ -161,8 +127,7 @@ export default function Reviews() {
                         >
                         <div className="flex-1 text-gray-700 italic">
                             <p
-                                className="border border-transparent hover:border-dashed hover:border-gray-400"
-                                onClick={() => handleEditClick("review", t.id)}
+                                className=""
                                 dangerouslySetInnerHTML={{ __html: t.review }}
                             />
                         </div>
@@ -183,15 +148,13 @@ export default function Reviews() {
                                     />
                                 </svg>
                                 <span
-                                    className="text-lg font-semibold text-gray-800 border border-transparent hover:border-dashed hover:border-gray-400"
-                                    onClick={() => handleEditClick("rating", t.id)}
+                                    className="text-lg font-semibold text-gray-800 "
                                 >
                                     {t.rating.toFixed(1)}
                                 </span>
                             </div>
                             <small
-                                className="text-gray-900 font-bold border border-transparent hover:border-dashed hover:border-gray-400"
-                                onClick={() => handleEditClick("title", t.id)}
+                                className="text-gray-900 font-bold "
                                 dangerouslySetInnerHTML={{ __html: t.title }}
                             />
                         </div>
@@ -209,20 +172,17 @@ export default function Reviews() {
                             key={t.id}
                             className="relative bg-gradient-to-br from-orange-100 to-yellow-50 rounded-3xl p-6 shadow-lg hover:scale-105 transition transform"
                         >
-                            <div className="absolute -top-4 -left-4 bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold border border-transparent hover:border-dashed hover:border-gray-400"
-                                onClick={() => handleEditClick("rating", t.id)}>
+                            <div className="absolute -top-4 -left-4 bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold ">
                                 {t.rating.toFixed(1)}
                             </div>
 
                             <p
-                                className="text-gray-800 italic text-lg mb-4 border border-transparent hover:border-dashed hover:border-gray-400"
-                                onClick={() => handleEditClick("review", t.id)}
+                                className="text-gray-800 italic text-lg mb-4 "
                                 dangerouslySetInnerHTML={{ __html: t.review }}
                             />
 
                             <small
-                                className="text-gray-900 font-bold block text-right border border-transparent hover:border-dashed hover:border-gray-400"
-                                onClick={() => handleEditClick("title", t.id)}
+                                className="text-gray-900 font-bold block text-right "
                                 dangerouslySetInnerHTML={{ __html: t.title }}
                             />
                         </div>
@@ -245,8 +205,7 @@ export default function Reviews() {
                                 <div key={t.id} className={`relative mb-12 flex flex-col lg:flex-row items-center lg:justify-${isLeft ? "start" : "end"} w-full`}>
 
                                     <div
-                                        className="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 border border-transparent hover:border-dashed hover:border-gray-400"
-                                        onClick={() => handleEditClick("rating", t.id)}
+                                        className="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 "
                                     >
                                         {t.rating.toFixed(1)}
                                     </div>
@@ -257,13 +216,11 @@ export default function Reviews() {
                                         }`}
                                     >
                                         <p
-                                            className="text-gray-800 italic border border-transparent hover:border-dashed hover:border-gray-400"
-                                            onClick={() => handleEditClick("review", t.id)}
+                                            className="text-gray-800 italic "
                                             dangerouslySetInnerHTML={{ __html: t.review }}
                                         />
                                         <small
-                                            className="block mt-3 text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
-                                            onClick={() => handleEditClick("title", t.id)}
+                                            className="block mt-3 text-gray-900 font-semibold "
                                             dangerouslySetInnerHTML={{ __html: t.title }}
                                         />
                                     </div>
@@ -273,11 +230,6 @@ export default function Reviews() {
                     </div>
                 </div>
             )}
-
-            <div className="flex flex-col items-center justify-center mt-10 gap-2">
-                <AddItemButton/>
-                <AddDashedButton/>
-            </div>
 
         </div>
     )

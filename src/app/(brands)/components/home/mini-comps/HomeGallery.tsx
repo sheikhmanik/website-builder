@@ -29,9 +29,12 @@ export default function HomepageGallery() {
                     },
                 }
             );
-            const homeGallery = res.data.find(
-                (section: any) => section.sectionName === "homepagegallery"
+
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const homeGallery = homepage.data.gallery;
+
             if (homeGallery) {
                 setLayout(homeGallery.layout);
                 setHeader(homeGallery.header);

@@ -25,11 +25,11 @@ export default function AboutUsFetch() {
                 }
             );
 
-            const allSections = res.data;
-
-            const aboutUsSection = allSections.find(
-                (section: any) => section.sectionName === "aboutus"
-            );
+            const about = res.data.find(
+                (section: any) => section.sectionName === "about"
+            )
+            
+            const aboutUsSection = about.data.aboutus;
 
             if (aboutUsSection) {
                 setLayout(aboutUsSection.layout);

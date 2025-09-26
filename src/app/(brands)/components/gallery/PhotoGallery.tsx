@@ -22,12 +22,11 @@ export default function PhotoGallery() {
                 }
             );
 
-            const galleryData = res.data.find(
+            const gallery = res.data.find(
                 (section: any) => section.sectionName === "gallery"
             )
-
-            const galleryPhotosData = galleryData.galleryValue;
-            console.log(galleryPhotosData);
+            
+            const galleryPhotosData = gallery.data.gallerySection;
 
             if (galleryPhotosData) {
                 setLayout(galleryPhotosData.layout);

@@ -35,10 +35,10 @@ export default function Highlights() {
                     },
                 }
             );
-
-            const highlightsData = res.data.find(
-                (section: any) => section.sectionName === "highlights"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const highlightsData = homepage.data.highlights;
 
             if (highlightsData) {
                 setLayout(highlightsData.layout);

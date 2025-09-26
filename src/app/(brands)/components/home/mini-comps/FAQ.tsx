@@ -31,9 +31,10 @@ export default function FAQ() {
                 }
             );
 
-            const faqData = res.data.find(
-                (section: any) => section.sectionName === "faq"
-            );
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
+            )
+            const faqData = homepage.data.faq;
 
             if (faqData) {
                 setLayout(faqData.layout);

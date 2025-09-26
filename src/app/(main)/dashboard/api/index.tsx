@@ -8,6 +8,8 @@ import {
   OfferType,
   PrevoiusDayReport,
   ReferralProgramData,
+  RestaurantEditData,
+  RestaurantInput,
   RestaurantType,
   SaleSummmaryData,
   TodayTopItems,
@@ -718,4 +720,53 @@ export const getRestaurantByOwnerId = async (
     );
     return data;
   } else return data;
+};
+
+export const postBusiness = async (body: {
+  id?: string | null;
+  name: string;
+  userId: string;
+}) => {
+  const { data } = await API.post(`/user/${body.userId}/business`, body);
+  return data;
+};
+
+export const postBrand = async ({
+  id,
+  businessId,
+  name,
+}: {
+  id?: string | null;
+  name: string;
+  businessId: string;
+}): Promise<Brand> => {
+  const { data } = await API.post(`/businesses/${businessId}/brands`, {
+    id,
+    name,
+  });
+  return data;
+};
+
+export const getRestaurant = async ({
+  brandId,
+  restaurantId,
+}: {
+  brandId: string;
+  restaurantId: string;
+}): Promise<RestaurantEditData> => {
+  const { data } = await API.get(
+    `/brands/${brandId}/restaurants/${restaurantId}`
+  );
+  return data;
+};
+
+export const postRestaurant = async ({
+  brandId,
+  input,
+}: {
+  input: RestaurantInput;
+  brandId: string;
+}): Promise<RestaurantType> => {
+  const { data } = await API.post(`/brands/${brandId}/restaurants`, input);
+  return data;
 };

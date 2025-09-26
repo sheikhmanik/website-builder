@@ -79,9 +79,11 @@ export default function Testimonials() {
                     },
                 }
             );
-            const testimonialsData = res.data.find(
-                (section: any) => section.sectionName === "testimonials"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const testimonialsData = homepage.data.testimonials;
+
             if (testimonialsData) {
                 setLayout(testimonialsData.layout);
                 setHeadline(testimonialsData.headline);

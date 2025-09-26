@@ -28,11 +28,11 @@ export default function Blogs() {
                 }
             );
 
-            const allSections = res.data;
-
-            const blogsSection = allSections.find(
-                (section: any) => section.sectionName === "blogs"
-            );
+            const blog = res.data.find(
+              (section: any) => section.sectionName === "blog"
+            )
+            
+            const blogsSection = blog.data.blogsSection;
 
             if (blogsSection) {
                 setLayout(blogsSection.layout);
@@ -62,7 +62,7 @@ export default function Blogs() {
     <div className="relative container mx-auto px-5">
 
       {/* Header & Sub Header */}
-      <div className="mt-15 flex flex-col items-center justify-center">
+      <div className="pt-15 flex flex-col items-center justify-center">
         <div className="relative group">
           <p
             className="text-xl sm:text-2xl mb-2 md:mb-4 text-center lg:text-start"

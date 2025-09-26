@@ -29,9 +29,12 @@ export default function Map() {
                     },
                 }
             );
-            const mapData = res.data.find(
-                (section: any) => section.sectionName === "homepagemap"
+            
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const mapData = homepage.data.map;
+
             if (mapData) {
                 setLayout(mapData.layout);
                 setHeader(mapData.header);

@@ -34,9 +34,11 @@ export default function Blogs() {
             }
         );
 
-        const miniBlogsData = res.data.find(
-            (section: any) => section.sectionName === "miniBlogs"
+        const homepage = res.data.find(
+          (section: any) => section.sectionName === "homepage"
         )
+        const miniBlogsData = homepage.data.blogs;
+
         if (miniBlogsData) {
             setLayout(miniBlogsData.layout);
             setHeader(miniBlogsData.header);

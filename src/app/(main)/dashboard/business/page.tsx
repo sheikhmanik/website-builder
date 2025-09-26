@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { Business } from "../types";
 import { Brand } from "../types/prisma";
 import { useRestaurant } from "../context/restaurant_context";
 import { useUser } from "@/context/user_context";
 import { useAuth } from "../context/auth_context";
-import { getBusinessesWithBrands } from "../api";
+import { getBusinessesWithBrands, postBrand, postBusiness } from "../api";
 import { AiOutlineEdit } from "react-icons/ai";
 import { BiPlus } from "react-icons/bi";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Modal from "../components/modal";
 
 export default function ManageBusiness() {
   const [loading, setLoading] = useState(false);
@@ -59,6 +60,40 @@ export default function ManageBusiness() {
     setOpenBusinessModal(true);
   };
 
+  const onPostBusiness = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!businessName.trim()) {
+      toast("Please enter valid business name", { type: "error" });
+      return;
+    }
+
+    setLoading(true);
+    await postBusiness({
+      id: data?.[0]?.id || null,
+      name: businessName,
+      userId: token!,
+    });
+    setOpenBusinessModal(false);
+    loadUserBusiness();
+  };
+
+  const onPostBrand = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!brandName.trim()) {
+      toast("Please enter valid brand name", { type: "error" });
+      return;
+    }
+
+    setLoading(true);
+    await postBrand({
+      id: selectedBrand?.id || "",
+      businessId: data?.[0]?.id || "",
+      name: brandName,
+    });
+    setOpenBrandModal(false);
+    loadUserBusiness();
+  };
+
   const onAddBrand = () => {
     if (!data || data?.length == 0) {
       toast("Please create a business", { type: "error" });
@@ -81,14 +116,14 @@ export default function ManageBusiness() {
       toast("Please select a brand from the list", { type: "error" });
       return;
     }
-    push("/restaurants/create");
+    push("/dashboard/business/restaurant");
   };
 
   return (
     <div>
       <h3 className="text-[15px] font-semibold">Manage Business</h3>
       <div className="flex flex-col sm:flex-row gap-5 mt-5">
-        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white">
+        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white max-h-[300px] overflow-auto">
           <h2 className="font-semibold text-lg text-black">Manage Business</h2>
           <p className="text-sm font-normal mt-2">
             This account is connected to a business. Business can have multiple
@@ -144,7 +179,7 @@ export default function ManageBusiness() {
             </div>
           )}
         </div>
-        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white">
+        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white max-h-[300px] overflow-auto">
           <h2 className="font-semibold text-lg text-black">Manage Brands</h2>
           <p className="text-sm font-normal mt-2">
             You can create any number of brands under a business and can create
@@ -186,7 +221,7 @@ export default function ManageBusiness() {
             Add New Brand
           </button>
         </div>
-        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white">
+        <div className="flex-1 border-solid border-[1px] border-[#aaa] shadow-lg p-5 rounded-md bg-white max-h-[300px] overflow-auto">
           <h2 className="font-semibold text-lg text-black">
             Manage Stores / Restaurants
           </h2>
@@ -223,24 +258,25 @@ export default function ManageBusiness() {
         </div>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           <h3 className="text-xl flex-1">Available / Existing Stores</h3>
         </div>
-        <div className="flex flex-col sm:flex-row flex-wrap mt-10 gap-5">
+        <div className="grid grid-cols-2 mt-5 gap-5">
           {/* {
             restaurants?.length == 0 && <Link href="/restaurants/migrate">Migrate Data</Link>
           } */}
           {restaurants?.map((item) => (
             <div
               key={item.id}
-              className="w-full sm:w-[49%] border-solid border-[#bbb] border-[1px] rounded-md p-5 bg-white"
+              className="w-full border-solid border-[#bbb] border-[1px] rounded-md p-5 bg-white"
             >
               <div className="flex flex-row">
-                <h2 className="font-bold text-lg text-black flex-1">
-                  {item.name}, {item.area}
-                </h2>
-                <Link href={`/restaurants/create?id=${item.id}`}>
+                <div className="flex-1">
+                  <h2 className="font-bold text-lg text-black">{item.name}</h2>
+                  <p>{item.area}</p>
+                </div>
+                <Link href={`/dashboard/business/restaurant/?id=${item.id}`}>
                   <button
                     onClick={() => setRestaurant(item)}
                     className="rounded-md py-3 px-5 bg-fuviiblue text-white flex gap-2 items-center justify-center"
@@ -254,6 +290,74 @@ export default function ManageBusiness() {
           ))}
         </div>
       </div>
+
+      <Modal isOpen={openBusinessModal} onClose={setOpenBusinessModal}>
+        <div className="p-10">
+          <h2 className="text-lg text-black font-bold">
+            Create / Update Business
+          </h2>
+
+          <div className="mt-10">
+            <form
+              method="post"
+              action=""
+              autoComplete="off"
+              onSubmit={(e) => onPostBusiness(e)}
+            >
+              <p className="font-normal text-base">Enter Business Name</p>
+              <input
+                type="text"
+                placeholder="Business Name"
+                className="border-solid border-[1px] border-[#bbb] rounded-md text-lg p-4 w-[60%] mt-2"
+                autoFocus
+                required
+                value={businessName}
+                onChange={(e) => setBusinessName(e.target.value)}
+              />
+              <button
+                type="submit"
+                className="bg-primary text-white uppercase text-base px-5 py-5 rounded-md"
+              >
+                {data && data.length > 0 ? "Save Changes" : "Create Business"}
+              </button>
+            </form>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal isOpen={openBrandModal} onClose={setOpenBrandModal}>
+        <div className="p-10">
+          <h2 className="text-lg text-black font-bold">
+            Create / Update Brand
+          </h2>
+
+          <div className="mt-10">
+            <form
+              method="post"
+              action=""
+              autoComplete="off"
+              onSubmit={(e) => onPostBrand(e)}
+            >
+              <p className="font-normal text-base">Enter Brand Name</p>
+              <input
+                type="text"
+                placeholder="Brand Name"
+                className="border-solid border-[1px] border-[#bbb] rounded-md text-lg p-4 w-[60%] mt-2"
+                autoFocus
+                required
+                value={brandName}
+                onChange={(e) => setBrandName(e.target.value)}
+              />
+              <button
+                type="submit"
+                className="bg-primary text-white uppercase text-base px-5 py-5 rounded-md"
+              >
+                {selectedBrand ? "Save Changes" : "Create Brand"}
+              </button>
+            </form>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

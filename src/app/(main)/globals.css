@@ -21,7 +21,7 @@
 input:focus,
 textarea:focus,
 select:focus {
-  @apply outline-solid outline-black/30 ring-0 border-transparent;
+  @apply outline-solid outline-2 outline-black/30 ring-0 border-transparent;
 }
 
 .float-label-input:focus-within label,

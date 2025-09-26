@@ -22,9 +22,10 @@ export default function Commitment() {
                 }
             );
 
-            const commitmentData = res.data.find(
-                (section: any) => section.sectionName === "commitment"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const commitmentData = homepage.data.commitment;
 
             if (commitmentData) {
                 setLayout(commitmentData.layout);

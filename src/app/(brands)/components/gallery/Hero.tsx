@@ -23,12 +23,11 @@ export default function Hero() {
                 }
             );
 
-            const galleryData = res.data.find(
+            const gallery = res.data.find(
                 (section: any) => section.sectionName === "gallery"
             )
-
-            const galleryHeroData = galleryData.heroValue;
-            console.log(galleryHeroData);
+            
+            const galleryHeroData = gallery.data.hero;
 
             if (galleryHeroData) {
                 setLayout(galleryHeroData.layout);

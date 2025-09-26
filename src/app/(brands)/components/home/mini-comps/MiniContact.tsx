@@ -25,9 +25,10 @@ export default function MiniContactDetails() {
                 }
             );
 
-            const contactUsSection = res.data.find(
-                (section: any) => section.sectionName === "contactus"
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
             )
+            const contactUsSection = homepage.data.contact;
             
             if (contactUsSection) {
                 setLayout(contactUsSection.layout);

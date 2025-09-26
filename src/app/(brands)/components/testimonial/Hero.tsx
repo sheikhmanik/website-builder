@@ -2,50 +2,56 @@
 
 import Image from "next/image";
 //import food from "@/public/images/foods.png";
-import { useState } from "react";
-import AddDashedButton from "../ui/AddDashedButton";
-import { RotateCw } from "lucide-react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function Hero() {
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>();
 
-  function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
-  }
+  const [header1, setHeader1] = useState("");
+  const [header2, setHeader2] = useState("");
 
-  const [header1, setHeader1] = useState("Customer testimonials");
-  const [header2, setHeader2] = useState("Happy Customer Speak");
-  const [editingField, setEditingField] = useState<
-    "header1" | "header2" | null
-  >(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  async function fetchTestimonialData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {},
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
 
-  function handleEditClick(field: "header1" | "header2") {
-    setEditingField(field);
-    setIsModalOpen(true);
-  }
+      const testimonialPage = res.data.find(
+        (section: any) => section.sectionName === "testimonial"
+      );
+      const heroSection = testimonialPage.data.heroSection;
 
-  function handleSave(newValue: string) {
-    if (editingField === "header1") {
-      setHeader1(newValue);
-    } else if (editingField === "header2") {
-      setHeader2(newValue);
+      console.log(testimonialPage);
+
+      if (heroSection) {
+        setLayout(heroSection.layout);
+        setHeader1(heroSection.header);
+        setHeader2(heroSection.subHeader);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
     }
   }
 
+  useEffect(() => {
+    fetchTestimonialData();
+  }, []);
+
   return (
     <div className="relative">
-      <div className="absolute top-4 left-0 right-9 z-40">
-        <div className="container mx-auto flex justify-end">
-          <button
-            onClick={regenerate}
-            className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"
-          >
-            <RotateCw size={16} />
-          </button>
-        </div>
-      </div>
-
       {layout === 1 && (
         <div className="relative w-full h-[300px]">
           <img
@@ -58,16 +64,13 @@ export default function Hero() {
 
           <div className="absolute container mx-auto inset-0 flex flex-col items-start justify-center text-white gap-2 sm:gap-3 px-5">
             <h1
-              className="text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-              onClick={() => handleEditClick("header1")}
+              className="text-orange-400 text-md "
               dangerouslySetInnerHTML={{ __html: header1 }}
             />
             <h2
-              className="text-2xl sm:text-3xl font-bold max-w-sm border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-              onClick={() => handleEditClick("header2")}
+              className="text-2xl sm:text-3xl font-bold max-w-sm "
               dangerouslySetInnerHTML={{ __html: header2 }}
             />
-            <AddDashedButton />
           </div>
         </div>
       )}
@@ -85,17 +88,14 @@ export default function Hero() {
             <div className="bg-black/50 backdrop-blur-sm text-white max-w-md px-5 py-4">
               <div className="flex">
                 <h1
-                  className="text-sm uppercase tracking-widest text-orange-300 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-                  onClick={() => handleEditClick("header1")}
+                  className="text-sm uppercase tracking-widest text-orange-300 "
                   dangerouslySetInnerHTML={{ __html: header1 }}
                 />
               </div>
               <h2
-                className="text-2xl sm:text-3xl font-bold mb-4 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-                onClick={() => handleEditClick("header2")}
+                className="text-2xl sm:text-3xl font-bold mb-4 "
                 dangerouslySetInnerHTML={{ __html: header2 }}
               />
-              <AddDashedButton />
             </div>
           </div>
         </div>
@@ -112,16 +112,13 @@ export default function Hero() {
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
             <h1
-              className="text-orange-300 text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-              onClick={() => handleEditClick("header1")}
+              className="text-orange-300 text-center "
               dangerouslySetInnerHTML={{ __html: header1 }}
             />
             <h2
-              className="text-2xl sm:text-3xl font-bold max-w-sm text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1"
-              onClick={() => handleEditClick("header2")}
+              className="text-2xl sm:text-3xl font-bold max-w-sm text-center "
               dangerouslySetInnerHTML={{ __html: header2 }}
             />
-            <AddDashedButton />
           </div>
         </div>
       )}
