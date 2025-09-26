@@ -158,13 +158,15 @@ const OrderTypeCard: FC<Props> = ({ restaurant, fullButtonStyle }) => {
                 setChooseDeliveryLocation(true);
               }}
               className={`flex-1 flex flex-row items-center gap-2 py-2 justify-center ${
-                orderType == "delivery" ? "bg-[#7061f0]" : ""
+                orderType == "delivery"
+                  ? "bg-[var(--button-bg)] text-[var(--button-text)]"
+                  : ""
               }`}
             >
               <p
                 className={`text-sm font-semibold ${
                   orderType == "delivery"
-                    ? "text-white"
+                    ? "text-[var(--button-text)]"
                     : deliveryEnabled
                     ? "text-black"
                     : "text-black/30"
@@ -210,13 +212,15 @@ const OrderTypeCard: FC<Props> = ({ restaurant, fullButtonStyle }) => {
                 // );
               }}
               className={`flex-1 flex flex-row items-center gap-2 py-2 justify-center ${
-                orderType == "takeout" ? "bg-[#7061f0]" : ""
+                orderType == "takeout"
+                  ? "bg-[var(--button-bg)] text-[var(--button-text)]"
+                  : ""
               }`}
             >
               <p
                 className={`text-sm font-semibold ${
                   orderType == "takeout"
-                    ? "text-white"
+                    ? "text-[var(--button-text)]"
                     : takeoutEnabled
                     ? "text-black"
                     : "text-black/30"

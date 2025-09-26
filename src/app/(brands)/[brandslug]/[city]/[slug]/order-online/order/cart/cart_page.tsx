@@ -394,9 +394,9 @@ export default function CartPage() {
   return (
     <Suspense>
       {/* <MetaTags /> */}
-      <div className="h-dvh flex flex-col bg-black/10">
-        <div className="flex-1 flex flex-col overflow-auto">
-          <div className="flex flex-row gap-3 items-center bg-black py-3 px-4">
+      <div className="flex flex-col bg-black/10 w-full sm:max-w-[75%] mx-auto">
+        <div className="flex-1 flex flex-col">
+          <div className="flex flex-row gap-3 items-center bg-black py-3 px-4 sm:px-0">
             <IoArrowBackOutline size={22} color="#fff" onClick={() => back()} />
             <div className="flex-1">
               <h2 className="text-sm font-semibold text-white">
@@ -441,7 +441,7 @@ export default function CartPage() {
               </button>
             )}
           </div>
-          <div className="flex flex-col gap-3 p-3">
+          <div className="flex flex-col gap-3 py-3 px-3 sm:px-0">
             {orderType == "dinein" && groupId > 0 && (
               <div className="w-full bg-white p-3 rounded-md border-solid border-[1px] border-[#bbb] flex flex-row items-center">
                 <p className="text-sm font-normal flex-1">
@@ -654,7 +654,7 @@ export default function CartPage() {
             )}
 
             {(kotQueue?.length ?? 0) > 0 && (
-              <>
+              <div className="bg-white p-3 rounded-md">
                 <div className="flex flex-row items-center">
                   <h4 className="text-sm font-semibold text-black/60 flex-1">
                     Previously Ordered Items
@@ -670,7 +670,7 @@ export default function CartPage() {
                   Order No:{" "}
                   <strong>{groupId.toString().substring(0, 6)}</strong>
                 </h4>
-              </>
+              </div>
             )}
             {[...(kotQueue ?? [])].reverse().map((kot, idx) => (
               <div
@@ -710,7 +710,7 @@ export default function CartPage() {
           </div>
         </div>
         {finaltotal > 0 && (
-          <div className="mx-3 bg-white border-solid border-[1px] border-black/30 rounded-md py-2 my-2 px-3">
+          <div className="mx-3 sm:mx-0 bg-white border-solid border-[1px] border-black/30 rounded-md py-2 my-2 px-3">
             <div className="flex flex-row items-center">
               <div className="flex-1">
                 <p className="text-sm font-semibold flex-1">
@@ -779,22 +779,16 @@ export default function CartPage() {
           <div className="bg-white">
             <button
               onClick={() => handleCheckout()}
-              className="w-full flex flex-row bg-fuviigreen text-left items-center py-2 px-3"
+              className="w-full flex flex-row bg-[var(--button-bg)] text-[var(--button-text)] text-left items-center py-2 px-3"
             >
               <div className="flex flex-col flex-1">
-                <p className="text-xs font-normal text-white">
-                  {cartItemCount} Item(s)
-                </p>
-                <p className="text-sm font-semibold text-white">₹{cartTotal}</p>
+                <p className="text-xs font-normal">{cartItemCount} Item(s)</p>
+                <p className="text-sm font-semibold">₹{cartTotal}</p>
               </div>
               {orderType === "dinein" ? (
-                <p className="text-base text-white font-semibold">
-                  Send to Waiter
-                </p>
+                <p className="text-base font-semibold">Send to Waiter</p>
               ) : (
-                <p className="text-base text-white font-semibold">
-                  Make Payment
-                </p>
+                <p className="text-base font-semibold">Make Payment</p>
               )}
             </button>
           </div>

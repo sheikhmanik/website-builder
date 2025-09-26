@@ -352,151 +352,154 @@ const MakePayment: FC<Props> = ({
   };
 
   return (
-    <div className="fixed w-full h-dvh bg-white left-0 top-0 z-50 p-5 flex flex-col">
-      <div className="flex flex-row items-center">
-        <h3 className="flex-1 text-base font-semibold">Make Online Payment</h3>
-        <IoClose size={25} color="#000" onClick={() => onClose()} />
-      </div>
-      <div className="flex flex-col flex-1 overflow-auto mt-4">
-        <div className="flex flex-col gap-2">
-          {/* <p className="text-lg font-semibold">Payable Amount: ₹{finalTotal}</p> */}
-          <div className="flex flex-row items-center">
-            <p className="text-sm font-normal flex-1">Subtotal</p>
-            <p>₹{finalSubtotal.toFixed(2)}</p>
-          </div>
-          <div className="flex flex-row items-center">
-            <p className="text-sm font-normal flex-1">Discounts</p>
-            <p>₹{finalDiscounts.toFixed(2)}</p>
-          </div>
-          <div className="flex flex-row items-center">
-            <p className="text-sm font-normal flex-1">Taxes</p>
-            <p>₹{finalTaxes.toFixed(2)}</p>
-          </div>
-          {deliveryCharges > 0 && (
+    <div className="fixed w-full h-dvh bg-black/50 left-0 top-0 z-50">
+      <div className="bg-white w-full h-full overflow-auto sm:max-w-[75%] mx-auto p-5 flex flex-col">
+        <div className="flex flex-row items-center">
+          <h3 className="flex-1 text-base font-semibold">
+            Make Online Payment
+          </h3>
+          <IoClose size={25} color="#000" onClick={() => onClose()} />
+        </div>
+        <div className="flex flex-col flex-1 overflow-auto mt-4">
+          <div className="flex flex-col gap-2">
+            {/* <p className="text-lg font-semibold">Payable Amount: ₹{finalTotal}</p> */}
             <div className="flex flex-row items-center">
-              <p className="text-sm font-normal flex-1">Delivery Charges</p>
-              <p>₹{deliveryCharges.toFixed(2)}</p>
+              <p className="text-sm font-normal flex-1">Subtotal</p>
+              <p>₹{finalSubtotal.toFixed(2)}</p>
             </div>
-          )}
-          <p className="text-2xl font-semibold">Order Total: ₹{finalTotal}</p>
-          {orderType == "delivery" && (
-            <div className="mt-3">
-              <p className="text-sm font-semibold">Delivery Address</p>
-              <input
-                type="text"
-                placeholder="Door No / Building / Flat No (optional)"
-                className="w-full text-base border-solid border-[1px] border-black/30 rounded-md p-3 mt-2"
-              />
-              <p className="text-sm mt-2">{deliveryAddress.address}</p>
+            <div className="flex flex-row items-center">
+              <p className="text-sm font-normal flex-1">Discounts</p>
+              <p>₹{finalDiscounts.toFixed(2)}</p>
             </div>
-          )}
-          <div className="flex flex-col my-3 border-solid border-[1px] border-[#bbb] rounded-md p-4">
-            <h3 className="text-base font-bold">
-              Schedule your {orderType == "takeout" ? "Pickup" : "Delivery"}
-            </h3>
-            <p className="text-xs">Choose date & time below</p>
-            <div className="flex flex-row whitespace-nowrap overflow-auto w-full mt-4 gap-3">
-              {nextBookingDates.map((item, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setSelectedTime(null);
-                    setSelectedDate(item.datetime);
-                  }}
-                  className={`border-solid border-[1px] ${
-                    selectedDate?.getTime() == item.datetime.getTime()
-                      ? "border-fuviiblue bg-fuviiblue text-white"
-                      : " border-black/50 text-black"
-                  } rounded-xl px-4 py-2 text-base`}
-                >
-                  <p className="text-xs">{item.label}</p>
-                  <p className="text-sm font-semibold">{item.desc}</p>
-                </button>
-              ))}
+            <div className="flex flex-row items-center">
+              <p className="text-sm font-normal flex-1">Taxes</p>
+              <p>₹{finalTaxes.toFixed(2)}</p>
             </div>
-            <div className="flex flex-col gap-3 w-full mt-4">
-              <div className="flex flex-col gap-2.5 mt-3">
-                {timeSlots.length == 0 && (
-                  <p className="text-sm font-semibold">
-                    {isToday
-                      ? "All booking slots for today are closed. Please select a different time or date"
-                      : "Reservations are not available for this date. Please choose another day."}
-                  </p>
-                )}
-                {timeSlots.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="border-solid border-[1px] border-black/20 rounded-md p-3.5"
-                  >
-                    <h4 className="text-sm font-semibold">{item.title}</h4>
-                    <div className="flex flex-row items-center gap-2.5 flex-wrap overflow-auto mt-3">
-                      {item.slots.map((slot) =>
-                        slot.enabled ? (
-                          <button
-                            key={slot.value}
-                            onClick={() => setSelectedTime(slot.value)}
-                            className={`border-solid border-[1px] ${
-                              slot.value == selectedTime
-                                ? "border-fuviiblue bg-fuviiblue text-white"
-                                : " border-black/50 text-black"
-                            } rounded-md px-4 py-2 text-sm`}
-                          >
-                            {slot.label}
-                          </button>
-                        ) : (
-                          <button
-                            key={slot.value}
-                            className={`border-solid border-[1px] bg-black/20 border-black/20 text-black/50 rounded-md px-4 py-2 text-sm`}
-                          >
-                            {slot.label}
-                          </button>
-                        )
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <>
-            <button
-              onClick={() => {
-                if (!selectedDate) {
-                  toast.error("Valid pickup / delivery date is required");
-                  return;
-                }
-                if (!selectedTime) {
-                  toast.error("Valid pickup / delivery time is required");
-                  return;
-                }
-
-                initPayment();
-              }}
-              className="bg-fuviigreen w-full text-base font-semibold text-white rounded-md py-3"
-            >
-              <p>Make Online Payment</p>
-              <p className="text-xs font-normal">
-                UPI, Credit / Debit Card, Netbanking
-              </p>
-            </button>
-            {orderType == "dinein" && (
-              <div className="w-full mt-3">
-                <button
-                  onClick={() => sendRequestToWaiter("cashrequest")}
-                  className="w-full text-sm font-semibold text-black/50 rounded-md"
-                >
-                  <p>Pay via Cash</p>
-                </button>
-                <button
-                  onClick={() => sendRequestToWaiter("cardmachinerequest")}
-                  className="w-full text-sm font-semibold text-black/50 rounded-md mt-2"
-                >
-                  <p>Pay via Card Swipe Machine</p>
-                </button>
+            {deliveryCharges > 0 && (
+              <div className="flex flex-row items-center">
+                <p className="text-sm font-normal flex-1">Delivery Charges</p>
+                <p>₹{deliveryCharges.toFixed(2)}</p>
               </div>
             )}
-          </>
-          {/*enableOnlinePayment ? (
+            <p className="text-2xl font-semibold">Order Total: ₹{finalTotal}</p>
+            {orderType == "delivery" && (
+              <div className="mt-3">
+                <p className="text-sm font-semibold">Delivery Address</p>
+                <input
+                  type="text"
+                  placeholder="Door No / Building / Flat No (optional)"
+                  className="w-full text-base border-solid border-[1px] border-black/30 rounded-md p-3 mt-2"
+                />
+                <p className="text-sm mt-2">{deliveryAddress.address}</p>
+              </div>
+            )}
+            <div className="flex flex-col my-3 border-solid border-[1px] border-[#bbb] rounded-md p-4">
+              <h3 className="text-base font-bold">
+                Schedule your {orderType == "takeout" ? "Pickup" : "Delivery"}
+              </h3>
+              <p className="text-xs">Choose date & time below</p>
+              <div className="flex flex-row whitespace-nowrap overflow-auto w-full mt-4 gap-3">
+                {nextBookingDates.map((item, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setSelectedTime(null);
+                      setSelectedDate(item.datetime);
+                    }}
+                    className={`border-solid border-[1px] ${
+                      selectedDate?.getTime() == item.datetime.getTime()
+                        ? "border-fuviiblue bg-fuviiblue text-white"
+                        : " border-black/50 text-black"
+                    } rounded-xl px-4 py-2 text-base`}
+                  >
+                    <p className="text-xs">{item.label}</p>
+                    <p className="text-sm font-semibold">{item.desc}</p>
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-col gap-3 w-full mt-4">
+                <div className="flex flex-col gap-2.5 mt-3">
+                  {timeSlots.length == 0 && (
+                    <p className="text-sm font-semibold">
+                      {isToday
+                        ? "All booking slots for today are closed. Please select a different time or date"
+                        : "Reservations are not available for this date. Please choose another day."}
+                    </p>
+                  )}
+                  {timeSlots.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="border-solid border-[1px] border-black/20 rounded-md p-3.5"
+                    >
+                      <h4 className="text-sm font-semibold">{item.title}</h4>
+                      <div className="flex flex-row items-center gap-2.5 flex-wrap overflow-auto mt-3">
+                        {item.slots.map((slot) =>
+                          slot.enabled ? (
+                            <button
+                              key={slot.value}
+                              onClick={() => setSelectedTime(slot.value)}
+                              className={`border-solid border-[1px] ${
+                                slot.value == selectedTime
+                                  ? "border-fuviiblue bg-fuviiblue text-white"
+                                  : " border-black/50 text-black"
+                              } rounded-md px-4 py-2 text-sm`}
+                            >
+                              {slot.label}
+                            </button>
+                          ) : (
+                            <button
+                              key={slot.value}
+                              className={`border-solid border-[1px] bg-black/20 border-black/20 text-black/50 rounded-md px-4 py-2 text-sm`}
+                            >
+                              {slot.label}
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <>
+              <button
+                onClick={() => {
+                  if (!selectedDate) {
+                    toast.error("Valid pickup / delivery date is required");
+                    return;
+                  }
+                  if (!selectedTime) {
+                    toast.error("Valid pickup / delivery time is required");
+                    return;
+                  }
+
+                  initPayment();
+                }}
+                className="bg-[var(--button-bg)] text-[var(--button-text)] w-full text-base font-semibold rounded-md py-3"
+              >
+                <p>Make Online Payment</p>
+                <p className="text-xs font-normal">
+                  UPI, Credit / Debit Card, Netbanking
+                </p>
+              </button>
+              {orderType == "dinein" && (
+                <div className="w-full mt-3">
+                  <button
+                    onClick={() => sendRequestToWaiter("cashrequest")}
+                    className="w-full text-sm font-semibold text-black/50 rounded-md"
+                  >
+                    <p>Pay via Cash</p>
+                  </button>
+                  <button
+                    onClick={() => sendRequestToWaiter("cardmachinerequest")}
+                    className="w-full text-sm font-semibold text-black/50 rounded-md mt-2"
+                  >
+                    <p>Pay via Card Swipe Machine</p>
+                  </button>
+                </div>
+              )}
+            </>
+            {/*enableOnlinePayment ? (
             <>
               <button
                 onClick={() => initPayment()}
@@ -540,6 +543,7 @@ const MakePayment: FC<Props> = ({
               </div>
             )
           )*/}
+          </div>
         </div>
       </div>
     </div>

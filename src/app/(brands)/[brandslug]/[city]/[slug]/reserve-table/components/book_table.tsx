@@ -431,7 +431,7 @@ export default function BookaTable({
         />
       )} */}
 
-      <div className="h-dvh flex flex-col">
+      <div className="h-dvh flex flex-col bg-white">
         <div className="flex-1 flex flex-col overflow-auto">
           <div className="flex-1 flex flex-col">
             {loading ? (
@@ -465,7 +465,7 @@ export default function BookaTable({
                   <div>
                     <h2 className="text-base font-semibold">Book a Table</h2>
                     <p className="text-sm text-black/50 q">
-                      {restaurant?.name}, {restaurant?.location}
+                      {restaurant?.name}, {restaurant?.area}
                     </p>
                     {/* <p className="text-sm font-normal mt-3">
                       Book your visit and{" "}
@@ -484,7 +484,7 @@ export default function BookaTable({
                             onClick={() => setGuestCount(i + 1)}
                             className={`border-solid border-[1px] ${
                               guestCount == i + 1
-                                ? "border-fuviiblue bg-fuviiblue text-white"
+                                ? "bg-[var(--button-bg)] text-[var(--button-text)]"
                                 : " border-black/50 text-black"
                             } rounded-xl px-4 py-2 text-base`}
                           >
@@ -508,7 +508,7 @@ export default function BookaTable({
                             }}
                             className={`border-solid border-[1px] ${
                               selectedDate?.getTime() == item.datetime.getTime()
-                                ? "border-fuviiblue bg-fuviiblue text-white"
+                                ? "bg-[var(--button-bg)] text-[var(--button-text)]"
                                 : " border-black/50 text-black"
                             } rounded-xl px-4 py-2 text-base`}
                           >
@@ -554,7 +554,7 @@ export default function BookaTable({
                                       }
                                       className={`border-solid border-[1px] ${
                                         slot.value == selectedTime
-                                          ? "border-fuviiblue bg-fuviiblue text-white"
+                                          ? "bg-[var(--button-bg)] text-[var(--button-text)]"
                                           : " border-black/50 text-black"
                                       } rounded-md px-4 py-2 text-sm`}
                                     >
@@ -612,7 +612,7 @@ export default function BookaTable({
                     </div>
 
                     <button
-                      className="w-full text-base font-semibold bg-fuviigreen rounded-md py-3 text-white mt-3"
+                      className="w-full text-base font-semibold bg-[var(--button-bg)] text-[var(--button-text)] rounded-md py-3 mt-3"
                       onClick={() => doSubmitBooking()}
                     >
                       Submit

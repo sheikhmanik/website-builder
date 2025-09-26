@@ -157,7 +157,7 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
       {/* <div className="px-3.5 py-2">
         <Image src={Logo} alt="Logo" className="w-auto h-[80px]" />
       </div> */}
-      <div className="w-full flex flex-col gap-3 items-center bg-black/25 py-3 px-3.5">
+      <div className="w-full flex flex-col gap-3 items-center bg-black/25 py-3 px-3.5 sm:px-0">
         {/* <div className="flex-1">
         <h2 className="text-sm font-semibold text-white">{restaurant?.name}</h2>
         <p className="text-xs text-white">{restaurant?.location}</p>
@@ -166,7 +166,7 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
           <div className="flex-1">
             <p
               className={`text-base font-normal ${
-                orderTypeError ? "text-red-500" : "text-black  "
+                orderTypeError ? "text-red-500" : "text-[var(--text)]"
               }`}
             >
               Choose an ordertype below
@@ -238,16 +238,14 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
 
         {cartItemCount > 0 && cartTotal > 0 && (
           <a
-            href={`orderonline/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}
-            className="w-full flex flex-row bg-[#329552] text-left items-center py-2 px-3 fixed left-0 bottom-0"
+            href={`order-online/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}
+            className="w-full sm:w-[75%] flex flex-row bg-[var(--button-bg)] text-[var(--button-text)] text-left items-center py-2 px-3 fixed left-1/2 -translate-x-1/2 bottom-0"
           >
             <div className="flex flex-col flex-1">
-              <p className="text-xs font-normal text-white">
-                {cartItemCount} Item(s)
-              </p>
-              <p className="text-sm font-semibold text-white">₹{cartTotal}</p>
+              <p className="text-xs font-normal">{cartItemCount} Item(s)</p>
+              <p className="text-sm font-semibold">₹{cartTotal}</p>
             </div>
-            <p className="text-base text-white font-semibold">View Cart</p>
+            <p className="text-base font-semibold">View Cart</p>
           </a>
         )}
 
