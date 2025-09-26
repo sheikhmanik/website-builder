@@ -30,6 +30,7 @@ type PageContentType = {
   map?: any;
   menu?: any;
   testimonial?: any;
+  footer?: any;
 };
 
 type PageContentContextType = {
@@ -47,13 +48,19 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
+      // transform content to array format
+      const formattedPayload = Object.keys(payload).map(key => ({
+        sectionName: key,
+        data: payload[key]
+      }));
+      console.log(formattedPayload);
+
       const res = await axios.post(
         "https://api.fuvii.com/website/content/update",
-        { content: payload },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
+        { content: formattedPayload },
+        { headers: { "Content-Type": "application/json" } }
       );
+
       console.log("Content updated successfully:", res.data);
     } catch (error: any) {
       console.error(

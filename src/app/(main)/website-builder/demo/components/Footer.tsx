@@ -6,6 +6,7 @@ import { RotateCw, Facebook, Instagram, Linkedin, SquarePen, Plus, ArrowUp, Arro
 import axios from "axios";
 import { useTheme } from "./theme/ThemeContext";
 import { debounce } from "lodash";
+import { usePageContent } from "./store/PageContent";
 
 type fields =
   | "header"
@@ -166,57 +167,43 @@ export default function Footer() {
         setIsModalOpen(false);
     }    
 
-    async function sendFooterData() {
-        const payload = {
-            content: {
-                sectionName: "footer",
-                layout,
-                header,
-                subHeader,
-                links,
-                about,
-                features,
-                pricing,
-                contact,
-                follow,
-                bottmomText,
-                more,
-                facebook,
-                instagram,
-                linkedIn,
-                footerItems,
-            },
-        };
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/update",
-                payload,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error sending data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error sending data:", error.message);
-            }
-        }
-    }
-
-    const debouncedSave = useCallback(debounce(sendFooterData, 1000), [
-        layout, header, subHeader, links, about, features, pricing, contact, follow, bottmomText, more, facebook, instagram, linkedIn, footerItems
-    ]);
+    const { updateSection } = usePageContent();
 
     useEffect(() => {
-        debouncedSave();
-    }, [layout, header, subHeader, links, about, features, pricing, contact, follow, bottmomText, more, facebook, instagram, linkedIn, footerItems]);
+    updateSection("footer", "footerData", {
+        layout,
+        header,
+        subHeader,
+        links,
+        about,
+        features,
+        pricing,
+        contact,
+        follow,
+        bottmomText,
+        more,
+        facebook,
+        instagram,
+        linkedIn,
+        footerItems,
+    });
+    }, [
+    layout,
+    header,
+    subHeader,
+    links,
+    about,
+    features,
+    pricing,
+    contact,
+    follow,
+    bottmomText,
+    more,
+    facebook,
+    instagram,
+    linkedIn,
+    footerItems,
+    ]);
 
     return (
         <footer className="py-5 relative"
