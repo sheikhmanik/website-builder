@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
+import DineinScanQR from "../orderonline/dinein_scan_qr";
+import { RestaurantItem } from "@/types";
+import { getRestaurantMenu } from "@/api";
+import { useDineinOrder } from "@/context/dinein_order";
+import { IoClose } from "react-icons/io5";
 
 interface FaqItem {
   Question: string;
@@ -10,6 +15,8 @@ interface FaqItem {
 }
 
 export default function DineIn() {
+  const [showDemo, setShowDemo] = useState(false);
+
   const stories = [
     {
       name: "Sarah, Owner, Maple & Co. Bistro",
@@ -126,7 +133,10 @@ export default function DineIn() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
-            <button className="bg-[#285241] text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-[#1f4033] cursor-pointer">
+            <button
+              onClick={() => setShowDemo(true)}
+              className="bg-[#285241] text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-[#1f4033] cursor-pointer"
+            >
               Get a Free Demo
             </button>
             <button className="border border-black text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
@@ -304,7 +314,10 @@ export default function DineIn() {
             Checkout Fuvii Interactive Dine-In Demo
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
-            <button className="font-semibold py-3 px-6 text-lg sm:text-xl transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90">
+            <button
+              onClick={() => setShowDemo(true)}
+              className="font-semibold py-3 px-6 text-lg sm:text-xl transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
+            >
               View Live Demo
             </button>
             <button className="border border-[#46DE23] text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
@@ -604,6 +617,27 @@ export default function DineIn() {
           ))}
         </div>
       </div>
+
+      {showDemo && (
+        <div className="fixed w-full h-dvh bg-black/50 left-0 top-0 z-50">
+          <div className="w-[95%] sm:max-w-[60%] mx-auto bg-white h-full flex flex-col">
+            <div className="flex flex-row items-center px-5 py-3 bg-black">
+              <h2 className="flex-1 text-lg font-semibold text-white">
+                You are in demo mode
+              </h2>
+              <IoClose
+                size={25}
+                color="#fff"
+                onClick={() => setShowDemo(false)}
+              />
+            </div>
+            <iframe
+              className="w-full h-full flex-1"
+              src="/interactive-dinein/demo"
+            ></iframe>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

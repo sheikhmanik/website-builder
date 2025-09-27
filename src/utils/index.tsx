@@ -1236,3 +1236,50 @@ export function getDistanceFromLatLonInKm(
 function deg2rad(deg: number): number {
   return deg * (Math.PI / 180);
 }
+
+// convert number to string
+export function getMatchingString(key: number) {
+  let text = "";
+  if (key == 1) {
+    text = "First";
+  } else if (key == 2) {
+    text = "Second";
+  } else if (key == 3) {
+    text = "Third";
+  } else if (key == 4) {
+    text = "Fourth";
+  } else if (key == 5) {
+    text = "Fifth";
+  } else if (key == 6) {
+    text = "Sixth";
+  } else if (key == 7) {
+    text = "Seventh";
+  } else if (key == 8) {
+    text = "Eighth";
+  } else if (key == 9) {
+    text = "Nineth";
+  } else if (key == 10) {
+    text = "Tenth";
+  } else if (key == 11) {
+    text = "Eleventh";
+  } else if (key == 12) {
+    text = "Twelveth";
+  } else if (key == 13) {
+    text = "Thirteenth";
+  } else if (key == 14) {
+    text = "Fourteenth";
+  } else if (key == 15) {
+    text = "Fifteenth";
+  } else if (key == 16) {
+    text = "Sixteenth";
+  } else if (key == 17) {
+    text = "Seventeenth";
+  } else if (key == 18) {
+    text = "Eighteenth";
+  } else if (key == 19) {
+    text = "Nineteenth";
+  } else if (key == 20) {
+    text = "Twentyth";
+  }
+  return text;
+}

@@ -35,7 +35,7 @@ const LocalStateProvider = LocalStateContext.Provider;
 const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [userId, setUserId] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [userName, setUserName] = useState<string | null>(null);
+  const [userName, setUserName] = useState<string | null>("Customer");
   const [popLogin, setPopupLogin] = useState<LoginAction | null>(null);
 
   useEffect(() => {

@@ -73,19 +73,29 @@ export default function Homepage() {
     }
   }, [isModalFromOutside, setIsModalFromOutside]);
 
+  function randomString(length: number) {
+    const chars =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
   const [sections, setSections] = useState<SectionItem[]>([
-    { id: crypto.randomUUID(), type: "aboutus" },
-    { id: crypto.randomUUID(), type: "highlights" },
-    { id: crypto.randomUUID(), type: "homemenu" },
-    { id: crypto.randomUUID(), type: "homegallery" },
-    { id: crypto.randomUUID(), type: "miniContact" },
-    { id: crypto.randomUUID(), type: "services" },
-    { id: crypto.randomUUID(), type: "homepagemap" },
-    { id: crypto.randomUUID(), type: "commitment" },
-    { id: crypto.randomUUID(), type: "faq" },
-    { id: crypto.randomUUID(), type: "reviews" },
-    { id: crypto.randomUUID(), type: "testimonials" },
-    { id: crypto.randomUUID(), type: "blogs" },
+    { id: randomString(10), type: "aboutus" },
+    { id: randomString(10), type: "highlights" },
+    { id: randomString(10), type: "homemenu" },
+    { id: randomString(10), type: "homegallery" },
+    { id: randomString(10), type: "miniContact" },
+    { id: randomString(10), type: "services" },
+    { id: randomString(10), type: "homepagemap" },
+    { id: randomString(10), type: "commitment" },
+    { id: randomString(10), type: "faq" },
+    { id: randomString(10), type: "reviews" },
+    { id: randomString(10), type: "testimonials" },
+    { id: randomString(10), type: "blogs" },
   ]);
   const [hiddenSections, setHiddenSections] = useState<Comp[]>([]);
   const [selectedComponent, setSelectedComponent] = useState<Comp | null>(null);

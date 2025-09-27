@@ -353,10 +353,10 @@ export default function CartPage() {
   };
 
   const doCancelOrder = async () => {
-    if (!isHostUser) {
-      alert("Only the host can cancel order");
-      return;
-    }
+    // if (!isHostUser) {
+    //   alert("Only the host can cancel order");
+    //   return;
+    // }
 
     if ((kotQueue?.length ?? 0) > 0) {
       //alert("Since order sent to the merchant you cannot cancel this order. We ");

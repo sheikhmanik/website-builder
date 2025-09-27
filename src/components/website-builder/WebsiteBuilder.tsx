@@ -1030,7 +1030,7 @@ export default function WebsiteBuilder() {
             <div className="flex flex-row items-center bg-black rounded-md px-5 py-3.5">
               <div className="flex flex-row items-center flex-1">
                 <p className="text-lg font-medium text-white">
-                  You are in demo mode
+                  Edit and save your page content instantly
                 </p>
               </div>
               <IoClose

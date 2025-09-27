@@ -40,6 +40,14 @@ select:focus {
   background-color: white;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .switch {
   position: relative;
   display: inline-block;

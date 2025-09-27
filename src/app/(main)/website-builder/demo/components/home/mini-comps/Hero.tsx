@@ -202,9 +202,9 @@ export default function Hero({
           <div className="absolute inset-0 bg-black/50"></div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
-            <div className="relative group">
+            <div className="relative group px-8">
               <h1
-                className="text-orange-400 text-lg sm:text-2xl font-semibold border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className="text-white text-3xl sm:text-4xl font-bold text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1"
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -214,9 +214,9 @@ export default function Hero({
                 onClick={() => handleEditClick("header")}
               />
             </div>
-            <div className="relative group">
+            <div className="relative group px-8">
               <h2
-                className="text-2xl sm:text-4xl font-bold text-white mt-2 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className="text-lg sm:text-2xl font-semibold text-orange-400 mt-2 border border-transparent hover:border-dashed hover:border-gray-300 p-1 text-center"
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />

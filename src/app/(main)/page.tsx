@@ -68,13 +68,17 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-8 items-start">
             <div className="flex flex-col flex-1">
               <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900 text-center sm:text-left">
-                AI Agents that grow your Restaurant 24/7
+                {/* AI Agents that grow your Restaurant 24/7 */}
+                Restaurant AI that Brings More Revenue and Glowing Reviews
               </h1>
               <p className="text-lg text-black font-normal mt-4 text-center sm:text-left">
-                Fuvii's AI agents never sleep. They optimize your SEO, fine-tune
+                {/* Fuvii's AI agents never sleep. They optimize your SEO, fine-tune
                 Google listings, send smart emails, collect 5-star reviews, and
                 bring guests back — all while you focus on running your
-                restaurant.
+                restaurant. */}
+                From reservations to self-ordering to collecting 5 star reviews
+                — Fuvii&apos;s AI keeps your tables full and your customers
+                happy
               </p>
               <p className="mt-8 font-bold text-base">
                 See how you stack up against competitors and win more local

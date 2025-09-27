@@ -26,6 +26,7 @@ const DineinScanQR: FC<Props> = ({
   onDetectScanData,
 }) => {
   const [scannerActive, setScannerActive] = useState(true);
+  const [showQr, setShowQr] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null); // store stream reference
   const controlsRef = useRef<IScannerControls | null>(null);
@@ -152,7 +153,7 @@ const DineinScanQR: FC<Props> = ({
   }, []);
 
   return (
-    <div className="fixed w-full h-dvh left-0 top-0 bg-white z-50 p-5 flex flex-col overflow-auto">
+    <div className="w-full h-dvh bg-white p-5 flex flex-col overflow-auto">
       <div className="flex flex-row items-center">
         <h2 className="flex-1 text-lg font-semibold">Scan Fuvii QR</h2>
         <IoClose
@@ -164,6 +165,21 @@ const DineinScanQR: FC<Props> = ({
           }}
         />
       </div>
+      <button
+        onClick={() => setShowQr((prev) => !prev)}
+        className="text-left text-xs text-fuviiblue underline"
+      >
+        {showQr ? "Hide" : "View"} Sample QR Code
+      </button>
+      {showQr && (
+        <div className="mt-2 sm:mt-0">
+          <img
+            src={"/images/sample_qr.jpg"}
+            alt=""
+            className="max-w-[95%] mx-auto"
+          />
+        </div>
+      )}
       <div>
         {scannerActive ? (
           <div className="flex-1 mt-3 overflow-hidden rounded-lg shadow-md relative">

@@ -362,3 +362,49 @@ export const postBulkItems = async ({
   );
   return data;
 };
+
+export const followRestaurant = async (
+  restaurantId: string,
+  userId: string
+) => {
+  const { data } = await API.post("/follow/restaurant", {
+    restaurantId,
+    userId,
+  });
+  return data;
+};
+
+// Send ordder to merchanr for approval
+export const sendOrderToMerchant = async (groupId: number, userId: string) => {
+  const { data } = await API.post("/connection/order/send", {
+    groupId,
+    userId,
+  });
+  return data;
+};
+
+export const getPaymentCredentials = async () => {
+  const { data } = await API.post("/payment/credentials", {});
+  return data;
+};
+
+export const createPaymentOrder = async (amount: number) => {
+  const { data } = await API.post("/payment/credentials", {});
+  return data;
+};
+
+export const getOnlinePaymentStatus = async (restaurantId: string) => {
+  const { data } = await API.post("/fuvii/restaurant/onlinepayment/check", {
+    restaurantId,
+  });
+
+  return data;
+};
+
+export const getUserCountryCode = async (userId: string) => {
+  const { data } = await API.post("/fuvii/user/phonecode", {
+    userId,
+  });
+
+  return data;
+};

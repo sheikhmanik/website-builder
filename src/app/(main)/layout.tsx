@@ -41,6 +41,7 @@ export default function RootLayout({
   const pathname = usePathname();
   const isSiteBuildeDemo =
     pathname.indexOf("/website-builder/demo") >= 0 ||
+    pathname.indexOf("/interactive-dinein/demo") >= 0 ||
     pathname.indexOf("/dashboard") >= 0;
 
   useEffect(() => {

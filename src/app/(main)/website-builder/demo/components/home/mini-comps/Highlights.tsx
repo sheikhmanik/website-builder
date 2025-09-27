@@ -361,18 +361,6 @@ export default function Highlights({
           color: theme["--card-text"],
         }}
       >
-        <div
-          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
-            layout == 2 ? "left-5" : "right-5"
-          } top-0 flex flex-row items-center gap-2`}
-          onClick={() => {
-            setSubId(0);
-            //setShowEditWithAI(true);
-          }}
-        >
-          <WandSparkles size={15} />
-          <p>Regenerate with AI</p>
-        </div>
         <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
           <Image
             src={component1.src}
@@ -388,6 +376,19 @@ export default function Highlights({
               <Upload size={28} className="text-white" />
             </div>
           </div>
+        </div>
+
+        <div
+          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+            layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
+          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
+          onClick={() => {
+            setSubId(0);
+            //setShowEditWithAI(true);
+          }}
+        >
+          <WandSparkles size={15} />
+          <p>Regenerate with AI</p>
         </div>
 
         <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
@@ -431,9 +432,9 @@ export default function Highlights({
         }}
       >
         <div
-          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
-            layout == 2 ? "right-5" : "left-5"
-          } top-0 flex flex-row items-center gap-2`}
+          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+            layout == 2 ? "right-0 sm:right-5" : "left-0 sm:left-5"
+          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
           onClick={() => {
             setSubId(1);
             //setShowEditWithAI(true);
@@ -497,18 +498,6 @@ export default function Highlights({
           color: theme["--card-text"],
         }}
       >
-        <div
-          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
-            layout == 2 ? "left-5" : "right-5"
-          } top-0 flex flex-row items-center gap-2`}
-          onClick={() => {
-            setSubId(2);
-            //setShowEditWithAI(true);
-          }}
-        >
-          <WandSparkles size={15} />
-          <p>Regenerate with AI</p>
-        </div>
         <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
           <Image
             src={component3.src}
@@ -524,6 +513,19 @@ export default function Highlights({
               <Upload size={28} className="text-white" />
             </div>
           </div>
+        </div>
+
+        <div
+          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+            layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
+          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
+          onClick={() => {
+            setSubId(2);
+            //setShowEditWithAI(true);
+          }}
+        >
+          <WandSparkles size={15} />
+          <p>Regenerate with AI</p>
         </div>
 
         <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
