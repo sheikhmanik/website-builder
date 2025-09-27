@@ -162,7 +162,7 @@ export default function Homepage() {
 
   const sendHomepageDataDebounced = useCallback(
     debounce(() => {
-      sendHomepageOrder();
+      //sendHomepageOrder();
     }, 500),
     [sections, hiddenSections]
   );
@@ -180,7 +180,9 @@ export default function Homepage() {
   }, [sections]);
 
   return (
-    <div style={{ backgroundColor: theme["--background"], color: theme["--text"] }}>
+    <div
+      style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
+    >
       <Hero openModalButton={() => handleButtonModalClick("aboutus")} />
 
       <div className="pb-15">
@@ -189,7 +191,9 @@ export default function Homepage() {
           return (
             <div
               key={section.id}
-              ref={(el) => { sectionRefs.current[section.id] = el; }}
+              ref={(el) => {
+                sectionRefs.current[section.id] = el;
+              }}
               tabIndex={-1}
               className="scroll-mt-20"
             >
@@ -210,5 +214,5 @@ export default function Homepage() {
         onGenerate={handleAddComponent}
       />
     </div>
-  )
+  );
 }

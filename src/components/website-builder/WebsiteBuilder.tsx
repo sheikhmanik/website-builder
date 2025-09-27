@@ -179,13 +179,38 @@ export default function WebsiteBuilder() {
     }
   };
 
+  const uploadImageToS3 = async (photoUrl: string) => {
+    const pts = photoUrl.split("=");
+    const resp = await axios
+      .post("https://api.fuvii.com/image/download", {
+        image: `${pts[0]}=w800-h800`,
+      })
+      .catch((err) => {
+        console.log("error in getting image from Google");
+      });
+
+    return resp?.data?.message;
+  };
+
   const getRestaurantDetails = async () => {
     setLoading(true);
     const { data } = await axios.get(
       `https://aiagent.fuvii.com/restaurant-details?place_id=${place?.place_id}`
     );
 
+    const imgResp = await axios.post(
+      `https://aiagent.fuvii.com/competition/placedetails`,
+      {
+        place_id: place?.place_id,
+      }
+    );
+
     if (data.additional_info) {
+      // Save places_info
+      await axios.post("https://api.fuvii.com/website/placesinfo/update", {
+        content: data,
+      });
+
       const payload: any = [];
       if (data.additional_info.what_we_stand_for) {
         payload.push({
@@ -262,14 +287,28 @@ export default function WebsiteBuilder() {
         },
       });
 
+      // Update to S3
+      let mainImage = null;
+      if (imgResp?.data?.mainImage) {
+        mainImage = await uploadImageToS3(imgResp?.data?.mainImage);
+      }
+
+      let otherImages = [];
+      if (imgResp?.data?.otherImages) {
+        otherImages = await Promise.all(
+          imgResp?.data?.otherImages.map((p: string) => uploadImageToS3(p))
+        );
+      }
+
       payload.push({
         sectionName: "homepage",
         data: {
           hero: {
             layout: 1,
-            header: "Welcome to your restaurant!",
-            subHeader: "Explore Exquisite Cuisine",
+            header: `Welcome to ${data.additional_info?.name}!`,
+            subHeader: data.additional_info?.tagline,
             image:
+              mainImage ||
               "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg",
             buttons: [],
           },
@@ -320,17 +359,31 @@ export default function WebsiteBuilder() {
           gallery: {
             layout: 1,
             header: "Our Gallery",
-            photos: [
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c99f825fddb544b0b97bcc6714b39e84.jpg",
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b3f8cb17b6774082bd72f777bf8ee9c5.jpg",
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
-              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
-            ],
+            photos:
+              otherImages.filter((t) => t).length > 0
+                ? otherImages.filter((t) => t)
+                : [
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c99f825fddb544b0b97bcc6714b39e84.jpg",
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b3f8cb17b6774082bd72f777bf8ee9c5.jpg",
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+                    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+                  ],
             buttons: [],
           },
           contactus: {
+            layout: 1,
+            header: "Get in Touch With Us",
+            subHeader:
+              "Contact for a delightful dining experience. We are here to answer your queries.",
+            email: "info@restaurant.com",
+            address: data.additional_info.formatted_address,
+            number: data.additional_info.formatted_phone_number,
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+          },
+          contact: {
             layout: 1,
             header: "Get in Touch With Us",
             subHeader:
@@ -469,7 +522,7 @@ export default function WebsiteBuilder() {
   };
 
   return (
-    <div className="container mx-auto flex flex-col items-center justify-center pb-10 px-5 gap-15">
+    <div className="container bg-white mx-auto flex flex-col items-center justify-center pb-10 px-5 gap-15">
       <div className="flex flex-col items-center justify-center text-center gap-5 sm:gap-7 px-4 sm:px-6 md:px-0">
         <div className="max-w-xl">
           <p className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900">

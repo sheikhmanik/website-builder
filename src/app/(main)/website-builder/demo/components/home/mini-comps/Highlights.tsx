@@ -21,6 +21,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import EditWithAIModal from "../../ui/EditWithAIModal";
 
 interface Component {
   header: string;
@@ -52,11 +53,20 @@ export default function Highlights({
   const [image, setImage] = useState("");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [selectedComp, setSelectedComp] = useState<number | null>(null);
+  const [subId, setSubId] = useState(-1);
+  const [showEditWithAI, setShowEditWithAI] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   function imageClicked(compNumber: number) {
     setSelectedComp(compNumber);
     setIsImageModalOpen(true);
   }
+
+  useEffect(() => {
+    if (subId >= 0) {
+      setShowEditWithAI(true);
+    }
+  }, [subId]);
 
   const [header, setHeader] = useState("Why us?");
 
@@ -192,6 +202,60 @@ export default function Highlights({
     setIsModalOpen(false);
   }
 
+  const handleGenerate = async (newValue: string) => {
+    setShowEditWithAI(false);
+    setLoading(true);
+    const placeinfo = await axios.post(
+      "https://api.fuvii.com/website/placesinfo/get",
+      {}
+    );
+
+    const newdata = await axios.post(
+      "https://aiagent.fuvii.com/regenerate-section",
+      {
+        section: "why_us",
+        user_input: newValue,
+        sub_index: subId,
+        input_data: placeinfo.data,
+      }
+    );
+
+    if (
+      newdata.data &&
+      newdata.data?.additional_info &&
+      newdata.data?.additional_info?.why_us
+    ) {
+      if (newdata.data.additional_info.why_us?.[0]?.title) {
+        setComponent1({
+          ...component1,
+          header: newdata.data.additional_info.why_us?.[0]?.title,
+          subHeader: newdata.data.additional_info.why_us?.[0]?.description,
+        });
+      }
+      if (newdata.data.additional_info.why_us?.[1]?.title) {
+        setComponent2({
+          ...component2,
+          header: newdata.data.additional_info.why_us?.[1]?.title,
+          subHeader: newdata.data.additional_info.why_us?.[1]?.description,
+        });
+      }
+      if (newdata.data.additional_info.why_us?.[2]?.title) {
+        setComponent3({
+          ...component3,
+          header: newdata.data.additional_info.why_us?.[2]?.title,
+          subHeader: newdata.data.additional_info.why_us?.[2]?.description,
+        });
+      }
+
+      // // Update new data
+      // await axios.post("https://api.fuvii.com/website/placesinfo/update", {
+      //   content: newdata,
+      // });
+    }
+    setSubId(-1);
+    setLoading(false);
+  };
+
   const { updateSection } = usePageContent();
 
   useEffect(() => {
@@ -250,7 +314,7 @@ export default function Highlights({
             {
               icon: <WandSparkles size={15} />,
               tooltip: "Edit With Ai",
-              onClick: () => console.log("This button is for Ai"),
+              onClick: () => setShowEditWithAI(true),
             },
             {
               icon: <Plus size={15} />,
@@ -291,12 +355,24 @@ export default function Highlights({
       <div
         className={`bg-[var(--card)] mt-10 flex flex-col ${
           layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden`}
+        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
         style={{
           backgroundColor: theme["--card"],
           color: theme["--card-text"],
         }}
       >
+        <div
+          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
+            layout == 2 ? "left-5" : "right-5"
+          } top-0 flex flex-row items-center gap-2`}
+          onClick={() => {
+            setSubId(0);
+            //setShowEditWithAI(true);
+          }}
+        >
+          <WandSparkles size={15} />
+          <p>Regenerate with AI</p>
+        </div>
         <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
           <Image
             src={component1.src}
@@ -348,12 +424,24 @@ export default function Highlights({
       <div
         className={`bg-[var(--card)] mt-10 flex flex-col ${
           layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden`}
+        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
         style={{
           backgroundColor: theme["--card"],
           color: theme["--card-text"],
         }}
       >
+        <div
+          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
+            layout == 2 ? "right-5" : "left-5"
+          } top-0 flex flex-row items-center gap-2`}
+          onClick={() => {
+            setSubId(1);
+            //setShowEditWithAI(true);
+          }}
+        >
+          <WandSparkles size={15} />
+          <p>Regenerate with AI</p>
+        </div>
         <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
           <div className="relative group">
             <p
@@ -403,12 +491,24 @@ export default function Highlights({
       <div
         className={`bg-[var(--card)] mt-10 flex flex-col ${
           layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden`}
+        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
         style={{
           backgroundColor: theme["--card"],
           color: theme["--card-text"],
         }}
       >
+        <div
+          className={`bg-orange-500 text-white p-2 rounded-md absolute ${
+            layout == 2 ? "left-5" : "right-5"
+          } top-0 flex flex-row items-center gap-2`}
+          onClick={() => {
+            setSubId(2);
+            //setShowEditWithAI(true);
+          }}
+        >
+          <WandSparkles size={15} />
+          <p>Regenerate with AI</p>
+        </div>
         <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
           <Image
             src={component3.src}
@@ -521,6 +621,23 @@ export default function Highlights({
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
+
+      <EditWithAIModal
+        isOpen={showEditWithAI}
+        onClose={() => {
+          setShowEditWithAI(false);
+          setSubId(-1);
+        }}
+        onSave={handleGenerate}
+      />
+
+      {loading && (
+        <div className="absolute left-0 top-0 bg-black/50 z-50 w-full h-full flex items-center justify-center">
+          <div className="bg-white w-fit p-5 rounded-md text-base font-medium text-black">
+            Regenerating content...
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -22,6 +22,7 @@ import { SectionProps } from "../Homepage";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import EditWithAIModal from "../../ui/EditWithAIModal";
 
 interface FAQItem {
   question: string;
@@ -75,6 +76,15 @@ export default function FAQ({
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
+  const [showEditWithAI, setShowEditWithAI] = useState(false);
+  const [subId, setSubId] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if ((subId || -1) >= 0) {
+      setShowEditWithAI(true);
+    }
+  }, [subId]);
 
   async function fetchFAQData() {
     try {
@@ -170,6 +180,47 @@ export default function FAQ({
     }
   }
 
+  const handleGenerate = async (newValue: string) => {
+    setShowEditWithAI(false);
+    setLoading(true);
+    try {
+      const placeinfo = await axios.post(
+        "https://api.fuvii.com/website/placesinfo/get",
+        {}
+      );
+
+      const newdata = await axios.post(
+        "https://aiagent.fuvii.com/regenerate-section",
+        {
+          section: "faq",
+          user_input: newValue,
+          sub_id: subId,
+          input_data: placeinfo.data,
+        }
+      );
+
+      if (
+        newdata.data &&
+        newdata.data?.additional_info &&
+        newdata.data?.additional_info?.faq
+      ) {
+        setFaqs(
+          newdata.data.additional_info?.faq?.map((f: any) => ({
+            question: f.question,
+            answer: f.answer,
+          }))
+        );
+        // Update new data
+        // await axios.post("https://api.fuvii.com/website/placesinfo/update", {
+        //   content: newdata.data,
+        // });
+      }
+    } catch (err) {}
+
+    setSubId(null);
+    setLoading(false);
+  };
+
   const { updateSection } = usePageContent();
 
   useEffect(() => {
@@ -218,7 +269,7 @@ export default function FAQ({
             {
               icon: <WandSparkles size={15} />,
               tooltip: "Edit With Ai",
-              onClick: () => console.log("This button is for Ai"),
+              onClick: () => setShowEditWithAI(true),
             },
             {
               icon: <Plus size={15} />,
@@ -311,6 +362,18 @@ export default function FAQ({
                 )}
               </div>
               <div
+                className="bg-orange-500 text-white p-2 rounded-md relative group"
+                onClick={() => {
+                  setSubId(idx);
+                  //setShowEditWithAI(true);
+                }}
+              >
+                <WandSparkles size={15} />
+                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                  Generate with AI
+                </span>
+              </div>
+              <div
                 className="bg-red-500 text-white p-2 rounded-md"
                 onClick={() => deleteFAQ(idx)}
               >
@@ -397,6 +460,23 @@ export default function FAQ({
             : ""
         }
       />
+
+      <EditWithAIModal
+        isOpen={showEditWithAI}
+        onClose={() => {
+          setSubId(null);
+          setShowEditWithAI(false);
+        }}
+        onSave={handleGenerate}
+      />
+
+      {loading && (
+        <div className="absolute left-0 top-0 bg-black/50 z-50 w-full h-full flex items-center justify-center">
+          <div className="bg-white w-fit p-5 rounded-md text-base font-medium text-black">
+            Regenerating content...
+          </div>
+        </div>
+      )}
     </div>
   );
 }
