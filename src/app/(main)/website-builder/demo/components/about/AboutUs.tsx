@@ -53,6 +53,7 @@ export default function AboutUs() {
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [dataFetched, setDataFetched] = useState(false);
 
   async function fetchAboutUsData() {
     try {
@@ -91,6 +92,7 @@ export default function AboutUs() {
         console.error("Error fetching data:", error.message);
       }
     }
+    setDataFetched(true);
   }
 
   useEffect(() => {
@@ -126,6 +128,7 @@ export default function AboutUs() {
   }
 
   useEffect(() => {
+    if(!dataFetched) return;
     updateSection("about", "aboutus", {
       layout,
       header,

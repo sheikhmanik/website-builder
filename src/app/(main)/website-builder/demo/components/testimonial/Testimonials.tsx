@@ -123,7 +123,7 @@ export default function Testimonials() {
     return (
         <div className="relative container mx-auto my-10 px-4">
 
-            <div className="absolute right-4 z-40">
+            <div className="absolute right-4 z-30">
                 <button
                     onClick={regenerate}
                     className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"

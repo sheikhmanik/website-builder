@@ -110,8 +110,52 @@ export default function Blogs() {
     setLayout((prevLayout) => (prevLayout % 2) + 1);
   }
 
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchBlogsData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const blogs = res.data.find(
+        (section: any) => section.sectionName === "blogs"
+      );
+
+      const blogData = blogs.data.blogData;
+
+      if (blogData) {
+        setLayout(blogData.layout);
+        setHeader(blogData.header);
+        setSubHeader(blogData.subHeader);
+        setBlogs(blogData.blogs);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+    setDataFetched(true);
+  }
+
   useEffect(() => {
-    updateSection("blog", "blogsSection", {
+    fetchBlogsData();
+  }, []);
+
+  useEffect(() => {
+    if(!dataFetched) return;
+    updateSection("blogs", "blogData", {
       layout,
       header,
       subHeader,

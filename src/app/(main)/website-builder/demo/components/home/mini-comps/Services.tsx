@@ -41,30 +41,65 @@ export default function Services({ openModalButton, movePosition, deleteComponen
         header: "Fine Dining Experience",
         subHeader:
           "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
-        src: "/images/gallery-3.webp",
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
     });
       
     const [component2, setComponent2] = useState<Component>({
         header: "Event & Catering Services",
         subHeader:
           "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
-        src: "/images/gallery-8.webp",
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
     });
       
     const [component3, setComponent3] = useState<Component>({
         header: "Dedicated Customer Care",
         subHeader:
             "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
-        src: "/images/gallery-6.jpg",
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
     });
 
-    const [image, setImage] = useState("");
     const [isImageModalOpen, setIsImageModalOpen] = useState(false);
     const [selectedComp, setSelectedComp] = useState<number | null>(null);
 
     const [isButtonModification, setIsButtonModification] = useState(false);
     const [buttons, setButtons] = useState<CustomButton[]>([]);
     const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchServicesData() {
+        try {
+            const res = await axios.post(
+                "https://api.fuvii.com/website/content/get",
+                {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                }
+            );
+        
+            const homepage = res.data.find(
+                (section: any) => section.sectionName === "homepage"
+            );
+            const servicesSection = homepage.data.services;
+        
+            if (servicesSection) {
+                setLayout(servicesSection.layout);
+                setHeader(servicesSection.header);
+                setComponent1(servicesSection.component1);
+                setComponent2(servicesSection.component2);
+                setComponent3(servicesSection.component3);
+                setButtons(servicesSection.buttons);
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+
+        setDataFetched(true);
+    }
+    
+    useEffect(() => {
+        fetchServicesData();
+    }, []);
 
     function handleAddButton() {
         const newButton: CustomButton = {
@@ -132,6 +167,7 @@ export default function Services({ openModalButton, movePosition, deleteComponen
     const { updateSection } = usePageContent();
 
     useEffect(() => {
+        if(!dataFetched) return;
         updateSection("homepage", "services", {
             layout,
             header,

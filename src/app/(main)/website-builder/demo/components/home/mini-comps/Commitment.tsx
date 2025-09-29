@@ -27,6 +27,60 @@ export default function Commitment({ openModalButton, movePosition, deleteCompon
     const [editingField, setEditingField] = useState<"header" | "subHeader" | "email" | "address" | "number" | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchHomepageCommitmentData() {
+    try {
+        const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+            headers: {
+            "Content-Type": "application/json",
+            },
+        }
+        );
+
+        const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+        );
+        const commitmentData = homepage.data.commitment;
+
+        if (commitmentData) {
+        setLayout(commitmentData.layout);
+        setHeader(commitmentData.header);
+        setSubHeader(commitmentData.subHeader);
+        setImage(commitmentData.image);
+        }
+    } catch (error: any) {
+        if (error.response) {
+        console.error(
+            "Error fetching data:",
+            `Status: ${error.response.status}, Response:`,
+            error.response.data
+        );
+        } else {
+        console.error("Error fetching data:", error.message);
+        }
+    }
+
+    setDataFetched(true);
+    }
+
+    useEffect(() => {
+        fetchHomepageCommitmentData();
+    }, []);
+
+    const { updateSection } = usePageContent();
+
+    useEffect(() => {
+        if (!dataFetched) return;
+        updateSection("homepage", "commitment", {
+            layout,
+            header,
+            subHeader,
+            image,
+        });
+    }, [layout, header, subHeader, image, dataFetched]);
 
     function handleEditClick(field: "header" | "subHeader") {
         setEditingField(field);
@@ -41,17 +95,6 @@ export default function Commitment({ openModalButton, movePosition, deleteCompon
         }
         setIsModalOpen(false);
     }
-
-    const { updateSection } = usePageContent();
-
-    useEffect(() => {
-        updateSection("homepage", "commitment", {
-          layout,
-          header,
-          subHeader,
-          image,
-        });
-    }, [layout, header, subHeader, image]);
 
     return (
         <div className="text-[var(--text)] py-10 px-3">

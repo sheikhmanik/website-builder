@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, Plus, RotateCw, Save, SquarePen, Trash, Upload } fr
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
+import axios from "axios";
 
 export default function Hero() {
 
@@ -38,15 +39,53 @@ export default function Hero() {
 
     const { updateSection } = usePageContent();
 
-    const sendHeroData = useCallback(
-        debounce(() => {
-        updateSection("gallery", "hero", { layout, header, subHeader, image });
-        }, 1000),
-        [layout, header, subHeader, image]
-    );
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchHeroData() {
+        try {
+            const res = await axios.post("https://api.fuvii.com/website/content/get", {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            const gallery = res.data.find(
+                (section: any) => section.sectionName === "gallery"
+            );
+
+            const heroData = gallery?.data.hero;
+            console.log(heroData);
+
+            if (heroData) {
+                setLayout(heroData.layout);
+                setHeader(heroData.header);
+                setSubHeader(heroData.subHeader);
+                setImage(heroData.image);
+            }
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching hero data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                );
+            } else {
+                console.error("Error fetching hero data:", error.message);
+            }
+        }
+
+        setDataFetched(true);
+    }
 
     useEffect(() => {
-        sendHeroData();
+        fetchHeroData();
+    }, []);
+
+    useEffect(() => {
+        if (!dataFetched) return;
+        updateSection("gallery", "hero", { 
+            layout, header, subHeader, image 
+        });
     }, [layout, header, subHeader, image]);
 
     return (

@@ -47,7 +47,7 @@ export default function Hero() {
 
   return (
     <div className="relative">
-      <div className="absolute top-4 left-0 right-9 z-40">
+      <div className="absolute top-4 left-0 right-9 z-30">
         <div className="container mx-auto flex justify-end">
           <button
             onClick={regenerate}

@@ -124,14 +124,53 @@ export default function Map() {
 
     const { updateSection } = usePageContent();
 
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchMapData() {
+        try {
+            const res = await axios.post("https://api.fuvii.com/website/content/get", {
+                headers: { "Content-Type": "application/json" },
+            });
+
+            const mapSection = res.data.find(
+                (section: any) => section.sectionName === "map"
+            );
+
+            const mapData = mapSection?.data.mapData;
+            console.log(mapData);
+
+            if (mapData) {
+                setLayout(mapData.layout);
+                setHeader(mapData.header);
+                setSubHeader(mapData.subHeader);
+                setAddressData(mapData.addressData);
+                if (mapData.addressData?.length > 0) {
+                    setSelectedMapUrl(mapData.addressData[0].mapUrl);
+                }
+            }
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching map data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                );
+            } else {
+                console.error("Error fetching map data:", error.message);
+            }
+        }
+
+        setDataFetched(true);
+    }
+
     useEffect(() => {
-    updateSection("map", "mapSection", {
-        layout,
-        header,
-        subHeader,
-        addressData,
-    });
-    }, [layout, header, subHeader, addressData]);
+        fetchMapData();
+    }, []); // run once on mount
+
+    useEffect(() => {
+        if (!dataFetched) return;
+        updateSection("map", "mapData", { layout, header, subHeader, addressData });
+    }, [layout, header, subHeader, addressData, dataFetched]);
 
     return (
         <div style={{ backgroundColor: theme["--background"], color: theme["--text"] }}>

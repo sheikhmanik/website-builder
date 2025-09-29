@@ -95,7 +95,7 @@ export default function Homemenu({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [menuImg, setMenuImg] = useState<string>(
-    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/54321d72b3f041e59f1d546e29f2e5c9.jpg"
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg"
   );
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 

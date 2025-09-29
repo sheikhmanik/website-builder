@@ -7,6 +7,7 @@ import EditModal from "../ui/EditModal";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
+import axios from "axios";
 
 export default function PhotoGallery() {
     
@@ -86,16 +87,52 @@ export default function PhotoGallery() {
 
     const { updateSection } = usePageContent();
 
-    const sendGalleryData = useCallback(
-        debounce(() => {
-        updateSection("gallery", "gallerySection", { layout, header, subHeader, photos });
-        }, 1000),
-        [layout, header, subHeader, photos]
-    );
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchGalleryData() {
+        try {
+            const res = await axios.post("https://api.fuvii.com/website/content/get", {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            const gallerySection = res.data.find(
+                (section: any) => section.sectionName === "gallery"
+            );
+
+            const galleryData = gallerySection?.data.gallerySection;
+            console.log(galleryData);
+
+            if (galleryData) {
+                setLayout(galleryData.layout);
+                setHeader(galleryData.header);
+                setSubHeader(galleryData.subHeader);
+                setPhotos(galleryData.photos);
+            }
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching gallery data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                );
+            } else {
+                console.error("Error fetching gallery data:", error.message);
+            }
+        }
+
+        setDataFetched(true);
+    }
 
     useEffect(() => {
-        sendGalleryData();
-    }, [layout, header, subHeader, photos]);
+        fetchGalleryData();
+    }, []);
+
+    useEffect(() => {
+        if (!dataFetched) return;
+        updateSection("gallery", "gallerySection", { layout, header, subHeader, photos });
+    }, [layout, header, subHeader, photos, dataFetched]);
 
     return (
         <div className="container mx-auto px-4 pb-8">

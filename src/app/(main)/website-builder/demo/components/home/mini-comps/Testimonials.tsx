@@ -17,6 +17,7 @@ import {
   RotateCw,
   SquarePen,
   Trash,
+  Trash2,
   WandSparkles,
 } from "lucide-react";
 import { SectionProps } from "../Homepage";
@@ -62,44 +63,7 @@ export default function Testimonials({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-
-  async function fetchTestimonialsData() {
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const testimonialsData = homepage.data.testimonials;
-
-      if (testimonialsData) {
-        setLayout(testimonialsData.layout);
-        setHeadline(testimonialsData.headline);
-        setTestimonialsData(testimonialsData.testimonialsData || []);
-        setButtons(testimonialsData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-  }
-
-  useEffect(() => {
-    fetchTestimonialsData();
-  }, []);
+  const [dataFetched, setDataFetched] = useState(false);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -182,7 +146,7 @@ export default function Testimonials({
 
   function handleEditClick(field: EditingField, id?: number) {
     if (id !== undefined) {
-      const testimonialData = testimonials.find((t) => t.id === id);
+      const testimonialData = testimonialsData.find((t) => t.id === id);
       if (testimonialData) {
         setTestimonial(testimonialData.testimonial);
         setName(testimonialData.name);
@@ -229,7 +193,7 @@ export default function Testimonials({
       id: Date.now(),
       name: "New Customer",
       role: "Customer",
-      image: "/images/gallery-10.jpg",
+      image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
       testimonial: "This is a new testimonial. Click the edit icon to modify.",
     };
     setTestimonialsData((prev) => [...prev, newTestimonial]);
@@ -237,7 +201,47 @@ export default function Testimonials({
 
   const { updateSection } = usePageContent();
 
+  async function fetchTestimonialsData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const testimonialsData = homepage.data.testimonials;
+
+      if (testimonialsData) {
+        setLayout(testimonialsData.layout);
+        setHeadline(testimonialsData.headline);
+        setTestimonialsData(testimonialsData.testimonialsData || []);
+        setButtons(testimonialsData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+    setDataFetched(true);
+  }
+
   useEffect(() => {
+    fetchTestimonialsData();
+  }, []);
+
+  useEffect(() => {
+    if (!dataFetched) return;
     updateSection("homepage", "testimonials", {
       headline,
       layout,
@@ -374,6 +378,12 @@ export default function Testimonials({
                           onClick={() => handleEditClick("role", t.id)}
                         />
                       </div>
+                      <button
+                        onClick={() => deleteTestimonial(t.id)}
+                        className="cursor-pointer"
+                      >
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                   </div>
                 </div>

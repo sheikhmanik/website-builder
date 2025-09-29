@@ -55,7 +55,53 @@ export default function ContactUs() {
         setIsModalOpen(false);
     }
 
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchContactData() {
+        try {
+          const res = await axios.post("https://api.fuvii.com/website/content/get", {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+      
+          const contactSection = res.data.find(
+            (section: any) => section.sectionName === "contact"
+          );
+      
+          const contactData = contactSection?.data.contactus;
+          console.log(contactData);
+      
+          if (contactData) {
+            setLayout(contactData.layout);
+            setHeader(contactData.header);
+            setSubHeader(contactData.subHeader);
+            setEmail(contactData.email);
+            setAddress(contactData.address);
+            setNumber(contactData.number);
+            setImage(contactData.image);
+          }
+        } catch (error: any) {
+          if (error.response) {
+            console.error(
+              "Error fetching contact data:",
+              `Status: ${error.response.status}, Response:`,
+              error.response.data
+            );
+          } else {
+            console.error("Error fetching contact data:", error.message);
+          }
+        }
+      
+        setDataFetched(true);
+    }
+
     useEffect(() => {
+        fetchContactData();
+    }, []);
+
+    useEffect(() => {
+        if (!dataFetched) return;
         updateSection("contact", "contactus", {
           layout,
           header,

@@ -59,6 +59,40 @@ export default function HomeMap({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchMapData() {
+      try {
+          const res = await axios.post(
+              "https://api.fuvii.com/website/content/get",
+              {
+              headers: {
+                  "Content-Type": "application/json",
+              },
+              }
+          );
+      
+          const homepage = res.data.find(
+              (section: any) => section.sectionName === "homepage"
+          );
+          const mapSection = homepage.data.map;
+      
+          if (mapSection) {
+              setLayout(mapSection.layout);
+              setHeader(mapSection.header);
+              setAddressData(mapSection.addressData);
+              setButtons(mapSection.buttons);
+          }
+      } catch (error) {
+          console.error("Error fetching data:", error);
+      }
+
+      setDataFetched(true);
+  }
+    
+  useEffect(() => {
+    fetchMapData();
+  }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -179,6 +213,7 @@ export default function HomeMap({
   const { updateSection } = usePageContent();
 
   useEffect(() => {
+    if (!dataFetched) return;
     updateSection("homepage", "map", {
       layout,
       header,

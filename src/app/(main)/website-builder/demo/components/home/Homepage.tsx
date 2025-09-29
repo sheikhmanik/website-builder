@@ -82,7 +82,7 @@ export default function Homepage() {
     }
     return result;
   }
-
+  
   const [sections, setSections] = useState<SectionItem[]>([
     { id: randomString(10), type: "aboutus" },
     { id: randomString(10), type: "highlights" },
@@ -170,24 +170,58 @@ export default function Homepage() {
     setSections((prev) => prev.filter((s) => s.id !== id));
   }
 
-  const sendHomepageDataDebounced = useCallback(
-    debounce(() => {
-      //sendHomepageOrder();
-    }, 500),
-    [sections, hiddenSections]
-  );
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchHomepageSections() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const homepageSections = res.data.find(
+        (section: any) => section.sectionName === "homepageSectionsOrder"
+      );
+      const sectionOrder = homepageSections.data.sections;
+
+      if (sectionOrder) {
+        setSections(sectionOrder.sections);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching blogs data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching blogs data:", error.message);
+      }
+    }
+
+    setDataFetched(true);
+  }
 
   useEffect(() => {
-    sendHomepageDataDebounced();
-  }, [sections, hiddenSections]);
+    fetchHomepageSections();
+  }, []);
 
   const { updateSection } = usePageContent();
 
   useEffect(() => {
-    updateSection("homepage", "homepageSections", {
-      sections: sections.map((s) => s.type),
+    if (!dataFetched) return;
+    updateSection("homepageSectionsOrder", "sections", {
+      // sections: sections.map((s) => [{
+      //   id: s.id,
+      //   type: s.type,
+      // }]),
+      sections
     });
-  }, [sections]);
+  }, [sections, dataFetched]);
 
   return (
     <div

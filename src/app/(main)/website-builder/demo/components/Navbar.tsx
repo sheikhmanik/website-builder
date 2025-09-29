@@ -21,6 +21,7 @@ import { debounce } from "lodash";
 import EditModal from "./ui/EditModal";
 import ImageBoard from "./ui/ImageBoard";
 import Link from "next/link";
+import { usePageContent } from "./store/PageContent";
 
 export default function Navbar() {
   // ===== Hooks & Theme =====
@@ -124,56 +125,104 @@ export default function Navbar() {
     setIsModalOpen(false);
   }
 
-  async function sendNavbarData() {
-    const payload = {
-      content: {
-        sectionName: "navbardata",
-        layout,
-        logo,
-        navbarItems,
-        callUs,
-      },
-    };
+  const [dataFetched, setDataFetched] = useState(false);
+  const { updateSection } = usePageContent();
+
+  async function fetchNavbarData() {
     try {
-      await axios.post(
-        "https://api.fuvii.com/website/content/update",
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error sending data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
+        const res = await axios.post("https://api.fuvii.com/website/content/get", {
+            headers: { "Content-Type": "application/json" },
+        });
+
+        const navbar = res.data.find(
+          (section: any) => section.sectionName === "navbar"
         );
-      } else {
-        console.error("Error sending data:", error.message);
-      }
+
+        const navbarData = navbar.data.navbarData;
+        console.log(navbarData);
+
+        if (navbarData) {
+          setLayout(navbarData.layout);
+          setLogo(navbarData.logo);
+          setNavbarItems(navbarData.navbarItems);
+          setCallUs(navbarData.callUs);
+        }
+    } catch (error: any) {
+        if (error.response) {
+            console.error(
+                "Error fetching footer data:",
+                `Status: ${error.response.status}, Response:`,
+                error.response.data
+            );
+        } else {
+            console.error("Error fetching footer data:", error.message);
+        }
     }
+
+    setDataFetched(true);
   }
 
-  const debouncedSave = useCallback(debounce(sendNavbarData, 1000), [
-    layout,
-    logo,
-    navbarItems,
-    callUs,
-  ]);
-
-  // ===== Effects =====
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    fetchNavbarData();
   }, []);
 
   useEffect(() => {
-    debouncedSave();
+    if (!dataFetched) return;
+    updateSection("navbar", "navbarData", {
+      layout, logo, navbarItems, callUs
+    })
   }, [layout, logo, navbarItems, callUs]);
+
+  // async function sendNavbarData() {
+  //   const payload = {
+  //     content: {
+  //       sectionName: "navbardata",
+  //       layout,
+  //       logo,
+  //       navbarItems,
+  //       callUs,
+  //     },
+  //   };
+  //   try {
+  //     await axios.post(
+  //       "https://api.fuvii.com/website/content/update",
+  //       payload,
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //       }
+  //     );
+  //   } catch (error: any) {
+  //     if (error.response) {
+  //       console.error(
+  //         "Error sending data:",
+  //         `Status: ${error.response.status}, Response:`,
+  //         error.response.data
+  //       );
+  //     } else {
+  //       console.error("Error sending data:", error.message);
+  //     }
+  //   }
+  // }
+
+  // const debouncedSave = useCallback(debounce(sendNavbarData, 1000), [
+  //   layout,
+  //   logo,
+  //   navbarItems,
+  //   callUs,
+  // ]);
+
+  // // ===== Effects =====
+  // useEffect(() => {
+  //   const handleScroll = () => setScrolled(window.scrollY > 50);
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
+
+  // useEffect(() => {
+  //   debouncedSave();
+  // }, [layout, logo, navbarItems, callUs]);
 
   // =========================================================
   // ======================== RETURN =========================

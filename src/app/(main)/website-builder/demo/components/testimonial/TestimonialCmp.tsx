@@ -4,7 +4,7 @@ import Testimonials from "./Testimonials";
 
 export default function TestimonialComponent() {
     return (
-        <div>
+        <div className="bg-white">
             <Hero/>
             <Testimonials/>
             <Reviews/>

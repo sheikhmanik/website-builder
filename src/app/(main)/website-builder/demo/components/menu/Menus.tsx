@@ -53,7 +53,7 @@ export default function Menus() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
 
-  async function fetchAboutUsData() {
+  async function fetchMenuData() {
     try {
       const res = await axios.post(
         "https://api.fuvii.com/website/content/get",
@@ -64,18 +64,18 @@ export default function Menus() {
         }
       );
 
-      const menuData = res.data.find(
+      const menu = res.data.find(
         (section: any) => section.sectionName === "menu"
       );
 
-      const menu = menuData.data.menuSection;
+      const menuData = menu.data.menuData;
 
-      if (menu) {
-        setLayout(menu.layout);
-        setHeader(menu.header);
-        setSubHeader(menu.subHeader);
-        //setImage(menu.menuImg);
-        setMenusData(menu.menusData);
+      if (menuData) {
+        setLayout(menuData.layout);
+        setHeader(menuData.header);
+        setSubHeader(menuData.subHeader);
+        setMenuImg(menuData.menuImg);
+        setMenusData(menuData.menusData);
       }
     } catch (error: any) {
       if (error.response) {
@@ -93,7 +93,7 @@ export default function Menus() {
   }
 
   useEffect(() => {
-    fetchAboutUsData();
+    fetchMenuData();
   }, []);
 
   function handleEditClick(field: EditingField, id?: number) {
@@ -159,7 +159,7 @@ export default function Menus() {
 
   useEffect(() => {
     if (!dataFetched) return;
-    updateSection("menu", "menuSection", {
+    updateSection("menu", "menuData", {
       layout,
       header,
       subHeader,

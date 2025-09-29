@@ -101,8 +101,8 @@ export default function Reviews() {
   }, [layout, headline1, headline2, headline3, reviewsData]);
 
   return (
-    <div className="relative container mx-auto my-10 px-4 mt-32">
-      <div className="absolute right-4 z-40">
+    <div className="relative container mx-auto py-10 px-4 mt-32">
+      <div className="absolute right-4 z-30">
         <button
           onClick={regenerate}
           className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"
@@ -303,9 +303,8 @@ export default function Reviews() {
         </div>
       )}
 
-      <div className="flex flex-col items-center justify-center mt-10 gap-2">
+      <div className="flex flex-col items-center justify-center pt-10 gap-2">
         <AddItemButton />
-        <AddDashedButton isOpen={false} onClose={() => {}} onSave={() => {}} />
       </div>
 
       <EditModal

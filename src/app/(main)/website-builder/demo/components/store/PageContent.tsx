@@ -31,6 +31,7 @@ type PageContentType = {
   menu?: any;
   testimonial?: any;
   footer?: any;
+  [key: string]: any;
 };
 
 type PageContentContextType = {

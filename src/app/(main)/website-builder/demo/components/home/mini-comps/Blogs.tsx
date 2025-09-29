@@ -71,6 +71,48 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchHomepageBlogsData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const homepageBlogsData = homepage.data.blogs;
+
+      if (homepageBlogsData) {
+        setLayout(homepageBlogsData.layout);
+        setHeader(homepageBlogsData.header);
+        setBlogs(homepageBlogsData.blogs);
+        setButtons(homepageBlogsData.buttons || []);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching blogs data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching blogs data:", error.message);
+      }
+    }
+
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchHomepageBlogsData();
+  }, []);
 
   function handleAddButton() {
       const newButton: CustomButton = {
@@ -122,13 +164,18 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
   function addBlog() {
     setBlogs((prev) => [
       ...prev,
-      { title: "New Blog Title", excerpt: "New blog excerpt goes here.", image: "/images/gallery-1.jpg" },
+      { 
+        title: "New Blog Title",
+        excerpt: "New blog excerpt goes here.",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/96d5e0f103494388b8f317451d5b99ef.jpg"
+      },
     ]);
   }
 
   const { updateSection } = usePageContent();
 
   useEffect(() => {
+    if (!dataFetched) return;
     updateSection("homepage", "blogs", {
       layout,
       header,

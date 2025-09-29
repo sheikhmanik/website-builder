@@ -169,8 +169,77 @@ export default function Footer() {
 
     const { updateSection } = usePageContent();
 
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchFooterData() {
+        try {
+            const res = await axios.post("https://api.fuvii.com/website/content/get", {
+                headers: { "Content-Type": "application/json" },
+            });
+
+            const footerSection = res.data.find(
+                (section: any) => section.sectionName === "footer"
+            );
+
+            const footerData = footerSection?.data.footerData;
+            console.log(footerData);
+
+            if (footerData) {
+                setLayout(footerData.layout);
+                setHeader(footerData.header);
+                setSubHeader(footerData.subHeader);
+                setLinks(footerData.links);
+                setAbout(footerData.about);
+                setFeatures(footerData.features);
+                setPricing(footerData.pricing);
+                setContact(footerData.contact);
+                setFollow(footerData.follow);
+                setBottomText(footerData.bottmomText);
+                setMore(footerData.more);
+                setFacebook(footerData.facebook);
+                setInstagram(footerData.instagram);
+                setLinkedIn(footerData.linkedIn);
+                setFooterItems(footerData.footerItems);
+            }
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching footer data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                );
+            } else {
+                console.error("Error fetching footer data:", error.message);
+            }
+        }
+
+        setDataFetched(true);
+    }
+
     useEffect(() => {
-    updateSection("footer", "footerData", {
+        fetchFooterData();
+    }, []); // run once on mount
+
+    useEffect(() => {
+        if (!dataFetched) return;
+        updateSection("footer", "footerData", {
+            layout,
+            header,
+            subHeader,
+            links,
+            about,
+            features,
+            pricing,
+            contact,
+            follow,
+            bottmomText,
+            more,
+            facebook,
+            instagram,
+            linkedIn,
+            footerItems,
+        });
+    }, [
         layout,
         header,
         subHeader,
@@ -186,23 +255,7 @@ export default function Footer() {
         instagram,
         linkedIn,
         footerItems,
-    });
-    }, [
-    layout,
-    header,
-    subHeader,
-    links,
-    about,
-    features,
-    pricing,
-    contact,
-    follow,
-    bottmomText,
-    more,
-    facebook,
-    instagram,
-    linkedIn,
-    footerItems,
+        dataFetched,
     ]);
 
     return (

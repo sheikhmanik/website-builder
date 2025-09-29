@@ -62,6 +62,7 @@ export default function Reviews({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
 
   async function fetchReviewsData() {
     try {
@@ -96,6 +97,7 @@ export default function Reviews({
         console.error("Error fetching data:", error.message);
       }
     }
+    setDataFetched(true);
   }
 
   useEffect(() => {
@@ -185,6 +187,7 @@ export default function Reviews({
   const { updateSection } = usePageContent();
 
   useEffect(() => {
+    if (!dataFetched) return;
     updateSection("homepage", "reviews", {
       layout,
       headline,

@@ -49,6 +49,7 @@ export default function MiniContactDetails({
     "header" | "subHeader" | "email" | "address" | "number" | null
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [dataFetched, setDataFetched] = useState(false);
 
   async function fetchContactUsData() {
     try {
@@ -64,7 +65,7 @@ export default function MiniContactDetails({
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
-      const contactUsSection = homepage.data.contact;
+      const contactUsSection = homepage.data.contactus;
 
       if (contactUsSection) {
         setLayout(contactUsSection.layout);
@@ -78,6 +79,7 @@ export default function MiniContactDetails({
     } catch (error) {
       console.error("Error fetching data:", error);
     }
+    setDataFetched(true);
   }
 
   useEffect(() => {
@@ -109,6 +111,7 @@ export default function MiniContactDetails({
   const { updateSection } = usePageContent();
 
   useEffect(() => {
+    if (!dataFetched) return;
     updateSection("homepage", "contactus", {
       layout,
       header,
