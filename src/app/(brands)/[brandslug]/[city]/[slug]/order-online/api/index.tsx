@@ -44,19 +44,28 @@ export const getCountryPhoneCode = async () => {
 };
 
 // Send OTP for login
-export const sendLoginOtp = async (username: string, code: string) => {
+export const sendLoginOtp = async (
+  username: string,
+  code: string,
+  mobileLogin: boolean
+) => {
   const { data } = await API.post("/fuvii/signup", {
     code,
     phone: username,
+    mobileLogin,
   });
 
   return data;
 };
 
-export const resendLoginOtp = async (username: string) => {
+export const resendLoginOtp = async (
+  username: string,
+  mobileLogin: boolean
+) => {
   const { data } = await API.post("/fuvii/signup/otp/resend", {
     code: "91",
     phone: username,
+    mobileLogin,
   });
 
   return data;
@@ -70,10 +79,15 @@ export const getUserCountryCode = async (userId: string) => {
   return data;
 };
 
-export const verifyOtp = async (username: string, otpCode: string) => {
+export const verifyOtp = async (
+  username: string,
+  otpCode: string,
+  mobileLogin: boolean
+) => {
   const { data } = await API.post("/fuvii/signup/verify", {
     otp: otpCode,
     phone: username,
+    mobileLogin,
   });
 
   return data;

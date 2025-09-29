@@ -4,15 +4,15 @@ import {
   sendLoginOtp,
   updateProfile,
   verifyOtp,
-} from "@/api";
+} from "../api";
 import { useUser } from "@/context/user_context";
 import { FC, useEffect, useState } from "react";
 import { IoIosClose } from "react-icons/io";
 import { toast } from "react-toastify";
 import { FaCaretDown } from "react-icons/fa";
+import CountryCodeSearchPopup from "./country_code_search";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import CustomLoading from "./custom_loading";
-import CountryCodeSearchPopup from "./country_code_search";
 import LoginTerms from "./login_terms";
 
 type Props = {
@@ -29,10 +29,10 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
   const [otpCode, setOtpCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [showCodeSearch, setShowCodeSearch] = useState(false);
+  const [mobileLogin, setMobileLogin] = useState(true);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [useEmail, setUseEmail] = useState(false);
   // const { setPopupLogin, setUserId } = useUser();
 
   const countryCodes = [
@@ -294,27 +294,14 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
     return phoneNumber?.isValid() || false;
   }
 
-  function validateEmail(email: string) {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-  }
-
   const doSendOtp = async () => {
-    if (useEmail) {
-      // Validate email
-      if (!validateEmail(username)) {
-        toast.error("Invalid email address found");
-        return;
-      }
-    } else {
-      if (!isValidPhoneNumber(`+${code}${username}`)) {
-        toast.error("Invalid phone number found");
-        return;
-      }
+    if (mobileLogin && !isValidPhoneNumber(`+${code}${username}`)) {
+      toast.error("Invalid phone number found");
+      return;
     }
 
     setLoading(true);
-    const resp = await sendLoginOtp(username, code);
+    const resp = await sendLoginOtp(username, code, mobileLogin);
 
     if (code.toString() != "966") {
       setLoading(false);
@@ -337,13 +324,15 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
   }, [otpCode]);
 
   const onResendOtp = async () => {
-    await resendLoginOtp(username);
-    toast.success("An OTP has been sent to your mobile.");
+    await resendLoginOtp(username, mobileLogin);
+    toast.success(
+      `An OTP has been sent to your ${mobileLogin ? "mobile" : "email"}.`
+    );
   };
 
   const doVerifyOtp = async () => {
     setLoading(true);
-    const resp = await verifyOtp(username, otpCode);
+    const resp = await verifyOtp(username, otpCode, mobileLogin);
     setLoading(false);
 
     if (resp?.message == "success") {
@@ -371,7 +360,7 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
     const resp = await updateProfile({
       id: profileId,
       name,
-      email,
+      email: email || undefined,
       channelName: chName,
     });
 
@@ -390,191 +379,214 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
 
   return (
     <div className="fixed w-full h-full bg-black/30 left-0 top-0 z-50">
-      {profileId ? (
-        <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
-          <div className="flex flex-row items-center">
-            <h2 className="text-base font-bold flex-1">Update Profile</h2>
-            <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
-          </div>
-          <form
-            method="post"
-            action=""
-            onSubmit={(e) => {
-              e.preventDefault();
-              doUpdateProfile();
-            }}
-          >
-            <input
-              type="text"
-              placeholder="Enter Your Name"
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
-            />
-            <input
-              type="text"
-              placeholder="Enter Your Email (optional)"
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
-            />
-            {loading ? (
-              <div className="mt-6 flex flex-row justify-center">
-                <CustomLoading className="w-10 h-10" />
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="bg-fuviiblue w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
-              >
-                Update Profile
-              </button>
-            )}
-          </form>
-        </div>
-      ) : isOtpSent ? (
-        <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
-          <div className="flex flex-row items-center">
-            <h2 className="text-base font-bold flex-1">Verify OTP</h2>
-            <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
-          </div>
-          <form
-            method="post"
-            action=""
-            onSubmit={(e) => {
-              e.preventDefault();
-              doVerifyOtp();
-            }}
-          >
-            <h3 className="text-lg font-normal text-center mt-4">
-              Enter the code we have sent via SMS
-            </h3>
-            <input
-              type="text"
-              placeholder="Enter 6-digit OTP"
-              onChange={(e) => setOtpCode(e.target.value)}
-              required
-              className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
-            />
-            <button
-              type="button"
-              onClick={() => onResendOtp()}
-              className="text-sm text-black/50 mt-4 text-center w-full underline"
-            >
-              Not received the code? Resent OTP.
-            </button>
-            {loading ? (
-              <div className="mt-6 flex flex-row justify-center">
-                <CustomLoading className="w-10 h-10" />
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="bg-fuviiblue w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
-              >
-                Verify OTP
-              </button>
-            )}
-          </form>
-        </div>
-      ) : (
-        <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
-          <div className="flex flex-row items-center">
-            <h2 className="text-base font-bold flex-1">Login / Signup</h2>
-            <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
-          </div>
-          <form
-            method="post"
-            action=""
-            onSubmit={(e) => {
-              e.preventDefault();
-              doSendOtp();
-            }}
-          >
-            {useEmail ? (
-              <div className="flex flex-row gap-1 mt-5">
-                <input
-                  type="text"
-                  placeholder="Your Email"
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                  className="flex-1 p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold"
-                />
-              </div>
-            ) : (
-              <div className="flex flex-row gap-1 mt-5">
-                <button
-                  type="button"
-                  onClick={() => setShowCodeSearch(true)}
-                  className="px-5 py-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold flex flex-row items-center gap-1"
-                >
-                  <p>{code}</p>
-                  <FaCaretDown className="text-base text-black" />
-                </button>
-                <input
-                  type="text"
-                  placeholder="Your Mobile Number"
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                  className="flex-1 p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold"
-                />
-              </div>
-            )}
-
-            <p className="text-sm text-black/50 mt-2">
-              We will send an OTP to verify your{" "}
-              {useEmail ? "email" : "mobile number"}.
-            </p>
-            {/* <button
-              type="button"
-              className="text-sm font-bold text-fuviiblue mt-2"
-              onClick={() => setUseEmail((prev) => !prev)}
-            >
-              {useEmail ? "Use mobile number instead" : "Use email instead"}
-            </button> */}
-            <div className="flex flex-row items-center gap-2 mt-6">
-              <input
-                checked={termsAccepted}
-                required
-                onChange={(e) => setTermsAccepted(e.target.checked)}
-                type="checkbox"
-                className="w-[20px] h-[20px]"
-              />
-              <p className="text-sm font-normal">
-                I accept the{" "}
-                <span
-                  onClick={() => setShowTerms(true)}
-                  className="text-fuviiblue underline cursor-pointer"
-                >
-                  terms & conditions
-                </span>
-              </p>
+      <div className="w-full sm:w-[60%] h-full mx-auto relative">
+        {profileId ? (
+          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+            <div className="flex flex-row items-center">
+              <h2 className="text-base font-bold flex-1">Update Profile</h2>
+              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
             </div>
-            {loading ? (
-              <div className="mt-6 flex flex-row justify-center">
-                <CustomLoading className="w-10 h-10" />
-              </div>
-            ) : (
+            <form
+              method="post"
+              action=""
+              onSubmit={(e) => {
+                e.preventDefault();
+                doUpdateProfile();
+              }}
+            >
+              <input
+                type="text"
+                placeholder="Enter Your Name"
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
+              />
+              {/* <input
+                type="text"
+                placeholder="Enter Your Email (optional)"
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
+              /> */}
+              {loading ? (
+                <div className="mt-6 flex flex-row justify-center">
+                  <CustomLoading className="w-10 h-10" />
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  className="bg-[#7061f0] w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
+                >
+                  Update Profile
+                </button>
+              )}
+            </form>
+          </div>
+        ) : isOtpSent ? (
+          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+            <div className="flex flex-row items-center">
+              <h2 className="text-base font-bold flex-1">Verify OTP</h2>
+              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+            </div>
+            <form
+              method="post"
+              action=""
+              onSubmit={(e) => {
+                e.preventDefault();
+                doVerifyOtp();
+              }}
+            >
+              <h3 className="text-lg font-normal text-center mt-4">
+                Enter the code we have sent via {mobileLogin ? "SMS" : "email"}
+              </h3>
+              <input
+                type="text"
+                placeholder="Enter 6-digit OTP"
+                onChange={(e) => setOtpCode(e.target.value)}
+                required
+                className="w-full p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold mt-5"
+              />
               <button
-                type="submit"
-                className="bg-fuviiblue w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
+                type="button"
+                onClick={() => onResendOtp()}
+                className="text-sm text-black/50 mt-4 text-center w-full underline"
               >
-                Continue
+                Not received the code? Resent OTP.
               </button>
-            )}
-          </form>
-        </div>
-      )}
-      {showCodeSearch && (
-        <CountryCodeSearchPopup
-          items={countryCodes}
-          onClose={() => setShowCodeSearch(false)}
-          onSelectItem={(item) => {
-            setCode(item.value);
-            setShowCodeSearch(false);
-          }}
-        />
-      )}
-      {showTerms && <LoginTerms onClose={() => setShowTerms(false)} />}
+              {loading ? (
+                <div className="mt-6 flex flex-row justify-center">
+                  <CustomLoading className="w-10 h-10" />
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  className="bg-[#7061f0] w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
+                >
+                  Verify OTP
+                </button>
+              )}
+            </form>
+          </div>
+        ) : (
+          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+            <div className="flex flex-row items-center">
+              <h2 className="text-base font-bold flex-1">Login / Signup</h2>
+              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+            </div>
+            <form
+              method="post"
+              action=""
+              onSubmit={(e) => {
+                e.preventDefault();
+                doSendOtp();
+              }}
+            >
+              {/* <h3 className="text-xl font-normal text-center mt-4">
+                Scan. Order. Pay.
+              </h3>
+              <h3 className="text-xl font-semibold text-center">
+                Get REWARDED
+              </h3> */}
+              {mobileLogin ? (
+                <>
+                  <div className="flex flex-row gap-1 mt-5">
+                    <button
+                      type="button"
+                      onClick={() => setShowCodeSearch(true)}
+                      className="px-5 py-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold flex flex-row items-center gap-1"
+                    >
+                      <p>{code}</p>
+                      <FaCaretDown className="text-base text-black" />
+                    </button>
+                    <input
+                      type="text"
+                      placeholder="Your Mobile Number"
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                      className="flex-1 p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold"
+                    />
+                  </div>
+                  <p className="text-sm text-black/50 mt-2">
+                    We will send an OTP to confirm your number
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMobileLogin(false)}
+                    className="text-sm cursor-pointer text-fuviiblue underline mt-3 font-semibold"
+                  >
+                    Login / Signup with Email
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-row gap-1 mt-5">
+                    <input
+                      type="text"
+                      placeholder="Your Email"
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                      className="flex-1 p-4 border-solid border-[1px] border-[#999] rounded-md text-lg font-semibold"
+                    />
+                  </div>
+                  <p className="text-sm text-black/50 mt-2">
+                    We will send an OTP to confirm your email
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMobileLogin(true)}
+                    className="text-sm cursor-pointer text-fuviiblue underline mt-3 font-semibold"
+                  >
+                    Login / Signup with Mobile Number
+                  </button>
+                </>
+              )}
+
+              <div className="flex flex-row items-center gap-2 mt-6">
+                <input
+                  checked={termsAccepted}
+                  required
+                  onChange={(e) => setTermsAccepted(e.target.checked)}
+                  type="checkbox"
+                  className="w-[20px] h-[20px]"
+                />
+                <p className="text-sm font-normal">
+                  I accept the{" "}
+                  <span
+                    onClick={() => setShowTerms(true)}
+                    className="text-[#7061f0] underline cursor-pointer"
+                  >
+                    terms & conditions
+                  </span>{" "}
+                  and consent to receive emails from Fuvii, including account
+                  updates and promotional offers. You can unsubscribe anytime
+                </p>
+              </div>
+              {loading ? (
+                <div className="mt-6 flex flex-row justify-center">
+                  <CustomLoading className="w-10 h-10" />
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  className="bg-[#7061f0] w-full text-base font-semibold text-white mt-6 py-4 rounded-md"
+                >
+                  Continue
+                </button>
+              )}
+            </form>
+          </div>
+        )}
+        {showCodeSearch && (
+          <CountryCodeSearchPopup
+            items={countryCodes}
+            onClose={() => setShowCodeSearch(false)}
+            onSelectItem={(item) => {
+              setCode(item.value);
+              setShowCodeSearch(false);
+            }}
+          />
+        )}
+        {showTerms && <LoginTerms onClose={() => setShowTerms(false)} />}
+      </div>
     </div>
   );
 };

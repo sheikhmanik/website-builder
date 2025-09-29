@@ -55,42 +55,6 @@ export const getCountryPhoneCode = async () => {
   return data;
 };
 
-// Send OTP for login
-export const sendLoginOtp = async (username: string, code: string) => {
-  const { data } = await API.post("/fuvii/signup", {
-    code,
-    phone: username,
-  });
-
-  return data;
-};
-
-export const resendLoginOtp = async (username: string) => {
-  const { data } = await API.post("/fuvii/signup/otp/resend", {
-    code: "91",
-    phone: username,
-  });
-
-  return data;
-};
-
-export const getUserCountryCode = async (userId: string) => {
-  const { data } = await API.post("/fuvii/user/phonecode", {
-    userId,
-  });
-
-  return data;
-};
-
-export const verifyOtp = async (username: string, otpCode: string) => {
-  const { data } = await API.post("/fuvii/signup/verify", {
-    otp: otpCode,
-    phone: username,
-  });
-
-  return data;
-};
-
 export const updateProfile = async (payload: {
   id: string;
   name: string;
@@ -177,5 +141,55 @@ export const getRestaurantBySlug = async (slug: string) => {
   const { data } = await API.post("/restaurant/slug/get", {
     slug,
   });
+  return data;
+};
+
+// Send OTP for login
+export const sendLoginOtp = async (
+  username: string,
+  code: string,
+  mobileLogin: boolean
+) => {
+  const { data } = await API.post("/fuvii/signup", {
+    code,
+    phone: username,
+    mobileLogin,
+  });
+
+  return data;
+};
+
+export const resendLoginOtp = async (
+  username: string,
+  mobileLogin: boolean
+) => {
+  const { data } = await API.post("/fuvii/signup/otp/resend", {
+    code: "91",
+    phone: username,
+    mobileLogin,
+  });
+
+  return data;
+};
+
+export const getUserCountryCode = async (userId: string) => {
+  const { data } = await API.post("/fuvii/user/phonecode", {
+    userId,
+  });
+
+  return data;
+};
+
+export const verifyOtp = async (
+  username: string,
+  otpCode: string,
+  mobileLogin: boolean
+) => {
+  const { data } = await API.post("/fuvii/signup/verify", {
+    otp: otpCode,
+    phone: username,
+    mobileLogin,
+  });
+
   return data;
 };

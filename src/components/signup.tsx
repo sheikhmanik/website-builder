@@ -467,7 +467,8 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                 >
                   Privacy Policy
                 </Link>
-                .
+                , and consent to receive emails from Fuvii, including account
+                updates and promotional offers. You can unsubscribe anytime .
               </p>
             </>
           )}
