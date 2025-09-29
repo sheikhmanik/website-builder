@@ -3,54 +3,21 @@
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function PhotoGallery() {
     
-    const [layout, setLayout] = useState<number | null>(null);
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [photos, setPhotos] = useState<string[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchPhotosData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return <p>Loading...</p>;
+    if (!data) return <p>No data available</p>;
 
-            const gallery = res.data.find(
-                (section: any) => section.sectionName === "gallery"
-            )
-            
-            const galleryPhotosData = gallery.data.gallerySection;
+    const gallerySection = data.find((s: any) => s.sectionName === "gallery");
+    const galleryPhotosData = gallerySection?.data?.gallerySection;
 
-            if (galleryPhotosData) {
-                setLayout(galleryPhotosData.layout);
-                setHeader(galleryPhotosData.header);
-                setSubHeader(galleryPhotosData.subHeader);
-                setPhotos(galleryPhotosData.photos);
-                console.log(galleryPhotosData.photos);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!galleryPhotosData) return null;
 
-    useEffect(() => {
-        fetchPhotosData();
-    }, []);
+    const { layout, header, subHeader, photos = [] } = galleryPhotosData;
 
     return (
         <div className="container mx-auto px-4 pb-8">

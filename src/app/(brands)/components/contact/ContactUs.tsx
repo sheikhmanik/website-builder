@@ -5,52 +5,29 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Form from "./Form";
 import axios from "axios";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function ContactUs() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState<string>("");
-    const [subHeader, setSubHeader] = useState<string>("");
-    const [email, setEmail] = useState<string>("");
-    const [address, setAddress] = useState<string>("");
-    const [number, setNumber] = useState<string>("");
-    const [image, setImage] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchContactUsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            
-            const contact = res.data.find(
-                (section: any) => section.sectionName === "contact"
-            )
-            
-            const contactUsSection = contact.data.contactus;
+    if (loading) return <p>Loading...</p>;
+    if (!data) return <p>No data available</p>;
 
+    const contactSection = data.find((s: any) => s.sectionName === "contact");
+    const contactUsData = contactSection?.data?.contactus;
 
-            if (contactUsSection) {
-                setLayout(contactUsSection.layout);
-                setHeader(contactUsSection.header);
-                setSubHeader(contactUsSection.subHeader);
-                setEmail(contactUsSection.email);
-                setAddress(contactUsSection.address);
-                setNumber(contactUsSection.number);
-                setImage(contactUsSection.image);
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    }
+    if (!contactUsData) return null;
 
-    useEffect(() => {
-        fetchContactUsData();
-    }, []);
+    const {
+        layout,
+        header,
+        subHeader,
+        email,
+        address,
+        number,
+        image,
+    } = contactUsData;
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">

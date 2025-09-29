@@ -1,6 +1,7 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface FAQItem {
     question: string;
@@ -16,48 +17,20 @@ type CustomButton = {
 };
 
 export default function FAQ() {
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [faqs, setFaqs] = useState<FAQItem[]>([]);
+    
+    const { data, loading } = useWebsiteData();
+
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
+
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const faqData = homepage?.data?.faq;
+
+    if (!faqData) return null;
+
+    const { layout, header, faqs = [], buttons } = faqData;
+
     const [openIndex, setOpenIndex] = useState<number | null>(null);
-    const [buttons, setButtons] = useState<CustomButton[]>([])
-
-    async function fetchFAQData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: { "Content-Type": "application/json" },
-                }
-            );
-
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const faqData = homepage.data.faq;
-
-            if (faqData) {
-                setLayout(faqData.layout);
-                setHeader(faqData.header);
-                setFaqs(faqData.faqs || []);
-                setButtons(faqData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching FAQ data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching FAQ data:", error.message);
-            }
-        }
-    }
-
-    useEffect(() => {
-        fetchFAQData();
-    }, []);
 
     return (
         <div className="relative container mx-auto pb-15 px-5 text-[var(--text)]">
@@ -112,7 +85,7 @@ export default function FAQ() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

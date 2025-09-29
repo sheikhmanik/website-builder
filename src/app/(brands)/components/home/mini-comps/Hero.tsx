@@ -1,8 +1,7 @@
 "use client";
 
-import axios from "axios";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
     id: number;
@@ -14,51 +13,17 @@ type CustomButton = {
 
 export default function Hero() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [image, setImage] = useState<string>("");
-    const [buttons, setButtons] = useState<CustomButton[]>([])
+    const { data, loading } = useWebsiteData();
 
-    async function fetchHomepageHeroData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const homepageHeroData = homepage.data.hero;
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const homepageHeroData = homepage?.data?.hero;
 
-            if (homepageHeroData) {
-                setLayout(homepageHeroData.layout);
-                setHeader(homepageHeroData.header);
-                setSubHeader(homepageHeroData.subHeader);
-                setImage(homepageHeroData.image);
-                setButtons(homepageHeroData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!homepageHeroData) return null;
 
-    useEffect(() => {
-        fetchHomepageHeroData();
-    }, []);
+    const { layout, header, subHeader, image, buttons } = homepageHeroData;
 
     return (
         <>

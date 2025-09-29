@@ -1,6 +1,6 @@
-import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Blog {
   title: string;
@@ -18,49 +18,17 @@ type CustomButton = {
 
 export default function Blogs() {
 
-  const [layout, setLayout] = useState<number>();
-  const [header, setHeader] = useState("");
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [buttons, setButtons] = useState<CustomButton[]>([])
+  const { data, loading } = useWebsiteData();
 
-  async function fetchMiniBlogsData() {
-    try {
-        const res = await axios.post(
-            "https://api.fuvii.com/website/content/get",
-            {
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            }
-        );
+  if (loading) return null;
+  if (!data) return <p>No data available</p>;
 
-        const homepage = res.data.find(
-          (section: any) => section.sectionName === "homepage"
-        )
-        const miniBlogsData = homepage.data.blogs;
+  const homepage = data.find((s: any) => s.sectionName === "homepage");
+  const blogsData = homepage?.data?.blogs;
 
-        if (miniBlogsData) {
-            setLayout(miniBlogsData.layout);
-            setHeader(miniBlogsData.header);
-            setBlogs(miniBlogsData.blogs);     
-            setButtons(miniBlogsData.buttons);
-        }
-    } catch (error: any) {
-        if (error.response) {
-            console.error(
-                "Error fetching data:",
-                `Status: ${error.response.status}, Response:`,
-                error.response.data
-            );
-        } else {
-            console.error("Error fetching data:", error.message);
-        }
-    }
-}
+  if (!blogsData) return null;
 
-useEffect(() => {
-  fetchMiniBlogsData();
-}, []);
+  const { layout, header, blogs, buttons } = blogsData;
 
   return (
     <div className="relative container mx-auto px-5">
@@ -151,7 +119,7 @@ useEffect(() => {
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-          {buttons.map((button) => (
+          {buttons?.map((button) => (
               <div key={button.id} className="relative">
                   <a
                       style={{ backgroundColor: button.bgColor, color: button.textColor }}

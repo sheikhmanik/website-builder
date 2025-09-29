@@ -3,6 +3,8 @@
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
   id: number;
@@ -20,53 +22,17 @@ export default function Homemenu() {
     price: string;
   };
 
-  const [layout, setLayout] = useState<number>();
-  const [header, setHeader] = useState("Menu");
-  const [subHeader, setSubHeader] = useState("Exquisite Menu Selection");
-  const [menuImg, setMenuImg] = useState<string>("");
-  const [menusData, setMenusData] = useState<Menu[]>([]);
-  const [buttons, setButtons] = useState<CustomButton[]>([]);
+  const { data, loading } = useWebsiteData();
 
-  async function fetchHomemenuData() {
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+  if (loading) return null;
+  if (!data) return <p>No data available</p>;
 
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homemenuSection = homepage.data.menu;
+  const homepage = data.find((s: any) => s.sectionName === "homepage");
+  const menuData = homepage?.data?.menu;
 
-      if (homemenuSection) {
-        setLayout(homemenuSection.layout);
-        setHeader(homemenuSection.header);
-        setSubHeader(homemenuSection.subHeader);
-        setMenuImg(homemenuSection.menuImg);
-        setMenusData(homemenuSection.menusData ?? []);
-        setButtons(homemenuSection.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-  }
+  if (!menuData) return null;
 
-  useEffect(() => {
-    fetchHomemenuData();
-  }, []);
+  const { layout, header, subHeader, menuImg, menusData = [], buttons } = menuData;
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
@@ -213,7 +179,7 @@ export default function Homemenu() {
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-          {buttons.map((button) => (
+          {buttons?.map((button) => (
             <div key={button.id} className="relative">
               <a
                 style={{

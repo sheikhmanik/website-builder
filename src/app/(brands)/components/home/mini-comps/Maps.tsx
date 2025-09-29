@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
     id: number;
@@ -13,43 +14,21 @@ type CustomButton = {
 
 export default function Map() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState<string>("");
-    const [addressData, setAddressData] = useState([]);
-    const [selectedMapUrl, setSelectedMapUrl] = useState<string>("");
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchMapsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const mapData = homepage.data.map;
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            if (mapData) {
-                setLayout(mapData.layout);
-                setHeader(mapData.header);
-                setAddressData(mapData.addressData);
-                setSelectedMapUrl(mapData.addressData[0].mapUrl)
-                setButtons(mapData.buttons);
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    }
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const mapData = homepage?.data?.map;
 
-    useEffect(() => {
-        fetchMapsData();
-    }, []);
+    if (!mapData) return null;
+
+    const { layout, header, addressData, buttons } = mapData;
+
+    const [selectedMapUrl, setSelectedMapUrl] = useState<string>(
+    addressData[0]?.mapUrl
+    );
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">
@@ -108,7 +87,7 @@ export default function Map() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

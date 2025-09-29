@@ -3,6 +3,8 @@
 import axios from "axios";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
     id: number;
@@ -14,41 +16,17 @@ type CustomButton = {
 
 export default function HomepageGallery() {
 
-    const [layout, setLayout] = useState<number>(1);
-    const [header, setHeader] = useState("Our Gallery");
-    const [photos, setPhotos] = useState<string[]>([]);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchContactUsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const homeGallery = homepage.data.gallery;
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const galleryData = homepage?.data?.gallery;
 
-            if (homeGallery) {
-                setLayout(homeGallery.layout);
-                setHeader(homeGallery.header);
-                setPhotos(homeGallery.photos);
-                setButtons(homeGallery.buttons);
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    }
+    if (!galleryData) return null;
 
-    useEffect(() => {
-        fetchContactUsData();
-    }, []);
+    const { layout, header, photos, buttons } = galleryData;
     
     return (
         <div className="container mx-auto mt-15 text-[var(--text)] px-3">
@@ -142,7 +120,7 @@ export default function HomepageGallery() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

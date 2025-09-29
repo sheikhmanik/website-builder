@@ -1,6 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Component {
     header: string;
@@ -18,53 +20,17 @@ type CustomButton = {
 
 export default function Services() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [component1, setComponent1] = useState<Component | null>(null);
-    const [component2, setComponent2] = useState<Component | null>(null);
-    const [component3, setComponent3] = useState<Component | null>(null);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchServicesData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const servicesData = homepage.data.services;
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const servicesSection = homepage?.data?.services;
 
-            if (servicesData) {
-                setLayout(servicesData.layout);
-                setHeader(servicesData.header);
-                setComponent1(servicesData.component1);
-                setComponent2(servicesData.component2);
-                setComponent3(servicesData.component3);
-                setButtons(servicesData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!servicesSection) return null;
 
-    useEffect(() => {
-        fetchServicesData();
-    }, []);
+    const { layout, header, component1, component2, component3, buttons } = servicesSection;
     
     return (
         <div className="relative container mx-auto pt-15 px-5 text-[var(--text)]">
@@ -164,7 +130,7 @@ export default function Services() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

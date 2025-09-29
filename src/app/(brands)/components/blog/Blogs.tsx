@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 interface Blog {
   title: string;
@@ -12,50 +13,22 @@ interface Blog {
 
 export default function Blogs() {
 
-  const [layout, setLayout] = useState<number>();
-  const [header, setHeader] = useState("");
-  const [subHeader, setSubHeader] = useState("");
-  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const { data, loading } = useWebsiteData();
 
-    async function fetchBlogsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+  if (loading) return <p>Loading...</p>;
+  if (!data) return <p>No data available</p>;
 
-            const blog = res.data.find(
-              (section: any) => section.sectionName === "blog"
-            )
-            
-            const blogsSection = blog.data.blogsSection;
+  const blogSection = data.find((s: any) => s.sectionName === "blog");
+  const blogsData = blogSection?.data?.blogsSection;
 
-            if (blogsSection) {
-                setLayout(blogsSection.layout);
-                setHeader(blogsSection.header);
-                setSubHeader(blogsSection.subHeader);
-                setBlogs(blogsSection.blogs);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+  if (!blogsData) return null;
 
-    useEffect(() => {
-        fetchBlogsData();
-    }, []);
+  const {
+    layout,
+    header,
+    subHeader,
+    blogs = [],
+  } = blogsData;
 
   return (
     <div className="pb-20 bg-[var(--background)] text-[var(--text)] ">

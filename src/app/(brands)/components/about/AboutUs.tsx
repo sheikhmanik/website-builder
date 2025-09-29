@@ -1,61 +1,29 @@
 "use client";
 
-import axios from "axios";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function AboutUsFetch() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState<string>("");
-    const [subHeader, setSubHeader] = useState<string>("");
-    const [image, setImage] = useState<string>("");
-    const [foundingHeader, setFoundingHeader] = useState("")
-    const [foundingStory1, setFoundingStory1] = useState<string>("");
-    const [foundingStory2, setFoundingStory2] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchAboutUsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return <p>Loading...</p>;
+    if (!data) return <p>No data available</p>;
 
-            const about = res.data.find(
-                (section: any) => section.sectionName === "about"
-            )
-            
-            const aboutUsSection = about.data.aboutus;
+    const aboutSection = data.find((s: any) => s.sectionName === "about");
+    const aboutUsData = aboutSection?.data?.aboutus;
 
-            if (aboutUsSection) {
-                setLayout(aboutUsSection.layout);
-                setHeader(aboutUsSection.header);
-                setSubHeader(aboutUsSection.subHeader);
-                setImage(aboutUsSection.image);
-                setFoundingHeader(aboutUsSection.foundingHeader);
-                setFoundingStory1(aboutUsSection.foundingStory1);
-                setFoundingStory2(aboutUsSection.foundingStory2);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!aboutUsData) return null;
 
-    useEffect(() => {
-        fetchAboutUsData();
-    }, []);
+    const {
+        layout,
+        header,
+        subHeader,
+        image,
+        foundingHeader,
+        foundingStory1,
+        foundingStory2,
+    } = aboutUsData;
 
   return (
         <div className="bg-[var(--background)] text-[var(--text)]">

@@ -4,53 +4,21 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { SquarePen, Upload } from "lucide-react";
 import axios from "axios";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Hero() {
 
-    const [layout, setLayout] = useState<number | null>(null);
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [image, setImage] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchGalleryHeroData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return <p>Loading...</p>;
+    if (!data) return <p>No data available</p>;
 
-            const gallery = res.data.find(
-                (section: any) => section.sectionName === "gallery"
-            )
-            
-            const galleryHeroData = gallery.data.hero;
+    const gallerySection = data.find((s: any) => s.sectionName === "gallery");
+    const galleryHeroData = gallerySection?.data?.hero;
 
-            if (galleryHeroData) {
-                setLayout(galleryHeroData.layout);
-                setHeader(galleryHeroData.header);
-                setSubHeader(galleryHeroData.subHeader);
-                setImage(galleryHeroData.image);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!galleryHeroData) return null;
 
-    useEffect(() => {
-        fetchGalleryHeroData();
-    }, []);
+    const { layout, header, subHeader, image } = galleryHeroData;
 
     return (
         <>

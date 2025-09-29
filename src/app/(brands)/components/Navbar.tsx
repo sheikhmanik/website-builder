@@ -1,102 +1,28 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Menu,
-  SquarePen,
-  X,
-  ArrowUp,
-  ArrowDown,
-  Trash2,
-  Plus,
-  RotateCw,
-  Phone,
-  Settings,
-} from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import Image from "next/image";
-import axios from "axios";
 import Link from "next/link";
 
+import { useWebsiteData } from "./store/WebsiteDataContext";
+
 export default function Navbar(payload: { slug: string }) {
-  // ===== Hooks & Theme =====
+
   const pathname = usePathname();
-
-  // ===== States =====
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [logo, setLogo] = useState("");
-  const [layout, setLayout] = useState<number>();
-  const [callUs, setCallUs] = useState<{
-    number: string;
-    title: string;
-  }>({
-    number: "",
-    title: "",
-  });
-  const [navbarItems, setNavbarItems] = useState<
-    {
-      label: string;
-      href: string;
-    }[]
-  >([]);
-  const handleChange = (
-    index: number,
-    field: "label" | "href",
-    value: string
-  ) => {
-    const updatedItems = [...navbarItems];
-    updatedItems[index][field] = value;
-    setNavbarItems(updatedItems);
-  };
+  
+  const { data, loading } = useWebsiteData();
 
-  const [deletedItems, setDeletedItems] = useState<
-    { href: string; label: string }[]
-  >([]);
-  const [editingField, setEditingField] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  if (loading) return null;
+  if (!data) return <p>No data available</p>;
 
-  async function fetchHighlightsData() {
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data?.navbarData;
 
-      const navbardata = res.data.find(
-        (section: any) => section.sectionName === "navbardata"
-      );
+  if (!navbarSection) return null;
 
-      if (navbardata) {
-        setLayout(navbardata.layout);
-        setLogo(navbardata.logo);
-        setCallUs(navbardata.callUs);
-        setNavbarItems(navbardata.navbarItems);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-  }
-
-  useEffect(() => {
-    fetchHighlightsData();
-  }, []);
-
-  // =========================================================
-  // ======================== RETURN =========================
-  // =========================================================
+  const { layout, logo, callUs, navbarItems = [] } = navbarSection;
 
   return (
     <>

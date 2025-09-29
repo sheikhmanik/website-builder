@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import axios from "axios";
+import { WebsiteDataProvider } from "../components/store/WebsiteDataContext";
 
 export type Theme = Record<string, string>;
 
@@ -350,11 +351,11 @@ export default async function RootLayout({
     .join(" ");
 
   return (
-    <>
+    <WebsiteDataProvider>
       <style>{`:root { ${cssVars} }`}</style>
       <Navbar slug={params.brandslug} />
-      {children}
+        {children}
       <Footer slug={params.brandslug} />
-    </>
-  );
+    </WebsiteDataProvider>
+  )
 }

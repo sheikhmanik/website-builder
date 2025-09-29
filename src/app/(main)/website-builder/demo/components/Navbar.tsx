@@ -173,57 +173,6 @@ export default function Navbar() {
     })
   }, [layout, logo, navbarItems, callUs]);
 
-  // async function sendNavbarData() {
-  //   const payload = {
-  //     content: {
-  //       sectionName: "navbardata",
-  //       layout,
-  //       logo,
-  //       navbarItems,
-  //       callUs,
-  //     },
-  //   };
-  //   try {
-  //     await axios.post(
-  //       "https://api.fuvii.com/website/content/update",
-  //       payload,
-  //       {
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //       }
-  //     );
-  //   } catch (error: any) {
-  //     if (error.response) {
-  //       console.error(
-  //         "Error sending data:",
-  //         `Status: ${error.response.status}, Response:`,
-  //         error.response.data
-  //       );
-  //     } else {
-  //       console.error("Error sending data:", error.message);
-  //     }
-  //   }
-  // }
-
-  // const debouncedSave = useCallback(debounce(sendNavbarData, 1000), [
-  //   layout,
-  //   logo,
-  //   navbarItems,
-  //   callUs,
-  // ]);
-
-  // // ===== Effects =====
-  // useEffect(() => {
-  //   const handleScroll = () => setScrolled(window.scrollY > 50);
-  //   window.addEventListener("scroll", handleScroll);
-  //   return () => window.removeEventListener("scroll", handleScroll);
-  // }, []);
-
-  // useEffect(() => {
-  //   debouncedSave();
-  // }, [layout, logo, navbarItems, callUs]);
-
   // =========================================================
   // ======================== RETURN =========================
   // =========================================================

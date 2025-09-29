@@ -33,43 +33,25 @@ export default function Homepage({ slug }: { slug: string }) {
   const [sections, setSections] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchHomepage() {
-      try {
-        const res = await axios.post(
-          "https://api.fuvii.com/website/content/get",
-          {},
-          { headers: { "Content-Type": "application/json" } }
-        );
+  async function fetchHomepage() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        { headers: { "Content-Type": "application/json" } }
+      );
 
-        const homepage = res.data.find(
-          (section: any) => section.sectionName === "homepage"
-        );
+      const homepageSectionsOrder = res.data.find(
+        (section: any) => section.sectionName === "homepageSectionsOrder"
+      );
 
-        const homepageSections = homepage.data.homepageSections.sections;
+      const sectionData = homepageSectionsOrder.data.sections.sections;
+      const orderedSections = sectionData.map(s => s.type);
 
-        if (homepageSections) {
-          setSections(homepageSections);
-        } else {
-          setSections([
-            "homeabout",
-            "highlights",
-            "homemenu",
-            "homegallery",
-            "miniContact",
-            "faq",
-            "commitment",
-            "homepagemap",
-            "services",
-            "reviews",
-            "testimonials",
-            "blogs",
-          ]);
-        }
-      } catch (error) {
-        console.error("Error fetching homepage data:", error);
+      if (orderedSections) {
+        setSections(orderedSections);
+      } else {
         setSections([
-          "homeabout",
+          "aboutus",
           "highlights",
           "homemenu",
           "homegallery",
@@ -82,20 +64,39 @@ export default function Homepage({ slug }: { slug: string }) {
           "testimonials",
           "blogs",
         ]);
-      } finally {
-        setLoading(false);
       }
+    } catch (error) {
+      console.error("Error fetching homepage data:", error);
+      setSections([
+        "aboutus",
+        "highlights",
+        "homemenu",
+        "homegallery",
+        "miniContact",
+        "faq",
+        "commitment",
+        "homepagemap",
+        "services",
+        "reviews",
+        "testimonials",
+        "blogs",
+      ]);
+    } finally {
+      setLoading(false);
     }
+  }
 
+  useEffect(() => {
     fetchHomepage();
   }, []);
 
-  if (loading)
+  if (loading) {
     return (
       <div className="bg-[var(--background)] text-[var(--text)] py-10 flex items-center justify-center">
         Loading...
       </div>
-    );
+    )
+  }
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
@@ -108,5 +109,5 @@ export default function Homepage({ slug }: { slug: string }) {
         })}
       </div>
     </div>
-  );
+  )
 }

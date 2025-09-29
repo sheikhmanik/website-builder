@@ -1,52 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useSectionData } from "../../store/useSectionData";
 
 export default function MiniContactDetails() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [email, setEmail] = useState("");
-    const [address, setAddress] = useState("");
-    const [number, setNumber] = useState("");
-    const [image, setImage] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchContactUsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const contactUsSection = homepage.data.contact;
-            
-            if (contactUsSection) {
-                setLayout(contactUsSection.layout);
-                setHeader(contactUsSection.header);
-                setSubHeader(contactUsSection.subHeader);
-                setEmail(contactUsSection.email);
-                setAddress(contactUsSection.address);
-                setNumber(contactUsSection.number);
-                setImage(contactUsSection.image);
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    }
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const contactUsSection = homepage?.data?.contactus;
 
-    useEffect(() => {
-        fetchContactUsData();
-    }, []);
+    if (!contactUsSection) return null;
+
+    const { layout, header, subHeader, email, address, number, image } = contactUsSection;
 
     return (
         <div className="relative container mx-auto mt-10 px-5 bg-[var(--background)] text-[var(--text)]">

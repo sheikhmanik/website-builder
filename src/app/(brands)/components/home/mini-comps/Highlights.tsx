@@ -1,6 +1,8 @@
 import axios from "axios";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Component {
     header: string;
@@ -18,52 +20,17 @@ type CustomButton = {
 
 export default function Highlights() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [component1, setComponent1] = useState<Component | null>(null);
-    const [component2, setComponent2] = useState<Component | null>(null);
-    const [component3, setComponent3] = useState<Component | null>(null);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchHighlightsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const highlightsData = homepage.data.highlights;
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            if (highlightsData) {
-                setLayout(highlightsData.layout);
-                setHeader(highlightsData.header);
-                setComponent1(highlightsData.component1);
-                setComponent2(highlightsData.component2);
-                setComponent3(highlightsData.component3);
-                setButtons(highlightsData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const highlightsData = homepage?.data?.highlights;
 
-    useEffect(() => {
-        fetchHighlightsData();
-    }, []);
+    if (!highlightsData) return null;
+
+    const { layout, header, component1, component2, component3, buttons } = highlightsData;
     
     return (
         <div className="relative container mx-auto pb-15 px-5 text-[var(--text)]">
@@ -169,7 +136,7 @@ export default function Highlights() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

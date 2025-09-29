@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
     id: number;
@@ -14,51 +14,17 @@ type CustomButton = {
 
 export default function HomeAbout() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [image, setImage] = useState<string>("");
-    const [buttons, setButtons] = useState<CustomButton[]>([])
+    const { data, loading } = useWebsiteData();
 
-    async function fetchHomeaboutData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const homeabout = homepage.data.about;
-
-            if (homeabout) {
-                setLayout(homeabout.layout);
-                setHeader(homeabout.header);
-                setSubHeader(homeabout.subHeader);
-                setImage(homeabout.image);
-                setButtons(homeabout.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
-
-    useEffect(() => {
-        fetchHomeaboutData();
-    }, []);
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
+    
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const aboutData = homepage?.data?.about;
+    
+    if (!aboutData) return null;
+    
+    const { layout, header, subHeader, image, buttons } = aboutData;
 
     return (
         <div className="text-[var(--text)] bg-[var(--background)]">

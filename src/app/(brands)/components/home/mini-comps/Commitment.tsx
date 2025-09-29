@@ -1,54 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 export default function Commitment() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [image, setImage] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchCommitmentData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const commitmentData = homepage.data.commitment;
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const commitmentData = homepage?.data?.commitment;
 
-            if (commitmentData) {
-                setLayout(commitmentData.layout);
-                setHeader(commitmentData.header);
-                setSubHeader(commitmentData.subHeader);
-                setImage(commitmentData.image);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!commitmentData) return null;
 
-    useEffect(() => {
-        fetchCommitmentData();
-    }, []);
+    const { layout, header, subHeader, image } = commitmentData;
 
     return (
         <div className="px-3">

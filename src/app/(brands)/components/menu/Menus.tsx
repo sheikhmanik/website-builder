@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Image from "next/image";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 interface Menu {
     id: number,
@@ -13,53 +14,17 @@ interface Menu {
 
 export default function Menus() {
 
-    
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState<string>("");
-    const [subHeader, setSubHeader] = useState<string>("");
-    const [image, setImage] = useState<string>("");
-    const [menusData, setMenusData] = useState<Menu[]>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchAboutUsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const menuData = res.data.find(
-                (section: any) => section.sectionName === "menu"
-            )
-            
-            const menu = menuData.data.menuSection;
+    const menuSection = data.find((s: any) => s.sectionName === "menu");
+    const menuData = menuSection?.data?.menuData;
 
-            if (menu) {
-                setLayout(menu.layout);
-                setHeader(menu.header);
-                setSubHeader(menu.subHeader);
-                setImage(menu.menuImg);
-                setMenusData(menu.menusData)
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!menuData) return null;
 
-    useEffect(() => {
-        fetchAboutUsData();
-    }, []);
+    const { layout, header, subHeader, menuImg: image, menusData = [] } = menuData;
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">

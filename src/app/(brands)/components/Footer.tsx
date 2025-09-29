@@ -1,75 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-import axios from "axios";
+import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Footer() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState("");
-    const [subHeader, setSubHeader] = useState("");
-    const [links, setLinks] = useState("");
-    const [about, setAbout] = useState("");
-    const [features, setFeatures] = useState("");
-    const [pricing, setPricing] = useState("");
-    const [contact, setContact] = useState("");
-    const [follow, setFollow] = useState("");
-    const [bottmomText, setBottomText] = useState("");
-    const [facebook, setFacebook] = useState<string>("");
-    const [instagram, setInstagram] = useState<string>("");
-    const [linkedIn, setLinkedIn] = useState<string>("");
-    const [footerItems, setFooterItems] = useState<Array<{ href: string; label: string }>>([]);
+    const { data, loading } = useWebsiteData();
 
-    async function fetchFooterData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const footerData = res.data.find(
-                (section: any) => section.sectionName === "footer"
-            )
+    const footerSection = data.find((s: any) => s.sectionName === "footer")?.data?.footerData;
 
-            const footer = footerData.data.footerData;
+    if (!footerSection) return null;
 
-            if (footer) {
-                setLayout(footer.layout);
-                setHeader(footer.header);
-                setSubHeader(footer.subHeader);
-                setLinks(footer.links);
-                setAbout(footer.about);
-                setFeatures(footer.features);
-                setPricing(footer.pricing);
-                setContact(footer.contact);
-                setFollow(footer.follow);
-                setBottomText(footer.bottmomText);
-                setFacebook(footer.facebook);
-                setInstagram(footer.instagram);
-                setLinkedIn(footer.linkedIn);
-                setFooterItems(footer.footerItems || []);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
-
-    useEffect(() => {
-        fetchFooterData();
-    }, []);
+    const {
+        layout,
+        header,
+        subHeader,
+        links,
+        about,
+        features,
+        pricing,
+        contact,
+        follow,
+        bottmomText,
+        facebook,
+        instagram,
+        linkedIn,
+        footerItems,
+    } = footerSection;
 
     return (
         <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] py-5 relative">

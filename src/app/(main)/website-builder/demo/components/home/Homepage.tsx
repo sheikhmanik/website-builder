@@ -1,9 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
-import { debounce } from "lodash";
-
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../theme/ThemeContext";
 import Highlights from "./mini-comps/Highlights";
 import FAQ from "./mini-comps/FAQ";
@@ -215,10 +213,6 @@ export default function Homepage() {
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepageSectionsOrder", "sections", {
-      // sections: sections.map((s) => [{
-      //   id: s.id,
-      //   type: s.type,
-      // }]),
       sections
     });
   }, [sections, dataFetched]);

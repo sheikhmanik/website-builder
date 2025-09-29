@@ -4,51 +4,21 @@ import Image from "next/image";
 //import food from "@/public/images/foods.png";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Hero() {
-  const [layout, setLayout] = useState<number>();
+  
+  const { data, loading } = useWebsiteData();
 
-  const [header1, setHeader1] = useState("");
-  const [header2, setHeader2] = useState("");
+  if (loading) return null;
+  if (!data) return <p>No data available</p>;
 
-  async function fetchTestimonialData() {
-    try {
-      const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {},
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+  const testimonialPage = data.find((s: any) => s.sectionName === "testimonial");
+  const heroSection = testimonialPage?.data?.heroSection;
 
-      const testimonialPage = res.data.find(
-        (section: any) => section.sectionName === "testimonial"
-      );
-      const heroSection = testimonialPage.data.heroSection;
+  if (!heroSection) return null;
 
-      console.log(testimonialPage);
-
-      if (heroSection) {
-        setLayout(heroSection.layout);
-        setHeader1(heroSection.header);
-        setHeader2(heroSection.subHeader);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-  }
-
-  useEffect(() => {
-    fetchTestimonialData();
-  }, []);
+  const { layout, header, subHeader } = heroSection;
 
   return (
     <div className="relative">
@@ -65,11 +35,11 @@ export default function Hero() {
           <div className="absolute container mx-auto inset-0 flex flex-col items-start justify-center text-white gap-2 sm:gap-3 px-5">
             <h1
               className="text-orange-400 text-md "
-              dangerouslySetInnerHTML={{ __html: header1 }}
+              dangerouslySetInnerHTML={{ __html: header }}
             />
             <h2
               className="text-2xl sm:text-3xl font-bold max-w-sm "
-              dangerouslySetInnerHTML={{ __html: header2 }}
+              dangerouslySetInnerHTML={{ __html: subHeader }}
             />
           </div>
         </div>
@@ -89,12 +59,12 @@ export default function Hero() {
               <div className="flex">
                 <h1
                   className="text-sm uppercase tracking-widest text-orange-300 "
-                  dangerouslySetInnerHTML={{ __html: header1 }}
+                  dangerouslySetInnerHTML={{ __html: header }}
                 />
               </div>
               <h2
                 className="text-2xl sm:text-3xl font-bold mb-4 "
-                dangerouslySetInnerHTML={{ __html: header2 }}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
               />
             </div>
           </div>
@@ -113,11 +83,11 @@ export default function Hero() {
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
             <h1
               className="text-orange-300 text-center "
-              dangerouslySetInnerHTML={{ __html: header1 }}
+              dangerouslySetInnerHTML={{ __html: header }}
             />
             <h2
               className="text-2xl sm:text-3xl font-bold max-w-sm text-center "
-              dangerouslySetInnerHTML={{ __html: header2 }}
+              dangerouslySetInnerHTML={{ __html: subHeader }}
             />
           </div>
         </div>

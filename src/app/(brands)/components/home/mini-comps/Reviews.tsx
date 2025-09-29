@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Review {
     id: string | number;
@@ -20,50 +22,17 @@ type CustomButton = {
 
 export default function Reviews() {
     
-    const [layout, setLayout] = useState<number>();
-    const [headline, setHeadline] = useState("");
-    const [reviewsData, setReviewsData] = useState<Review[]>([]);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
-    
+    const { data, loading } = useWebsiteData();
 
-    async function fetchReviewsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const reviewsData = homepage.data.reviews;
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const reviewsSection = homepage?.data?.reviews;
 
-            if (reviewsData) {
-                setLayout(reviewsData.layout);
-                setHeadline(reviewsData.headline);
-                setReviewsData(reviewsData.reviewsData || []);
-                setButtons(reviewsData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
+    if (!reviewsSection) return null;
 
-    useEffect(() => {
-        fetchReviewsData();
-    }, []);
+    const { layout, headline, reviewsData = [], buttons } = reviewsSection;
 
     return (
         <div className="relative container mx-auto px-4 py-10">
@@ -213,7 +182,7 @@ export default function Reviews() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

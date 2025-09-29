@@ -7,6 +7,8 @@ import Image from "next/image";
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useSectionData } from "../../store/useSectionData";
+import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Testimonial {
     id: number;
@@ -26,15 +28,21 @@ type CustomButton = {
 
 export default function Testimonials() {
 
+    const { data, loading } = useWebsiteData();
 
-    const [layout, setLayout] = useState<number>(1);
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-    const [testimonialsData, setTestimonialsData] = useState<Testimonial[]>([]);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
+    const homepage = data.find((s: any) => s.sectionName === "homepage");
+    const testimonialsSection = homepage?.data?.testimonials;
+
+    if (!testimonialsSection) return null;
+
+    const { layout, headline, testimonialsData = [], buttons } = testimonialsSection;
 
     const [slidesToShow, setSlidesToShow] = useState(5);
     const [slidesToScroll, setSlidesToScroll] = useState(5);
-
+    
     useEffect(() => {
         const updateSlides = () => {
             const screenWidth = window.innerWidth;
@@ -51,61 +59,19 @@ export default function Testimonials() {
         };
         updateSlides();
         window.addEventListener("resize", updateSlides);
-        return () => {
-            window.removeEventListener("resize", updateSlides);
-        };
+        return () => window.removeEventListener("resize", updateSlides);
     }, []);
-
+    
     const settings = {
         dots: true,
         infinite: true,
         speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
+        slidesToShow,
+        slidesToScroll,
         autoplay: true,
         autoplaySpeed: 5000,
         arrows: true,
     };
-
-    const [headline, setHeadline] = useState("");
-
-    async function fetchTestimonialsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            )
-            const testimonialsData = homepage.data.testimonials;
-
-            if (testimonialsData) {
-                setLayout(testimonialsData.layout);
-                setHeadline(testimonialsData.headline);
-                setTestimonialsData(testimonialsData.testimonialsData || []);
-                setButtons(testimonialsData.buttons);
-            }
-        } catch (error: any) {
-            if (error.response) {
-                console.error(
-                    "Error fetching data:",
-                    `Status: ${error.response.status}, Response:`,
-                    error.response.data
-                );
-            } else {
-                console.error("Error fetching data:", error.message);
-            }
-        }
-    }
-
-    useEffect(() => {
-        fetchTestimonialsData();
-    }, []);
 
     return (
         <div className="relative container mx-auto my-10 px-4">
@@ -233,7 +199,7 @@ export default function Testimonials() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
+                {buttons?.map((button) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

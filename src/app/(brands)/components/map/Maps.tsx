@@ -2,49 +2,24 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Map() {
 
-    const [layout, setLayout] = useState<number>();
-    const [header, setHeader] = useState<string>("");
-    const [subHeader, setSubHeader] = useState<string>("");
-    const [addressData, setAddressData] = useState([]);
-    const [selectedMapUrl, setSelectedMapUrl] = useState<string>("");
+    const { data, loading } = useWebsiteData();
 
-    async function fetchMapsData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            
-            console.log("Response status:", res.status);
-            
-            const map = res.data.find(
-                (section: any) => section.sectionName === "map"
-            )
-            
-            const mapData = map.data.mapSection;
+    if (loading) return null;
+    if (!data) return <p>No data available</p>;
 
-            if (mapData) {
-                setLayout(mapData.layout);
-                setHeader(mapData.header);
-                setSubHeader(mapData.subHeader);
-                setAddressData(mapData.addressData);
-                setSelectedMapUrl(mapData.addressData[0].mapUrl)
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    }
+    const mapSection = data.find((s: any) => s.sectionName === "map");
+    const mapData = mapSection?.data?.mapData;
 
-    useEffect(() => {
-        fetchMapsData();
-    }, []);
+    if (!mapData) return null;
+
+    const { layout, header, subHeader, addressData = [] } = mapData;
+    const [selectedMapUrl, setSelectedMapUrl] = useState<string>(
+        addressData[0]?.mapUrl || ""
+    );
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">
