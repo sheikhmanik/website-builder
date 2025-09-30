@@ -305,6 +305,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
 
@@ -315,7 +316,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       const storedTheme = localStorage.getItem("activeTheme") as ThemeName | null;
       if (storedTheme === "custom") {
         // Load custom theme from DB
-        const res = await axios.post("https://api.fuvii.com/website/content/get", {
+        const res = await axios.post("https://api.fuvii.com/website/content/get", {}, {
           headers: { "Content-Type": "application/json" },
         });
 
@@ -334,7 +335,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       }
 
       // Fallback → fetch from DB
-      const res = await axios.post("https://api.fuvii.com/website/content/get", {
+      const res = await axios.post("https://api.fuvii.com/website/content/get", {}, {
         headers: { "Content-Type": "application/json" },
       });
 
@@ -380,7 +381,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       await axios.post("https://api.fuvii.com/website/content/update", {
-        content: { sectionName: "activeTheme", activeTheme: name },
+        content: [{ sectionName: "activeTheme", activeTheme: name }],
       });
       console.log("✅ Theme saved to DB:", name);
     } catch (err) {
@@ -397,11 +398,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       await axios.post("https://api.fuvii.com/website/content/update", {
-        content: { sectionName: "customTheme", customTheme: updated },
+        content: [{ sectionName: "customTheme", customTheme: updated }],
       });
 
       await axios.post("https://api.fuvii.com/website/content/update", {
-        content: { sectionName: "activeTheme", activeTheme: "custom" },
+        content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
       });
 
       console.log("✅ Custom theme updated:", updated);
