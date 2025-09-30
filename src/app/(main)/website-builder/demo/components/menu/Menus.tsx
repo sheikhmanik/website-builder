@@ -22,6 +22,7 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 
 export default function Menus() {
+  
   const { theme } = useTheme();
 
   const [layout, setLayout] = useState<number>(1);

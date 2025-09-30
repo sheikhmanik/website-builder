@@ -14,6 +14,7 @@ export default function Hero() {
   if (!data) return <p>No data available</p>;
 
   const testimonialPage = data.find((s: any) => s.sectionName === "testimonial");
+  
   const heroSection = testimonialPage?.data?.heroSection;
 
   if (!heroSection) return null;

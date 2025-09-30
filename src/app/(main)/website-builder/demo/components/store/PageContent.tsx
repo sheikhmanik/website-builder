@@ -54,7 +54,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         sectionName: key,
         data: payload[key]
       }));
-      console.log(formattedPayload);
 
       const res = await axios.post(
         "https://api.fuvii.com/website/content/update",
@@ -62,7 +61,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         { headers: { "Content-Type": "application/json" } }
       );
 
-      console.log("Content updated successfully:", res.data);
     } catch (error: any) {
       console.error(
         "Error updating content:",
@@ -94,7 +92,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
           [section]: data,
         },
       };
-      console.log("📝 Updated content structure:", updated); // <-- log the current structure
       return updated;
     });
   };

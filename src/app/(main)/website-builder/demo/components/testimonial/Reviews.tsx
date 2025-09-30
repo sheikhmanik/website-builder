@@ -6,12 +6,16 @@ import "slick-carousel/slick/slick-theme.css";
 import reviews from "./data/review.json";
 import { useEffect, useState } from "react";
 import AddItemButton from "../ui/AddItemButton";
-import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
-import { RotateCw } from "lucide-react";
+import { RotateCw, Trash2 } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
+import { useTheme } from "../theme/ThemeContext";
+import axios from "axios";
 
 export default function Reviews() {
+  
+  const { theme } = useTheme();
+
   const [layout, setLayout] = useState<number>(1);
 
   const [reviewsData, setReviewsData] = useState(reviews);
@@ -58,6 +62,24 @@ export default function Reviews() {
     setIsModalOpen(true);
   }
 
+  function addItem() {
+    const newId = reviewsData.length > 0 ? Math.max(...reviewsData.map(r => r.id)) + 1 : 1;
+
+    const newReview = {
+      id: newId,
+      rating: 5.0,
+      title: "New Review Title",
+      review: "This is a dummy review. Edit me!",
+    };
+
+    setReviewsData([...reviewsData, newReview]);
+  }
+
+  function deleteItem(id: number) {
+    const filtered = reviewsData.filter(r => r.id !== id);
+    setReviewsData(filtered);
+  }
+
   function handleSave(newValue: string) {
     if (editingField === "headline1") {
       setHeadline1(newValue);
@@ -90,7 +112,54 @@ export default function Reviews() {
 
   const { updateSection } = usePageContent();
 
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchTestimonialData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+  
+      const testimonial = res.data.find(
+        (section: any) => section.sectionName === "testimonial"
+      );
+  
+      const reviews = testimonial?.data?.reviewsSection;
+  
+      if (reviews) {
+        setLayout(reviews.layout);
+        setHeadline1(reviews.headline1);
+        setHeadline2(reviews.headline2);
+        setHeadline3(reviews.headline3);
+        setReviewsData(reviews.reviewsData);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+  
+    setDataFetched(true);
+  }
+
   useEffect(() => {
+    fetchTestimonialData();
+  }, []);
+
+  useEffect(() => {
+    if (!dataFetched) return;
     updateSection("testimonial", "reviewsSection", {
       layout,
       headline1,
@@ -102,6 +171,7 @@ export default function Reviews() {
 
   return (
     <div className="relative container mx-auto py-10 px-4 mt-32">
+
       <div className="absolute right-4 z-30">
         <button
           onClick={regenerate}
@@ -111,19 +181,19 @@ export default function Reviews() {
         </button>
       </div>
 
-      <div className="flex flex-col items-start gap-4 mb-10">
+      <div className="flex flex-col items-center text-center gap-4 mb-10" style={{color: theme["--card-text"]}}>
         <p
           className="text-lg border border-transparent hover:border-dashed hover:border-gray-400"
           onClick={() => handleEditClick("headline1")}
           dangerouslySetInnerHTML={{ __html: headline1 }}
         />
         <p
-          className="text-3xl font-bold text-gray-600 max-w-xl border border-transparent hover:border-dashed hover:border-gray-400"
+          className="text-3xl font-bold max-w-xl border border-transparent hover:border-dashed hover:border-gray-400"
           onClick={() => handleEditClick("headline2")}
           dangerouslySetInnerHTML={{ __html: headline2 }}
         />
         <p
-          className="text-xl font-semibold text-gray-500 border border-transparent hover:border-dashed hover:border-gray-400"
+          className="text-xl font-medium border border-transparent hover:border-dashed hover:border-gray-400"
           onClick={() => handleEditClick("headline3")}
           dangerouslySetInnerHTML={{ __html: headline3 }}
         />
@@ -134,7 +204,12 @@ export default function Reviews() {
           <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {reviewsData.map((t) => (
               <div key={t.id} className="px-2 pb-2">
-                <div className="bg-gray-100 shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full">
+                <div className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full"
+                  style={{
+                    background: theme["--card"],
+                    color: theme["--card-text"],
+                  }}
+                >
                   <div className="flex items-center gap-1">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -151,22 +226,28 @@ export default function Reviews() {
                       />
                     </svg>
                     <span
-                      className="text-sm font-semibold text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
+                      className="text-sm font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
                       onClick={() => handleEditClick("rating", t.id)}
                     >
                       {t.rating.toFixed(1)}
                     </span>
                   </div>
                   <small
-                    className="text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                    className="font-bold border border-transparent hover:border-dashed hover:border-gray-400"
                     onClick={() => handleEditClick("title", t.id)}
                     dangerouslySetInnerHTML={{ __html: t.title }}
                   />
                   <p
-                    className="text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
+                    className="border border-transparent hover:border-dashed hover:border-gray-400"
                     onClick={() => handleEditClick("review", t.id)}
                     dangerouslySetInnerHTML={{ __html: t.review }}
                   />
+                  <div
+                    className="cursor-pointer"
+                    onClick={() => deleteItem(t.id)}
+                  >
+                    <Trash2 size={16} />
+                  </div>
                 </div>
               </div>
             ))}
@@ -180,14 +261,24 @@ export default function Reviews() {
             {reviewsData.map((t) => (
               <div
                 key={t.id}
-                className="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition"
+                className="flex flex-col md:flex-row items-start md:items-center gap-4 rounded-2xl shadow-lg p-6 hover:shadow-2xl transition"
+                style={{
+                  background: theme["--card"],
+                  color: theme["--card-text"],
+                }}
               >
-                <div className="flex-1 text-gray-700 italic">
+                <div className="flex-1 flex flex-col gap-1 italic">
                   <p
                     className="border border-transparent hover:border-dashed hover:border-gray-400"
                     onClick={() => handleEditClick("review", t.id)}
                     dangerouslySetInnerHTML={{ __html: t.review }}
                   />
+                  <div
+                    className="cursor-pointer"
+                    onClick={() => deleteItem(t.id)}
+                  >
+                    <Trash2 size={16} />
+                  </div>
                 </div>
                 <div className="flex flex-col items-start md:items-end gap-2">
                   <div className="flex items-center gap-2">
@@ -206,14 +297,14 @@ export default function Reviews() {
                       />
                     </svg>
                     <span
-                      className="text-lg font-semibold text-gray-800 border border-transparent hover:border-dashed hover:border-gray-400"
+                      className="text-lg font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
                       onClick={() => handleEditClick("rating", t.id)}
                     >
                       {t.rating.toFixed(1)}
                     </span>
                   </div>
                   <small
-                    className="text-gray-900 font-bold border border-transparent hover:border-dashed hover:border-gray-400"
+                    className="font-bold border border-transparent hover:border-dashed hover:border-gray-400"
                     onClick={() => handleEditClick("title", t.id)}
                     dangerouslySetInnerHTML={{ __html: t.title }}
                   />
@@ -230,7 +321,11 @@ export default function Reviews() {
             {reviewsData.map((t) => (
               <div
                 key={t.id}
-                className="relative bg-gradient-to-br from-orange-100 to-yellow-50 rounded-3xl p-6 shadow-lg hover:scale-105 transition transform"
+                className="relative rounded-3xl p-6 shadow-lg hover:scale-105 transition transform"
+                style={{
+                  background: theme["--card"],
+                  color: theme["--card-text"],
+                }}
               >
                 <div
                   className="absolute -top-4 -left-4 bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold border border-transparent hover:border-dashed hover:border-gray-400"
@@ -240,16 +335,22 @@ export default function Reviews() {
                 </div>
 
                 <p
-                  className="text-gray-800 italic text-lg mb-4 border border-transparent hover:border-dashed hover:border-gray-400"
+                  className="italic text-lg mb-4 border border-transparent hover:border-dashed hover:border-gray-400"
                   onClick={() => handleEditClick("review", t.id)}
                   dangerouslySetInnerHTML={{ __html: t.review }}
                 />
 
                 <small
-                  className="text-gray-900 font-bold block text-right border border-transparent hover:border-dashed hover:border-gray-400"
+                  className="font-bold block text-right border border-transparent hover:border-dashed hover:border-gray-400"
                   onClick={() => handleEditClick("title", t.id)}
                   dangerouslySetInnerHTML={{ __html: t.title }}
                 />
+                <div
+                  className="cursor-pointer"
+                  onClick={() => deleteItem(t.id)}
+                >
+                  <Trash2 size={16} />
+                </div>
               </div>
             ))}
           </div>
@@ -279,22 +380,32 @@ export default function Reviews() {
                   </div>
 
                   <div
-                    className={`bg-white shadow-md rounded-xl p-6 lg:max-w-md w-full hover:shadow-lg transition ${
+                    className={`shadow-md rounded-xl p-6 lg:max-w-md w-full hover:shadow-lg transition ${
                       isLeft
                         ? "lg:mr-auto lg:ml-0 mt-6 lg:mt-0"
                         : "lg:ml-auto lg:mr-0 mt-6 lg:mt-0"
                     }`}
+                    style={{
+                      background: theme["--card"],
+                      color: theme["--card-text"],
+                    }}
                   >
                     <p
-                      className="text-gray-800 italic border border-transparent hover:border-dashed hover:border-gray-400"
+                      className="italic border border-transparent hover:border-dashed hover:border-gray-400"
                       onClick={() => handleEditClick("review", t.id)}
                       dangerouslySetInnerHTML={{ __html: t.review }}
                     />
                     <small
-                      className="block mt-3 text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                      className="block pt-3 font-bold border border-transparent hover:border-dashed hover:border-gray-400"
                       onClick={() => handleEditClick("title", t.id)}
                       dangerouslySetInnerHTML={{ __html: t.title }}
                     />
+                    <div
+                      className="cursor-pointer pt-2"
+                      onClick={() => deleteItem(t.id)}
+                    >
+                      <Trash2 size={16} />
+                    </div>
                   </div>
                 </div>
               );
@@ -304,7 +415,9 @@ export default function Reviews() {
       )}
 
       <div className="flex flex-col items-center justify-center pt-10 gap-2">
-        <AddItemButton />
+        <button onClick={addItem}>
+          <AddItemButton/>
+        </button>
       </div>
 
       <EditModal

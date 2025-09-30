@@ -8,13 +8,17 @@ import testimonials from "./data/testimonial.json";
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import AddItemButton from "../ui/AddItemButton";
-import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
-import { RotateCw } from "lucide-react";
+import { RotateCw, Trash2 } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
+import ImageBoard from "../ui/ImageBoard";
+import { useTheme } from "../theme/ThemeContext";
+import axios from "axios";
 
 export default function Testimonials() {
     
+    const { theme } = useTheme();
+
     const [layout, setLayout] = useState<number>(1);
 
     const [testimonialsData, setTestimonialsData] = useState(testimonials);
@@ -22,30 +26,6 @@ export default function Testimonials() {
     function regenerate() {
         setLayout(prevLayout => (prevLayout % 4) + 1);
     }
-
-    const [slidesToShow, setSlidesToShow] = useState(5);
-    const [slidesToScroll, setSlidesToScroll] = useState(5);
-
-    useEffect(() => {
-        const updateSlides = () => {
-            const screenWidth = window.innerWidth;
-            if (screenWidth < 500) {
-                setSlidesToShow(1);
-                setSlidesToScroll(1);
-            } else if (screenWidth < 1040) {
-                setSlidesToShow(2);
-                setSlidesToScroll(2);
-            } else {
-                setSlidesToShow(3);
-                setSlidesToScroll(3);
-            }
-        };
-        updateSlides();
-        window.addEventListener("resize", updateSlides);
-        return () => {
-            window.removeEventListener("resize", updateSlides);
-        };
-    }, []);
 
     const settings = {
         dots: true,
@@ -68,14 +48,40 @@ export default function Testimonials() {
     const [editingField, setEditingField] = useState<EditingField>(null);
     const [editingId, setEditingId] = useState<number | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    
+    const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+    function handleEditImage(id: number) {
+        setEditingId(id);
+        setIsImageModalOpen(true);
+    }
+    function addItem() {
+        const newId =
+            testimonialsData.length > 0
+                ? Math.max(...testimonialsData.map((t) => t.id)) + 1
+                : 1;
+      
+        const newTestimonial = {
+            id: newId,
+            image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/e4f77db143e643d08ae983f2874dabe4.jpg",
+            testimonial: "This is a sample testimonial. Edit me!",
+            name: "New User",
+            role: "Customer",
+        };
+      
+        setTestimonialsData([...testimonialsData, newTestimonial]);
+    }
+    function deleteItem(id: number) {
+        const filtered = testimonialsData.filter(r => r.id !== id);
+        setTestimonialsData(filtered);
+    }
 
     function handleEditClick(field: EditingField, id?: number) {
         if (id !== undefined) {
-            const testimonialData = testimonials.find(t => t.id === id);
-            if (testimonialData) {
-                setTestimonial(testimonialData.testimonial);
-                setName(testimonialData.name);
-                setRole(testimonialData.role);
+            const testimonials = testimonialsData.find(t => t.id === id);
+            if (testimonials) {
+                setTestimonial(testimonials.testimonial);
+                setName(testimonials.name);
+                setRole(testimonials.role);
                 setEditingId(id);
             }
         }
@@ -110,18 +116,64 @@ export default function Testimonials() {
 
     const { updateSection } = usePageContent();
 
+    const [dataFetched, setDataFetched] = useState(false);
+
+    async function fetchTestimonialData() {
+        try {
+            const res = await axios.post(
+                "https://api.fuvii.com/website/content/get",
+                {},
+                {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                }
+            );
+        
+            const testimonial = res.data.find(
+                (section: any) => section.sectionName === "testimonial"
+            );
+        
+            const testimonials = testimonial?.data?.testimonialsSection;
+        
+            if (testimonials) {
+                setLayout(testimonials.layout);
+                setHeadline(testimonials.headline);
+                setTestimonialsData(testimonials.testimonialsData);
+            }
+        } catch (error: any) {
+            if (error.response) {
+                console.error(
+                    "Error fetching data:",
+                    `Status: ${error.response.status}, Response:`,
+                    error.response.data
+                )
+            } else {
+                console.error("Error fetching data:", error.message);
+            }
+        }
+    
+        setDataFetched(true);
+    }
+
     useEffect(() => {
+        fetchTestimonialData();
+    }, []);
+
+    useEffect(() => {
+        if (!dataFetched) return;
         updateSection("testimonial", "testimonialsSection", {
-          layout,
-          headline,
-          testimonialsData,
-          slidesToShow,
-          slidesToScroll,
+            layout,
+            headline,
+            testimonialsData,
         });
-    }, [layout, headline, testimonialsData, slidesToShow, slidesToScroll]);
+    }, [layout, headline, testimonialsData]);
 
     return (
-        <div className="relative container mx-auto my-10 px-4">
+        <div
+            className="relative container mx-auto my-10 px-4"
+            style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
+        >
 
             <div className="absolute right-4 z-30">
                 <button
@@ -145,8 +197,16 @@ export default function Testimonials() {
                     <Slider {...settings} className="w-slide">
                         {testimonialsData.map((t) => (
                             <div key={t.id} className="px-2 pb-2">
-                                <div className=" p-4 flex flex-col items-center text-center gap-2">
-                                    <label className="cursor-pointer">
+                                <div className="p-5 flex flex-col items-center text-center gap-2 rounded-2xl"
+                                    style={{
+                                        background: theme["--card"],
+                                        color: theme["--card-text"],
+                                    }}
+                                >
+                                    <label
+                                        className="cursor-pointer"
+                                        onClick={() => handleEditImage(t.id)}
+                                    >
                                         <Image
                                             src={t.image}
                                             alt={t.name}
@@ -154,42 +214,29 @@ export default function Testimonials() {
                                             height={80}
                                             className="rounded-full border-4 border-orange-200 object-cover w-28 h-28"
                                         />
-                                        <input
-                                            type="file"
-                                            accept="image/*"
-                                            className="hidden"
-                                            onChange={(e) => {
-                                                const file = e.target.files?.[0];
-                                                if (file) {
-                                                    const reader = new FileReader();
-                                                    reader.onloadend = () => {
-                                                        setTestimonialsData(prev =>
-                                                            prev.map(item =>
-                                                                item.id === t.id ? { ...item, image: reader.result } : item
-                                                            )
-                                                        );
-                                                    };
-                                                    reader.readAsDataURL(file);
-                                                }
-                                            }}
-                                        />
                                     </label>
                                     <p
-                                        className="testimonial-content text-gray-700 italic max-w-2xl border border-transparent hover:border-dashed hover:border-gray-400"
+                                        className="testimonial-content italic max-w-2xl border border-transparent hover:border-dashed hover:border-gray-400"
                                         onClick={() => handleEditClick("testimonial", t.id)}
                                         dangerouslySetInnerHTML={{ __html: t.testimonial }}
                                     />
                                     <div className="flex flex-col items-center">
                                         <small
-                                            className="text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
                                             onClick={() => handleEditClick("name", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.name }}
                                         />
                                         <span
-                                            className="text-sm text-gray-500 border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="text-sm border border-transparent hover:border-dashed hover:border-gray-400 inline-block"
                                             onClick={() => handleEditClick("role", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.role }}
                                         />
+                                    </div>
+                                    <div
+                                        className="cursor-pointer pt-2"
+                                        onClick={() => deleteItem(t.id)}
+                                    >
+                                        <Trash2 size={16} />
                                     </div>
                                 </div>
                             </div>
@@ -202,24 +249,35 @@ export default function Testimonials() {
                 <div className="px-5">
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
                         {testimonialsData.map((t) => (
-                            <div key={t.id} className="px-2 pb-2 w-full">
-                                <div className="bg-gray-100 shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-5 h-full">
+                            <div key={t.id} className="w-full">
+                                <div className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-5 h-full"
+                                    style={{
+                                        background: theme["--card"],
+                                        color: theme["--card-text"],
+                                    }}
+                                >
                                     <p
-                                        className="text-gray-700 border border-transparent hover:border-dashed hover:border-gray-400"
+                                        className="border border-transparent hover:border-dashed hover:border-gray-400"
                                         onClick={() => handleEditClick("testimonial", t.id)}
                                         dangerouslySetInnerHTML={{ __html: t.testimonial }}
                                     />
                                     <div className="flex flex-col items-start gap-1">
                                         <small
-                                            className="text-gray-900 font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="font-bold border border-transparent hover:border-dashed hover:border-gray-400"
                                             onClick={() => handleEditClick("name", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.name }}
                                         />
                                         <span
-                                            className="text-sm text-gray-500 border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="text-sm border border-transparent hover:border-dashed hover:border-gray-400 inline-block"
                                             onClick={() => handleEditClick("role", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.role }}
                                         />
+                                    </div>
+                                    <div
+                                        className="cursor-pointer"
+                                        onClick={() => deleteItem(t.id)}
+                                    >
+                                        <Trash2 size={16} />
                                     </div>
                                 </div>
                             </div>
@@ -232,7 +290,7 @@ export default function Testimonials() {
                 <div className="px-5">
                     <Slider className="w-slide">
                         {testimonialsData.map((t, i) => (
-                            <div key={t.id} className="px-2 pb-2">
+                            <div key={t.id} className="px-2 pb-2" style={{color: theme["--card-text"]}}>
                                 <div className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex">
                                     <div className="flex items-start gap-4">
                                         <Image
@@ -240,11 +298,12 @@ export default function Testimonials() {
                                             alt={t.name}
                                             width={100}
                                             height={100}
-                                            className="rounded-full object-cover flex-shrink-0 w-20 h-20 sm:w-28 sm:h-28"
+                                            className="rounded-full object-cover flex-shrink-0 w-20 h-20 sm:w-28 sm:h-28 cursor-pointer"
+                                            onClick={() => handleEditImage(t.id)}
                                         />
                                         <div>
                                             <p
-                                                className="testimonial-content text-gray-400 italic mb-2 border border-transparent hover:border-dashed hover:border-gray-400"
+                                                className="testimonial-content italic mb-2 border border-transparent hover:border-dashed hover:border-gray-400"
                                                 onClick={() => handleEditClick("testimonial", t.id)}
                                                 dangerouslySetInnerHTML={{ __html: t.testimonial }}
                                             />
@@ -254,10 +313,16 @@ export default function Testimonials() {
                                                 dangerouslySetInnerHTML={{ __html: t.name }}
                                             />
                                             <span
-                                                className="text-sm text-gray-300 border border-transparent hover:border-dashed hover:border-gray-400"
+                                                className="text-sm border border-transparent hover:border-dashed hover:border-gray-400 inline-block"
                                                 onClick={() => handleEditClick("role", t.id)}
                                                 dangerouslySetInnerHTML={{ __html: t.role }}
                                             />
+                                            <div
+                                                className="cursor-pointer pt-2"
+                                                onClick={() => deleteItem(t.id)}
+                                            >
+                                                <Trash2 size={16} />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -271,31 +336,43 @@ export default function Testimonials() {
                 <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {testimonialsData.map((t) => (
                         <div key={t.id} className="px-2 pb-2">
-                            <div className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex h-full">
+                            <div className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex h-full p-5"
+                                style={{
+                                    background: theme["--card"],
+                                    color: theme["--card-text"],
+                                }}
+                            >
                                 <div className="flex items-start gap-4">
                                     <Image
                                         src={t.image}
                                         alt={t.name}
                                         width={100}
                                         height={100}
-                                        className="rounded-full object-cover flex-shrink-0 w-20 h-20 sm:w-28 sm:h-28"
+                                        className="rounded-full object-cover flex-shrink-0 w-20 h-20 sm:w-28 sm:h-28 cursor-pointer"
+                                        onClick={() => handleEditImage(t.id)}
                                     />
                                     <div>
                                         <p
-                                            className="testimonial-content text-gray-400 italic mb-2 border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="testimonial-content italic mb-2 border border-transparent hover:border-dashed hover:border-gray-400"
                                             onClick={() => handleEditClick("testimonial", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.testimonial }}
                                         />
                                         <p
-                                            className="font-semibold border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="font-bold border border-transparent hover:border-dashed hover:border-gray-400"
                                             onClick={() => handleEditClick("name", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.name }}
                                         />
                                         <span
-                                            className="text-sm text-gray-300 border border-transparent hover:border-dashed hover:border-gray-400"
+                                            className="text-sm border border-transparent hover:border-dashed hover:border-gray-400 inline-block"
                                             onClick={() => handleEditClick("role", t.id)}
                                             dangerouslySetInnerHTML={{ __html: t.role }}
                                         />
+                                        <div
+                                            className="cursor-pointer pt-2"
+                                            onClick={() => deleteItem(t.id)}
+                                        >
+                                            <Trash2 size={16} />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -305,8 +382,9 @@ export default function Testimonials() {
             )}
 
             <div className="flex flex-col items-center justify-center mt-10 gap-2">
-                <AddItemButton/>
-                <AddDashedButton/>
+                <button onClick={addItem}>
+                    <AddItemButton/>
+                </button>
             </div>
 
             <EditModal
@@ -326,6 +404,21 @@ export default function Testimonials() {
                     ? role
                     : ""
                 }
+            />
+
+            <ImageBoard
+                isOpen={isImageModalOpen}
+                onClose={() => setIsImageModalOpen(false)}
+                onSelectImage={(imgUrl: string) => {
+                    if (editingId !== null) {
+                    const updatedTestimonials = testimonialsData.map((t) =>
+                        t.id === editingId ? { ...t, image: imgUrl } : t
+                    );
+                    setTestimonialsData(updatedTestimonials);
+                    setEditingId(null);
+                    }
+                    setIsImageModalOpen(false);
+                }}
             />
 
         </div>

@@ -7,6 +7,7 @@ import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
+import axios from "axios";
 
 export default function Hero() {
   const [layout, setLayout] = useState<number>(1);
@@ -37,7 +38,52 @@ export default function Hero() {
 
   const { updateSection } = usePageContent();
 
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchReviewData() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+  
+      const testimonial = res.data.find(
+        (section: any) => section.sectionName === "testimonial"
+      );
+  
+      const heroSection = testimonial?.data?.heroSection;
+  
+      if (heroSection) {
+        setLayout(heroSection.layout);
+        setHeader(heroSection.header);
+        setSubHeader(heroSection.subHeader);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+  
+    setDataFetched(true);
+  }
+
   useEffect(() => {
+    fetchReviewData();
+  }, []);
+
+  useEffect(() => {
+    if (!dataFetched) return;
     updateSection("testimonial", "heroSection", {
       layout,
       header,

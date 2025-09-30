@@ -4,10 +4,10 @@ import Testimonials from "./Testimonials";
 
 export default function TestimonialComponent() {
     return (
-        <div>
+        <div className="bg-[var(--background)] text-[var(--text)]">
             <Hero/>
-            {/* <Testimonials/>
-            <Reviews/> */}
+            <Testimonials/>
+            <Reviews/>
         </div>
     )
 }
