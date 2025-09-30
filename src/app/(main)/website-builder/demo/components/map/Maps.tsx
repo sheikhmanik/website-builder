@@ -6,8 +6,14 @@ import { RotateCw, SquarePen, Save, LocateFixed, Trash, Plus, ArrowUp, ArrowDown
 import axios from "axios";
 import Maps from "./address.json";
 import { useTheme } from "../theme/ThemeContext";
-import { debounce } from "lodash";
 import { usePageContent } from "../store/PageContent";
+import { Metadata } from "next";
+
+export const mapMetadata: Metadata = {
+    title: "Map",
+    description: "Learn more about our company and team.",
+    keywords: "about, company, team",
+};
 
 export default function Map() {
 

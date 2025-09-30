@@ -8,6 +8,13 @@ import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
+import { Metadata } from "next";
+
+export const galleryMetadata: Metadata = {
+    title: "Gallery",
+    description: "Learn more about our company and team.",
+    keywords: "about, company, team",
+};
 
 export default function Hero() {
 

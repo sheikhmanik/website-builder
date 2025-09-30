@@ -18,6 +18,13 @@ import { useTheme } from "../theme/ThemeContext";
 import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
+import { Metadata } from "next";
+
+export const aboutUsMetadata: Metadata = {
+  title: "About Us Page",
+  description: "Learn more about our company and team.",
+  keywords: "about, company, team",
+};
 
 export default function AboutUs() {
   const { theme } = useTheme();

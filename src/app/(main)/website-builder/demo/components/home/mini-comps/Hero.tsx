@@ -19,6 +19,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { Metadata } from "next";
 
 type CustomButton = {
   id: number;
@@ -26,6 +27,13 @@ type CustomButton = {
   bgColor: string;
   textColor: string;
   url: string;
+};
+
+
+export const homepageMetadata: Metadata = {
+  title: "Landing page",
+  description: "Learn more about our company and team.",
+  keywords: "about, company, team",
 };
 
 export default function Hero({
