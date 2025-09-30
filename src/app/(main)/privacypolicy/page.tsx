@@ -1,3 +1,35 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Fuvii",
+  description:
+    "Learn how Fuvii collects, uses, and protects your personal information. Our Privacy Policy explains your rights and how we ensure data security.",
+  keywords: [
+    "privacy policy",
+    "data protection",
+    "personal information",
+    "Fuvii privacy",
+    "restaurant software privacy",
+    "cookies policy",
+    "user data security",
+    "GDPR",
+    "data retention",
+    "customer rights",
+  ],
+  openGraph: {
+    title: "Privacy Policy | Fuvii",
+    description:
+      "Understand how Fuvii handles your personal information, protects data, and ensures compliance with privacy laws.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Fuvii",
+    description:
+      "Fuvii values your privacy. Read our Privacy Policy to learn how we collect, use, and protect your data while you use our platform.",
+  },
+};
+
 export default function PrivacyPolicy() {
   return (
     <div className="w-[90%] mx-auto">

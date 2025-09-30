@@ -182,7 +182,6 @@ export default function Footer() {
             );
 
             const footerData = footerSection?.data.footerData;
-            console.log(footerData);
 
             if (footerData) {
                 setLayout(footerData.layout);

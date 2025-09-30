@@ -70,7 +70,7 @@ export default function AboutUs() {
         (section: any) => section.sectionName === "about"
       );
 
-      const aboutUsSection = about.data.aboutus;
+      const aboutUsSection = about?.data?.aboutus;
 
       if (aboutUsSection) {
         setLayout(aboutUsSection.layout);

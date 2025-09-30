@@ -6,8 +6,6 @@ import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
-import axios from "axios";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Testimonial {
@@ -87,8 +85,8 @@ export default function Testimonials() {
 
             { layout == 1 && (
                 <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {testimonialsData.map((t) => (
-                        <div key={t.id} className="px-2 pb-2">
+                    {testimonialsData.map((t: Testimonial, idx: number) => (
+                        <div key={idx} className="px-2 pb-2">
                             <div className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex h-full p-3 rounded-2xl bg-[var(--card)] text-[var(--card-text)]">
                                 <div className="flex items-start gap-4">
                                     <Image
@@ -128,7 +126,7 @@ export default function Testimonials() {
             { layout == 2 && (
                 <div className="px-5 ">
                     <Slider {...settings} className="w-slide">
-                        {testimonialsData.map((t) => (
+                        {testimonialsData.map((t: Testimonial) => (
                             <div key={t.id} className="px-2 pb-2">
                                 <div className=" p-4 flex flex-col items-center text-center gap-2 bg-[var(--card)] text-[var(--card-text)]">
                                     <Image
@@ -168,7 +166,7 @@ export default function Testimonials() {
             { layout == 3 && (
                 <div className="px-5">
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-                        {testimonialsData.map((t) => (
+                        {testimonialsData.map((t: Testimonial) => (
                             <div key={t.id} className="px-2 pb-2 w-full">
                                 <div className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-5 h-full bg-[var(--card)] text-[var(--card-text)]">
                                     <div className="relative group">
@@ -199,7 +197,7 @@ export default function Testimonials() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons?.map((button) => (
+                {buttons?.map((button: CustomButton) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

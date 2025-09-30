@@ -1,3 +1,35 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | Fuvii for Restaurants",
+  description:
+    "Learn about Fuvii, the AI-powered restaurant growth platform. We help restaurants streamline operations, boost customer engagement, and grow revenue effortlessly.",
+  keywords: [
+    "about Fuvii",
+    "restaurant growth",
+    "AI agents",
+    "restaurant software",
+    "restaurant marketing",
+    "guest engagement",
+    "online ordering",
+    "table reservations",
+    "restaurant automation",
+    "restaurant management",
+  ],
+  openGraph: {
+    title: "About Us | Fuvii for Restaurants",
+    description:
+      "Discover Fuvii’s mission to empower restaurants with AI-driven tools, automated marketing, and smart growth solutions to enhance customer experience and increase revenue.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Fuvii for Restaurants",
+    description:
+      "Fuvii provides AI-powered solutions for restaurants to manage operations, engage guests, and grow effortlessly. Learn more about our mission and tools.",
+  },
+};
+
 export default function Aboutus() {
   return (
     <div className="w-[90%] mx-auto">

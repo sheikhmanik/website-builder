@@ -10,7 +10,7 @@ export default function Hero() {
 
     const { data, loading } = useWebsiteData();
 
-    if (loading) return <p>Loading...</p>;
+    if (loading) return null;
     if (!data) return <p>No data available</p>;
 
     const gallerySection = data.find((s: any) => s.sectionName === "gallery");

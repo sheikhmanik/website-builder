@@ -344,7 +344,6 @@ export default async function RootLayout({
   };
 }>) {
   const theme = await getThemeFromBackend();
-  console.log(theme);
 
   // Convert theme object into CSS variables
   const cssVars = Object.entries(theme)

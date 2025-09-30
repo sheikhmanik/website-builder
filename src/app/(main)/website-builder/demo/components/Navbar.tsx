@@ -139,7 +139,6 @@ export default function Navbar() {
         );
 
         const navbarData = navbar.data.navbarData;
-        console.log(navbarData);
 
         if (navbarData) {
           setLayout(navbarData.layout);

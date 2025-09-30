@@ -1,6 +1,5 @@
 import MetaTags from "@/components/meta_tags";
 import WebsiteBuilder from "@/components/website-builder/WebsiteBuilder";
-import { PageContentProvider } from "./demo/components/store/PageContent";
 
 export default function WebsiteBuilderPage() {
   return (

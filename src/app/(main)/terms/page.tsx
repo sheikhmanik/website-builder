@@ -1,3 +1,34 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fuvii | Terms of Service",
+  description:
+    "Read the Terms of Service for Fuvii. Understand your rights and obligations while using our platform for restaurant marketing, engagement, and automation.",
+  keywords: [
+    "Fuvii terms of service",
+    "Fuvii TOS",
+    "restaurant marketing platform terms",
+    "WhatsApp marketing terms",
+    "message marketing terms",
+    "privacy and terms",
+    "user agreement",
+    "Fuvii platform rules",
+  ],
+  openGraph: {
+    title: "Fuvii | Terms of Service",
+    description:
+      "Review Fuvii's Terms of Service to understand the rules, rights, and obligations when using our platform for marketing and engagement.",
+    url: "https://yourwebsite.com/terms",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fuvii | Terms of Service",
+    description:
+      "Understand the Terms of Service for Fuvii, the platform that helps restaurants engage and market to guests via Message and WhatsApp.",
+  },
+};
+
 export default function TermsConditions() {
   return (
     <div className="w-[90%] mx-auto">

@@ -7,10 +7,12 @@ export default function AboutUsFetch() {
 
     const { data, loading } = useWebsiteData();
 
-    if (loading) return <p>Loading...</p>;
+    if (loading) return null;
+    
     if (!data) return <p>No data available</p>;
 
     const aboutSection = data.find((s: any) => s.sectionName === "about");
+    
     const aboutUsData = aboutSection?.data?.aboutus;
 
     if (!aboutUsData) return null;

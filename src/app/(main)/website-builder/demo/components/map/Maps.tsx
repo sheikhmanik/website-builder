@@ -22,7 +22,6 @@ export default function Map() {
     const [addressData, setAddressData] = useState(Maps);
     const [selectedMapUrl, setSelectedMapUrl] = useState(addressData[0].mapUrl);
 
-
     const [header, setHeader] = useState("Where to Find Us");
     const [subHeader, setSubHeader] = useState("Discover our location on the map and let us welcome you in person. Your journey to authentic flavors begins right here.");
     const [street, setStreet] = useState("");
