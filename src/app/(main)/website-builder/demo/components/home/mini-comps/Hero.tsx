@@ -14,12 +14,10 @@ import {
   WandSparkles,
 } from "lucide-react";
 import axios from "axios";
-import { debounce } from "lodash";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
-import { Metadata } from "next";
 
 type CustomButton = {
   id: number;
@@ -29,12 +27,7 @@ type CustomButton = {
   url: string;
 };
 
-
-export const homepageMetadata: Metadata = {
-  title: "Landing page",
-  description: "Learn more about our company and team.",
-  keywords: "about, company, team",
-};
+import { homepageMetadata } from "./HomepageMetadata";
 
 export default function Hero({
   openModalButton,
@@ -43,6 +36,9 @@ export default function Hero({
 }) {
   const [layout, setLayout] = useState<number>(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  
+  // Metadata is editable here, hero section will decide metadata for the homepage
+  const [metadata, setMetadata] = useState(homepageMetadata);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);
@@ -151,6 +147,7 @@ export default function Hero({
 
   return (
     <>
+
       <div className="relative container mx-auto">
         <div className="absolute top-13 right-3 flex bg-orange-500 rounded z-30">
           {[
