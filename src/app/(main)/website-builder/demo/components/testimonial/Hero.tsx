@@ -8,16 +8,12 @@ import EditModal from "../ui/EditModal";
 import { RotateCw } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
-import { Metadata } from "next";
-
-
-export const testimonialMetadata: Metadata = {
-  title: "About Us Page",
-  description: "Learn more about our company and team.",
-  keywords: "about, company, team",
-};
+import { testimonialMetadata } from "../metadata/testimonial";
 
 export default function Hero() {
+
+  const [metadata, setMetadata] = useState(testimonialMetadata);
+
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {

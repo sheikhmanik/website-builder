@@ -10,15 +10,11 @@ import axios from "axios";
 import { useTheme } from "../theme/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
-import { Metadata } from "next";
-
-export const contactMetadata: Metadata = {
-    title: "Contact",
-    description: "Learn more about our company and team.",
-    keywords: "about, company, team",
-};
+import { contactMetadata } from "../metadata/contact";
 
 export default function ContactUs() {
+
+    const [metadata, setMetadata] = useState(contactMetadata);;
 
     const { theme } = useTheme();
     const { updateSection } = usePageContent();

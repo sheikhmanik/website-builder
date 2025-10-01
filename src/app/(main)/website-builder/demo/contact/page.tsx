@@ -1,5 +1,6 @@
-import ContactUs, { contactMetadata } from "../components/contact/ContactUs";
+import ContactUs from "../components/contact/ContactUs";
 import { Metadata } from "next";
+import { contactMetadata } from "../components/metadata/contact";
 
 export const metadata: Metadata = contactMetadata;
 

@@ -7,15 +7,11 @@ import axios from "axios";
 import Maps from "./address.json";
 import { useTheme } from "../theme/ThemeContext";
 import { usePageContent } from "../store/PageContent";
-import { Metadata } from "next";
-
-export const mapMetadata: Metadata = {
-    title: "Map",
-    description: "Learn more about our company and team.",
-    keywords: "about, company, team",
-};
+import { mapMetadata } from "../metadata/map";
 
 export default function Map() {
+
+    const [metadata, setMetadata] = useState(mapMetadata);
 
     const { theme } = useTheme();
 

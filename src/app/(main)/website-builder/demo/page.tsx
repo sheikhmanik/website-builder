@@ -1,6 +1,6 @@
 import Homepage from "./components/home/Homepage";
 import { Metadata } from "next";
-import { homepageMetadata } from "./components/home/mini-comps/HomepageMetadata";
+import { homepageMetadata } from "./components/metadata/homepage";
 
 export const metadata: Metadata = homepageMetadata;
 

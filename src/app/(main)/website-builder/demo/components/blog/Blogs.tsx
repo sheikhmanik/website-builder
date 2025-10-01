@@ -18,7 +18,7 @@ import { useTheme } from "../../components/theme/ThemeContext";
 import EditModal from "../..//components/ui/EditModal";
 import AddItemButton from "../../components/ui/AddItemButton";
 import { usePageContent } from "../store/PageContent";
-import { Metadata } from "next";
+import { blogsMetadata } from "../metadata/blog";
 
 interface Blog {
   title: string;
@@ -26,13 +26,10 @@ interface Blog {
   image: string;
 }
 
-export const blogsMetadata: Metadata = {
-  title: "Blogs",
-  description: "Learn more about our company and team.",
-  keywords: "about, company, team",
-};
-
 export default function Blogs() {
+
+  const [metadata, setMetadata] = useState(blogsMetadata);
+
   const { theme } = useTheme();
   const { updateSection } = usePageContent();
 

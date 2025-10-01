@@ -27,7 +27,7 @@ type CustomButton = {
   url: string;
 };
 
-import { homepageMetadata } from "./HomepageMetadata";
+import { homepageMetadata } from "../../metadata/homepage";
 
 export default function Hero({
   openModalButton,

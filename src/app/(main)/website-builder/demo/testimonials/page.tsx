@@ -1,6 +1,6 @@
 import TestimonialComponent from "..//components/testimonial/TestimonialCmp";
 import { Metadata } from "next";
-import { testimonialMetadata } from "../components/testimonial/Hero";
+import { testimonialMetadata } from "../components/metadata/testimonial";
 
 export const metadata: Metadata = testimonialMetadata;
 

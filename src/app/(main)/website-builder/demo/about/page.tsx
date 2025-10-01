@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import AboutUs, { aboutUsMetadata } from "../components/about/AboutUs";
+import AboutUs from "../components/about/AboutUs";
+import { aboutUsMetadata } from "../components/metadata/about";
 
 export const metadata: Metadata = aboutUsMetadata;
 

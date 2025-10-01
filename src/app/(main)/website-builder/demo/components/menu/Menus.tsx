@@ -17,18 +17,13 @@ import menu from "./menu.json";
 import axios from "axios";
 import AddItemButton from "../ui/AddItemButton";
 import { useTheme } from "../theme/ThemeContext";
-import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
-import { Metadata } from "next";
-
-export const menuMetadata: Metadata = {
-  title: "Menu",
-  description: "Learn more about our company and team.",
-  keywords: "about, company, team",
-};
+import { menuMetadata } from "../metadata/menu";
 
 export default function Menus() {
+
+  const [metadata, setMetadata] = useState(menuMetadata);
   
   const { theme } = useTheme();
 

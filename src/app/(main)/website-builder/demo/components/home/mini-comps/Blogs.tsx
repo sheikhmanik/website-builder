@@ -3,7 +3,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, RotateCw, Save, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, FilePlus2, Plus, RotateCw, Save, SquarePen, Trash, Trash2, Upload, WandSparkles } from "lucide-react";
 import Image from "next/image";
 import { useTheme } from "../../theme/ThemeContext";
 import { debounce } from "lodash";
@@ -172,6 +172,12 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
     ]);
   }
 
+  function deleteBlog(index: number) {
+    if (blogs.length > 1) {
+      setBlogs(blogs.filter((_, i) => i !== index))
+    }
+  }
+
   const { updateSection } = usePageContent();
 
   useEffect(() => {
@@ -254,31 +260,36 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
 
                 {/* Blog Content */}
                 <div className="p-6 flex-1 flex flex-col justify-center">
-                <div className="relative group inline-block">
+                  <div className="relative group inline-block">
                     <h3
-                    className="text-xl font-semibold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
-                    onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
-                    dangerouslySetInnerHTML={{ __html: blog.title }}
+                      className="text-xl font-semibold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
+                      onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
+                      dangerouslySetInnerHTML={{ __html: blog.title }}
                     />
                     <SquarePen
-                    size={20}
-                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
                     />
-                </div>
-
-                <div className="relative group inline-block mt-2">
+                  </div>
+                  <div className="relative group inline-block mt-2">
                     <p
-                    className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
-                    onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
-                    dangerouslySetInnerHTML={{ __html: blog.excerpt }}
+                      className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                      onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
+                      dangerouslySetInnerHTML={{ __html: blog.excerpt }}
                     />
                     <SquarePen
-                    size={20}
-                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
                     />
-                </div>
+                  </div>
+                  <div
+                    className="cursor-pointer pt-1"
+                    onClick={() => deleteBlog(idx)}
+                  >
+                    <Trash2 size={16} />
+                  </div>
                 </div>
             </div>
             ))}
@@ -327,31 +338,37 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
 
                 {/* Blog Content */}
                 <div className="p-5 flex flex-col items-center">
-                <div className="relative group inline-block">
-                    <h3
-                    className="text-lg font-bold mb-2 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
-                    onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
-                    dangerouslySetInnerHTML={{ __html: blog.title }}
-                    />
-                    <SquarePen
-                    size={20}
-                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
-                    />
-                </div>
+                  <div className="relative group inline-block">
+                      <h3
+                      className="text-lg font-bold mb-2 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
+                      onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
+                      dangerouslySetInnerHTML={{ __html: blog.title }}
+                      />
+                      <SquarePen
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick(`blog${idx + 1}title` as EditingField)}
+                      />
+                  </div>
 
-                <div className="relative group inline-block">
-                    <p
-                    className="text-sm text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
-                    onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
-                    dangerouslySetInnerHTML={{ __html: blog.excerpt }}
-                    />
-                    <SquarePen
-                    size={20}
-                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
-                    />
-                </div>
+                  <div className="relative group inline-block">
+                      <p
+                      className="text-sm text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                      onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
+                      dangerouslySetInnerHTML={{ __html: blog.excerpt }}
+                      />
+                      <SquarePen
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick(`blog${idx + 1}excerpt` as EditingField)}
+                      />
+                  </div>
+                  <div
+                    className="cursor-pointer pt-1"
+                    onClick={() => deleteBlog(idx)}
+                  >
+                    <Trash2 size={16} />
+                  </div>
                 </div>
             </div>
             ))}

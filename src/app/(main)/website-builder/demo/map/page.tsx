@@ -1,5 +1,6 @@
-import Maps, { mapMetadata } from "../components/map/Maps";
+import Maps from "../components/map/Maps";
 import { Metadata } from "next";
+import { mapMetadata } from "../components/metadata/map";
 
 export const metadata: Metadata = mapMetadata;
 

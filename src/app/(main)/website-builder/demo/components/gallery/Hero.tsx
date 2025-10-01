@@ -8,15 +8,11 @@ import { debounce } from "lodash";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
-import { Metadata } from "next";
-
-export const galleryMetadata: Metadata = {
-    title: "Gallery",
-    description: "Learn more about our company and team.",
-    keywords: "about, company, team",
-};
+import { galleryMetadata } from "../metadata/gallery";
 
 export default function Hero() {
+
+    const [metadata, setMetadata] = useState(galleryMetadata);
 
     const [layout, setLayout] = useState<number>(1);
 
