@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Form from "./Form";
-import axios from "axios";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function ContactUs() {
