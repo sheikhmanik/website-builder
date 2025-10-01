@@ -11,10 +11,11 @@ export default function ContactUs() {
 
     const { data, loading } = useWebsiteData();
 
-    if (loading) return <p>Loading...</p>;
+    if (loading) return null;
     if (!data) return <p>No data available</p>;
 
     const contactSection = data.find((s: any) => s.sectionName === "contact");
+    console.log(contactSection);
     const contactUsData = contactSection?.data?.contactus;
 
     if (!contactUsData) return null;
