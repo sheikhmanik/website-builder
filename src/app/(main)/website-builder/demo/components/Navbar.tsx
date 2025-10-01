@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "./theme/ThemeContext";
 import {
   Menu,
@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import axios from "axios";
-import { debounce } from "lodash";
 import EditModal from "./ui/EditModal";
 import ImageBoard from "./ui/ImageBoard";
 import Link from "next/link";
@@ -30,7 +29,6 @@ export default function Navbar() {
   const { theme } = useTheme();
 
   // ===== States =====
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [logo, setLogo] = useState(
@@ -43,22 +41,30 @@ export default function Navbar() {
     title: "Call Us",
     number: "+1234567890",
   });
-  const [navbarItems, setNavbarItems] = useState([
-    { href: "/", label: "Home" },
-    { href: "/menu", label: "Menu" },
-    { href: "/gallery", label: "Gallery" },
-    { href: "/map", label: "Map" },
-    { href: "/blogs", label: "Blogs" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-    { href: "/testimonials", label: "Testimonials" },
-    { href: "/order-online", label: "Order Online" },
-    { href: "/reserve-table", label: "Book a Table" },
+
+  type NavbarItem = {
+    href: string;
+    label: string;
+    title: string;
+    description: string;
+    keywords: string;
+  };
+  const [navbarItems, setNavbarItems] = useState<NavbarItem[]>([
+    { href: "/", label: "Home", title: "", description: "", keywords: "" },
+    { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
+    { href: "/gallery", label: "Gallery", title: "", description: "", keywords: "" },
+    { href: "/map", label: "Map", title: "", description: "", keywords: "" },
+    { href: "/blogs", label: "Blogs", title: "", description: "", keywords: "" },
+    { href: "/about", label: "About", title: "", description: "", keywords: "" },
+    { href: "/contact", label: "Contact", title: "", description: "", keywords: "" },
+    { href: "/testimonials", label: "Testimonials", title: "", description: "", keywords: "" },
+    { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
+    { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
   ]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const handleChange = (
     index: number,
-    field: "label" | "href",
+    field: "label" | "title" | "description" | "keywords",
     value: string
   ) => {
     const updatedItems = [...navbarItems];
@@ -66,9 +72,7 @@ export default function Navbar() {
     setNavbarItems(updatedItems);
   };
 
-  const [deletedItems, setDeletedItems] = useState<
-    { href: string; label: string }[]
-  >([]);
+  const [deletedItems, setDeletedItems] = useState<NavbarItem[]>([]);
   const [editingField, setEditingField] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -103,7 +107,7 @@ export default function Navbar() {
   const deleteItem = (index: number) => {
     const itemToDelete = navbarItems[index];
     setNavbarItems((prev) => prev.filter((_, i) => i !== index));
-    setDeletedItems((prevDeleted) => [...prevDeleted, itemToDelete]);
+    setDeletedItems((prevDeleted = []) => [...prevDeleted, itemToDelete]);
   };
 
   const restoreItem = (index: number) => {
@@ -139,11 +143,13 @@ export default function Navbar() {
         );
 
         const navbarData = navbar.data.navbarData;
+        console.log(navbarData);
 
         if (navbarData) {
           setLayout(navbarData.layout);
           setLogo(navbarData.logo);
-          setNavbarItems(navbarData.navbarItems);
+          setNavbarItems(navbarData.navbarItems ?? []);
+          setDeletedItems(navbarData.deletedItems ?? []);
           setCallUs(navbarData.callUs);
         }
     } catch (error: any) {
@@ -168,9 +174,9 @@ export default function Navbar() {
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("navbar", "navbarData", {
-      layout, logo, navbarItems, callUs
+      layout, logo, navbarItems, deletedItems, callUs
     })
-  }, [layout, logo, navbarItems, callUs]);
+  }, [layout, logo, navbarItems, deletedItems, callUs]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -178,6 +184,7 @@ export default function Navbar() {
 
   return (
     <>
+
       {layout === 1 && (
         <header
           style={{
@@ -588,29 +595,56 @@ export default function Navbar() {
                 {/* Dropdown editor */}
                 {editingIndex === index && (
                   <div className="mt-2 flex flex-col gap-2 bg-white border p-2 rounded shadow-sm w-full">
-                    <input
-                      type="text"
-                      value={item.label}
-                      onChange={(e) =>
-                        handleChange(index, "label", e.target.value)
-                      }
-                      className="border px-2 py-1 rounded"
-                      placeholder="Label"
-                    />
-                    {/* <input
-                    type="text"
-                    value={item.href}
-                    onChange={(e) => handleChange(index, "href", e.target.value)}
-                    className="border px-2 py-1 rounded"
-                    placeholder="Href"
-                  /> */}
+                    
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Menu display name</p>
+                      <input
+                        type="text"
+                        value={item.label}
+                        onChange={(e) => handleChange(index, "label", e.target.value)}
+                        className="border px-2 py-1 rounded"
+                        placeholder="Enter page title"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Page Title</p>
+                      <input
+                        type="text"
+                        value={item.title}
+                        onChange={(e) => handleChange(index, "title", e.target.value)}
+                        className="border px-2 py-1 rounded"
+                        placeholder="Enter page title"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Meta / Page Description (optional)</p>
+                      <textarea
+                        value={item.description}
+                        onChange={(e) => handleChange(index, "description", e.target.value)}
+                        className="border px-2 py-1 rounded min-h-[80px] resize-y"
+                        placeholder="Enter page description"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Meta / Page Keywords (optional)</p>
+                      <textarea
+                        value={item.keywords}
+                        onChange={(e) => handleChange(index, "keywords", e.target.value)}
+                        className="border px-2 py-1 rounded min-h-[60px] resize-y"
+                        placeholder="Enter keywords (comma separated)"
+                      />
+                    </div>
+
                   </div>
                 )}
               </div>
             ))}
           </div>
 
-          {deletedItems.length > 0 && (
+          {deletedItems?.length > 0 && (
             <div className="px-2 pb-3">
               {deletedItems.map((item, index) => (
                 <div
