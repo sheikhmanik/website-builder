@@ -53,6 +53,30 @@ export default function signupDesign() {
     );
   };
 
+  // For the image and video
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+
+  const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 1024 * 1024) {
+      alert("Banner image must be less than 1MB!");
+      e.target.value = "";
+      return;
+    }
+
+    setBannerFile(file);
+  };
+
+  const handleVideoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setVideoFile(file);
+  };
+
   return (
     <div className="space-y-20">
       
@@ -237,7 +261,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex justify-center md:justify-start px-5 w-full md:w-2/3 xl:w-1/2">
+        <div className="flex justify-center md:justify-start px-5 w-full md:w-2/3 xl:w-1/2 max-w-lg">
           <div className="flex-1 flex flex-col items-center md:items-start gap-7 py-10 max-w-lg">
             <p className="text-2xl text-[#7061F0]">Sign Up</p>
             <div className="flex flex-col w-full gap-3">
@@ -302,7 +326,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex flex-col items-center md:items-start gap-10 px-5 py-10 w-full md:w-2/3 xl:w-1/2">
+        <div className="flex flex-col items-center md:items-start gap-10 px-5 py-10 w-full md:w-2/3 xl:w-1/2 max-w-lg">
 
           <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0 max-w-sm">
             Create Business to unlock your Fuvii dashboard
@@ -394,7 +418,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex flex-col items-center md:items-start gap-3 px-5 py-10 w-full md:max-w-md">
+        <div className="flex flex-col items-center md:items-start gap-3 px-5 py-10 w-full md:w-2/3 2xl:w-1/2 max-w-lg">
 
           <p className="text-[#7061F0] underline">Go back and edit business details</p>
 
@@ -435,7 +459,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 max-w-lg">
+        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 w-full md:w-2/3 2xl:w-1/2 max-w-lg">
 
           <p className="text-[#7061F0] underline">Go back and edit brand details</p>
 
@@ -550,7 +574,7 @@ export default function signupDesign() {
               </h3>
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
                 {tools.map((tool) => (
-                  <div key={tool.id} className="flex items-center gap-2">
+                  <div key={tool.id} className="flex gap-2">
                     <input
                       id={`tool-${tool.id}`}
                       type="checkbox"
@@ -595,7 +619,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 max-w-3xl">
+        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 w-full md:w-2/3 2xl:w-1/2 max-w-3xl">
 
           <p className="text-[#7061F0] underline">Go back and edit outlet details</p>
 
@@ -699,7 +723,7 @@ export default function signupDesign() {
             className="w-[100px] xl:w-[150px]"
           />
         </div>
-        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 max-w-3xl">
+        <div className="flex flex-col items-center md:items-start gap-5 px-5 py-10 w-full md:w-2/3 2xl:w-1/2 max-w-3xl">
 
           <p className="text-[#7061F0] underline">Go back and edit outlet setup</p>
 
@@ -756,15 +780,166 @@ export default function signupDesign() {
           </div>
 
           <div className="flex gap-3">
-            <button className="bg-[#7061F0] rounded-md px-2 py-2 text-white">
+            <button className="bg-[#7061F0] rounded-md px-2 py-3 text-white font-semibold">
               Spend based loyalty
             </button>
-            <button className="bg-[#E9E9E9] text-[#4A4D50] rounded-md px-2 py-2">
+            <button className="bg-[#E9E9E9] text-[#4A4D50] rounded-md px-2 py-3 font-semibold">
               Tier based loyalty
             </button>
           </div>
 
-
+          <div className="flex flex-col gap-5">
+            <p className="font-semibold">Spend Based Loyalty</p>
+            <p>Rewards points to customers based on their spends on your restaurants.</p>
+            <div className="flex items-center gap-5">
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold">Spend Amount</p>
+                <input
+                  type="text"
+                  placeholder="Set spend amount"
+                  className="border border-[#999999] rounded-lg p-2 outline-0 w-full"
+                />
+              </div>
+              <p className="text-2xl font-bold flex items-end justify-center pt-5">=</p>
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold">Loyalty Points</p>
+                <input
+                  type="text"
+                  placeholder="Set loyalty points"
+                  className="border border-[#999999] rounded-lg p-2 outline-0 w-full"
+                />
+              </div>
+            </div>
+            <p>Loyalty points are awarded based on multiples of the spend amount. For example, if a spend of $10 earns 5 points, then a spend of $100 will earn 50 points.</p>
+            <div className="flex flex-col gap-1">
+              <p className="font-semibold">Minimum Order Value (Optional)</p>
+              <input
+                type="text"
+                placeholder="Set min. value"
+                className="border border-[#999999] rounded-lg p-2 outline-0 w-full"
+              />
+            </div>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold">Upload banner for this offer (Optional)</p>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleBannerChange}
+                  className="hidden"
+                  id="banner-upload"
+                />
+                <label
+                  htmlFor="banner-upload"
+                  className="border border-[#999999] rounded-lg p-2 cursor-pointer bg-white hover:bg-gray-50"
+                >
+                  {bannerFile ? bannerFile.name : "Choose banner image"}
+                </label>
+              </div>
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold">Upload promo video for this offer (Optional)</p>
+                <input
+                  type="file"
+                  accept="video/*"
+                  onChange={handleVideoChange}
+                  className="hidden"
+                  id="video-upload"
+                />
+                <label
+                  htmlFor="video-upload"
+                  className="border border-[#999999] rounded-lg p-2 cursor-pointer bg-white hover:bg-gray-50"
+                >
+                  {videoFile ? videoFile.name : "Choose promo video"}
+                </label>
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              <p className="font-semibold">Share YouTube or Instagram promo video for this offer (Optional)</p>
+              <input
+                type="text"
+                placeholder="YouTube or Instagram video link"
+                className="border border-[#999999] rounded-lg p-2 outline-0 w-full"
+              />
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Allow users to refer this offer and earn</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <div className="flex flex-col items-start justify-start">
+                <p className="font-semibold">{"Enable 'NO' order limit"}</p>
+                <p className="text-sm">If this option is enabled , then this discount / offer will be applied for every order untill the discount / offer gets disabled or expired.</p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Enable this discount / offer for all order types</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Enable this discount / offer for all days</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Never expire this discount / offer</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <div className="flex flex-col items-start justify-start">
+                <p className="font-semibold">Allow multi discount</p>
+                <p className="text-sm">This dicount / offer can be clubbed with other discounts / offers in a single order.</p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Apply this dicount only for new customers (first order only)</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Apply this dicount only for all customers</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+            <div className="flex items-start justify-between gap-5">
+              <p className="font-semibold">Discount / Offer status</p>
+              <label className="relative inline-flex items-center cursor-pointer mt-[2px]">
+                <input type="checkbox" className="sr-only peer" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-600 transition-colors duration-300"></div>
+                <span className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-6 shadow-md"></span>
+              </label>
+            </div>
+          </div>
           
 
           <div className="w-full flex items-end justify-end">
