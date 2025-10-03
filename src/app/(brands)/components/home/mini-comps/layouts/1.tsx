@@ -49,7 +49,7 @@ export default function LayoutOne() {
           {texts.map((t: any) => (
             <div className="relative group">
               <p
-                className="mb-2 md:mb-4 text-start"
+                className="text-start"
                 dangerouslySetInnerHTML={{ __html: t.text }}
               />
             </div>

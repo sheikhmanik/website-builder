@@ -27,7 +27,7 @@ export default function HomeAbout() {
     const { layout, header, subHeader, image, buttons } = aboutData;
 
     return (
-        <div className="text-[var(--text)] bg-[var(--background)]">
+        <div className="text-[var(--text)] bg-[var(--background)] px-5">
 
             {layout === 1 && (
                 <div className="container mx-auto flex flex-col lg:flex-row items-center gap-5 lg:gap-10 px-3">
