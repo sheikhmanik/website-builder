@@ -218,7 +218,7 @@ const DiscountSetup: FC<Props> = ({
 
   return (
     <>
-      <div>
+      {/* <div>
         <p className="font-semibold text-sm">
           Upload banner for this offer (optional)
         </p>
@@ -323,9 +323,9 @@ const DiscountSetup: FC<Props> = ({
             setAllowReferral(status);
           }}
         />
-      </div>
+      </div> */}
 
-      {allowReferral && (
+      {/*allowReferral && (
         <>
           <div>
             <p className="font-normal text-sm">Choose Referral Program Setup</p>
@@ -406,17 +406,13 @@ const DiscountSetup: FC<Props> = ({
             </div>
           )}
         </>
-      )}
+      )*/}
 
-      {allowReferral && referralType == "custom" && (
+      {/*allowReferral && referralType == "custom" && (
         <>
           <div className="flex flex-col gap-2">
             {referRewards.map((item, idx) => (
               <div key={item?.referrer?.id ?? idx} className="mt-5">
-                {/* <h2 className="text-base font-bold mb-1">Slab {idx + 1}</h2> */}
-                {/* <ReferralProgramItem
-                  {...{ item: item.referrer, menuItems, index: idx }}
-                /> */}
               </div>
             ))}
           </div>
@@ -445,7 +441,7 @@ const DiscountSetup: FC<Props> = ({
             Add one more slab
           </button>
         </>
-      )}
+      )*/}
       <div className="flex flex-row gap-5">
         <div className="flex flex-col flex-1">
           <p className="font-semibold text-sm text-black">
@@ -644,7 +640,7 @@ const DiscountSetup: FC<Props> = ({
           </div>
         </div>
       )}
-      <div className="flex flex-row gap-5">
+      {/* <div className="flex flex-row gap-5">
         <div className="flex flex-col flex-1">
           <p className="font-semibold text-sm text-black">
             Allow multi discount
@@ -658,7 +654,7 @@ const DiscountSetup: FC<Props> = ({
           value={allowMultiDiscount}
           onChange={(status) => setAllowMultiDiscount(status)}
         />
-      </div>
+      </div> */}
       <div className="flex flex-row gap-5">
         <p className="font-semibold text-sm flex-1">
           Apply this discount only for new customers (first order only)

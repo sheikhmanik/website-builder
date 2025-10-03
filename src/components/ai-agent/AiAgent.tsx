@@ -74,10 +74,7 @@ export default function AiAgent() {
       setLoadText("Analyzing keywords...");
       const { data: competitorsData } = await axios.get(
         //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
-        `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`,
-        {
-          headers: { "ngrok-skip-browser-warning": "1" },
-        }
+        `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`
       );
 
       setLoadText("Analyzing results...");

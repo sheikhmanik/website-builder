@@ -58,6 +58,13 @@ export default function AdminNavigation() {
           Manage Business
         </Link>
         <Link
+          href={"/dashboard/gbp"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline"
+        >
+          Google Business Profile
+        </Link>
+        <Link
           href={"/dashboard/website-builder"}
           onClick={() => setShowMenu(false)}
           className="text-base text-white font-bold hover:underline"
