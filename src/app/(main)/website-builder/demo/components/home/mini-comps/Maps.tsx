@@ -226,7 +226,7 @@ export default function HomeMap({
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
-      <div className="relative container mx-auto pb-15 px-5">
+      <div className="relative container mx-auto px-5">
         <div className="relative container mx-auto">
           <div className="absolute top-15 right-0 flex bg-orange-500 rounded z-30">
             {[

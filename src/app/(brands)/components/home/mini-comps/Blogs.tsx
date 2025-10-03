@@ -35,7 +35,7 @@ export default function Blogs() {
       
       {/* Header */}
 
-      <div className="mt-15 flex items-center justify-center">
+      <div className="flex items-center justify-center">
         <div className="relative group">
           <p
             className="text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start"

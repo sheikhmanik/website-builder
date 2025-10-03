@@ -29,7 +29,7 @@ export default function HomepageGallery() {
     const { layout, header, photos, buttons } = galleryData;
     
     return (
-        <div className="container mx-auto mt-15 text-[var(--text)] px-3">
+        <div className="container mx-auto text-[var(--text)] px-3">
 
             <div className="flex items-center justify-center">
                 <div className="relative group">

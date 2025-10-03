@@ -33,7 +33,7 @@ export default function Highlights() {
     const { layout, header, component1, component2, component3, buttons } = highlightsData;
     
     return (
-        <div className="relative container mx-auto pb-15 px-5 text-[var(--text)]">
+        <div className="relative container mx-auto px-5 text-[var(--text)]">
 
             <div className="mt-10 flex items-center justify-center">
                 <div className="relative group">

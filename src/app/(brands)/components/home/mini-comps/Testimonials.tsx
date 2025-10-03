@@ -72,7 +72,7 @@ export default function Testimonials() {
     };
 
     return (
-        <div className="relative container mx-auto my-10 px-4">
+        <div className="relative container mx-auto px-4">
 
             <div className="flex flex-col items-center justify-center gap-4 mb-10">
                 <div className="relative group">

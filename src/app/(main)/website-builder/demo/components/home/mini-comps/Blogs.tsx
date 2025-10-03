@@ -191,7 +191,7 @@ export default function Blogs({ openModalButton, movePosition, deleteComponent }
   }, [layout, header, blogs, buttons]);
 
   return (
-    <div className="relative container mx-auto pt-15 px-5" style={{ color: theme["--text"] }}>
+    <div className="relative container mx-auto px-5" style={{ color: theme["--text"] }}>
       
       {/* Action buttons */}
       <div className="relative container mx-auto">

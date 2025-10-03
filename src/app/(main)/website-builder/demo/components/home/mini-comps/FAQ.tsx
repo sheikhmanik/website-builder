@@ -235,7 +235,7 @@ export default function FAQ({
 
   return (
     <div
-      className="relative container mx-auto mt-15 pb-15 px-5"
+      className="relative container mx-auto px-5"
       style={{ color: theme["--text"] }}
     >
       <div className="relative container mx-auto">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ArrowDown,
@@ -18,7 +18,6 @@ import {
 import axios from "axios";
 import { useTheme } from "../../theme/ThemeContext";
 import EditModal from "../../ui/EditModal";
-import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import { usePageContent } from "../../store/PageContent";
 

@@ -32,10 +32,10 @@ export default function Map() {
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">
-        <div className="relative container mx-auto px-5 pb-20">
+        <div className="relative container mx-auto px-5">
             
             <div className="flex items-center justify-center">
-                <div className="text-center mb-8 pt-15 max-w-2xl">
+                <div className="text-center mb-8 max-w-2xl">
                     <div className="relative group">
                         <h1
                             className="text-2xl sm:text-4xl font-semibold"

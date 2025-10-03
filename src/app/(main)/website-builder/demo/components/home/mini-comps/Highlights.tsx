@@ -280,7 +280,7 @@ export default function Highlights({
 
   return (
     <div
-      className="relative container mx-auto pt-15 px-5"
+      className="relative container mx-auto px-5 pt-15"
       style={{ color: theme["--text"] }}
     >
       <div className="relative container mx-auto">
@@ -336,7 +336,9 @@ export default function Highlights({
         </div>
       </div>
 
-      <div className="mt-15 flex items-center justify-center">
+      <div className="pt-15">
+
+      <div className="flex items-center justify-center">
         <div className="relative group">
           <p
             className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
@@ -575,6 +577,8 @@ export default function Highlights({
             </a>
           </div>
         ))}
+      </div>
+      
       </div>
 
       <EditModal

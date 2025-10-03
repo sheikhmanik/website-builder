@@ -35,7 +35,7 @@ export default function Reviews() {
     const { layout, headline, reviewsData = [], buttons } = reviewsSection;
 
     return (
-        <div className="relative container mx-auto px-4 py-10">
+        <div className="relative container mx-auto px-4 ">
             
             <div className="flex flex-col items-center justify-center gap-4 mb-10">
                 <div className="relative group">

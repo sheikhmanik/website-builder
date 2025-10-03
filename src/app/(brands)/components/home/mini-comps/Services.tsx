@@ -33,9 +33,9 @@ export default function Services() {
     const { layout, header, component1, component2, component3, buttons } = servicesSection;
     
     return (
-        <div className="relative container mx-auto pt-15 px-5 text-[var(--text)]">
+        <div className="relative container mx-auto px-5 text-[var(--text)]">
 
-            <div className="mt-15 flex items-center justify-center">
+            <div className="flex items-center justify-center">
                 <div className="relative group">
                     <p
                         className="text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start"

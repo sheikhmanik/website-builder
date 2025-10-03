@@ -20,7 +20,7 @@ export default function MiniContactDetails() {
     const { layout, header, subHeader, email, address, number, image } = contactUsSection;
 
     return (
-        <div className="relative container mx-auto mt-10 px-5 bg-[var(--background)] text-[var(--text)]">
+        <div className="relative container mx-auto px-5 bg-[var(--background)] text-[var(--text)]">
 
             {layout === 1 && (
                 <div className="flex flex-col items-center justify-center rounded-2xl py-10 bg-[var(--card)] text-[var(--card-text)] shadow-lg">

@@ -48,7 +48,7 @@ export default function HomeAbout() {
                                 />
                             </div>
                             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                                {buttons.map((button) => (
+                                {buttons.map((button: CustomButton) => (
                                     <div key={button.id} className="relative">
                                         <a
                                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
@@ -105,7 +105,7 @@ export default function HomeAbout() {
                             />
                         </div>
                         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                            {buttons.map((button) => (
+                            {buttons.map((button: CustomButton) => (
                                 <div key={button.id} className="relative">
                                     <a
                                         style={{ backgroundColor: button.bgColor, color: button.textColor }}
@@ -141,7 +141,7 @@ export default function HomeAbout() {
                             />
                         </div>
                         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                            {buttons.map((button) => (
+                            {buttons.map((button: CustomButton) => (
                                 <div key={button.id} className="relative">
                                     <a
                                         style={{ backgroundColor: button.bgColor, color: button.textColor }}

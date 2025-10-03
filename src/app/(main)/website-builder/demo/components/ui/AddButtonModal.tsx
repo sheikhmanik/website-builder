@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, PenTool, Edit3 } from "lucide-react";
 
-type comp = "aboutus" | "highlights" | "homemenu" | "homegallery" | "miniContact" | "faq" | "commitment" | "homepagemap" | "services" | "reviews" | "testimonials" | "blogs";
+type comp = "aboutus" | "highlights" | "homemenu" | "homegallery" | "miniContact" | "faq" | "commitment" | "homepagemap" | "services" | "reviews" | "testimonials" | "blogs" | "layout1" | "layout2" | "layout3" | "layout4";
 
 interface ButtonModalProps {
   isOpen: boolean;
@@ -12,7 +12,7 @@ interface ButtonModalProps {
   onGenerate: () => void;
 };
 
-const items: { label: string; value: comp; icon: React.ElementType }[] = [
+const sections: { label: string; value: comp; icon: React.ElementType }[] = [
   { label: "About Us", value: "aboutus", icon: Book },
   { label: "Highlights", value: "highlights", icon: Sparkle },
   { label: "Menu", value: "homemenu", icon: Utensils },
@@ -33,63 +33,175 @@ export default function AddButtonModal({
   onSelectItem,
   onGenerate,
 }: ButtonModalProps) {
-  const [selected, setSelected] = useState<comp | null>(null);
+
+  const [selectedName, setSelectedName] = useState<comp | null>(null);
+  const [addSection, setAddSection] = useState<"name" | "layout">("name");
+  const [selectedLayout, setSelectedLayout] = useState<comp | null>(null);
 
   if (!isOpen) return null;
 
   function handleSave() {
+    if (selectedName) {
+      onSelectItem(selectedName);
+    } else if (selectedLayout) {
+      onSelectItem(selectedLayout);
+    }
     onGenerate();
-    setSelected(null);
+    setSelectedName(null);
+    setSelectedLayout(null);
+    console.log("layout selected:", selectedLayout, ";", "comp selected:", selectedName);
   }
 
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 px-3">
-      <div className="bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl w-[520px] max-w-full p-6 relative animate-fadeIn">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 transition"
-        >
-          <X size={20} />
-        </button>
+      <div className="bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl w-[520px] max-w-full p-6">
 
-        {/* Title */}
-        <h2 className="text-xl font-semibold mb-6 text-gray-800 text-center tracking-wide">
-          Select a Section
-        </h2>
-
-        {/* Grid of Items */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[60vh] p-5 border border-gray-300 rounded-lg overflow-y-auto">
-        {items.map(({ label, value, icon: Icon }) => (
+        <div className="flex items-center justify-between">
+          <p className="text-xl font-semibold text-gray-800 text-center flex items-center justify-center rounded-l-md">
+            Add Section
+          </p>
           <button
-            key={value}
-            onClick={() => {
-              if (selected === value) {
-                // if already selected, deselect
-                setSelected(null);
-                onSelectItem(null as any); // <-- if onSelectItem must handle deselect
-              } else {
-                setSelected(value);
-                onSelectItem(value);
-              }
-            }}
-            className={`flex flex-col items-center justify-center gap-2 p-2 rounded-xl border transition-all shadow-sm text-sm
-              ${
-                selected === value
-                  ? "bg-gradient-to-br from-blue-500 to-indigo-600 text-white border-transparent shadow-md scale-105"
-                  : "bg-white hover:bg-gray-50 border-gray-200 text-gray-600"
-              }`}
+            onClick={onClose}
+            className="text-gray-400 hover:text-gray-600 transition cursor-pointer rounded-r-md"
           >
-            <Icon
-              size={22}
-              className={`transition ${
-                selected === value ? "text-white" : "text-blue-500"
-              }`}
-            />
-            <span className="font-medium">{label}</span>
+            <X size={25} />
           </button>
-        ))}
         </div>
+
+        <div className="flex items-center justify-between pb-2 pt-7">
+          <button
+            className={`${addSection === "name" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer rounded-l-md`}
+            onClick={() => {setAddSection("name"); setSelectedLayout(null)}}
+          >
+            By Name
+          </button>
+          <button
+            className={`${addSection === "layout" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer rounded-r-md`}
+            onClick={() => {setAddSection("layout"); setSelectedName(null)}}
+          >
+            By Layout
+          </button>
+        </div>
+
+        {addSection === "name" && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[60vh] p-5 border border-gray-300 rounded-lg overflow-y-auto">
+            {sections.map(({ label, value, icon: Icon }) => (
+              <button
+                key={value}
+                onClick={() => {
+                  if (selectedName === value) {
+                    // if already selected, deselect
+                    setSelectedName(null);
+                    onSelectItem(null as any); // <-- if onSelectItem must handle deselect
+                  } else {
+                    setSelectedName(value);
+                    onSelectItem(value);
+                  }
+                }}
+                className={`flex flex-col items-center justify-center gap-2 p-2 rounded-xl border transition-all shadow-sm text-sm
+                  ${
+                    selectedName === value
+                      ? "bg-gradient-to-br from-blue-500 to-indigo-600 text-white border-transparent shadow-md scale-105"
+                      : "bg-white hover:bg-gray-50 border-gray-200 text-gray-600"
+                  }`}
+              >
+                <Icon
+                  size={22}
+                  className={`transition ${
+                    selectedName === value ? "text-white" : "text-blue-500"
+                  }`}
+                />
+                <span className="font-medium">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {addSection === "layout" && (
+          <div className="grid grid-cols-2 w-full gap-4 pt-5">
+
+            <div
+              className={`${selectedLayout === "layout1" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+              onClick={() => {
+                if (selectedLayout === "layout1") {
+                  setSelectedLayout(null);
+                  onSelectItem(null as any);
+                } else {
+                  setSelectedLayout("layout1");
+                  onSelectItem("layout1");
+                }
+              }}
+            >
+              <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
+              <div className="flex items-center justify-center gap-2 w-full">
+                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+              </div>
+            </div>
+
+            <div
+              className={`${selectedLayout === "layout2" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+              onClick={() => {
+                if (selectedLayout === "layout2") {
+                  setSelectedLayout(null);
+                  onSelectItem(null as any);
+                } else {
+                  setSelectedLayout("layout2");
+                  onSelectItem("layout2");
+                }
+              }}
+            >
+              <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
+              <div className="flex flex-col gap-2 w-2/3">
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+              </div>
+            </div>
+
+            <div
+              className={`${selectedLayout === "layout3" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+              onClick={() => {
+                if (selectedLayout === "layout3") {
+                  setSelectedLayout(null);
+                  onSelectItem(null as any);
+                } else {
+                  setSelectedLayout("layout3");
+                  onSelectItem("layout3");
+                }
+              }}
+            >
+              <div className="flex flex-col gap-2 w-2/3">
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+              </div>
+              <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
+            </div>
+
+            <div
+              className={`${selectedLayout === "layout4" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+              onClick={() => {
+                if (selectedLayout === "layout4") {
+                  setSelectedLayout(null);
+                  onSelectItem(null as any);
+                } else {
+                  setSelectedLayout("layout4");
+                  onSelectItem("layout4");
+                }
+              }}
+            >
+              <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
+              <div className="flex flex-col items-center justify-center w-full gap-1">
+                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+              </div>
+            </div>
+
+          </div>
+        )}
 
         {/* Action Buttons */}
         <div className="mt-8 flex justify-end gap-3">
@@ -100,10 +212,10 @@ export default function AddButtonModal({
             Cancel
           </button>
           <button
-            disabled={!selected}
+            disabled={!selectedName && !selectedLayout}
             className={`px-4 py-1.5 rounded-lg text-white font-medium text-sm transition
               ${
-                selected
+                selectedName || selectedLayout
                   ? "bg-blue-600 hover:bg-blue-700 shadow-sm"
                   : "bg-gray-400 cursor-not-allowed"
               }`}

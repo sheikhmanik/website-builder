@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -18,7 +18,6 @@ import axios from "axios";
 import { useTheme } from "../../theme/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditModal from "../../ui/EditModal";
-import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";

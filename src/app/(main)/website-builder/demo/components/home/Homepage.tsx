@@ -5,11 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../theme/ThemeContext";
 import Highlights from "./mini-comps/Highlights";
 import FAQ from "./mini-comps/FAQ";
-import HomepageGallery from "./mini-comps/HomeGallery";
+import HomepageGallery from "./mini-comps/Gallery";
 import Hero from "./mini-comps/Hero";
-import Homemenu from "./mini-comps/Homemenu";
+import Homemenu from "./mini-comps/Menu";
 import MiniContactDetails from "./mini-comps/MiniContact";
-import HomeAbout from "./mini-comps/HomeAbout";
+import HomeAbout from "./mini-comps/About";
 import AddButtonModal from "../ui/AddButtonModal";
 import Commitment from "./mini-comps/Commitment";
 import Maps from "./mini-comps/Maps";
@@ -19,6 +19,10 @@ import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
 import { useModalContext } from "../store/Modal";
 import { usePageContent } from "../store/PageContent";
+import LayoutOne from "./mini-comps/layouts/1";
+import LayoutTwo from "./mini-comps/layouts/2";
+import LayoutThree from "./mini-comps/layouts/3";
+import LayoutFour from "./mini-comps/layouts/4";
 
 type Comp =
   | "aboutus"
@@ -32,9 +36,15 @@ type Comp =
   | "testimonials"
   | "commitment"
   | "faq"
-  | "blogs";
+  | "blogs"
+  | "layout1"
+  | "layout2"
+  | "layout3"
+  | "layout4"
+  ;
 
 export type SectionProps = {
+  // sectionId?: string;
   openModalButton: (afterComp: Comp) => void;
   movePosition: (id: string, dir: "up" | "down") => void;
   deleteComponent: (id: string) => void;
@@ -54,6 +64,10 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
   reviews: Reviews,
   testimonials: Testimonials,
   blogs: Blogs,
+  layout1: LayoutOne,
+  layout2: LayoutTwo,
+  layout3: LayoutThree,
+  layout4: LayoutFour,
 };
 
 type SectionItem = { id: string; type: Comp };
@@ -94,8 +108,12 @@ export default function Homepage() {
     { id: randomString(10), type: "reviews" },
     { id: randomString(10), type: "testimonials" },
     { id: randomString(10), type: "blogs" },
+    { id: randomString(10), type: "layout1" },
+    { id: randomString(10), type: "layout2" },
+    { id: randomString(10), type: "layout3" },
+    { id: randomString(10), type: "layout4" },
   ]);
-  const [hiddenSections, setHiddenSections] = useState<Comp[]>([]);
+
   const [selectedComponent, setSelectedComponent] = useState<Comp | null>(null);
   const [insertAfter, setInsertAfter] = useState<Comp | null>(null);
 
@@ -236,6 +254,7 @@ export default function Homepage() {
               className="scroll-mt-20"
             >
               <Component
+                // sectionId={section.id}
                 openModalButton={() => handleButtonModalClick(section.type)}
                 movePosition={(id, dir) => handleMovePosition(section.id, dir)}
                 deleteComponent={() => handleDeleteComponent(section.id)}

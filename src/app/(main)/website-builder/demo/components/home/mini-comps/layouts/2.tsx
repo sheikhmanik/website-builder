@@ -1,0 +1,269 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useTheme } from "../../../theme/ThemeContext";
+import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import { SectionProps } from "../../Homepage";
+import ImageBoard from "../../../ui/ImageBoard";
+import EditButtonModal from "../../../ui/EditButtonModal";
+import EditModal from "../../../ui/EditModal";
+import axios from "axios";
+import { usePageContent } from "../../../store/PageContent";
+
+type CustomButton = {
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
+};
+
+export default function LayoutTwo({ openModalButton, movePosition, deleteComponent }: SectionProps) {
+
+  const { theme } = useTheme();
+
+  const [imageSrc, setImageSrc] = useState<string>("https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg");
+  const [texts, setTexts] = useState([
+    {
+      id: 1,
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate."
+    },
+    {
+      id: 2,
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget."
+    },
+    {
+      id: 3,
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+    }
+  ]);
+  const [buttons, setButtons] = useState<CustomButton[]>([]);
+
+  const [editingTextId, setEditingTextId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [isButtonModification, setIsButtonModification] = useState(false);
+  const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
+
+  function handleEditClick(textId: number) {
+    setEditingTextId(textId);
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+    if (editingTextId === null) return;
+  
+    setTexts((prev) =>
+      prev.map((t) => (t.id === editingTextId ? { ...t, text: newValue } : t))
+    );
+  
+    setEditingTextId(null);
+    setIsModalOpen(false);
+  }
+
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
+  async function fetchLayout2Data() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+  
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const sectionData = homepage?.data?.layout2;
+  
+      if (sectionData) {
+        setImageSrc(sectionData.imageSrc);
+        setTexts(sectionData.texts);
+        setButtons(sectionData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+    setDataFetched(true);
+  }
+  
+  useEffect(() => {
+    fetchLayout2Data();
+  }, []);
+
+  const { updateSection } = usePageContent();
+  
+    useEffect(() => {
+      if (!dataFetched) return;
+      updateSection("homepage", "layout2", {
+        imageSrc,
+        texts,
+        buttons,
+      });
+    }, [imageSrc, texts, buttons]);
+
+  return (
+    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
+      
+      <div className="relative mx-auto">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+          {[
+            {
+              icon: <FilePlus2 size={15} />,
+              tooltip: "Add Section",
+              onClick: () => openModalButton("layout2"),
+            },
+            {
+              icon: <ArrowUp size={15} />,
+              tooltip: "Move Up",
+              onClick: () => movePosition("layout2", "up"),
+            },
+            {
+              icon: <ArrowDown size={15} />,
+              tooltip: "Move Down",
+              onClick: () => movePosition("layout2", "down"),
+            },
+            {
+              icon: <Trash size={15} />,
+              tooltip: "Delete",
+              onClick: () => deleteComponent("layout2"),
+            },
+            {
+              icon: <WandSparkles size={15} />,
+              tooltip: "Edit With Ai",
+              // onClick: () => setShowEditWithAI(true),
+            },
+            {
+              icon: <Plus size={15} />,
+              tooltip: "Add Button",
+              onClick: () => handleAddButton(),
+            },
+          ].map(({ icon, tooltip, onClick }, idx) => (
+            <button
+              key={idx}
+              onClick={onClick}
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+            >
+              {icon}
+              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                {tooltip}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-15 grid grid-cols-1 md:grid-cols-5 gap-8">
+
+        <div className="md:col-span-2 relative group w-full h-40 md:h-full rounded-lg overflow-hidden">
+          <Image
+            src={imageSrc}
+            alt="Layout Image"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                className="bg-orange-500 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer shadow-lg"
+                onClick={() => setIsImageModalOpen(true)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="md:col-span-3 w-full flex flex-col items-center justify-center gap-1">
+          {texts.map((t) => (
+            <div className="relative group">
+              <p
+                className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
+                onClick={() => handleEditClick(t.id)}
+                dangerouslySetInnerHTML={{ __html: t.text }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick(t.id)}
+              />
+            </div>
+          ))}
+        </div>
+        
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+        {buttons.map((button) => (
+          <div key={button.id} className="relative">
+            <a
+              style={{
+                backgroundColor: button.bgColor,
+                color: button.textColor,
+              }}
+              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+              onClick={() => {
+                setIsButtonModification(true);
+                setEditingButtonId(button.id);
+              }}
+            >
+              {button.text}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <EditModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+        value={texts.find((t) => t.id === editingTextId)?.text || ""}
+      />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(imgUrl) => setImageSrc(imgUrl)}
+      />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
+      />
+
+    </div>
+  );
+}

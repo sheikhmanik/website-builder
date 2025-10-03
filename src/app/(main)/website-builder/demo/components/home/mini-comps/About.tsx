@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -17,7 +17,6 @@ import {
 import axios from "axios";
 import EditModal from "../../ui/EditModal";
 import { useTheme } from "../../theme/ThemeContext";
-import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
@@ -179,7 +178,8 @@ export default function AboutUs({
   }, [layout, header, subHeader, image, buttons, dataFetched]);
 
   return (
-    <div className="relative mt-15 px-5" style={{ color: theme["--text"] }}>
+    <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>
+      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
