@@ -34,7 +34,7 @@ export default function LayoutOne() {
   return (
     <div className="relative container mx-auto px-5 text-var(--text)">
 
-      <div className="pt-15 flex flex-col items-center justify-center gap-8">
+      <div className="flex flex-col items-center justify-center gap-8">
 
         <div className="relative group w-full h-40 md:h-60 rounded-lg overflow-hidden">
           <Image

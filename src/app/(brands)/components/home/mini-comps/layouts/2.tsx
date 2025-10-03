@@ -18,7 +18,7 @@ export default function LayoutTwo() {
   if (!data) return <p>No data available</p>;
 
   const homepage = data.find((s: any) => s.sectionName === "homepage");
-  
+
   const sectionData = homepage?.data?.layout2;
 
   if (!sectionData) return null;
@@ -27,7 +27,7 @@ export default function LayoutTwo() {
 
   return (
     <div className="relative container mx-auto px-5 text-var(--text)">
-      <div className="pt-15 grid grid-cols-1 md:grid-cols-5 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
 
         <div className="md:col-span-2 relative w-full h-40 md:h-full rounded-lg overflow-hidden">
           <Image

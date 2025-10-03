@@ -26,7 +26,7 @@ export default function LayoutThree() {
 
   return (
     <div className="relative container mx-auto px-5 text-var(--text)">
-      <div className="pt-15 grid grid-cols-1 md:grid-cols-5 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
 
         <div className="md:col-span-3 w-full flex flex-col items-center justify-center gap-1">
           {texts?.map((t: any, index: number) => (
