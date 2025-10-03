@@ -18,6 +18,7 @@ export default function LayoutTwo() {
   if (!data) return <p>No data available</p>;
 
   const homepage = data.find((s: any) => s.sectionName === "homepage");
+  
   const sectionData = homepage?.data?.layout2;
 
   if (!sectionData) return null;

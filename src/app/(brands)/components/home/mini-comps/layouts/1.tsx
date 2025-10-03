@@ -19,6 +19,12 @@ export default function LayoutOne() {
   if (!data) return <p>No data available</p>;
   
   const homepage = data.find((s: any) => s.sectionName === "homepage");
+  
+  console.log(homepage?.data?.layout1);
+  console.log(homepage?.data?.layout2);
+  console.log(homepage?.data?.layout3);
+  console.log(homepage?.data?.layout4);
+
   const sectionData = homepage?.data?.layout1;
   
   if (!sectionData) return null;

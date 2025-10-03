@@ -112,8 +112,9 @@ export default function LayoutTwo({ openModalButton, movePosition, deleteCompone
       } else {
         console.error("Error fetching data:", error.message);
       }
+    } finally {
+      setDataFetched(true)
     }
-    setDataFetched(true);
   }
   
   useEffect(() => {
