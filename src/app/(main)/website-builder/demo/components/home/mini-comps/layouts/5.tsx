@@ -1,0 +1,312 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useTheme } from "../../../theme/ThemeContext";
+import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import { SectionProps } from "../../Homepage";
+import ImageBoard from "../../../ui/ImageBoard";
+import EditButtonModal from "../../../ui/EditButtonModal";
+import EditModal from "../../../ui/EditModal";
+import axios from "axios";
+import { usePageContent } from "../../../store/PageContent";
+
+type CustomButton = {
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
+};
+
+export default function LayoutFive({ openModalButton, movePosition, deleteComponent }: SectionProps) {
+
+  const { theme } = useTheme();
+
+  const [header, setHeader] = useState<string>("Welcome and enjoy our delicious meals!");
+  const [objects, setObjects] = useState([
+    {
+      id: 1,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/114c08760576420dbba802ef42b15c18.jpg",
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate."
+    },
+    {
+      id: 2,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget."
+    },
+    {
+      id: 3,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/52a7de495c9d405993e6c2799705ea8c.jpg",
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+    }
+  ]);
+  const [buttons, setButtons] = useState<CustomButton[]>([]);
+
+  const [editingObjectId, setEditingObjectId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [isButtonModification, setIsButtonModification] = useState(false);
+  const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
+
+  const [editingField, setEditingField] = useState<
+    "header" | `object${number}` | null
+  >(null);
+  
+  function handleEditClick(field: "header" | number) {
+    const textId = typeof field === "number" ? field : null;
+    setEditingObjectId(textId);
+    setEditingField(typeof field === "number" ? `object${field}` : "header");
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+
+    if (editingObjectId) {
+      setObjects((prev) =>
+        prev.map((obj) => (obj.id === editingObjectId ? { ...obj, text: newValue } : obj))
+      );
+      setEditingObjectId(null);
+      setIsModalOpen(false);
+      return;
+    }
+    setHeader(newValue);  
+    setEditingObjectId(null);
+    setIsModalOpen(false);
+  }
+
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
+  async function fetchlayout5Data() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+  
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const sectionData = homepage?.data?.layout5;
+  
+      if (sectionData) {
+        setHeader(sectionData.header);
+        setObjects(sectionData.objects);
+        setButtons(sectionData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    } finally {
+      setDataFetched(true)
+    }
+  }
+  
+  useEffect(() => {
+    fetchlayout5Data();
+  }, []);
+
+  const { updateSection } = usePageContent();
+  
+  useEffect(() => {
+    if (!dataFetched) return;
+    updateSection("homepage", "layout5", {
+      header,
+      objects,
+      buttons,
+    });
+  }, [header, objects, buttons]);
+
+  return (
+    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
+      
+      <div className="relative mx-auto">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+          {[
+            {
+              icon: <FilePlus2 size={15} />,
+              tooltip: "Add Section",
+              onClick: () => openModalButton("layout5"),
+            },
+            {
+              icon: <ArrowUp size={15} />,
+              tooltip: "Move Up",
+              onClick: () => movePosition("layout5", "up"),
+            },
+            {
+              icon: <ArrowDown size={15} />,
+              tooltip: "Move Down",
+              onClick: () => movePosition("layout5", "down"),
+            },
+            {
+              icon: <Trash size={15} />,
+              tooltip: "Delete",
+              onClick: () => deleteComponent("layout5"),
+            },
+            {
+              icon: <WandSparkles size={15} />,
+              tooltip: "Edit With Ai",
+              // onClick: () => setShowEditWithAI(true),
+            },
+            {
+              icon: <Plus size={15} />,
+              tooltip: "Add Button",
+              onClick: () => handleAddButton(),
+            },
+          ].map(({ icon, tooltip, onClick }, idx) => (
+            <button
+              key={idx}
+              onClick={onClick}
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+            >
+              {icon}
+              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                {tooltip}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-15 flex flex-col w-full gap-8">
+
+        <div className="flex items-center justify-center">
+          <div className="relative group flex items-center justify-center">
+            <p
+              className="text-3xl sm:text-4xl font-bold mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+              onClick={() => handleEditClick("header")}
+              dangerouslySetInnerHTML={{ __html: header }}
+            />
+            <SquarePen
+              size={24}
+              className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+              onClick={() => handleEditClick("header")}
+            />
+          </div>
+        </div>
+
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 text-start gap-5 sm:gap-10">
+          {objects.map((object) => (
+            <div key={object.id} className="flex flex-col gap-3" >
+              <div className="relative group w-full h-30 md:h-40 rounded-t-2xl overflow-hidden">
+                <Image
+                  src={object.img}
+                  alt="Layout Image"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div
+                      className="bg-orange-500 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer shadow-lg"
+                      onClick={() => {
+                        setIsImageModalOpen(true);
+                        setEditingObjectId(object.id);
+                      }}
+                    >
+                      <Upload size={28} className="text-white" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="relative group">
+                <p
+                  className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
+                  onClick={() => handleEditClick(object.id)}
+                  dangerouslySetInnerHTML={{ __html: object.text }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick(object.id)}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+        {buttons.map((button) => (
+          <div key={button.id} className="relative">
+            <a
+              style={{
+                backgroundColor: button.bgColor,
+                color: button.textColor,
+              }}
+              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+              onClick={() => {
+                setIsButtonModification(true);
+                setEditingButtonId(button.id);
+              }}
+            >
+              {button.text}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <EditModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+        value={
+          editingField === "header"
+            ? header
+            : objects.find((obj) => obj.id === editingObjectId)?.text || ""
+        }
+      />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(imgUrl) => {
+          setObjects((prev) =>
+            prev.map((obj) =>
+              editingObjectId === obj.id ? { ...obj, img: imgUrl } : obj
+            )
+          );
+        }}
+      />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
+      />
+
+    </div>
+  );
+}

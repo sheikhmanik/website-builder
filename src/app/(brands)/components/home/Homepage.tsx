@@ -17,6 +17,9 @@ import LayoutOne from "./mini-comps/layouts/1";
 import LayoutTwo from "./mini-comps/layouts/2";
 import LayoutThree from "./mini-comps/layouts/3";
 import LayoutFour from "./mini-comps/layouts/4";
+import LayoutFive from "./mini-comps/layouts/5";
+import LayoutSix from "./mini-comps/layouts/6";
+import LayoutSeven from "./mini-comps/layouts/7";
 
 const componentMap: Record<string, React.ComponentType> = {
   aboutus: AboutUs,
@@ -35,6 +38,9 @@ const componentMap: Record<string, React.ComponentType> = {
   layout2: LayoutTwo,
   layout3: LayoutThree,
   layout4: LayoutFour,
+  layout5: LayoutFive,
+  layout6: LayoutSix,
+  layout7: LayoutSeven,
 };
 
 export default function Homepage({ slug }: { slug: string }) {
@@ -75,6 +81,9 @@ export default function Homepage({ slug }: { slug: string }) {
           "layout2",
           "layout3",
           "layout4",
+          "layout5",
+          "layout6",
+          "layout7",
         ]);
       }
     } catch (error) {
@@ -96,6 +105,9 @@ export default function Homepage({ slug }: { slug: string }) {
         "layout2",
         "layout3",
         "layout4",
+        "layout5",
+        "layout6",
+        "layout7",
       ]);
     } finally {
       setLoading(false);

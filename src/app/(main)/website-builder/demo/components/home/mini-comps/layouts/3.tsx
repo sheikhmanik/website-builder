@@ -19,7 +19,7 @@ type CustomButton = {
   url: string;
 };
 
-export default function LayoutTwo({ openModalButton, movePosition, deleteComponent }: SectionProps) {
+export default function LayoutThree({ openModalButton, movePosition, deleteComponent }: SectionProps) {
 
   const { theme } = useTheme();
 

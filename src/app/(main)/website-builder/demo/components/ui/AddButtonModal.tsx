@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, PenTool, Edit3 } from "lucide-react";
+import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3 } from "lucide-react";
 
-type comp = "aboutus" | "highlights" | "homemenu" | "homegallery" | "miniContact" | "faq" | "commitment" | "homepagemap" | "services" | "reviews" | "testimonials" | "blogs" | "layout1" | "layout2" | "layout3" | "layout4";
+type comp = "aboutus" | "highlights" | "homemenu" | "homegallery" | "miniContact" | "faq" | "commitment" | "homepagemap" | "services" | "reviews" | "testimonials" | "blogs" | "layout1" | "layout2" | "layout3" | "layout4" | "layout5" | "layout6" | "layout7" | "card1" | "card2" | "card3" | "card4";
 
 interface ButtonModalProps {
   isOpen: boolean;
@@ -118,88 +118,288 @@ export default function AddButtonModal({
         )}
 
         {addSection === "layout" && (
-          <div className="grid grid-cols-2 w-full gap-4 pt-5">
+          <div className="w-full space-y-5 max-h-[60vh] overflow-y-auto p-2">
 
-            <div
-              className={`${selectedLayout === "layout1" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
-              onClick={() => {
-                if (selectedLayout === "layout1") {
-                  setSelectedLayout(null);
-                  onSelectItem(null as any);
-                } else {
-                  setSelectedLayout("layout1");
-                  onSelectItem("layout1");
-                }
-              }}
-            >
-              <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
-              <div className="flex items-center justify-center gap-2 w-full">
-                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+            {/* Basic */}
+            <div>
+              <p className="border border-gray-400 border-x-0 border-t-0 border-b pt-5 pb-3 font-bold">Basic</p>
+              <div className="grid grid-cols-3 w-full gap-2 pt-5">
+
+                <div
+                  className={`${selectedLayout === "layout1" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout1") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout1");
+                      onSelectItem("layout1");
+                    }
+                  }}
+                >
+                  <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
+                  <div className="flex items-center justify-center gap-2 w-full">
+                    <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-10 border border-gray-400 rounded-lg"></div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout2" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout2") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout2");
+                      onSelectItem("layout2");
+                    }
+                  }}
+                >
+                  <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
+                  <div className="flex flex-col gap-2 w-2/3">
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout3" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout3") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout3");
+                      onSelectItem("layout3");
+                    }
+                  }}
+                >
+                  <div className="flex flex-col gap-2 w-2/3">
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                  </div>
+                  <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout4" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout4") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout4");
+                      onSelectItem("layout4");
+                    }
+                  }}
+                >
+                  <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
+                  <div className="flex flex-col items-center justify-center w-full gap-1">
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout5" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout5") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout5");
+                      onSelectItem("layout5");
+                    }
+                  }}
+                >
+                  <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  <div className="flex items-center justify-center w-full gap-1">
+                    <div className="w-1/3 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-1/3 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-1/3 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout6" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout6") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout6");
+                      onSelectItem("layout6");
+                    }
+                  }}
+                >
+                  <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  <div className="flex items-center justify-center w-full gap-1">
+                    <div className="w-1/4 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-1/4 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-1/4 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-1/4 flex flex-col items-center justify-center gap-1">
+                      <div className="bg-gray-100 h-10 w-full border border-gray-400 rounded-lg"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "layout7" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "layout7") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("layout7");
+                      onSelectItem("layout7");
+                    }
+                  }}
+                >
+                  <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  <div className="flex flex-col items-center justify-center w-full gap-1">
+                    <div className="w-full flex items-center justify-center gap-1">
+                      <div className="bg-gray-300 h-3 w-3 border border-gray-400 rounded-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-full flex items-center justify-center gap-1">
+                      <div className="bg-gray-300 h-3 w-3 border border-gray-400 rounded-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                    <div className="w-full flex items-center justify-center gap-1">
+                      <div className="bg-gray-300 h-3 w-3 border border-gray-400 rounded-full"></div>
+                      <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
+            
+            {/* Cards */}
+            <div>
+              <p className="border border-gray-400 border-x-0 border-t-0 border-b pt-5 pb-3 font-bold">Cards</p>
+              <div className="grid grid-cols-3 w-full gap-2 pt-5">
+                
+                <div
+                  className={`${selectedLayout === "card1" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "card1") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("card1");
+                      onSelectItem("card1");
+                    }
+                  }}
+                >
+                  <div className="w-1/2 h-24 border border-gray-400 rounded-tl-lg rounded-bl-lg bg-gray-100"></div>
+                  <div className="flex flex-col gap-2 w-1/2">
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  </div>
+                </div>
+                
+                <div
+                  className={`${selectedLayout === "card2" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "card2") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("card2");
+                      onSelectItem("card2");
+                    }
+                  }}
+                >
+                  <div className="flex flex-col gap-2 w-1/2">
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  </div>
+                  <div className="w-1/2 h-24 border border-gray-400 rounded-tr-lg rounded-br-lg bg-gray-100"></div>
+                </div>
 
-            <div
-              className={`${selectedLayout === "layout2" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
-              onClick={() => {
-                if (selectedLayout === "layout2") {
-                  setSelectedLayout(null);
-                  onSelectItem(null as any);
-                } else {
-                  setSelectedLayout("layout2");
-                  onSelectItem("layout2");
-                }
-              }}
-            >
-              <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
-              <div className="flex flex-col gap-2 w-2/3">
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
+                <div
+                  className={`${selectedLayout === "card3" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "card3") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("card3");
+                      onSelectItem("card3");
+                    }
+                  }}
+                >
+                  <div className="w-full h-10 border border-gray-400 rounded-tl-lg rounded-tr-lg bg-gray-100"></div>
+                  <div className="flex flex-col gap-2 w-full">
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${selectedLayout === "card4" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                  onClick={() => {
+                    if (selectedLayout === "card4") {
+                      setSelectedLayout(null);
+                      onSelectItem(null as any);
+                    } else {
+                      setSelectedLayout("card4");
+                      onSelectItem("card4");
+                    }
+                  }}
+                >
+                  <div className="w-full h-24 border border-gray-400 rounded-lg bg-gray-100 p-2 flex items-center justify-center">
+                    <div className="flex flex-col gap-2 w-full">
+                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
-
-            <div
-              className={`${selectedLayout === "layout3" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-row items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
-              onClick={() => {
-                if (selectedLayout === "layout3") {
-                  setSelectedLayout(null);
-                  onSelectItem(null as any);
-                } else {
-                  setSelectedLayout("layout3");
-                  onSelectItem("layout3");
-                }
-              }}
-            >
-              <div className="flex flex-col gap-2 w-2/3">
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-6 border border-gray-400 rounded-lg"></div>
-              </div>
-              <div className="w-1/3 h-24 border border-gray-400 rounded-lg bg-gray-100"></div>
-            </div>
-
-            <div
-              className={`${selectedLayout === "layout4" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
-              onClick={() => {
-                if (selectedLayout === "layout4") {
-                  setSelectedLayout(null);
-                  onSelectItem(null as any);
-                } else {
-                  setSelectedLayout("layout4");
-                  onSelectItem("layout4");
-                }
-              }}
-            >
-              <div className="w-full h-10 border border-gray-400 rounded-lg bg-gray-100"></div>
-              <div className="flex flex-col items-center justify-center w-full gap-1">
-                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
-                <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
-              </div>
-            </div>
-
+          
           </div>
         )}
 

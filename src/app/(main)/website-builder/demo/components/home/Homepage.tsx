@@ -23,6 +23,13 @@ import LayoutOne from "./mini-comps/layouts/1";
 import LayoutTwo from "./mini-comps/layouts/2";
 import LayoutThree from "./mini-comps/layouts/3";
 import LayoutFour from "./mini-comps/layouts/4";
+import LayoutFive from "./mini-comps/layouts/5";
+import LayoutSix from "./mini-comps/layouts/6";
+import LayoutSeven from "./mini-comps/layouts/7";
+import CardOne from "./mini-comps/layouts/card1";
+// import CardTwo from "./mini-comps/layouts/card2";
+// import CardThree from "./mini-comps/layouts/card3";
+// import CardFour from "./mini-comps/layouts/card4";
 
 type Comp =
   | "aboutus"
@@ -41,6 +48,10 @@ type Comp =
   | "layout2"
   | "layout3"
   | "layout4"
+  | "layout5"
+  | "layout6"
+  | "layout7"
+  | "card1"
   ;
 
 export type SectionProps = {
@@ -68,6 +79,10 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
   layout2: LayoutTwo,
   layout3: LayoutThree,
   layout4: LayoutFour,
+  layout5: LayoutFive,
+  layout6: LayoutSix,
+  layout7: LayoutSeven,
+  card1: CardOne,
 };
 
 type SectionItem = { id: string; type: Comp };
@@ -112,6 +127,10 @@ export default function Homepage() {
     { id: randomString(10), type: "layout2" },
     { id: randomString(10), type: "layout3" },
     { id: randomString(10), type: "layout4" },
+    { id: randomString(10), type: "layout5" },
+    { id: randomString(10), type: "layout6" },
+    { id: randomString(10), type: "layout7" },
+    { id: randomString(10), type: "card1" },
   ]);
 
   const [selectedComponent, setSelectedComponent] = useState<Comp | null>(null);
