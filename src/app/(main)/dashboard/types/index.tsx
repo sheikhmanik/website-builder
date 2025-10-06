@@ -20,6 +20,7 @@ export type Restaurant = {
   brandId: string;
   gstin?: string;
   phone?: string;
+  tools?: string[];
   brand: {
     id: string;
     name: string;
@@ -43,6 +44,7 @@ export type Business = {
       location?: string;
       area?: string;
       city: string;
+      growthTools: string[];
       brandId: string;
       gstin?: string;
       phone?: string;
@@ -1238,4 +1240,29 @@ export type RestaurantInput = {
   gst?: string;
   contact?: string;
   hours: HourInput[];
+};
+
+export type BillBoostSetupData = {
+  offerId?: string;
+  id?: string;
+  guestCount: number;
+  minOrderValue: number;
+  offerType: "amount" | "item" | null;
+  discountType?: "flat" | "percentage";
+  discountValue?: number;
+  capping?: number;
+  isOn: boolean;
+  freeItems?: RestaurantMenuItem[];
+};
+
+export type BillBoostUpsellData = {
+  offerId?: string;
+  id?: string;
+  guestCount: number;
+  minOrderValue: number;
+  discountType?: "flat" | "percentage";
+  discountValue?: number;
+  capping?: number;
+  isOn: boolean;
+  items: RestaurantMenuItem[];
 };

@@ -182,6 +182,17 @@ const DiningTables: FC<Props> = () => {
       </div>
 
       <div className="mt-5">
+        {spaces.length == 0 && (
+          <>
+            <p>No table found at this moment.</p>
+            <button
+              onClick={() => onAddUpdateSpace()}
+              className="text-xs text-white bg-fuviiblue rounded-md px-5 py-3 mt-2"
+            >
+              Add New Dining Space
+            </button>
+          </>
+        )}
         {spaces.map((sp) => (
           <div key={sp.id} className="p-5 border border-[#999] rounded-md mb-5">
             <h2 className="text-sm font-semibold flex flex-row items-center gap-2">

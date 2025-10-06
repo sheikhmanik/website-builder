@@ -1,13 +1,17 @@
 "use client";
+import { useUser } from "@/context/user_context";
 //import Logo from "@/assets/images/logo.svg";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { IoIosMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
 export default function AdminNavigation() {
   const [showMenu, setShowMenu] = useState(false);
+  const { logout } = useUser();
+  const { replace } = useRouter();
 
   return (
     <div className="bg-fuviiblue px-5 py-3 overflow-auto sm:flex-1 sm:max-w-[250px]">
@@ -49,6 +53,13 @@ export default function AdminNavigation() {
           className="text-base text-white font-bold hover:underline"
         >
           Dashboard
+        </Link>
+        <Link
+          href={"/dashboard/setup"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-white font-bold hover:underline"
+        >
+          Setup Your Restaurant
         </Link>
         <Link
           href={"/dashboard/business"}
@@ -177,6 +188,13 @@ export default function AdminNavigation() {
               onClick={() => setShowMenu(false)}
               className="text-sm text-white hover:font-semibold hover:underline"
             >
+              Download Table QR Codes
+            </Link>
+            <Link
+              href={"#"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
               Download Apps (Interactive dining captain apps)
             </Link>
           </div>
@@ -216,7 +234,7 @@ export default function AdminNavigation() {
           </Link>
           <div className="flex flex-col ml-3 mt-3 gap-3">
             <Link
-              href={"#"}
+              href={"/dashboard/googlereviews"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-white hover:font-semibold hover:underline"
             >
@@ -239,7 +257,15 @@ export default function AdminNavigation() {
           </div>
         </div>
         <button
-          onClick={() => setShowMenu(false)}
+          onClick={() => {
+            setShowMenu(false);
+            const resp = confirm("Do you want to logout?");
+            if (resp) {
+              logout(() => {
+                replace("/");
+              });
+            }
+          }}
           className="text-base text-white font-bold hover:underline text-left cursor-pointer"
         >
           Logout

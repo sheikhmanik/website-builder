@@ -61,6 +61,47 @@ export const verifyUserMobileOtp = async (payload: {
   return data;
 };
 
+export const createBusiness = async (payload: {
+  name: string;
+  address: string;
+  city: string;
+  country: string;
+  pincode: string;
+  gstin?: string;
+  userId: string;
+}) => {
+  const { data } = await API.post("/merchant/business/create", payload);
+  return data;
+};
+
+export const createBrand = async (payload: {
+  name: string;
+  userId: string;
+  businessId: string;
+}) => {
+  const { data } = await API.post("/merchant/brand/create", payload);
+  return data;
+};
+
+export const createRestaurant = async (payload: {
+  name: string;
+  address: string;
+  city: string;
+  country: string;
+  contact?: string;
+  location: string;
+  pincode?: string;
+  gstin?: string;
+  fssai?: string;
+  tools: string[];
+  userId: string;
+  businessId: string;
+  brandId: string;
+}) => {
+  const { data } = await API.post("/merchant/restaurant/create", payload);
+  return data;
+};
+
 export const getLoginOtp = async (payload: {
   code?: string;
   username: string;

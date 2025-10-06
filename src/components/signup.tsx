@@ -6,12 +6,16 @@ import { FaCaretDown, FaCheck, FaRegUser } from "react-icons/fa";
 import { FaPhoneAlt } from "react-icons/fa";
 import Link from "next/link";
 import { getCountryCodes } from "@/utils/index";
+import { getNames } from "country-list";
 import { FC, useEffect, useMemo, useState } from "react";
 import {
   getCountryPhoneCode,
   registerUser,
   verifyUserEmailOtp,
   verifyUserMobileOtp,
+  createBusiness,
+  createBrand,
+  createRestaurant,
 } from "@/api/index";
 import parsePhoneNumberFromString, { CountryCode } from "libphonenumber-js";
 import { getExampleNumber } from "libphonenumber-js";
@@ -21,6 +25,8 @@ import { toast } from "react-toastify";
 import CountryCodeSearchPopup from "./country_code_search";
 import { Sign } from "crypto";
 import { useUser } from "@/context/user_context";
+import { Info } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 type Props = {
   onClose: () => void;
@@ -48,9 +54,86 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
   const [verifyMobile, setVerifyMobile] = useState(false);
   const [mobileOtp, setMobileOtp] = useState("");
   const [mobileVerified, setMobileVerified] = useState(false);
+  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [setupBusiness, setSetupBusiness] = useState(false);
+  const [brandId, setBrandId] = useState<string | null>(null);
+  const [setupBrand, setSetupBrand] = useState(false);
+  const [setupRestaurant, setSetupRestaurant] = useState(false);
+  const [formData, setFormData] = useState({
+    businessName: "",
+    country: "",
+    address: "",
+    city: "",
+    location: "",
+    pin: "",
+    contact: "",
+    gstVat: "",
+    fssai: "",
+  });
+  const [growthTootls, setGrowthTootls] = useState<string[]>([]);
   const { data: session } = useSession();
   const { setLogin } = useUser();
+  const { replace } = useRouter();
   const codes = getCountryCodes();
+  const countries = getNames();
+  // 5th DESIGN's JS
+  const tools = [
+    {
+      id: "website_builder",
+      label: "Website for this outlet",
+      link: "/website-builder",
+    },
+    {
+      id: "online_ordering",
+      label: "Online Ordering",
+      link: "/dashboard/onlineorder/menu",
+    },
+    {
+      id: "table_booking",
+      label: "Table Reservations",
+      link: "/dashboard/booking/settings",
+    },
+    {
+      id: "interactive_dinein",
+      label: "Interactive Dine-In",
+      link: "/dashboard/booking/tables",
+    },
+    {
+      id: "loyalty_program",
+      label: "Loyalty Program",
+      link: "/dashboard/loyalty/spendbased",
+    },
+    {
+      id: "referral_rewards",
+      label: "Referral Rewards",
+      link: "/dashboard/referral-rewards",
+    },
+    {
+      id: "marketing",
+      label: "SMS & Whatsapp Marketing",
+      link: "/dashboard/loyalty/marketing",
+    },
+    {
+      id: "smart_upsell",
+      label: "AI Smart Upsell",
+      link: "/dashboard/loyalty/smart-upsell",
+    },
+    {
+      id: "bill_boost",
+      label: "Bill Boost Module",
+      link: "/dashboard/loyalty/bill-boost",
+    },
+    {
+      id: "feedbacks",
+      label: "Reviews & Feedback Management",
+      link: "/dashboard/googlereviews",
+    },
+    {
+      id: "gbp_profile",
+      label: "Google Business Profile",
+      link: "/dashboard/gbp",
+    },
+  ];
 
   useEffect(() => {
     const getPhoneCode = async () => {
@@ -70,6 +153,16 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
       setEmailVerified(true);
     }
   }, [session]);
+
+  const handleChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const toggleTool = (id: string) => {
+    setGrowthTootls((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const placeHolder = useMemo(() => {
     const cc = getCountryCodes().find((c) => c.dial_code == code)?.code;
@@ -200,11 +293,94 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     if (emailVerified && mobileVerified) {
       // Close window
       if (!userId) return;
-
       setLogin(userId, name);
-      onClose();
+      setSetupBusiness(true);
+      //onClose();
     }
   }, [emailVerified, mobileVerified]);
+
+  const doCreateBusiness = async () => {
+    if (!userId) return;
+
+    const resp = await createBusiness({
+      name: formData.businessName,
+      address: formData.address,
+      city: formData.city,
+      country: formData.country,
+      gstin: formData.gstVat,
+      pincode: formData.pin,
+      userId,
+    });
+
+    if (resp?.businessId) {
+      setFormData({
+        businessName: "",
+        country: "",
+        address: "",
+        city: "",
+        location: "",
+        pin: "",
+        contact: "",
+        gstVat: "",
+        fssai: "",
+      });
+      setBusinessId(resp.businessId);
+      setSetupBusiness(false);
+      setSetupBrand(true);
+    }
+  };
+
+  const doCreateBrand = async () => {
+    if (!userId || !businessId) return;
+
+    const resp = await createBrand({
+      name: formData.businessName,
+      businessId,
+      userId,
+    });
+
+    if (resp?.brandId) {
+      setFormData({
+        businessName: "",
+        country: "",
+        address: "",
+        city: "",
+        location: "",
+        pin: "",
+        contact: "",
+        gstVat: "",
+        fssai: "",
+      });
+      setGrowthTootls(tools.map((t) => t.id));
+      setBrandId(resp.brandId);
+      setSetupBrand(false);
+      setSetupRestaurant(true);
+    }
+  };
+
+  const doCreateRestaurant = async () => {
+    if (!userId || !businessId || !brandId) return;
+
+    const resp = await createRestaurant({
+      name: formData.businessName,
+      address: formData.address,
+      city: formData.city,
+      country: formData.country,
+      pincode: formData.pin,
+      gstin: formData.gstVat,
+      fssai: formData.fssai,
+      location: formData.location,
+      tools: growthTootls,
+      businessId,
+      brandId,
+      userId,
+    });
+
+    if (resp?.restaurantId) {
+      onClose();
+      replace("/dashboard/setup");
+    }
+  };
 
   return (
     <div className="fixed w-full h-dvh bg-black/30 left-0 top-0 z-50">
@@ -344,13 +520,14 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
             </div>
           )}
 
-          {(verifyEmail || verifyMobile) && (
-            <h3 className="text-base font-medium text-black">
-              Verify Your Account
-            </h3>
-          )}
+          {(verifyEmail || verifyMobile) &&
+            (!mobileVerified || !emailVerified) && (
+              <h3 className="text-base font-medium text-black">
+                Verify Your Account
+              </h3>
+            )}
 
-          {verifyEmail && (
+          {verifyEmail && (!mobileVerified || !emailVerified) && (
             <div className="flex flex-row gap-3 items-center bg-black/10 rounded-sm py-3 px-5">
               <MdOutlineMail
                 size={25}
@@ -369,6 +546,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                     type="text"
                     placeholder="****"
                     value={emailOtp}
+                    disabled={emailVerified}
                     onChange={(e) => {
                       setEmailOtp(e.target.value);
                       setError((prev) => ({ ...prev, emailOtp: "" }));
@@ -396,7 +574,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
             </div>
           )}
 
-          {verifyMobile && (
+          {verifyMobile && (!mobileVerified || !emailVerified) && (
             <div className="flex flex-row gap-3 items-center bg-black/10 rounded-sm py-3 px-5">
               <FaPhoneAlt
                 size={20}
@@ -415,6 +593,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                     type="text"
                     placeholder="****"
                     value={mobileOtp}
+                    disabled={mobileVerified}
                     onChange={(e) => {
                       setMobileOtp(e.target.value);
                       setError((prev) => ({ ...prev, mobileOtp: "" }));
@@ -473,13 +652,253 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
             </>
           )}
 
-          {session && (
+          {/* {session && (
             <button
               onClick={() => signOut()}
               className="text-xs text-fuviiblue underline"
             >
               Logout
             </button>
+          )} */}
+
+          {setupBusiness && (
+            <div className="flex flex-col items-center md:items-start gap-10">
+              <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
+                Create Business to unlock your Fuvii dashboard
+              </p>
+
+              <div className="flex flex-col gap-5 max-w-lg w-full">
+                <input
+                  type="text"
+                  placeholder="Business Name"
+                  value={formData.businessName}
+                  onChange={(e) => handleChange("businessName", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0"
+                />
+
+                <div className="relative w-full">
+                  <select
+                    className="appearance-none w-full border border-[#999999] rounded-lg p-4 pr-10 outline-0"
+                    value={formData.country}
+                    onChange={(e) => handleChange("country", e.target.value)}
+                  >
+                    <option value="" disabled>
+                      Select Country
+                    </option>
+                    {countries.map((country) => (
+                      <option key={country} value={country}>
+                        {country}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
+                    ▼
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Business Full Address*"
+                  value={formData.address}
+                  onChange={(e) => handleChange("address", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0"
+                />
+
+                <div className="w-full flex gap-3">
+                  <input
+                    type="text"
+                    placeholder="City*"
+                    value={formData.city}
+                    onChange={(e) => handleChange("city", e.target.value)}
+                    className="flex-1 border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Pin/Zip Code*"
+                    value={formData.pin}
+                    onChange={(e) => handleChange("pin", e.target.value)}
+                    className="flex-1 border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="GST / VAT (Optional)"
+                  value={formData.gstVat}
+                  onChange={(e) => handleChange("gstVat", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0"
+                />
+
+                <div className="w-full flex items-end justify-end">
+                  <button
+                    onClick={() => doCreateBusiness()}
+                    className="bg-[#7061F0] rounded-md w-full py-3 font-bold text-xl text-white"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {setupBrand && (
+            <div className="flex flex-col items-center md:items-start gap-10">
+              <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
+                Create Brand
+              </p>
+
+              <div className="flex flex-col gap-5 max-w-lg w-full">
+                <input
+                  type="text"
+                  placeholder="Business Name"
+                  value={formData.businessName}
+                  onChange={(e) => handleChange("businessName", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0"
+                />
+
+                <div className="w-full flex items-end justify-end">
+                  <button
+                    onClick={() => doCreateBrand()}
+                    className="bg-[#7061F0] rounded-md w-full py-3 font-bold text-xl text-white"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {setupRestaurant && (
+            <div className="flex flex-col items-center md:items-start gap-10">
+              <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
+                Create Restaurant / Outlet
+              </p>
+
+              <div className="flex flex-col gap-5 max-w-lg w-full">
+                <input
+                  type="text"
+                  placeholder="Outlet Name"
+                  value={formData.businessName}
+                  onChange={(e) => handleChange("businessName", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                />
+
+                <div className="relative w-full">
+                  <select
+                    className="appearance-none w-full border border-[#999999] rounded-lg p-4 pr-10 outline-0"
+                    value={formData.country}
+                    onChange={(e) => handleChange("country", e.target.value)}
+                  >
+                    <option value="" disabled>
+                      Select Country
+                    </option>
+                    {countries.map((country) => (
+                      <option key={country} value={country}>
+                        {country}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
+                    ▼
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Outlet Phone Number (Optional)"
+                  value={formData.contact}
+                  onChange={(e) => handleChange("contact", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                />
+
+                <input
+                  type="text"
+                  placeholder="Outlet Full Address*"
+                  value={formData.address}
+                  onChange={(e) => handleChange("address", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                />
+
+                <div className="w-full flex flex-col md:flex-row gap-3">
+                  <input
+                    type="text"
+                    placeholder="City*"
+                    value={formData.city}
+                    onChange={(e) => handleChange("city", e.target.value)}
+                    className="flex-1 border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Area/Location*"
+                    value={formData.location}
+                    onChange={(e) => handleChange("location", e.target.value)}
+                    className="flex-1 border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Pin/Zip Code*"
+                    value={formData.pin}
+                    onChange={(e) => handleChange("pin", e.target.value)}
+                    className="flex-1 border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="GST / VAT (Optional)*"
+                  value={formData.gstVat}
+                  onChange={(e) => handleChange("gstVat", e.target.value)}
+                  className="border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                />
+                <input
+                  type="text"
+                  value={formData.fssai}
+                  onChange={(e) => handleChange("fssai", e.target.value)}
+                  placeholder="FSSAI (Optional)"
+                  className="border border-[#999999] rounded-lg p-4 outline-0 w-full"
+                />
+
+                {/* <div className="w-full max-w-3xl mx-auto">
+                  <h3 className="font-semibold text-lg mb-4">
+                    Select the tools you want for this outlet
+                  </h3>
+                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+                    {tools.map((tool) => (
+                      <div key={tool.id} className="flex gap-2">
+                        <input
+                          id={`tool-${tool.id}`}
+                          type="checkbox"
+                          checked={growthTootls.includes(tool.id)}
+                          onChange={() => toggleTool(tool.id)}
+                          className="h-5 w-5 accent-green-600 cursor-pointer"
+                        />
+                        <label
+                          htmlFor={`tool-${tool.id}`}
+                          className="cursor-pointer select-none"
+                        >
+                          {tool.label}
+                        </label>
+                        <Info
+                          size={14}
+                          className="text-gray-400 cursor-pointer"
+                          onClick={() =>
+                            console.log("Info clicked for:", tool.label)
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div> */}
+                <div className="w-full flex items-end justify-end">
+                  <button
+                    onClick={() => doCreateRestaurant()}
+                    className="bg-[#7061F0] rounded-md w-full py-3 font-bold text-xl text-white"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

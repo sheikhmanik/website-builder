@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Loading from "../components/loading";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -9,10 +9,11 @@ import { Plus, SquarePen, X } from "lucide-react";
 import { format } from "date-fns";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import GBP_PostItem from "./gbp_post_item";
 
 export default function GoogleProfilePage() {
   const params = useSearchParams();
-  const refreshToken = params.get("refresh_token");
+  const [refreshToken, setRefreshToken] = useState(params.get("refresh_token"));
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [tokenFound, setTokenFound] = useState(false);
@@ -70,9 +71,12 @@ export default function GoogleProfilePage() {
       most_relevant_descriptions: string[];
     };
   } | null>(null);
+  const [postTime, setPostTime] = useState<"now" | "schedule">("now");
+  const [postSchedule, setPostSchedule] = useState<"week" | "month">("week");
   const [postType, setPostType] = useState<
     "update" | "offers" | "events" | null
   >(null);
+  const [numberOfPosts, setNumberOfPosts] = useState<number>(2);
   const [selectedItem, setSelectedItem] = useState("");
   const [isChoosingItem, setIsChoosingItem] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -94,6 +98,17 @@ export default function GoogleProfilePage() {
   >(null);
   const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
+  // Scheduled drafts
+  const [drafts, setDrafts] = useState<
+    {
+      summary: string;
+      highlight_dish: string;
+      menu_items: string[];
+      availDates: number[];
+      postDate: number;
+      postTime: number;
+    }[]
+  >([]);
   // const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
   //   const hour = i % 12 === 0 ? 12 : i % 12;
   //   const period = i < 12 ? "AM" : "PM";
@@ -112,7 +127,15 @@ export default function GoogleProfilePage() {
   });
 
   useEffect(() => {
+    if (!refreshToken) {
+      setRefreshToken(window.localStorage.getItem("gbpToken"));
+    }
+  }, []);
+
+  useEffect(() => {
     if (refreshToken) {
+      // Update in local storage
+      window.localStorage.setItem("gbpToken", refreshToken);
       getAccessToken();
     }
   }, [refreshToken]);
@@ -162,6 +185,19 @@ export default function GoogleProfilePage() {
     if (!postType) return;
     doCreateGBP_Post();
   }, [postType]);
+
+  const { startDate, endDate } = useMemo(() => {
+    let startDate = new Date();
+    let endDate = new Date();
+    if (postSchedule == "week") {
+      endDate = new Date(startDate.getTime() + 7 * 24 * 60 * 60 * 1000);
+    }
+    if (postSchedule == "month") {
+      endDate = new Date(startDate.getTime() + 28 * 24 * 60 * 60 * 1000);
+    }
+
+    return { startDate, endDate };
+  }, [postSchedule]);
 
   const getAccessToken = async () => {
     setLoading(true);
@@ -466,6 +502,99 @@ export default function GoogleProfilePage() {
     toast.success("Post successfully deleted");
   };
 
+  const doCreatePostDrafts = async () => {
+    setLoading(true);
+    const payload = {
+      data: {
+        client_name: "Haven Sampoorna",
+        city: "Chenani",
+        neighborhood: "Anna Nagar",
+        cuisine_type: "",
+        menu_items: placesJson?.llm_info.dishes_list,
+        cta_url: "https://havensampoorna.in",
+      },
+      highlight_dish: "",
+      frequency: postSchedule == "week" ? "weekly" : "monthly",
+      options: {
+        num_days: numberOfPosts, // how many days per week to post
+        posts_per_day: 1, // number of posts on each selected day
+        //selected_days: Array.from({ length: numberOfPosts }, (_, i) => i), // Mon=0, Tue=1... (so Mon & Thu in this case)
+        start_date: format(startDate, "yyyy-MM-dd"),
+        end_date: format(endDate, "yyyy-MM-dd"),
+        post_time: "11:00",
+      },
+    };
+
+    const { data } = await axios.post(
+      `http://127.0.0.1:9900/gbp/schedule/drafts`,
+      payload
+    );
+
+    if (data?.drafts && data?.drafts?.length > 0) {
+      const posts: {
+        summary: string;
+        highlight_dish: string;
+        menu_items: string[];
+        availDates: number[];
+        postDate: number;
+        postTime: number;
+      }[] = [];
+
+      // Assign date for posts
+      // By default schedule from tomorrow
+      let startDateTime = startDate.getTime() + 24 * 60 * 60 * 1000;
+      let endDateTime = endDate.getTime();
+
+      const postDates: number[] = [];
+      while (startDateTime <= endDateTime) {
+        postDates.push(startDateTime);
+        startDateTime += 24 * 60 * 60 * 1000;
+      }
+
+      data.drafts.forEach((p: any, idx: number) => {
+        posts.push({
+          summary: p.content.summary,
+          highlight_dish: p.content.highlight_dish,
+          menu_items: placesJson?.llm_info.dishes_list || [],
+          availDates: postDates,
+          postDate: postDates[idx],
+          postTime: 11 * 60,
+        });
+      });
+
+      // let weekIdx = 0,
+      //   dayCount = 0;
+      // while (startDateTime <= endDateTime) {
+      //   if (!postDates[weekIdx]) {
+      //     postDates.push([]);
+      //   }
+
+      //   if (dayCount < 7) {
+      //     postDates[weekIdx].push(startDateTime);
+      //     dayCount++;
+      //   }
+
+      //   if (dayCount == 7) {
+      //     dayCount = 0;
+      //     weekIdx++;
+      //   }
+      //   startDateTime += 24 * 60 * 60 * 1000;
+      // }
+
+      // let postIdx = 0;
+      // postDates.forEach((dates) => {
+      //   for (let i = 0; i < numberOfPosts; i++) {
+      //     posts[postIdx].availDates = dates;
+      //     posts[postIdx].postDate = dates[i];
+      //     postIdx++;
+      //   }
+      // });
+      /// Show created posts
+      setDrafts(posts);
+    }
+    setLoading(false);
+  };
+
   return (
     <div>
       <h3 className="text-xl font-semibold">Manage Google Business Profile</h3>
@@ -648,9 +777,151 @@ export default function GoogleProfilePage() {
                     Events
                   </button>
                 </div>
+
+                {postType && (
+                  <>
+                    <p className="text-lg text-[#4A4D50]">
+                      Post Updates for your Business
+                    </p>
+                    <div>
+                      <div className="flex gap-5 md:gap-10 text-sm md:text-lg">
+                        <button
+                          className={`${
+                            postTime === "now"
+                              ? "text-[#1E73E8] border-[#1E73E8] border-b-2"
+                              : "text-[#4A4D50]"
+                          } font-semibold cursor-pointer pb-1`}
+                          onClick={() => setPostTime("now")}
+                        >
+                          Post an update now
+                        </button>
+                        <button
+                          className={`${
+                            postTime === "schedule"
+                              ? "text-[#1E73E8] border-[#1E73E8] border-b-2"
+                              : "text-[#4A4D50]"
+                          } font-semibold cursor-pointer pb-1`}
+                          onClick={() => setPostTime("schedule")}
+                        >
+                          Schedule a post update
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {postTime == "schedule" && (
+                  <div className="flex flex-col items-start w-full gap-5 bg-[#F4F6F9] px-3 md:px-7 py-5 rounded-xl">
+                    <div className="bg-white p-3 rounded-xl flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                      <button
+                        onClick={() => setPostSchedule("week")}
+                        className={`${
+                          postSchedule == "week"
+                            ? "bg-[#1E73E8] text-white"
+                            : "bg-white text-black"
+                        } px-4 py-3 sm:py-4 rounded-xl font-bold cursor-pointer w-full sm:w-auto`}
+                      >
+                        Post Weekly
+                      </button>
+                      <button
+                        onClick={() => setPostSchedule("month")}
+                        className={`${
+                          postSchedule == "month"
+                            ? "bg-[#1E73E8] text-white"
+                            : "bg-white text-black"
+                        } px-4 py-3 sm:py-4 rounded-xl font-bold cursor-pointer w-full sm:w-auto`}
+                      >
+                        Post Monthly
+                      </button>
+                    </div>
+                    <div className="bg-white rounded-xl px-4 sm:px-5 py-5 sm:py-6 space-y-4 sm:space-y-5 flex flex-col items-start w-full sm:w-auto">
+                      <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                        Post between
+                      </p>
+
+                      <div className="flex flex-col sm:flex-row items-center justify-center p-3 sm:p-4 border border-[#D2D2D2] rounded-xl gap-3 sm:gap-7 w-full">
+                        <p className="text-[#1E73E8] font-semibold text-sm sm:text-base md:text-lg">
+                          {format(startDate, "MMM dd, EEE")}
+                        </p>
+                        <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                          To
+                        </p>
+                        <p className="text-[#1E73E8] font-semibold text-sm sm:text-base md:text-lg">
+                          {format(endDate, "MMM dd, EEE")}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-4 sm:gap-5 bg-white rounded-xl p-5 sm:p-7 w-full sm:w-auto">
+                      <p className="text-[#4A4D50] font-semibold text-sm sm:text-base md:text-lg">
+                        Select number of posts per{" "}
+                        {postSchedule == "week" ? "week" : "month"}
+                      </p>
+                      <div className="flex flex-wrap items-center md:items-start justify-center lg:justify-start gap-3 sm:gap-4">
+                        {Array.from(
+                          { length: postSchedule == "week" ? 7 : 28 },
+                          (_, i) => i + 1
+                        ).map((number, idx) => (
+                          <div
+                            key={idx}
+                            className={`${
+                              numberOfPosts === number
+                                ? "bg-[#1E73E8] text-white"
+                                : "bg-[#E9E9E9] text-black"
+                            } w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full font-bold flex items-center justify-center cursor-pointer text-sm sm:text-base md:text-lg`}
+                            onClick={() => setNumberOfPosts(number)}
+                          >
+                            {number}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    {drafts.length == 0 && (
+                      <button
+                        onClick={() => doCreatePostDrafts()}
+                        className="flex items-center justify-center px-10 py-3 bg-[#7061F0] text-white rounded-md font-semibold text-base mt-2"
+                      >
+                        Create Post Drafts
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {gbpContent?.summary && (
+              {drafts.length > 0 && postTime == "schedule" && (
+                <>
+                  <div className="flex flex-col gap-5">
+                    <div className="px-5 py-7 bg-[#F4F6F9] rounded-xl space-y-5">
+                      <p className="text-[#4A4D50]">
+                        Our Ai Agent has drafted post updates for your business
+                      </p>
+                      <div className="mt-5 flex flex-col gap-10">
+                        {drafts.map((drfat, idx) => (
+                          <GBP_PostItem
+                            key={idx}
+                            setDrafts={setDrafts}
+                            postType={postType}
+                            placesJson={placesJson}
+                            index={idx}
+                            item={drfat}
+                          />
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-end mt-3">
+                        <div className="flex gap-3 text-sm md:text-lg">
+                          <button
+                            onClick={() => doCreatePost()}
+                            className="py-2 px-10 rounded-lg bg-[#7061F0] text-white font-semibold cursor-pointer"
+                          >
+                            Schedule Posts
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {gbpContent?.summary && postTime == "now" && (
                 <div className="flex flex-col gap-5">
                   <div className="px-5 py-7 bg-[#F4F6F9] rounded-xl space-y-5">
                     <p className="text-[#4A4D50]">
