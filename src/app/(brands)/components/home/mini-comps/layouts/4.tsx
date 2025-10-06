@@ -46,16 +46,18 @@ export default function LayouFour() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+      <div className="flex flex-wrap items-center justify-center gap-4 pt-5">
         {buttons?.map((button: CustomButton) => (
           <a
             key={button.id}
-            href={button.url}
             style={{
               backgroundColor: button.bgColor,
               color: button.textColor,
             }}
             className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
+            href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {button.text}
           </a>

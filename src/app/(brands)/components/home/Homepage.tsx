@@ -20,6 +20,10 @@ import LayoutFour from "./mini-comps/layouts/4";
 import LayoutFive from "./mini-comps/layouts/5";
 import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
+import CardOne from "./mini-comps/layouts/Card1";
+import CardTwo from "./mini-comps/layouts/Card2";
+import CardThree from "./mini-comps/layouts/Card3";
+import CardFour from "./mini-comps/layouts/Card4";
 
 const componentMap: Record<string, React.ComponentType> = {
   aboutus: AboutUs,
@@ -41,6 +45,10 @@ const componentMap: Record<string, React.ComponentType> = {
   layout5: LayoutFive,
   layout6: LayoutSix,
   layout7: LayoutSeven,
+  card1: CardOne,
+  card2: CardTwo,
+  card3: CardThree,
+  card4: CardFour,
 };
 
 export default function Homepage({ slug }: { slug: string }) {
@@ -84,6 +92,10 @@ export default function Homepage({ slug }: { slug: string }) {
           "layout5",
           "layout6",
           "layout7",
+          "card1",
+          "card2",
+          "card3",
+          "card4",
         ]);
       }
     } catch (error) {
@@ -108,6 +120,10 @@ export default function Homepage({ slug }: { slug: string }) {
         "layout5",
         "layout6",
         "layout7",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
       ]);
     } finally {
       setLoading(false);

@@ -60,56 +60,57 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
     setEditingButtonId(null);
   }
 
-  // async function fetchLayout2Data() {
-  //   try {
-  //     const res = await axios.post(
-  //       "https://api.fuvii.com/website/content/get",
-  //       {
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //       }
-  //     );
+  async function fetchcard1Data() {
+    try {
+      const res = await axios.post(
+        "https://api.fuvii.com/website/content/get",
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
   
-  //     const homepage = res.data.find(
-  //       (section: any) => section.sectionName === "homepage"
-  //     );
-  //     const sectionData = homepage?.data?.layout2;
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const sectionData = homepage?.data?.card1;
   
-  //     if (sectionData) {
-  //       setImageSrc(sectionData.imageSrc);
-  //       setTexts(sectionData.texts);
-  //       setButtons(sectionData.buttons);
-  //     }
-  //   } catch (error: any) {
-  //     if (error.response) {
-  //       console.error(
-  //         "Error fetching data:",
-  //         `Status: ${error.response.status}, Response:`,
-  //         error.response.data
-  //       );
-  //     } else {
-  //       console.error("Error fetching data:", error.message);
-  //     }
-  //   } finally {
-  //     setDataFetched(true)
-  //   }
-  // }
+      if (sectionData) {
+        setImageSrc(sectionData.imageSrc);
+        setText(sectionData.text);
+        setButtons(sectionData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    } finally {
+      setDataFetched(true)
+    }
+  }
   
-  // useEffect(() => {
-  //   fetchLayout2Data();
-  // }, []);
+  useEffect(() => {
+    fetchcard1Data();
+  }, []);
 
-  // const { updateSection } = usePageContent();
+  const { updateSection } = usePageContent();
   
-  //   useEffect(() => {
-  //     if (!dataFetched) return;
-  //     updateSection("homepage", "layout2", {
-  //       imageSrc,
-  //       texts,
-  //       buttons,
-  //     });
-  //   }, [imageSrc, texts, buttons]);
+    useEffect(() => {
+      if (!dataFetched) return;
+      updateSection("homepage", "card1", {
+        imageSrc,
+        text,
+        buttons,
+      });
+    }, [imageSrc, text, buttons]);
 
   return (
     <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
@@ -120,22 +121,22 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
             {
               icon: <FilePlus2 size={15} />,
               tooltip: "Add Section",
-              onClick: () => openModalButton("layout2"),
+              onClick: () => openModalButton("card1"),
             },
             {
               icon: <ArrowUp size={15} />,
               tooltip: "Move Up",
-              onClick: () => movePosition("layout2", "up"),
+              onClick: () => movePosition("card1", "up"),
             },
             {
               icon: <ArrowDown size={15} />,
               tooltip: "Move Down",
-              onClick: () => movePosition("layout2", "down"),
+              onClick: () => movePosition("card1", "down"),
             },
             {
               icon: <Trash size={15} />,
               tooltip: "Delete",
-              onClick: () => deleteComponent("layout2"),
+              onClick: () => deleteComponent("card1"),
             },
             {
               icon: <WandSparkles size={15} />,
@@ -163,13 +164,13 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
       </div>
 
       <div className="pt-15 grid grid-cols-1 md:grid-cols-2 items-center justify-center">
-
-        <div className="h-full relative group rounded-tl-4xl rounded-bl-4xl overflow-hidden flex items-center justify-center">
+        <div className="h-full relative group overflow-hidden flex items-center justify-center rounded-tl-4xl">
           <Image
             src={imageSrc}
             alt="Layout Image"
-            fill
-            className="object-cover h-full w-full"
+            width={700}
+            height={700}
+            className="md:absolute object-cover h-[250px] md:h-full w-full"
           />
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl">
             <div className="absolute inset-0 flex items-center justify-center">
@@ -183,7 +184,7 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
           </div>
         </div>
         <div
-          className="h-full p-4 md:p-8 rounded-tr-4xl rounded-br-4xl flex items-center justify-center text-xl md:text-2xl"
+          className="h-full p-4 md:p-8 rounded-br-4xl flex items-center justify-center text-xl md:text-2xl"
           style={{ backgroundColor: theme["--card"], color: theme["--card-text"] }}
         >
           <div className="relative group">
@@ -199,7 +200,6 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
             />
           </div>
         </div>
-        
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
