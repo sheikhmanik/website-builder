@@ -29,12 +29,122 @@ export default function Pricing() {
     
             <div className="grid grid-cols-1 md:grid-cols-2 gap-15 md:gap-8 max-w-5xl w-full">
 
+                <div className="relative flex flex-col border border-[#7061F0] p-6 md:p-8 rounded-2xl gap-8 shadow-md w-full">
+                    <div className="flex flex-col gap-2 pt-5">
+                        <div>
+                            <p className="text-4xl sm:text-5xl font-semibold">$299 / ₹10,000</p>
+                            <p className="text-gray-500 font-semibold text-sm sm:text-base"> per month/location</p>
+                        </div>
+                        <p className="text-gray-600">Billed half-yearly or annually (2 months free)</p>
+                    </div>
+        
+                    <div className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer hover:bg-indigo-600 transition">
+                        <p className="text-xl sm:text-2xl font-semibold text-white">Get Started</p>
+                    </div>
+        
+                    <div className="flex flex-col items-start gap-4">            
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <p className="text-gray-600 font-bold text-sm sm:text-base">AI Powered Website Builder</p>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Powered Website Builder</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Unlimited orders)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">Table Reservation System</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Unlimited bookings)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">QR Interactive Dining</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Unlimited QR orders)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">Advance Setup & Training</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Included)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Review Collection & Routing</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Included)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Google Business Profile Posts</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Unlimited posts)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Review Response Agent</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Unlimited replies)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Retention Marketing Agent</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(20,000 Emails, 3000 SMS, 1000 WhatsApp/month overage billed)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Social Media Manager</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Included)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">Loyalty Program</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Included)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">Referral Program</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Included)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col">
+                                <p className="text-gray-600 font-bold text-sm sm:text-base">AI Order Boost Agent</p>
+                                <p className="text-[#29AA22] font-bold text-xs">(Integrated - At no extra cost)</p>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div className="absolute -top-7 left-1/2 transform -translate-x-1/2 text-lg sm:text-xl font-semibold px-4 py-2 bg-white border border-[#7061F0] rounded-full flex items-center justify-center gap-2">
+                        <p>Pro Plan</p>
+                        <img src="/images/pro-plan.png" alt="Pro Plan" className="w-6 h-6" />
+                    </div>
+                </div>
+
                 <div className="relative flex flex-col items-start border border-[#A2A2A2] p-6 md:p-8 rounded-2xl gap-8 shadow-md w-full">
-                    <div className="flex flex-col gap-2">
-                        <p>
-                            <span className="text-4xl sm:text-5xl font-semibold">$0</span>
-                            <span className="text-gray-500 font-semibold text-sm sm:text-base"> per month/location</span>
-                        </p>
+                    <div className="flex flex-col gap-2 pt-5">
+                        <div>
+                            <p className="text-4xl sm:text-5xl font-semibold">Free to Start</p>
+                            <p className="text-gray-500 font-semibold text-sm sm:text-base">per month/location</p>
+                        </div>
                         <p className="text-gray-600">Perfect for getting started</p>
                         </div>
             
@@ -43,18 +153,96 @@ export default function Pricing() {
                     </div>
         
                     <div className="flex flex-col items-start gap-4">
-                        {[
-                            "Restaurant Website Builder",
-                            "Online Ordering (up to 50 orders/month)",
-                            "Interactive Dine-In (up to 50 orders/month)",
-                            "Table Reservations (up to 50 reservations/month)",
-                            "Basic Reports"
-                        ].map((text, idx) => (
-                            <div key={idx} className="flex items-start gap-3">
-                                <img src="/images/simple-tick.png" alt="tick" className="w-4 h-4 mt-1" />
-                                <p className="text-gray-600 font-bold text-sm sm:text-base">{text}</p>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <p className="text-[#7A7A7A] font-bold text-sm sm:text-base">AI Powered Website Builder</p>
+                        </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-4">
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">Online Ordering System</p>
+                                <p className="font-bold text-xs">(first 100 orders free)</p>
                             </div>
-                        ))}
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">Table Reservation System</p>
+                                <p className="font-bold text-xs">(first 100 bookings free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">QR Interactive Dining</p>
+                                <p className="font-bold text-xs">(first 100 QR orders free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">Advance Setup & Training</p>
+                                <p className="font-bold text-xs">(one time fee: ₹1000 / $20)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Review Collection & Routing</p>
+                                <p className="font-bold text-xs">(first 10 collections free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Google Business Profile Posts</p>
+                                <p className="font-bold text-xs">(first 10 posts free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Review Response Agent</p>
+                                <p className="font-bold text-xs">(first 10 replies free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Retention Marketing Agent</p>
+                                <p className="font-bold text-xs">(first 100 messages free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Social Media Manager</p>
+                                <p className="font-bold text-xs">(first 10 posts free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">Loyalty Program</p>
+                                <p className="font-bold text-xs">(first 100 loyalty redemptions free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">Referral Program</p>
+                                <p className="font-bold text-xs">(first 100 referrals free)</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <div className="flex flex-col text-[#7A7A7A]">
+                                <p className="font-bold text-sm sm:text-base">AI Order Boost Agent</p>
+                                <p className="font-bold text-xs">(Integrated - At no extra cost)</p>
+                            </div>
+                        </div>
                     </div>
         
                     <button className="absolute -top-7 left-1/2 transform -translate-x-1/2 text-lg sm:text-xl font-semibold px-4 py-2 bg-white border border-[#A2A2A2] rounded-full">
@@ -62,58 +250,47 @@ export default function Pricing() {
                     </button>
                 </div>
 
-                <div className="relative flex flex-col border border-[#7061F0] p-6 md:p-8 rounded-2xl gap-8 shadow-md w-full">
-                    <div className="flex flex-col gap-2">
-                        <p>
-                            <span className="text-4xl sm:text-5xl font-semibold">$99</span>
-                            <span className="text-gray-500 font-semibold text-sm sm:text-base"> per month/location</span>
-                        </p>
-                        <p className="text-gray-600">For restaurants ready to grow</p>
-                    </div>
-        
-                    <div className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer hover:bg-indigo-600 transition">
-                        <p className="text-xl sm:text-2xl font-semibold text-white">Get Started</p>
-                    </div>
-        
-                    <div className="flex flex-col items-start gap-4">
-                        <p className="text-gray-600 font-bold text-sm sm:text-base">Everything in Free, plus:</p>
-            
-                        {[
-                            "Restaurant Website Builder",
-                            "Google & Maps Ranking Agent",
-                            "Unlimited Online Ordering",
-                            "Unlimited Table Reservations",
-                            "Advanced Reports & Analytics",
-                            "CRM (Customer Management)",
-                            "Loyalty Program",
-                            "Referral Rewards",
-                            "SMS & Whatsapp Marketing",
-                            "AI Smart Upsell",
-                            "Bill Boost Module",
-                            "Reviews & Feedback Management",
-                            "AI Agent for Auto-Reply to Reviews"
-                        ].map((text, idx) => (
-                            <div key={idx} className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 h-4 mt-1" />
-                            <p className="text-gray-600 font-bold text-sm sm:text-base">{text}</p>
-                            </div>
-                        ))}
-                    </div>
-        
-                    <div className="absolute -top-7 left-1/2 transform -translate-x-1/2 text-lg sm:text-xl font-semibold px-4 py-2 bg-white border border-[#7061F0] rounded-full flex items-center justify-center gap-2">
-                        <p>Pro Plan</p>
-                        <img src="/images/pro-plan.png" alt="Pro Plan" className="w-6 h-6" />
-                    </div>
-                </div>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center gap-4 px-4 py-8">
                 <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold max-w-4xl leading-tight">
-                    Everything Your Restaurant Needs Without Paying for 10 Different Tools
+                    Plan Comparison
                 </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="w-full grid grid-cols-3 gap-3 sm:gap-5">
+                <div className="col-span-1">
+                    <p className="font-semibold text-xl sm:text-2xl md:text-3xl">Features</p>
+                </div>
+                <div className="col-span-1 flex flex-col justify-between gap-2 h-full">
+                    <div className="space-y-2">
+                        <p className="font-semibold text-xl sm:text-2xl md:text-3xl">Pro Plan</p>
+                        <div className="flex flex-col gap-2">
+                            <div>
+                                <p className="text-sm sm:text-lg font-semibold">$299 / ₹10,000</p>
+                                <p className="text-gray-500 font-semibold text-sm sm:text-base"> per month/location</p>
+                            </div>
+                            <p className="text-gray-600">Billed half-yearly or annually (2 months free)</p>
+                        </div>
+                    </div>
+                    <button className="bg-[#999999] text-white text-md sm:text-lg font-semibold py-2 sm:py-3 w-full flex items-center justify-center rounded-xl sm:rounded-2xl cursor-pointer hover:bg-[#949393]">Sign Up</button>
+                </div>
+                <div className="col-span-1 flex flex-col justify-between gap-2 h-full ">
+                    <div className="space-y-2">
+                        <p className="font-semibold text-xl sm:text-2xl md:text-3xl">Free Plan</p>
+                        <div className="flex flex-col gap-2">
+                            <div>
+                                <p className="text-sm sm:text-lg font-semibold">Free to start</p>
+                                <p className="text-gray-500 font-semibold text-sm sm:text-base">per month/location</p>
+                            </div>
+                            <p className="text-gray-600">Pay Only for Outcomes</p>
+                        </div>
+                    </div>
+                    <button className="bg-[#7061F0] text-white text-md sm:text-lg font-semibold py-2 sm:py-3 w-full flex items-center justify-center rounded-xl sm:rounded-2xl cursor-pointer hover:bg-indigo-600 transition">Sign Up</button>
+                </div>
+            </div>
+
+            {/* <div className="overflow-x-auto">
                 <table className="w-full md:w-[700px] border-separate border-spacing-y-4 text-sm md:text-base">
                     <thead>
                         <tr>
@@ -152,6 +329,287 @@ export default function Pricing() {
                         </tr>
                     </tbody>
                 </table>
+            </div> */}
+
+            <div className="flex flex-col items-start justify-start w-full">
+
+                <p className="text-[#999999] pb-3 border-b border-gray-300 w-full mb-6">Your Digital Foundation</p>
+
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI-Powered Website Builder</p>
+                            <p className="text-xs sm:text-sm">Get a professional, SEO-optimized website instantly Mobile-friendly design that ranks higher on Google</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">Online Ordering System</p>
+                            <p className="text-xs sm:text-sm">Manage all takeaways and delivery orders in one place Integrated with payment processing and order tracking</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Unlimited Orders</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 100 orders free
+                            Then ₹2 / $0.10 per order</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">QR Interactive Dining</p>
+                            <p className="text-xs sm:text-sm">Contactless menu browsing and ordering system Increases table turnover and order accuracy</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Unlimited QR Orders</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 100 QR orders free
+                            Then ₹2 / $0.10 per order</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">Advance Setup & Training</p>
+                            <p className="text-xs sm:text-sm">Complete implementation support and staff training Menu digitization and system configuration</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">One-time fee: ₹1000 / $20 (or DIY option)</p>
+                        </div>
+                    </div>
+                </div>
+                <p className="text-[#999999] pb-3 border-b border-gray-300 w-full mb-6">Reputation & SEO</p>
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Review Collection & Routing</p>
+                            <p className="text-xs sm:text-sm">Automatically requests feedback via QR codes and messages Channels 5-star reviews to Google, keeps others private</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 10 collections free Then ₹2 / $0.10 each</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Google Business Profile Posts</p>
+                            <p className="text-xs sm:text-sm">Creates engaging posts for offers and events automatically Boosts local SEO with keyword-optimized content</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Unlimited</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 10 posts free Then ₹2 / $0.10 each</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Review Response Agent</p>
+                            <p className="text-xs sm:text-sm">Instantly generates professional replies to all reviews Uses local keywords to improve search ranking</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Unlimited</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 10 replies free Then ₹2 / $0.10 each</p>
+                        </div>
+                    </div>
+                </div>
+                <p className="text-[#999999] pb-3 border-b border-gray-300 w-full mb-6">Marketing & Retention</p>
+                <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Retention Marketing Agent</p>
+                            <p className="text-xs sm:text-sm">Sends personalized messages based on customer behavior Builds loyalty with birthday offers and repeat reminders</p>
+                            <p className="text-xs sm:text-sm">Monthly Quota Included:</p>
+                            <div className="flex flex-col text-xs sm:text-sm">
+                                <p>• 20,000 Emails</p>
+                                <p>• 3,000 SMS</p>
+                                <p>• 1,000 WhatsApp</p>
+                            </div>
+                            <p className="text-xs sm:text-sm">Overage Rates Post Monthly Quota:</p>
+                            <div className="flex flex-col text-xs sm:text-sm">
+                                <p>• Email: 29 paise / $0.001</p>
+                                <p>• SMS: 29 paise / $0.02</p>
+                                <p>• WhatsApp: 89 paise / $0.03</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex flex-col items-start justify-start gap-2 text-xs sm:text-sm">
+                            <p className="">First 100 messages free Then:</p>
+                            <div className="flex flex-col">
+                                <p>• Email: 50 paise / $0.001</p>
+                                <p>• SMS: 50 paise / $0.02</p>
+                                <p>• WhatsApp: ₹2 / $0.03</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5 border-b border-gray-300">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Social Media Manager</p>
+                            <p className="text-xs sm:text-sm">Automatically creates and schedules engaging content Maintains consistent brand voice across all platforms</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 10 posts free Then ₹2 / $0.10 per post</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5 border-b border-gray-300">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">Loyalty Program</p>
+                            <p className="text-xs sm:text-sm">Reward repeat customers with points and discounts Encourage higher spending and repeat visits</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 100 loyalty redemptions free Then ₹2 / $0.10 per redemption</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">Referral Program</p>
+                            <p className="text-xs sm:text-sm">Encourage existing customers to refer friends Automated tracking and reward distribution</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 100 referrals free Then ₹2 / $0.10 per referral</p>
+                        </div>
+                    </div>
+                </div>
+                <p className="text-[#999999] pb-3 border-b border-gray-300 w-full mb-6">Sales Booster</p>
+                <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
+                    <div className="w-1/3">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-xs sm:text-md">AI Order Boost Agent</p>
+                            <p className="text-xs sm:text-sm">Suggests complementary items and popular dishes Increases average order value through smart upselling, Integrated with Online Ordering and QR interactive dining</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-[2px]" />
+                            <p className="text-xs">Included</p>
+                        </div>
+                    </div>
+                    <div className="w-1/3">
+                        <div className="flex items-start justify-start gap-2">
+                            <p className="text-xs">First 100 referrals free Then ₹2 / $0.10 per referral</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div className="flex flex-col items-start justify-start gap-5 w-full">
+                <p className="font-semibold text-2xl sm:text-3xl md:text-4xl text-center w-full">
+                    Which Plan is Right For You?
+                </p>
+                <div className="w-full flex flex-col items-start justify-start gap-2">
+                    <p className="font-semibold text-lg sm:text-xl md:text-2xl">Choose Pro Plan if:</p>
+                    <div className="flex flex-col items-start justify-start text-[#7A7A7A] pl-3 sm:pl-5">
+                        <p className="text-md sm:text-lg md:text-xl">• You want predictable monthly pricing</p>
+                        <p className="text-md sm:text-lg md:text-xl">• You have high volume of orders and customer interactions</p>
+                        <p className="text-md sm:text-lg md:text-xl">• You're focused on aggressive growth and want unlimited features</p>
+                    </div>
+                </div>
+                <div className="w-full flex flex-col items-start justify-start gap-2">
+                    <p className="font-semibold text-lg sm:text-xl md:text-2xl">Choose Free Plan if:</p>
+                    <div className="flex flex-col items-start justify-start text-[#7A7A7A] pl-3 sm:pl-5">
+                        <p className="text-md sm:text-lg md:text-xl">• You prefer to pay only for what you use</p>
+                        <p className="text-md sm:text-lg md:text-xl">• You're testing the platform or have lower volume</p>
+                        <p className="text-md sm:text-lg md:text-xl">• You want to start with zero upfront investment</p>
+                    </div>
+                </div>
+                <p className="font-semibold text-lg sm:text-xl md:text-2xl">Both plans include all AI features - you only pay for usage!</p>
             </div>
 
             <div className="flex flex-col items-center justify-center">
@@ -163,26 +621,39 @@ export default function Pricing() {
                         All the tools you need to grow - in one powerful platform.
                     </p>
                 </div>
-                <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
-                    <p className="font-bold text-2xl sm:text-3xl md:text-4xl text-center">
-                        Just $99/month
-                    </p>
-
-                    <div className="flex flex-col gap-3">
-                        <div className="flex items-center gap-3">
-                        <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
-                        <p className="text-base sm:text-lg">No hidden fees</p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+                    <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
+                        <div className="flex items-end">
+                            <p className="font-bold text-xl sm:text-2xl md:text-3xl text-center">$299 / ₹10,000</p>
+                            <span className="font-semibold">per month</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                        <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
-                        <p className="text-base sm:text-lg">Go live in hours - not days</p>
+                        <div className="flex flex-col gap-3">
+                            <div className="flex items-center gap-3">
+                            <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
+                            <p className="text-base sm:text-lg">No hidden fees</p>
+                            </div>
+                            <div className="flex items-center gap-3">
+                            <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
+                            <p className="text-base sm:text-lg">Go live in hours - not days</p>
+                            </div>
                         </div>
+                        <button className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
                     </div>
-
-                    <div className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer hover:bg-indigo-600 transition">
-                        <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white">
-                        Get Started
-                        </p>
+                    <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
+                        <div className="flex">
+                            <p className="font-bold text-xl sm:text-2xl md:text-3xl text-center">Free to Start</p>
+                        </div>
+                        <div className="flex flex-col gap-3">
+                            <div className="flex items-center gap-3">
+                            <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
+                            <p className="text-base sm:text-lg">No hidden fees</p>
+                            </div>
+                            <div className="flex items-center gap-3">
+                            <img src="/images/square-tick.png" alt="" className="w-6 h-6 sm:w-5 sm:h-5" />
+                            <p className="text-base sm:text-lg">Go live in hours - not days</p>
+                            </div>
+                        </div>
+                        <button className="bg-[#999999] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
                     </div>
                 </div>
             </div>
