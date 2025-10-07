@@ -1,4 +1,11 @@
+"use client";
+
+import { useState } from "react";
+import Auth from "../auth";
+
 export default function Pricing() {
+
+    const [showSignup, setShowSignup] = useState(false);
 
     const features = [
         { name: "Branded website", replaces: ["/images/replace-1.png", "/images/replace-2.png"] },
@@ -154,90 +161,90 @@ export default function Pricing() {
         
                     <div className="flex flex-col items-start gap-4">
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <p className="text-[#7A7A7A] font-bold text-sm sm:text-base">AI Powered Website Builder</p>
                         </div>
                     </div>
                     <div className="flex flex-col items-start gap-4">
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">Online Ordering System</p>
                                 <p className="font-bold text-xs">(first 100 orders free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">Table Reservation System</p>
                                 <p className="font-bold text-xs">(first 100 bookings free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">QR Interactive Dining</p>
                                 <p className="font-bold text-xs">(first 100 QR orders free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">Advance Setup & Training</p>
                                 <p className="font-bold text-xs">(one time fee: ₹1000 / $20)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Review Collection & Routing</p>
                                 <p className="font-bold text-xs">(first 10 collections free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Google Business Profile Posts</p>
                                 <p className="font-bold text-xs">(first 10 posts free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Review Response Agent</p>
                                 <p className="font-bold text-xs">(first 10 replies free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Retention Marketing Agent</p>
                                 <p className="font-bold text-xs">(first 100 messages free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Social Media Manager</p>
                                 <p className="font-bold text-xs">(first 10 posts free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">Loyalty Program</p>
                                 <p className="font-bold text-xs">(first 100 loyalty redemptions free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">Referral Program</p>
                                 <p className="font-bold text-xs">(first 100 referrals free)</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <img src="/images/simple-tick.png" alt="tick" className="w-4 mt-1" />
+                            <img src="/images/simple-tick.png" alt="tick" className="w-4 pt-[5px]" />
                             <div className="flex flex-col text-[#7A7A7A]">
                                 <p className="font-bold text-sm sm:text-base">AI Order Boost Agent</p>
                                 <p className="font-bold text-xs">(Integrated - At no extra cost)</p>
@@ -637,7 +644,7 @@ export default function Pricing() {
                             <p className="text-base sm:text-lg">Go live in hours - not days</p>
                             </div>
                         </div>
-                        <button className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
+                        <button onClick={() => setShowSignup(true)} className="bg-[#7061F0] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
                     </div>
                     <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
                         <div className="flex">
@@ -653,11 +660,11 @@ export default function Pricing() {
                             <p className="text-base sm:text-lg">Go live in hours - not days</p>
                             </div>
                         </div>
-                        <button className="bg-[#999999] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
+                        <button onClick={() => setShowSignup(true)} className="bg-[#999999] py-3 w-full flex items-center justify-center rounded-2xl cursor-pointer transition text-lg sm:text-xl md:text-2xl font-semibold text-white">Get Started</button>
                     </div>
                 </div>
             </div>
-
+            {showSignup && <Auth onClose={() => setShowSignup(false)} />}
         </div>
     )
 }
