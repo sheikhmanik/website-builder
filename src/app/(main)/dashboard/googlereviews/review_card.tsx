@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 
 type Props = {
   accessToken: string | null;
+  location: any;
   item: {
     reviewId: string;
     reviewer: {
@@ -25,7 +26,7 @@ type Props = {
   };
 };
 
-const GoogleReviewCard: FC<Props> = ({ item, accessToken }) => {
+const GoogleReviewCard: FC<Props> = ({ item, accessToken, location }) => {
   const [loading, setLoading] = useState(false);
   const [review, setReview] = useState(item);
   const [replyContent, setReplyContent] = useState("");
@@ -45,17 +46,17 @@ const GoogleReviewCard: FC<Props> = ({ item, accessToken }) => {
   const doGenerateReply = async () => {
     setLoading(true);
     const { data } = await axios.post(
-      `http://127.0.0.1:9900/generate/review/reply`,
+      `https://aiagent.fuvii.com/generate/review/reply`,
       {
         reviewer_name: review.reviewer.displayName,
         rating: getRatingNumber(review.starRating),
         review_text: review.comment,
-        city: "Chennai",
+        city: location?.storefrontAddress.locality,
         cuisine_type: "",
         highlight_dish: "",
-        neighborhood: "Anna Nagar",
-        restaurant_name: "Haven Sampoorna",
-        website_url: "https://havensampoorna.in",
+        neighborhood: location?.storefrontAddress.locality,
+        restaurant_name: location?.title,
+        website_url: location?.websiteUri,
       }
     );
     //console.log(data);

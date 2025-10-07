@@ -1,6 +1,6 @@
 "use client";
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Loading from "../components/loading";
 import { format } from "date-fns";
 import StarRating from "../components/star_rating";
@@ -86,6 +86,10 @@ export default function ManageGoogleReviews() {
     setLoading(false);
   };
 
+  const selectedLocation: any = useMemo(() => {
+    return locations.find((l) => l.name == locationId);
+  }, [locationId]);
+
   const doGetAccounts = async () => {
     setLoading(true);
     const { data } = await axios.get(
@@ -109,7 +113,7 @@ export default function ManageGoogleReviews() {
   const doGetLocations = async () => {
     setLoading(true);
     const { data } = await axios.get(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata`,
+      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata,storefrontAddress,websiteUri`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -232,6 +236,7 @@ export default function ManageGoogleReviews() {
                   key={r.reviewId}
                   item={r}
                   accessToken={accessToken}
+                  location={selectedLocation}
                 />
               ))}
             </div>

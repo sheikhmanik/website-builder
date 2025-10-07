@@ -95,7 +95,7 @@ const GBP_PostItem: FC<Props> = ({
     setLoading(true);
     try {
       const { data } = await axios.post(
-        `http://127.0.0.1:9900/gbp/post/create`,
+        `https://aiagent.fuvii.com/gbp/post/create`,
         {
           post_type:
             postType == "update"

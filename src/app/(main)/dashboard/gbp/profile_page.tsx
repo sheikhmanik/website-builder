@@ -109,6 +109,32 @@ export default function GoogleProfilePage() {
       postTime: number;
     }[]
   >([]);
+  const [locationKeywords, setLoctionKeywords] = useState<
+    {
+      searchKeyword: string;
+      insightsValue: {
+        value: string;
+      };
+    }[]
+  >([]);
+  const [placesActionLinks, setPlacesActionLinks] = useState<
+    {
+      name: string;
+      providerType: string;
+      uri: string;
+      placeActionType: string;
+    }[]
+  >([]);
+  const [services, setServices] = useState<
+    {
+      name: string;
+      valueType: "BOOL" | "URL";
+      values: any;
+      uriValues: {
+        uri: string;
+      }[];
+    }[]
+  >([]);
   // const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
   //   const hour = i % 12 === 0 ? 12 : i % 12;
   //   const period = i < 12 ? "AM" : "PM";
@@ -169,6 +195,13 @@ export default function GoogleProfilePage() {
   }, [accountId]);
 
   useEffect(() => {
+    if (locationId && accountId) {
+      doGetLocationKeywords();
+      doGetLocationPlacesAction();
+    }
+  }, [locationId, accountId]);
+
+  useEffect(() => {
     // Search via API with debounce
     const delayDebounceFn = setTimeout(() => {
       if (query.length > 2) {
@@ -186,6 +219,28 @@ export default function GoogleProfilePage() {
     doCreateGBP_Post();
   }, [postType]);
 
+  const selectedLocation: any = useMemo(() => {
+    return locations.find((l) => l.name == locationId);
+  }, [locationId]);
+
+  const hours = useMemo(() => {
+    return selectedLocation?.regularHours?.periods?.reduce(
+      (acc: any, item: any) => {
+        if (!acc[item.openDay]) {
+          acc[item.openDay] = [];
+        }
+        acc[item.openDay].push(
+          `${item.openTime.hours}:${item.openTime.minutes ?? "00"}`
+        );
+        acc[item.openDay].push(
+          `${item.closeTime.hours}:${item.closeTime.minutes ?? "00"}`
+        );
+        return acc;
+      },
+      {}
+    );
+  }, [selectedLocation]);
+
   const { startDate, endDate } = useMemo(() => {
     let startDate = new Date();
     let endDate = new Date();
@@ -198,6 +253,17 @@ export default function GoogleProfilePage() {
 
     return { startDate, endDate };
   }, [postSchedule]);
+
+  // const doGetLocationInfoV4 = async () => {
+  //   const { data } = await axios.get(
+  //     `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}`,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
+  // };
 
   const getAccessToken = async () => {
     setLoading(true);
@@ -223,7 +289,7 @@ export default function GoogleProfilePage() {
     setLoading(true);
     try {
       const { data } = await axios.post(
-        `http://127.0.0.1:9900/gbp/post/create`,
+        `https://aiagent.fuvii.com/gbp/post/create`,
         {
           post_type:
             postType == "update"
@@ -289,7 +355,7 @@ export default function GoogleProfilePage() {
   const doGetLocations = async () => {
     setLoading(true);
     const { data } = await axios.get(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata`,
+      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata,phoneNumbers,categories,storefrontAddress,websiteUri,serviceItems,regularHours,latlng,profile`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -301,6 +367,51 @@ export default function GoogleProfilePage() {
       setLocations(data.locations);
     }
     setLoading(false);
+  };
+
+  const doGetLocationKeywords = async () => {
+    const { data } = await axios.get(
+      `https://businessprofileperformance.googleapis.com/v1/${locationId}/searchkeywords/impressions/monthly?monthly_range.start_month.year=${new Date().getFullYear()}&monthly_range.start_month.month=1&monthly_range.end_month.year=${new Date().getFullYear()}&monthly_range.end_month.month=12`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+
+    setLoctionKeywords(data?.searchKeywordsCounts || []);
+  };
+
+  const doGetLocationPlacesAction = async () => {
+    const { data } = await axios.get(
+      `https://mybusinessplaceactions.googleapis.com/v1/${locationId}/placeActionLinks`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+
+    setPlacesActionLinks(data?.placeActionLinks || []);
+
+    const resp = await axios.get(
+      `https://mybusinessbusinessinformation.googleapis.com/v1/${locationId}/attributes`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+    setServices(resp?.data?.attributes);
+
+    // const resp1 = await axios.get(
+    //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/foodMenus`,
+    //   {
+    //     headers: {
+    //       Authorization: `Bearer ${accessToken}`,
+    //     },
+    //   }
+    // );
   };
 
   const doGetAccounts = async () => {
@@ -392,31 +503,31 @@ export default function GoogleProfilePage() {
     loadGooglePosts();
   };
 
-  const doUpdateProfile = async () => {
-    if (description.length < 80) {
-      toast.error("Description should contain atleast 80 characters.");
-      return;
-    }
+  // const doUpdateProfile = async () => {
+  //   if (description.length < 80) {
+  //     toast.error("Description should contain atleast 80 characters.");
+  //     return;
+  //   }
 
-    const { data } = await axios.patch(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${locationId}?updateMask=profile.description`,
-      {
-        profile: {
-          description,
-        },
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
-        },
-      }
-    );
+  //   const { data } = await axios.patch(
+  //     `https://mybusinessbusinessinformation.googleapis.com/v1/${locationId}?updateMask=profile.description`,
+  //     {
+  //       profile: {
+  //         description,
+  //       },
+  //     },
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //         "Content-Type": "application/json",
+  //       },
+  //     }
+  //   );
 
-    //console.log(data);
-    setDescription("");
-    toast.success("Post successfully created");
-  };
+  //   //console.log(data);
+  //   setDescription("");
+  //   toast.success("Post successfully created");
+  // };
 
   function addingNewTopic() {
     if (newTopic && newTopic.trim() !== "" && placesJson?.place_id) {
@@ -526,7 +637,7 @@ export default function GoogleProfilePage() {
     };
 
     const { data } = await axios.post(
-      `http://127.0.0.1:9900/gbp/schedule/drafts`,
+      `https://aiagent.fuvii.com/gbp/schedule/drafts`,
       payload
     );
 
@@ -672,7 +783,7 @@ export default function GoogleProfilePage() {
         </div>
       )}
 
-      {placesJson?.place_id && (
+      {(placesJson?.place_id || accounts.length > 1) && (
         <>
           {accounts.length > 1 && (
             <div className="mt-5">
@@ -738,6 +849,175 @@ export default function GoogleProfilePage() {
               </div>
             </div>
           )}
+
+          {/* {locationId && (
+            <div className="mt-5" id="gbp_print_area">
+              <div className="flex flex-col gap-6 border-b-1 border-[#D6D6D6] pb-7 pl-5 pt-5">
+                <p className="text-2xl font-medium text-[#4A4D50]">
+                  GBP Business Details
+                </p>
+                <div>
+                  <table
+                    cellPadding={0}
+                    cellSpacing={0}
+                    className="w-full data-table"
+                  >
+                    <tbody>
+                      <tr>
+                        <th>Description</th>
+                        <td>{selectedLocation?.profile.description}</td>
+                      </tr>
+                      <tr>
+                        <th>Address</th>
+                        <td>
+                          {selectedLocation?.storefrontAddress.addressLines.join(
+                            ", "
+                          )}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>City</th>
+                        <td>{selectedLocation?.storefrontAddress.locality}</td>
+                      </tr>
+                      <tr>
+                        <th>Pincode / Zipcode</th>
+                        <td>
+                          {selectedLocation?.storefrontAddress.postalCode}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Phone</th>
+                        <td>{selectedLocation?.phoneNumbers.primaryPhone}</td>
+                      </tr>
+                      <tr>
+                        <th>Website</th>
+                        <td>{selectedLocation?.websiteUri}</td>
+                      </tr>
+                      <tr>
+                        <th>Places ID</th>
+                        <td>{selectedLocation?.metadata.placeId}</td>
+                      </tr>
+                      <tr>
+                        <th>LatLng</th>
+                        <td>
+                          {selectedLocation?.latlng.latitude},{" "}
+                          {selectedLocation?.latlng.longitude}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Maps Url</th>
+                        <td>{selectedLocation?.metadata.mapsUri}</td>
+                      </tr>
+                      <tr>
+                        <th>New Review Url</th>
+                        <td>{selectedLocation?.metadata.newReviewUri}</td>
+                      </tr>
+                      <tr>
+                        <th>Category</th>
+                        <td>
+                          {
+                            selectedLocation?.categories?.primaryCategory
+                              ?.displayName
+                          }
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Timings</th>
+                        <td>
+                          {Object.keys(hours || {}).map((key, idx) => (
+                            <p className="" key={key}>
+                              {key}: {hours[key].join(", ")}
+                            </p>
+                          ))}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Services / Facilities</th>
+                        <td>
+                          <table
+                            cellPadding={0}
+                            cellSpacing={0}
+                            className="w-full data-table"
+                          >
+                            <thead>
+                              <tr>
+                                <th>Service / Facilty</th>
+                                <th>Value</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {services.map((item, idx) => (
+                                <tr key={idx}>
+                                  <td>{item.name}</td>
+                                  <td>
+                                    {item.valueType == "BOOL"
+                                      ? item.values?.[0]
+                                        ? "Yes"
+                                        : "No"
+                                      : item.uriValues?.[0]?.uri}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Action Calls</th>
+                        <td>
+                          <table
+                            cellPadding={0}
+                            cellSpacing={0}
+                            className="w-full data-table"
+                          >
+                            <thead>
+                              <tr>
+                                <th>Service Type</th>
+                                <th>Uri</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {placesActionLinks.map((item, idx) => (
+                                <tr key={idx}>
+                                  <td>{item.placeActionType}</td>
+                                  <td>{item.uri}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Search Keywords</th>
+                        <td>
+                          <table
+                            cellPadding={0}
+                            cellSpacing={0}
+                            className="w-full data-table"
+                          >
+                            <thead>
+                              <tr>
+                                <th>Keyword</th>
+                                <th>Impressions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {locationKeywords.map((item, idx) => (
+                                <tr key={idx}>
+                                  <td>{item.searchKeyword}</td>
+                                  <td>{item.insightsValue.value}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )} */}
 
           {locationId && (
             <div className="mt-5">

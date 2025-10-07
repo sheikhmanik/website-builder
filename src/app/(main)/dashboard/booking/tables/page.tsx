@@ -184,7 +184,7 @@ const DiningTables: FC<Props> = () => {
       <div className="mt-5">
         {spaces.length == 0 && (
           <>
-            <p>No table found at this moment.</p>
+            <p>No tables found at this moment.</p>
             <button
               onClick={() => onAddUpdateSpace()}
               className="text-xs text-white bg-fuviiblue rounded-md px-5 py-3 mt-2"

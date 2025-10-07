@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import axios from "axios";
 import { WebsiteDataProvider } from "../components/store/WebsiteDataContext";
+import { Suspense, use } from "react";
 
 export type Theme = Record<string, string>;
 
@@ -351,11 +352,13 @@ export default async function RootLayout({
     .join(" ");
 
   return (
-    <WebsiteDataProvider>
-      <style>{`:root { ${cssVars} }`}</style>
-      <Navbar slug={params.brandslug} />
+    <Suspense>
+      <WebsiteDataProvider>
+        <style>{`:root { ${cssVars} }`}</style>
+        <Navbar slug={params.brandslug} />
         {children}
-      <Footer slug={params.brandslug} />
-    </WebsiteDataProvider>
-  )
+        <Footer slug={params.brandslug} />
+      </WebsiteDataProvider>
+    </Suspense>
+  );
 }

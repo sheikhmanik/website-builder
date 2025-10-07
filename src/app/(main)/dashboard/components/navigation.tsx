@@ -177,6 +177,13 @@ export default function AdminNavigation() {
           </Link>
           <div className="flex flex-col ml-3 mt-3 gap-3">
             <Link
+              href={"/dashboard/interactive-dining/orders"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-white hover:font-semibold hover:underline"
+            >
+              Interacive Orders
+            </Link>
+            <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-white hover:font-semibold hover:underline"
