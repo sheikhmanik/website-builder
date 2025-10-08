@@ -3,10 +3,19 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css"; // import default styles
 
 export default function HavenPage() {
 
   const [isOpen, setIsOpen] = useState(false);
+
+  const [isDateTimeOpen, setIsDateTimeOpen] = useState(false);
+  const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
+    const hour = i % 12 === 0 ? 12 : i % 12;
+    const period = i < 12 ? "AM" : "PM";
+    return `${hour}:00 ${period}`;
+  });
 
   return (
     <div className="space-y-10">
@@ -167,6 +176,156 @@ export default function HavenPage() {
           </div>
           <div className="relative w-full h-[400px]">
             <Image alt="" width={500} height={500} src="/images/gallery-3.png" className="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <div className="px-5">
+        <div className="container mx-auto relative w-full h-auto overflow-hidden bg-[#FFF9D6]">
+          <Image
+            alt=""
+            width={1000}
+            height={1000}
+            src="/images/paper.png"
+            className="absolute w-full h-full"
+          />
+          <div className="flex flex-col items-center justify-center p-15 gap-10">
+            <div className="flex flex-col items-start justify-start z-10 gap-3">
+              <p className="text-xl md:text-2xl font-medium">Ingredients:</p>
+              <p className="text-sm sm:text-base font-light">At the heart of our Malai Broccoli lies simplicity done right - fresh, tender broccoli marinated in a rich mixture of cream, cheese, yogurt, and mild spices like cardamom, kasuri methi, and white pepper. The addition of a touch of garlic and lime enhances its freshness, while the slow marination process ensures every floret absorbs deep, layered flavors.</p>
+            </div>
+            <div className="flex flex-col items-start justify-start z-10 gap-3">
+              <p className="text-xl md:text-2xl font-medium">Cooking Style & Uniqueness:</p>
+              <p className="text-sm sm:text-base font-light">Our chefs use the traditional tandoor to char-grill the marinated broccoli, giving it that signature smoky aroma and golden crust. Unlike heavy, spicy starters, Malai Broccoli stands out for its subtle richness and creamy melt-in-mouth texture. The balance of cream and spice makes it a crowd-favorite even among non-vegetarians, offering the same satisfaction as a classic tandoori dish but with a lighter, refined twist.</p>
+            </div>
+            <div className="flex flex-col items-start justify-start z-10 gap-3">
+              <p className="text-xl md:text-2xl font-medium">Pairing Suggestions:</p>
+              <p className="text-sm sm:text-base font-light">Malai Broccoli pairs beautifully with a refreshing mint chutney and a side of butter naan or roomali roti. It also complements refreshing drinks like a lemon mint cooler or sweet lassi. As a starter, it opens up your appetite perfectly before a rich biryani or curry course.</p>
+            </div>
+            <div className="flex flex-col items-start justify-start z-10 gap-3">
+              <p className="text-xl md:text-2xl font-medium">Customer Favorites & Recognition:</p>
+              <p className="text-sm sm:text-base font-light">A consistent favorite among our guests, Malai Broccoli often tops our list of most-ordered vegetarian appetizers. It’s loved for its creamy taste, elegant presentation, and the way it transforms a simple vegetable into a fine-dining experience. Regulars call it the “star starter”  a must-try for anyone visiting for the first time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div className="px-5">
+        <div className="container mx-auto relative w-full h-auto overflow-hidden bg-[#FFF9D6]">
+          <Image
+            alt=""
+            width={1000}
+            height={1000}
+            src="/images/paper.png"
+            className="absolute w-full h-full"
+          />
+          <div className="flex flex-col items-center justify-center p-15">
+            <p className="text-2xl sm:text-3xl md:text-4xl font-bold z-10 text-[#2A514E]">Available at Haven in Anna Nagar</p>
+            <div className="z-10 flex flex-col md:flex-row items-center justify-center py-10 gap-10">
+              <div className="flex flex-col items-start justify-start gap-5 text-md sm:text-lg md:text-xl">
+                <p className="">Available fresh daily at Haven Sampoorna, Anna Nagar, Chennai, and now also served at our Velachery and Besant Nagar locations. A favorite among food lovers from Mylapore, Nungambakkam, and Saidapet.</p>
+                <p>You can <a className="text-[#1E73E8]">order online</a>, <a className="text-[#1E73E8]">reserve a table</a>, or find us easily on <a className="text-[#1E73E8]">Google Maps</a>.</p>
+              </div>
+              <Image
+                alt=""
+                width={1000}
+                height={1000}
+                src="/images/haven-map.png"
+                className=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-3 pt-10 pb-20 px-5">
+        <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#2A514E] text-center">Goes great with these popular picks from our menu</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full max-w-7xl">
+          {[
+            { name: "Butter Naan", img: "/images/Naan.png" },
+            { name: "Mexican Casserole", img: "/images/Casserole.png" },
+            { name: "Lotus Stem Manji", img: "/images/Manji.png" },
+          ].map((item, i) => (
+            <div key={i} className="relative w-full flex flex-col items-center justify-center gap-3">
+              <p className="font-semibold text-base sm:text-lg pt-5">{item.name}</p>
+              <div className="relative w-full h-[300px] overflow-hidden shadow-md">
+                <Image alt={item.name} width={500} height={500} src={item.img} className="absolute inset-0 w-full h-full object-cover" />
+                <p className="absolute px-3 py-1 bg-[#2A514E] text-white bottom-4 left-1/2 transform -translate-x-1/2">Order Online</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button className="text-[#2A514E] underline font-light">View More Dishes</button>
+      </div>
+
+      <div className="px-5">
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="bg-[#2A514E] flex flex-col items-center justify-center py-10 px-5  xl:px-15 text-white">
+            <p className="font-bold text-white text-xl sm:text-2xl md:text-3xl">Make a Reservation</p>
+            <div className="flex flex-col items-start justify-start w-full gap-1 pt-5">
+              <label className="font-medium pl-1">Choose outlet</label>
+              <select className="w-full px-4 py-[14px] rounded-lg bg-gray-200 text-black">
+                <option value="Select outlet" disabled>Select outlet</option>
+                <option value="Anna Nagar">Anna Nagar</option>
+                <option value="XYZ outlet">XYZ outlet</option>
+              </select>
+            </div>
+            <input
+              type="text"
+              placeholder="Your name"
+              className="px-4 py-3 bg-gray-200 text-black rounded-lg w-full mt-4"
+            />
+            <input
+              type="text"
+              placeholder="Your mobile number"
+              className="px-4 py-3 bg-gray-200 text-black rounded-lg w-full mt-4"
+            />
+            <select className="w-full px-4 py-[14px] rounded-lg bg-gray-200 text-black mt-4">
+              <option value="Select outlet" disabled>No. of guests</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <button
+              onClick={() => setIsDateTimeOpen(!isDateTimeOpen)}
+              className="bg-gray-200 text-black font-medium px-6 py-3 rounded-lg mt-6 w-full">
+              Select Date & Time
+            </button>
+            {isDateTimeOpen && (
+              <div className="flex flex-col pt-5 w-full gap-3">
+                <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
+                  <div className="">
+                    <DatePicker
+                      inline // shows the calendar inline instead of a popup
+                    />
+                  </div>
+                  <div className="w-full overflow-y-auto bg-white max-h-[238px] rounded-sm">
+                    {hourlyTimes.map((time) => (
+                      <button
+                        key={time}
+                        className="w-full text-left px-4 py-2 bg-white text-gray-700 hover:bg-[#1E73E8] hover:text-white"
+                      >
+                        {time}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="w-full flex items-end justify-end gap-3">
+                  <button onClick={() => setIsDateTimeOpen(false)} className="bg-gray-500 text-white font-semibold text-lg px-4 py-2 rounded-md cursor-pointer">Cancel</button>
+                  <button onClick={() => setIsDateTimeOpen(false)} className="bg-blue-500 text-white font-semibold text-lg px-4 py-2 rounded-md cursor-pointer">Save</button>
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col items-center justify-center gap-5">
+            <button className="bg-[#2A514E] text-white w-full md:w-auto px-8 py-2 text-2xl font-bold">Order Online</button>
+            <div className="flex items-center justify-center gap-2 max-w-[400px]">
+              <Image alt="" width={72} height={72} src="/images/map-pin.png" className="w-8" />
+              <p className="text-sm sm:text-base font-medium">97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040</p>
+            </div>
+            <Image alt="" width={500} height={500} src="/images/haven-map.png" className="w-full max-w-[400px]" />
           </div>
         </div>
       </div>
