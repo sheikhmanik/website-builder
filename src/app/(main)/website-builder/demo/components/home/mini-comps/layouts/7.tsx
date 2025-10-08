@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../theme/ThemeContext";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, WandSparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Trash2, WandSparkles } from "lucide-react";
 import { SectionProps } from "../../Homepage";
 import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
+import AddItemButton from "../../../ui/AddItemButton";
 
 type CustomButton = {
   id: number;
@@ -60,6 +61,19 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
   
     setIsModalOpen(true);
   }
+
+  function addItem() {
+    const newItem = {
+      id: Date.now(),
+      itemName: "New Item",
+      itemText: "Item description goes here."
+    };
+    setObjects((prev) => [...prev, newItem]);
+  }
+
+  function removeItem(id: number) {
+    setObjects((prev) => prev.filter((obj) => obj.id !== id));
+  }
   
   function handleSave(newValue: string) {
     if (editingField === "header") {
@@ -69,7 +83,7 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
         prev.map((obj) => {
           if (obj.id === editingObjectId) {
             if (editingField === "itemName") return { ...obj, itemName: newValue };
-            if (editingField === "itemText") return { ...obj, text: newValue };
+            if (editingField === "itemText") return { ...obj, itemText: newValue };
           }
           return obj;
         })
@@ -221,7 +235,7 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
         </div>
 
         <div className="flex items-center justify-center">
-          <div className="w-full flex flex-col items-center justify-start max-w-xl text-start gap-5 sm:gap-10">
+          <div className="w-full flex flex-col items-start justify-start max-w-xl text-start gap-5 sm:gap-10">
             {objects.map((object: any, index: number) => (
               <div key={object.id} className="flex flex-col gap-3">
                 <div className="flex items-center justify-center gap-2 sm:gap-3">
@@ -255,6 +269,12 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
                         onClick={() => handleEditClick("itemText", object.id)}
                       />
                     </div>
+                    <div
+                      className="cursor-pointer pt-1"
+                      onClick={() => removeItem(object.id)}
+                    >
+                      <Trash2 size={16} />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -283,6 +303,13 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
           </div>
         ))}
       </div>
+
+      <div className="mt-5 flex items-center justify-center" >
+        <button onClick={() => addItem()}>
+          <AddItemButton />
+        </button>
+      </div>
+
 
       <EditModal
         isOpen={isModalOpen}
