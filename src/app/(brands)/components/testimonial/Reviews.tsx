@@ -18,7 +18,7 @@ export default function Reviews() {
 
     if (!reviewsSection) return null;
 
-    const { layout, headline1, headline2, headline3, reviewsData } = reviewsSection;
+    const { layout, headline1, headline2, headline3, reviewsData = [] } = reviewsSection;
 
     return (
         <div className="relative container mx-auto py-10 px-4 mt-32">

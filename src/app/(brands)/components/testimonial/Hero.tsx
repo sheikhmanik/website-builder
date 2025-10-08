@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 //import food from "@/public/images/foods.png";
-import { useEffect, useState } from "react";
-import axios from "axios";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Hero() {
@@ -12,6 +10,7 @@ export default function Hero() {
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;
+  console.log("testimonial data", data);
 
   const testimonialPage = data.find((s: any) => s.sectionName === "testimonial");
   

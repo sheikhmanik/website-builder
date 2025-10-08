@@ -12,8 +12,10 @@ export default function AboutUsFetch() {
     if (!data) return <p>No data available</p>;
 
     const aboutSection = data.find((s: any) => s.sectionName === "about");
+    // console.log("About Section Data:", aboutSection);
     
     const aboutUsData = aboutSection?.data?.aboutus;
+    // console.log("About Us Data:", aboutUsData);
 
     if (!aboutUsData) return null;
 

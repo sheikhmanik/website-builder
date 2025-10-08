@@ -18,8 +18,9 @@ export default function Blogs() {
   if (loading) return <p>Loading...</p>;
   if (!data) return <p>No data available</p>;
 
-  const blogSection = data.find((s: any) => s.sectionName === "blog");
-  const blogsData = blogSection?.data?.blogsSection;
+
+  const blogSection = data.find((s: any) => s.sectionName === "blogs");
+  const blogsData = blogSection?.data?.blogData;
 
   if (!blogsData) return null;
 

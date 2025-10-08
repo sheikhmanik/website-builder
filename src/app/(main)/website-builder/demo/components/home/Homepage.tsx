@@ -30,6 +30,13 @@ import CardOne from "./mini-comps/layouts/card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
+import { sendAboutUsData } from "../async_functions/about";
+import { sendBlogsData } from "../async_functions/blogs";
+import { sendContactUsData } from "../async_functions/contact";
+import { sendGalleryData, sendGalleryHeroData } from "../async_functions/gallery";
+import { sendMapData } from "../async_functions/map";
+import { sendMenuData } from "../async_functions/menu";
+import { sendTestimonialsData, sendTestimonialsHeroData, sendTestimonialsReviewsData } from "../async_functions/testimonials";
 
 export type Comp =
   | "aboutus"
@@ -255,7 +262,7 @@ export default function Homepage() {
     fetchHomepageSections();
   }, []);
 
-  const { updateSection } = usePageContent();
+  const { content, updateSection } = usePageContent();
 
   useEffect(() => {
     if (!dataFetched) return;
@@ -263,6 +270,29 @@ export default function Homepage() {
       sections,
     });
   }, [sections, dataFetched]);
+
+  useEffect(() => {
+    async function sendInitialData() {
+      try {
+        sendAboutUsData(updateSection);
+        sendBlogsData(updateSection);
+        sendContactUsData(updateSection);
+        sendGalleryHeroData(updateSection);
+        sendGalleryData(updateSection);
+        sendMapData(updateSection);
+        sendMenuData(updateSection);
+        sendTestimonialsHeroData(updateSection);
+        sendTestimonialsData(updateSection);
+        sendTestimonialsReviewsData(updateSection);
+        console.log("Sent all pages data");
+      } catch (error) {
+        console.error("Error sending initial data:", error);
+      }
+    }
+    sendInitialData();
+  }, []);
+  console.log("Pages content:", content);
+  
 
   return (
     <div

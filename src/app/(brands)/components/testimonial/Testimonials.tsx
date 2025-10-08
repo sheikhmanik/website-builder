@@ -21,7 +21,7 @@ export default function Testimonials() {
   
     if (!testimonialSection) return null;
 
-    const { layout, headline, testimonialsData } = testimonialSection;
+    const { layout, headline, testimonialsData = [] } = testimonialSection;
   
     const settings = {
       dots: true,
