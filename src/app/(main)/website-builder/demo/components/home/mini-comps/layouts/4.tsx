@@ -19,6 +19,7 @@ import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
+import EditWithAIModal from "../../../ui/EditWithAIModal";
 
 type CustomButton = {
   id: number;
@@ -58,6 +59,8 @@ export default function LayoutFour({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [isButtonModification, setIsButtonModification] = useState(false);
+  const [showEditWithAI, setShowEditWithAI] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
 
@@ -94,6 +97,42 @@ export default function LayoutFour({
     setIsButtonModification(false);
     setEditingButtonId(null);
   }
+
+  const handleGenerate = async (newValue: string) => {
+    setShowEditWithAI(false);
+    setLoading(true);
+    const placeinfo = await axios.post(
+      "https://api.fuvii.com/website/placesinfo/get",
+      {}
+    );
+
+    const newdata = await axios.post(
+      "https://aiagent.fuvii.com/regenerate-section",
+      {
+        section: "what_we_stand_for",
+        user_input: newValue,
+        input_data: placeinfo.data,
+      }
+    );
+
+    if (
+      newdata.data &&
+      newdata.data?.additional_info &&
+      newdata.data?.additional_info?.what_we_stand_for
+    ) {
+      //setSubHeader(newdata.data.additional_info.what_we_stand_for);
+      setTexts((prev) =>
+        prev.map((t) =>
+          t.id === editingTextId
+            ? { ...t, text: newdata.data.additional_info.what_we_stand_for }
+            : t
+        )
+      );
+
+      setEditingTextId(null);
+    }
+    setLoading(false);
+  };
 
   async function fetchLayout4Data() {
     try {
@@ -223,7 +262,7 @@ export default function LayoutFour({
 
         <div className="w-full flex flex-col text-start gap-1">
           {texts.map((t) => (
-            <div className="relative group">
+            <div key={t.id} className="relative group">
               <p
                 className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
                 onClick={() => handleEditClick(t.id)}
@@ -280,6 +319,20 @@ export default function LayoutFour({
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
+
+      <EditWithAIModal
+        isOpen={showEditWithAI}
+        onClose={() => setShowEditWithAI(false)}
+        onSave={handleGenerate}
+      />
+
+      {loading && (
+        <div className="absolute left-0 top-0 bg-black/50 z-50 w-full h-full flex items-center justify-center">
+          <div className="bg-white w-fit p-5 rounded-md text-base font-medium text-black">
+            Regenerating content...
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -16,6 +16,7 @@ import { LocationContextProvider } from "@/context/location_context";
 import { DineinContextProvider } from "@/context/dinein_order";
 import { ThemeProvider } from "./website-builder/demo/components/theme/ThemeContext";
 import { ModalProvider } from "./website-builder/demo/components/store/Modal";
+import { RestaurantContextProvider } from "@/context/restaurant_context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,17 +59,19 @@ export default function RootLayout({
           <AlertProvider>
             <LocationContextProvider>
               <UserContextProvider>
-                <FirebaseContextProvider>
-                  <DineinContextProvider>
-                    <ModalProvider>
-                      <ThemeProvider>
-                        {!isSiteBuildeDemo && <WebsiteHeader />}
-                        <div className="w-full">{children}</div>
-                        {!isSiteBuildeDemo && <WebsiteFooter />}
-                      </ThemeProvider>
-                    </ModalProvider>
-                  </DineinContextProvider>
-                </FirebaseContextProvider>
+                <RestaurantContextProvider>
+                  <FirebaseContextProvider>
+                    <DineinContextProvider>
+                      <ModalProvider>
+                        <ThemeProvider>
+                          {!isSiteBuildeDemo && <WebsiteHeader />}
+                          <div className="w-full">{children}</div>
+                          {!isSiteBuildeDemo && <WebsiteFooter />}
+                        </ThemeProvider>
+                      </ModalProvider>
+                    </DineinContextProvider>
+                  </FirebaseContextProvider>
+                </RestaurantContextProvider>
               </UserContextProvider>
             </LocationContextProvider>
           </AlertProvider>

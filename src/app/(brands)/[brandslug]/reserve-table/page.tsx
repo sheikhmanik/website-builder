@@ -10,7 +10,7 @@ export default function BrandOrderPage({
     brandslug: string;
   };
 }) {
-  const userId = "cm2vy84o100018mxubwmdsy03";
+  //const userId = "cm2vy84o100018mxubwmdsy03";
   const [query, setQuery] = useState("");
   const [restaurants, setRestaurants] = useState<
     {
@@ -23,58 +23,18 @@ export default function BrandOrderPage({
   >([]);
 
   useEffect(() => {
-    if (!userId) return;
+    //if (!userId) return;
     loadRestaurants();
-  }, [userId]);
+  }, []);
 
   const loadRestaurants = async () => {
-    const {
-      data,
-    }: {
-      data: {
-        businesses: {
-          id: string;
-          brands: {
-            id: string;
-            restaurants: {
-              id: string;
-              name: string;
-              area: string;
-              city: string;
-              slug: string;
-            }[];
-          }[];
-        }[];
-      };
-    } = await axios.post("https://api.fuvii.com/merchant/business", {
-      userId,
-    });
-
-    if (data && data.businesses) {
-      const tmpData: {
-        id: string;
-        name: string;
-        area: string;
-        city: string;
-        slug: string;
-      }[] = [];
-
-      data.businesses.forEach((b) => {
-        b.brands.forEach((br) => {
-          br.restaurants.forEach((r) => {
-            tmpData.push({
-              id: r.id,
-              name: r.name,
-              area: r.area,
-              city: r.city,
-              slug: r.slug,
-            });
-          });
-        });
-      });
-
-      setRestaurants(tmpData);
-    }
+    const { data } = await axios.post(
+      "https://api.fuvii.com/brand/slug/restaurants",
+      {
+        slug: params.brandslug,
+      }
+    );
+    setRestaurants(data);
   };
 
   return (

@@ -728,3 +728,60 @@ export type NewMenuItemType = {
   hasAddons: boolean;
   copyTo?: string[];
 };
+
+export type Restaurant = {
+  id: string;
+  name: string;
+  slug?: string;
+  address?: string;
+  location?: string;
+  area?: string;
+  city: string;
+  brandId: string;
+  gstin?: string;
+  phone?: string;
+  tools?: string[];
+  brand: {
+    id: string;
+    name: string;
+    businessId: string;
+    websiteSlug: string;
+  };
+};
+
+// Merchant businesses
+export type Business = {
+  id: string;
+  name: string;
+  brands: {
+    id: string;
+    name: string;
+    websiteSlug: string;
+    businessId: string;
+    restaurants: {
+      id: string;
+      name: string;
+      slug?: string;
+      address?: string;
+      location?: string;
+      area?: string;
+      city: string;
+      growthTools: string[];
+      brandId: string;
+      gstin?: string;
+      phone?: string;
+    }[];
+  }[];
+};
+
+export type RestaurantType = Restaurant & {
+  brand: {
+    id: string;
+    name: string;
+    businessId: string;
+    business: {
+      id: string;
+      name: string;
+    };
+  };
+};

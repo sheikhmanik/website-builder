@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --fuviigreen: #329552;
+  --fuviiblue: #7061f0;
+  --fuviired: #f6415e;
+}
+
+@theme inline {
+  --color-fuviigreen: var(--fuviigreen);
+  --color-fuviiblue: var(--fuviiblue);
+  --color-fuviired: var(--fuviired);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.slick-next {
+  right: 10px;
+  background: rgb(243, 243, 243) !important;
+  border-radius: 100%;
+}
+
+.slick-prev {
+  left: 10px;
+  z-index: 2;
+  background: rgb(243, 243, 243) !important;
+  border-radius: 100%;
+}
+
+/* Make slick dots white */
+.slick-dots li button:before {
+  color: rgb(184, 184, 184) !important;
+  opacity: 1 !important;
+}
+
+/* Active dot color */
+.slick-dots li.slick-active button:before {
+  color: #1a1a1a !important;
+}
+
+.w-slide [aria-hidden="true"] {
+  height: 0px;
+}
+
+.testimonial-content {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+}
+
+.ql-container {
+  display: flex;
+  flex-direction: column;
+  height: 24rem;
+}
+
+.ql-toolbar {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+.ql-editor {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.slick-slide {
+  height: auto;
+}
+.slick-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}

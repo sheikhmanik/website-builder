@@ -10,6 +10,7 @@ import {
   Plus,
   SquarePen,
   Trash,
+  Trash2,
   Upload,
   WandSparkles,
 } from "lucide-react";

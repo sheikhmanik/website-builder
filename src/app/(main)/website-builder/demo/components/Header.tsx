@@ -8,7 +8,9 @@ import { useModalContext } from "./store/Modal";
 import { IoClose } from "react-icons/io5";
 import { useUser } from "@/context/user_context";
 import Signup from "@/components/signup";
-import { useRestaurant } from "@/app/(main)/dashboard/context/restaurant_context";
+import { useRestaurant } from "@/context/restaurant_context";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 export default function Header() {
   const { setIsModalFromOutside } = useModalContext();
@@ -19,6 +21,11 @@ export default function Header() {
     "colorTheme"
   );
   const [slugName, setSlugName] = useState<string | null>(null);
+  const [siteUrl, setSiteUrl] = useState<string | null>(null);
+  const [editSiteUrl, setEditSiteUlr] = useState(false);
+  const [isUrlAvailable, setIsUrlAvailable] = useState<"yes" | "no" | null>(
+    null
+  );
   const [showSignup, setShowSignup] = useState(false);
   const { token } = useUser();
   const { restaurant } = useRestaurant();
@@ -30,6 +37,19 @@ export default function Header() {
     }
   }, []);
 
+  useEffect(() => {
+    if (restaurant) {
+      const url =
+        restaurant.brand.websiteSlug || generatedSlug(restaurant.brand.name);
+      setSiteUrl(url);
+    }
+  }, [restaurant]);
+
+  const generatedSlug = (name: string) => {
+    const trash = /[^0-9a-z]/gi;
+    return name.replace(trash, " ").trim().replace(/\s+/g, "-").toLowerCase();
+  };
+
   const handlePublish = () => {
     if (!token) {
       setShowSignup(true);
@@ -39,12 +59,85 @@ export default function Header() {
     setShowPublishModal(true);
   };
 
-  const confirmPublish = () => {
-    setShowPublishModal(false);
-    // Open new tab
-    window.open("https://demo.fuvii.com/", "_blank", "noopener,noreferrer");
-    // Close current tab
-    window.close();
+  // const confirmPublish = () => {
+  //   setShowPublishModal(false);
+  //   // Open new tab
+  //   window.open("https://demo.fuvii.com/", "_blank", "noopener,noreferrer");
+  //   // Close current tab
+  //   window.close();
+  // };
+
+  const doCheckAvailability = async () => {
+    if (!siteUrl || siteUrl.length < 5) {
+      toast.error("Url must contain at lest 5 characters");
+      return;
+    }
+
+    if (siteUrl.length != generatedSlug(siteUrl).length) {
+      toast.error("Url must contain only alphabets and hyphens");
+      return;
+    }
+
+    const { data } = await axios.post(
+      "https://api.fuvii.com/website/slug/check",
+      {
+        slug: siteUrl,
+        id: restaurant?.brand.id,
+      }
+    );
+
+    setIsUrlAvailable(data?.status == 200 ? "yes" : "no");
+  };
+
+  const doPublishWebsite = async () => {
+    if (!siteUrl || siteUrl.length < 5) {
+      toast.error("Url must contain at lest 5 characters");
+      return;
+    }
+
+    if (siteUrl.length != generatedSlug(siteUrl).length) {
+      toast.error("Url must contain only alphabets and hyphens");
+      return;
+    }
+
+    const resp = confirm("Do you want to publish this website?");
+    if (!resp) {
+      return;
+    }
+
+    const { data } = await axios.post(
+      "https://api.fuvii.com/website/slug/check",
+      {
+        slug: siteUrl,
+        id: restaurant?.brand.id,
+      }
+    );
+
+    if (data?.status == 200) {
+      const slug = window.localStorage.getItem("website_slug");
+
+      const resp = await axios.post(
+        "https://api.fuvii.com/website/content/publish",
+        {
+          brandId: restaurant?.brand.id,
+          slug: siteUrl,
+          exSlug: slug ?? siteUrl,
+        }
+      );
+
+      if (resp?.data?.status == 200) {
+        toast.success("Website successfully published");
+        window.localStorage.setItem("website_slug", siteUrl);
+        setSlugName(siteUrl);
+        setEditSiteUlr(false);
+        setIsUrlAvailable(null);
+        setShowPublishModal(false);
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
+    } else {
+      toast.error("Website url is not available!");
+    }
   };
 
   return (
@@ -169,16 +262,97 @@ export default function Header() {
                   onClick={() => setShowPublishModal(false)}
                 />
               </div>
-              <p>Below is your website url</p>
-              <p>https://fuvii.com/{restaurant?.brand.name}</p>
-              <button className="bg-fuviiblue text-white text-base font-medium mt-3 px-5 py-2 rounded-md">
-                Pusblish My Website
+              <p className="text-sm">Below is your website url</p>
+              <p className="text-base">
+                https://fuvii.com/
+                <strong>{siteUrl}</strong>
+                <button
+                  onClick={() => setEditSiteUlr(true)}
+                  className="inline-block ml-3 text-xs text-fuviiblue underline"
+                >
+                  Edit / Change Website Url
+                </button>
+              </p>
+
+              {editSiteUrl && (
+                <div className="border-solid border-[1px] border-[#aaa] p-3 mt-3 rounded-md">
+                  <div className="flex flex-row items-center">
+                    <h3 className="text-sm font-medium flex-1">
+                      Edit / Change Website Url
+                      <br />
+                      <span className="text-xs font-normal">
+                        Url must be lowercase and may contain only hyphens
+                      </span>
+                    </h3>
+                    <IoClose
+                      onClick={() => setEditSiteUlr(false)}
+                      size={18}
+                      className="text-black"
+                    />
+                  </div>
+                  <div className="flex flex-row items-end">
+                    <p className="text-base">https://fuvii.com/</p>
+                    <input
+                      type="text"
+                      placeholder="Enter Your Url"
+                      className="border-solid border-b-[1px] border-b-[#999] px-2 text-base"
+                      value={siteUrl || ""}
+                      onChange={(e) => {
+                        setSiteUrl(e.target.value);
+                        setIsUrlAvailable(null);
+                      }}
+                    />
+                    <button
+                      onClick={() => doCheckAvailability()}
+                      className="text-white text-sm font-medium bg-fuviiblue py-2 px-3 rounded-md ml-3"
+                    >
+                      Check Availability
+                    </button>
+                  </div>
+                  {isUrlAvailable == "yes" && (
+                    <p className="text-base font-medium text-fuviigreen">
+                      Available
+                    </p>
+                  )}
+                  {isUrlAvailable == "no" && (
+                    <p className="text-base font-medium text-red-600">
+                      Not Available
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <button
+                onClick={() => doPublishWebsite()}
+                className="bg-fuviigreen text-white text-base font-medium mt-3 px-5 py-2 rounded-md"
+              >
+                Publish My Website
               </button>
 
               <p className="text-lg font-semibold mt-5">
                 Have a custom domain?
               </p>
-              <p>Map this website to your custom domain in minutes.</p>
+              <p className="text-sm">
+                Point this website to your custom domain in minutes.
+              </p>
+              <div className="flex flex-col gap-2 text-base mt-3">
+                <p>
+                  <strong>Step 1:</strong> Open your domain registrar / DNS
+                  provider and add DNS records
+                </p>
+                <p>
+                  <strong>Step 2:</strong> Create a <strong>CNAME</strong>{" "}
+                  record with the value of "https://fuvii.com/
+                  {siteUrl}"
+                </p>
+                <p>
+                  <strong>Step 3:</strong> Set the TTL value as low as possible
+                </p>
+                <p>
+                  <strong>Step 4:</strong> Thats it. Wait for the DNS update
+                  (Usually 2-4 hours)
+                </p>
+              </div>
             </>
           </div>
         </div>

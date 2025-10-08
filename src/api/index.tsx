@@ -1,4 +1,9 @@
-import { createOrderInput, NewMenuItemType, RestaurantMenu } from "@/types";
+import {
+  createOrderInput,
+  NewMenuItemType,
+  RestaurantMenu,
+  RestaurantType,
+} from "@/types";
 import { Item } from "@/types/prisma";
 import axios from "axios";
 
@@ -447,5 +452,36 @@ export const getUserCountryCode = async (userId: string) => {
     userId,
   });
 
+  return data;
+};
+
+export const getRestaurantByOwnerId = async (
+  userId: string,
+  businessId?: string,
+  role?: string
+): Promise<RestaurantType[]> => {
+  const { data } = await API.get(
+    role
+      ? `/user/${userId}/restaurants/${role}?businessId=${
+          businessId ? businessId : ""
+        }`
+      : `/user/${userId}/restaurants?businessId=${businessId ? businessId : ""}`
+  );
+
+  if (data.length == 0) {
+    const { data } = await API.get(
+      `/user/${userId}/restaurants/staff?businessId=${
+        businessId ? businessId : ""
+      }`
+    );
+    return data;
+  } else return data;
+};
+
+// Get restaurants
+export const getRestaurants = async (userId: string) => {
+  const { data } = await API.post("/merchant/business", {
+    userId,
+  });
   return data;
 };

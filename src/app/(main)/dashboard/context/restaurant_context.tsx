@@ -92,6 +92,12 @@ const RestaurantContextProvider: FC<{ children: ReactNode }> = ({
     setRestaurants(restaurants);
   };
 
+  useEffect(() => {
+    if (restaurant) {
+      window.localStorage.setItem("selected_restaurant", restaurant.id);
+    }
+  }, [restaurant]);
+
   if (restaurants.length == 0) {
     return <Loading loading={true} />;
   }

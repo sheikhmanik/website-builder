@@ -9,16 +9,16 @@ import Link from "next/link";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Navbar(payload: { slug: string }) {
-
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;
 
-  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data?.navbarData;
+  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data
+    ?.navbarData;
 
   if (!navbarSection) return null;
 
@@ -64,7 +64,7 @@ export default function Navbar(payload: { slug: string }) {
 
             {mobileOpen && (
               <div className="flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
-                {navbarItems.map((item) => (
+                {navbarItems.map((item: any) => (
                   <Link
                     key={item.href}
                     href={`/${payload.slug}${item.href}`}
@@ -89,7 +89,7 @@ export default function Navbar(payload: { slug: string }) {
               </button>
 
               <ul className="flex gap-5">
-                {navbarItems.map((item) => (
+                {navbarItems.map((item: any) => (
                   <li key={item.href}>
                     <Link
                       href={`/${payload.slug}${item.href}`}
@@ -155,7 +155,7 @@ export default function Navbar(payload: { slug: string }) {
 
             {mobileOpen && (
               <div className="flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-4">
-                {navbarItems.map((item) => (
+                {navbarItems.map((item: any) => (
                   <Link
                     key={item.href}
                     href={`/${payload.slug}${item.href}`}
@@ -182,7 +182,7 @@ export default function Navbar(payload: { slug: string }) {
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
-                {navbarItems.map((item) => (
+                {navbarItems.map((item: any) => (
                   <li key={item.href}>
                     <Link
                       href={`/${payload.slug}${item.href}`}

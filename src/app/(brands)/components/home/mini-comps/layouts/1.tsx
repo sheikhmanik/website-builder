@@ -12,30 +12,27 @@ type CustomButton = {
 };
 
 export default function LayoutOne() {
-
   const { data, loading } = useWebsiteData();
-  
+
   if (loading) return null;
   if (!data) return <p>No data available</p>;
-  
+
   const homepage = data.find((s: any) => s.sectionName === "homepage");
-  
-  console.log(homepage?.data?.layout1);
-  console.log(homepage?.data?.layout2);
-  console.log(homepage?.data?.layout3);
-  console.log(homepage?.data?.layout4);
+
+  // console.log(homepage?.data?.layout1);
+  // console.log(homepage?.data?.layout2);
+  // console.log(homepage?.data?.layout3);
+  // console.log(homepage?.data?.layout4);
 
   const sectionData = homepage?.data?.layout1;
-  
+
   if (!sectionData) return null;
-  
+
   const { imageSrc, texts, buttons } = sectionData;
 
   return (
     <div className="relative container mx-auto px-5 text-var(--text)">
-
       <div className="flex flex-col items-center justify-center gap-8">
-
         <div className="relative group w-full h-40 md:h-60 rounded-lg overflow-hidden">
           <Image
             src={imageSrc}
@@ -55,7 +52,6 @@ export default function LayoutOne() {
             </div>
           ))}
         </div>
-
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-5">
@@ -67,7 +63,12 @@ export default function LayoutOne() {
                 color: button.textColor,
               }}
               className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-              href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+              href={
+                button.url.startsWith("http://") ||
+                button.url.startsWith("https://")
+                  ? button.url
+                  : `https://${button.url}`
+              }
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -76,7 +77,6 @@ export default function LayoutOne() {
           </div>
         ))}
       </div>
-
     </div>
   );
 }

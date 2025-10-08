@@ -9,6 +9,7 @@ import {
   Plus,
   SquarePen,
   Trash,
+  Trash2,
   WandSparkles,
 } from "lucide-react";
 import { SectionProps } from "../../Homepage";
@@ -284,7 +285,7 @@ export default function LayoutSeven({
                     </div>
                     <div
                       className="cursor-pointer pt-1"
-                      onClick={() => removeItem(object.id)}
+                      //onClick={() => removeItem(object.id)}
                     >
                       <Trash2 size={16} />
                     </div>
@@ -317,7 +318,9 @@ export default function LayoutSeven({
       </div>
 
       <div className="mt-5 flex items-center justify-center">
-        <button onClick={() => addItem()}>
+        <button
+        //onClick={() => addItem()}
+        >
           <AddItemButton />
         </button>
       </div>
