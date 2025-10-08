@@ -20,7 +20,6 @@ import { usePageContent } from "../store/PageContent";
 import { aboutUsMetadata } from "../metadata/about";
 
 export default function AboutUs() {
-
   const [metadata, setMetadata] = useState(aboutUsMetadata);
 
   const { theme } = useTheme();
@@ -60,8 +59,13 @@ export default function AboutUs() {
 
   async function fetchAboutUsData() {
     try {
+      // Save to website contect
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
         {
           headers: {
             "Content-Type": "application/json",
@@ -131,7 +135,7 @@ export default function AboutUs() {
   }
 
   useEffect(() => {
-    if(!dataFetched) return;
+    if (!dataFetched) return;
     updateSection("about", "aboutus", {
       layout,
       header,

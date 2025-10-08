@@ -27,7 +27,6 @@ interface Blog {
 }
 
 export default function Blogs() {
-
   const [metadata, setMetadata] = useState(blogsMetadata);
 
   const { theme } = useTheme();
@@ -118,12 +117,14 @@ export default function Blogs() {
 
   async function fetchBlogsData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -158,7 +159,7 @@ export default function Blogs() {
   }, []);
 
   useEffect(() => {
-    if(!dataFetched) return;
+    if (!dataFetched) return;
     updateSection("blogs", "blogData", {
       layout,
       header,

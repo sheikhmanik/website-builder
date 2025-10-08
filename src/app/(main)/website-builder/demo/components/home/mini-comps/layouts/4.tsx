@@ -3,7 +3,16 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../theme/ThemeContext";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FilePlus2,
+  Plus,
+  SquarePen,
+  Trash,
+  Upload,
+  WandSparkles,
+} from "lucide-react";
 import { SectionProps } from "../../Homepage";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
@@ -19,24 +28,29 @@ type CustomButton = {
   url: string;
 };
 
-export default function LayoutFour({ openModalButton, movePosition, deleteComponent }: SectionProps) {
-
+export default function LayoutFour({
+  openModalButton,
+  movePosition,
+  deleteComponent,
+}: SectionProps) {
   const { theme } = useTheme();
 
-  const [imageSrc, setImageSrc] = useState<string>("https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg");
+  const [imageSrc, setImageSrc] = useState<string>(
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
+  );
   const [texts, setTexts] = useState([
     {
       id: 1,
-      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate."
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
     },
     {
       id: 2,
-      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget."
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
     },
     {
       id: 3,
-      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
-    }
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
   ]);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
 
@@ -54,11 +68,11 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
 
   function handleSave(newValue: string) {
     if (editingTextId === null) return;
-  
+
     setTexts((prev) =>
       prev.map((t) => (t.id === editingTextId ? { ...t, text: newValue } : t))
     );
-  
+
     setEditingTextId(null);
     setIsModalOpen(false);
   }
@@ -83,20 +97,22 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
 
   async function fetchLayout4Data() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
       const sectionData = homepage?.data?.layout4;
-  
+
       if (sectionData) {
         setImageSrc(sectionData.imageSrc);
         setTexts(sectionData.texts);
@@ -113,28 +129,30 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
         console.error("Error fetching data:", error.message);
       }
     } finally {
-      setDataFetched(true)
+      setDataFetched(true);
     }
   }
-  
+
   useEffect(() => {
     fetchLayout4Data();
   }, []);
 
   const { updateSection } = usePageContent();
-  
-    useEffect(() => {
-      if (!dataFetched) return;
-      updateSection("homepage", "layout4", {
-        imageSrc,
-        texts,
-        buttons,
-      });
-    }, [imageSrc, texts, buttons]);
+
+  useEffect(() => {
+    if (!dataFetched) return;
+    updateSection("homepage", "layout4", {
+      imageSrc,
+      texts,
+      buttons,
+    });
+  }, [imageSrc, texts, buttons]);
 
   return (
-    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
-      
+    <div
+      className="relative container mx-auto px-5 pt-15"
+      style={{ color: theme["--text"] }}
+    >
       <div className="relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -184,7 +202,6 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
       </div>
 
       <div className="pt-15 flex flex-col w-full gap-8">
-
         <div className="relative group w-full h-30 md:h-40 rounded-lg overflow-hidden">
           <Image
             src={imageSrc}
@@ -220,7 +237,6 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
             </div>
           ))}
         </div>
-        
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
@@ -264,7 +280,6 @@ export default function LayoutFour({ openModalButton, movePosition, deleteCompon
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
-
     </div>
   );
 }

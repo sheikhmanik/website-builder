@@ -110,14 +110,17 @@ export default function Highlights({
 
   async function fetchHighlightsData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
@@ -337,248 +340,246 @@ export default function Highlights({
       </div>
 
       <div className="pt-15">
-
-      <div className="flex items-center justify-center">
-        <div className="relative group">
-          <p
-            className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
-            onClick={() => handleEditClick("header")}
-            dangerouslySetInnerHTML={{ __html: header }}
-          />
-          <SquarePen
-            size={24}
-            className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-            onClick={() => handleEditClick("header")}
-          />
+        <div className="flex items-center justify-center">
+          <div className="relative group">
+            <p
+              className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+              onClick={() => handleEditClick("header")}
+              dangerouslySetInnerHTML={{ __html: header }}
+            />
+            <SquarePen
+              size={24}
+              className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+              onClick={() => handleEditClick("header")}
+            />
+          </div>
         </div>
-      </div>
 
-      {/* Component 1 */}
-      <div
-        className={`bg-[var(--card)] mt-10 flex flex-col ${
-          layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
-        style={{
-          backgroundColor: theme["--card"],
-          color: theme["--card-text"],
-        }}
-      >
-        <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
-          <Image
-            src={component1.src}
-            alt={component1.header}
-            fill
-            className="object-cover rounded-xl"
-          />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
-            <div
-              className="bg-orange-500 p-3 rounded-full shadow-lg"
-              onClick={() => imageClicked(1)}
-            >
-              <Upload size={28} className="text-white" />
+        {/* Component 1 */}
+        <div
+          className={`bg-[var(--card)] mt-10 flex flex-col ${
+            layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
+          } w-full rounded-2xl shadow-lg overflow-hidden relative`}
+          style={{
+            backgroundColor: theme["--card"],
+            color: theme["--card-text"],
+          }}
+        >
+          <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
+            <Image
+              src={component1.src}
+              alt={component1.header}
+              fill
+              className="object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
+              <div
+                className="bg-orange-500 p-3 rounded-full shadow-lg"
+                onClick={() => imageClicked(1)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+              layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
+            } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
+            onClick={() => {
+              setSubId(0);
+              //setShowEditWithAI(true);
+            }}
+          >
+            <WandSparkles size={15} />
+            <p>Regenerate with AI</p>
+          </div>
+
+          <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+            <div className="relative group">
+              <p
+                className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c1header")}
+                dangerouslySetInnerHTML={{ __html: component1.header }}
+              />
+              <SquarePen
+                size={22}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c1header")}
+              />
+            </div>
+
+            {/* Subheader */}
+            <div className="relative group">
+              <p
+                className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c1subHeader")}
+                dangerouslySetInnerHTML={{ __html: component1.subHeader }}
+              />
+              <SquarePen
+                size={20}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c1subHeader")}
+              />
             </div>
           </div>
         </div>
 
+        {/* Component 2 */}
         <div
-          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
-            layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
-          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
-          onClick={() => {
-            setSubId(0);
-            //setShowEditWithAI(true);
+          className={`bg-[var(--card)] mt-10 flex flex-col ${
+            layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
+          } w-full rounded-2xl shadow-lg overflow-hidden relative`}
+          style={{
+            backgroundColor: theme["--card"],
+            color: theme["--card-text"],
           }}
         >
-          <WandSparkles size={15} />
-          <p>Regenerate with AI</p>
-        </div>
-
-        <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
-          <div className="relative group">
-            <p
-              className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c1header")}
-              dangerouslySetInnerHTML={{ __html: component1.header }}
-            />
-            <SquarePen
-              size={22}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c1header")}
-            />
+          <div
+            className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+              layout == 2 ? "right-0 sm:right-5" : "left-0 sm:left-5"
+            } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
+            onClick={() => {
+              setSubId(1);
+              //setShowEditWithAI(true);
+            }}
+          >
+            <WandSparkles size={15} />
+            <p>Regenerate with AI</p>
           </div>
+          <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+            <div className="relative group">
+              <p
+                className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c2header")}
+                dangerouslySetInnerHTML={{ __html: component2.header }}
+              />
+              <SquarePen
+                size={22}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c2header")}
+              />
+            </div>
 
-          {/* Subheader */}
-          <div className="relative group">
-            <p
-              className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c1subHeader")}
-              dangerouslySetInnerHTML={{ __html: component1.subHeader }}
-            />
-            <SquarePen
-              size={20}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c1subHeader")}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Component 2 */}
-      <div
-        className={`bg-[var(--card)] mt-10 flex flex-col ${
-          layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
-        style={{
-          backgroundColor: theme["--card"],
-          color: theme["--card-text"],
-        }}
-      >
-        <div
-          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
-            layout == 2 ? "right-0 sm:right-5" : "left-0 sm:left-5"
-          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
-          onClick={() => {
-            setSubId(1);
-            //setShowEditWithAI(true);
-          }}
-        >
-          <WandSparkles size={15} />
-          <p>Regenerate with AI</p>
-        </div>
-        <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
-          <div className="relative group">
-            <p
-              className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c2header")}
-              dangerouslySetInnerHTML={{ __html: component2.header }}
-            />
-            <SquarePen
-              size={22}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c2header")}
-            />
-          </div>
-
-          <div className="relative group">
-            <p
-              className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c2subHeader")}
-              dangerouslySetInnerHTML={{ __html: component2.subHeader }}
-            />
-            <SquarePen
-              size={20}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c2subHeader")}
-            />
-          </div>
-        </div>
-        <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
-          <Image
-            src={component2.src}
-            alt={component2.header}
-            fill
-            className="object-cover rounded-xl"
-          />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
-            <div
-              className="bg-orange-500 p-3 rounded-full shadow-lg"
-              onClick={() => imageClicked(2)}
-            >
-              <Upload size={28} className="text-white" />
+            <div className="relative group">
+              <p
+                className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c2subHeader")}
+                dangerouslySetInnerHTML={{ __html: component2.subHeader }}
+              />
+              <SquarePen
+                size={20}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c2subHeader")}
+              />
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Component 3 */}
-      <div
-        className={`bg-[var(--card)] mt-10 flex flex-col ${
-          layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
-        } w-full rounded-2xl shadow-lg overflow-hidden relative`}
-        style={{
-          backgroundColor: theme["--card"],
-          color: theme["--card-text"],
-        }}
-      >
-        <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
-          <Image
-            src={component3.src}
-            alt={component3.header}
-            fill
-            className="object-cover rounded-xl"
-          />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
-            <div
-              className="bg-orange-500 p-3 rounded-full shadow-lg"
-              onClick={() => imageClicked(3)}
-            >
-              <Upload size={28} className="text-white" />
+          <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
+            <Image
+              src={component2.src}
+              alt={component2.header}
+              fill
+              className="object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
+              <div
+                className="bg-orange-500 p-3 rounded-full shadow-lg"
+                onClick={() => imageClicked(2)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
             </div>
           </div>
         </div>
 
+        {/* Component 3 */}
         <div
-          className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
-            layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
-          } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
-          onClick={() => {
-            setSubId(2);
-            //setShowEditWithAI(true);
+          className={`bg-[var(--card)] mt-10 flex flex-col ${
+            layout === 2 ? "md:flex-row-reverse" : "md:flex-row "
+          } w-full rounded-2xl shadow-lg overflow-hidden relative`}
+          style={{
+            backgroundColor: theme["--card"],
+            color: theme["--card-text"],
           }}
         >
-          <WandSparkles size={15} />
-          <p>Regenerate with AI</p>
+          <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
+            <Image
+              src={component3.src}
+              alt={component3.header}
+              fill
+              className="object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
+              <div
+                className="bg-orange-500 p-3 rounded-full shadow-lg"
+                onClick={() => imageClicked(3)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`bg-orange-500 text-white p-2 rounded-md relative sm:absolute ${
+              layout == 2 ? "left-0 sm:left-5" : "right-0 sm:right-5"
+            } top-0 flex flex-row items-center gap-2 w-fit mx-auto mt-2 sm:mt-0`}
+            onClick={() => {
+              setSubId(2);
+              //setShowEditWithAI(true);
+            }}
+          >
+            <WandSparkles size={15} />
+            <p>Regenerate with AI</p>
+          </div>
+
+          <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+            <div className="relative group">
+              <p
+                className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c3header")}
+                dangerouslySetInnerHTML={{ __html: component3.header }}
+              />
+              <SquarePen
+                size={22}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c3header")}
+              />
+            </div>
+
+            <div className="relative group">
+              <p
+                className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                onClick={() => handleEditClick("c3subHeader")}
+                dangerouslySetInnerHTML={{ __html: component3.subHeader }}
+              />
+              <SquarePen
+                size={20}
+                className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("c3subHeader")}
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
-          <div className="relative group">
-            <p
-              className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c3header")}
-              dangerouslySetInnerHTML={{ __html: component3.header }}
-            />
-            <SquarePen
-              size={22}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c3header")}
-            />
-          </div>
-
-          <div className="relative group">
-            <p
-              className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
-              onClick={() => handleEditClick("c3subHeader")}
-              dangerouslySetInnerHTML={{ __html: component3.subHeader }}
-            />
-            <SquarePen
-              size={20}
-              className="absolute -top-6 right-1 text-orange-500 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer"
-              onClick={() => handleEditClick("c3subHeader")}
-            />
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+          {buttons.map((button) => (
+            <div key={button.id} className="relative">
+              <a
+                style={{
+                  backgroundColor: button.bgColor,
+                  color: button.textColor,
+                }}
+                className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                onClick={() => {
+                  setIsButtonModification(true);
+                  setEditingButtonId(button.id);
+                }}
+              >
+                {button.text}
+              </a>
+            </div>
+          ))}
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
-        {buttons.map((button) => (
-          <div key={button.id} className="relative">
-            <a
-              style={{
-                backgroundColor: button.bgColor,
-                color: button.textColor,
-              }}
-              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-              onClick={() => {
-                setIsButtonModification(true);
-                setEditingButtonId(button.id);
-              }}
-            >
-              {button.text}
-            </a>
-          </div>
-        ))}
-      </div>
-      
       </div>
 
       <EditModal

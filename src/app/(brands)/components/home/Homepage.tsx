@@ -57,9 +57,17 @@ export default function Homepage({ slug }: { slug: string }) {
 
   async function fetchHomepage() {
     try {
+      const brandSlug = slug.replace("demo-", "");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        { headers: { "Content-Type": "application/json" } }
+        slug.includes("demo-")
+          ? "https://api.fuvii.com/website/draft/get"
+          : "https://api.fuvii.com/website/content/get",
+        {
+          slug: brandSlug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
       );
 
       const homepageSectionsOrder = res.data.find(
@@ -139,7 +147,7 @@ export default function Homepage({ slug }: { slug: string }) {
       <div className="bg-[var(--background)] text-[var(--text)] py-10 flex items-center justify-center">
         Loading...
       </div>
-    )
+    );
   }
 
   return (
@@ -153,5 +161,5 @@ export default function Homepage({ slug }: { slug: string }) {
         })}
       </div>
     </div>
-  )
+  );
 }

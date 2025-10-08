@@ -62,34 +62,35 @@ export default function HomeMap({
   const [dataFetched, setDataFetched] = useState(false);
 
   async function fetchMapData() {
-      try {
-          const res = await axios.post(
-              "https://api.fuvii.com/website/content/get",
-              {
-              headers: {
-                  "Content-Type": "application/json",
-              },
-              }
-          );
-      
-          const homepage = res.data.find(
-              (section: any) => section.sectionName === "homepage"
-          );
-          const mapSection = homepage.data.map;
-      
-          if (mapSection) {
-              setLayout(mapSection.layout);
-              setHeader(mapSection.header);
-              setAddressData(mapSection.addressData);
-              setButtons(mapSection.buttons);
-          }
-      } catch (error) {
-          console.error("Error fetching data:", error);
-      }
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const mapSection = homepage.data.map;
 
-      setDataFetched(true);
+      if (mapSection) {
+        setLayout(mapSection.layout);
+        setHeader(mapSection.header);
+        setAddressData(mapSection.addressData);
+        setButtons(mapSection.buttons);
+      }
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+
+    setDataFetched(true);
   }
-    
+
   useEffect(() => {
     fetchMapData();
   }, []);

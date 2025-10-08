@@ -3,7 +3,16 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../theme/ThemeContext";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FilePlus2,
+  Plus,
+  SquarePen,
+  Trash,
+  Upload,
+  WandSparkles,
+} from "lucide-react";
 import { SectionProps } from "../../Homepage";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
@@ -19,12 +28,19 @@ type CustomButton = {
   url: string;
 };
 
-export default function CardOne({ openModalButton, movePosition, deleteComponent }: SectionProps) {
-
+export default function CardOne({
+  openModalButton,
+  movePosition,
+  deleteComponent,
+}: SectionProps) {
   const { theme } = useTheme();
 
-  const [imageSrc, setImageSrc] = useState<string>("https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg");
-  const [text, setText] = useState("Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.");
+  const [imageSrc, setImageSrc] = useState<string>(
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
+  );
+  const [text, setText] = useState(
+    "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate."
+  );
   const [buttons, setButtons] = useState<CustomButton[]>([]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -62,21 +78,22 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
 
   async function fetchcard1Data() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {},
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
       const sectionData = homepage?.data?.card1;
-  
+
       if (sectionData) {
         setImageSrc(sectionData.imageSrc);
         setText(sectionData.text);
@@ -93,28 +110,30 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
         console.error("Error fetching data:", error.message);
       }
     } finally {
-      setDataFetched(true)
+      setDataFetched(true);
     }
   }
-  
+
   useEffect(() => {
     fetchcard1Data();
   }, []);
 
   const { updateSection } = usePageContent();
-  
-    useEffect(() => {
-      if (!dataFetched) return;
-      updateSection("homepage", "card1", {
-        imageSrc,
-        text,
-        buttons,
-      });
-    }, [imageSrc, text, buttons]);
+
+  useEffect(() => {
+    if (!dataFetched) return;
+    updateSection("homepage", "card1", {
+      imageSrc,
+      text,
+      buttons,
+    });
+  }, [imageSrc, text, buttons]);
 
   return (
-    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
-      
+    <div
+      className="relative container mx-auto px-5 pt-15"
+      style={{ color: theme["--text"] }}
+    >
       <div className="relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -185,7 +204,10 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
         </div>
         <div
           className="h-full p-4 md:p-8 rounded-br-4xl flex items-center justify-center text-xl md:text-2xl"
-          style={{ backgroundColor: theme["--card"], color: theme["--card-text"] }}
+          style={{
+            backgroundColor: theme["--card"],
+            color: theme["--card-text"],
+          }}
         >
           <div className="relative group">
             <p
@@ -243,7 +265,6 @@ export default function CardOne({ openModalButton, movePosition, deleteComponent
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
-
     </div>
   );
 }

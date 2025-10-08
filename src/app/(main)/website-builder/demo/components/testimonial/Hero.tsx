@@ -11,7 +11,6 @@ import axios from "axios";
 import { testimonialMetadata } from "../metadata/testimonial";
 
 export default function Hero() {
-
   const [metadata, setMetadata] = useState(testimonialMetadata);
 
   const [layout, setLayout] = useState<number>(1);
@@ -46,22 +45,23 @@ export default function Hero() {
 
   async function fetchReviewData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {},
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const testimonial = res.data.find(
         (section: any) => section.sectionName === "testimonial"
       );
-  
+
       const heroSection = testimonial?.data?.heroSection;
-  
+
       if (heroSection) {
         setLayout(heroSection.layout);
         setHeader(heroSection.header);
@@ -78,7 +78,7 @@ export default function Hero() {
         console.error("Error fetching data:", error.message);
       }
     }
-  
+
     setDataFetched(true);
   }
 

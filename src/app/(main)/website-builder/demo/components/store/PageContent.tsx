@@ -36,7 +36,11 @@ type PageContentType = {
 
 type PageContentContextType = {
   content: PageContentType;
-  updateSection: (page: keyof PageContentType, section: string, data: any) => void;
+  updateSection: (
+    page: keyof PageContentType,
+    section: string,
+    data: any
+  ) => void;
 };
 
 const PageContentContext = createContext<PageContentContextType | undefined>(
@@ -44,23 +48,28 @@ const PageContentContext = createContext<PageContentContextType | undefined>(
 );
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
-  
   const [content, setContent] = useState<PageContentType>({});
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
       // transform content to array format
-      const formattedPayload = Object.keys(payload).map(key => ({
+      const formattedPayload = Object.keys(payload).map((key) => ({
         sectionName: key,
-        data: payload[key]
+        data: payload[key],
       }));
+
+      // Save to website contect
+      let slug = window.localStorage.getItem("website_slug");
+      if (!slug) {
+        slug = `website-${new Date().getTime()}`;
+        window.localStorage.setItem("website_slug", slug);
+      }
 
       const res = await axios.post(
         "https://api.fuvii.com/website/content/update",
-        { content: formattedPayload },
+        { content: formattedPayload, slug },
         { headers: { "Content-Type": "application/json" } }
       );
-
     } catch (error: any) {
       console.error(
         "Error updating content:",
@@ -69,7 +78,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const debouncedSendContent = useCallback(debounce(sendContentToAPI, 1000), []);
+  const debouncedSendContent = useCallback(
+    debounce(sendContentToAPI, 1000),
+    []
+  );
 
   // Whenever content changes, trigger API call
   useEffect(() => {

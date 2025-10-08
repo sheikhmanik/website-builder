@@ -66,12 +66,14 @@ export default function AboutUs({
 
   async function fetchHomeaboutData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -179,7 +181,6 @@ export default function AboutUs({
 
   return (
     <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>
-      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[

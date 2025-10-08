@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../theme/ThemeContext";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, WandSparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FilePlus2,
+  Plus,
+  SquarePen,
+  Trash,
+  WandSparkles,
+} from "lucide-react";
 import { SectionProps } from "../../Homepage";
 import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
@@ -17,8 +25,11 @@ type CustomButton = {
   url: string;
 };
 
-export default function LayoutSeven({ openModalButton, movePosition, deleteComponent }: SectionProps) {
-
+export default function LayoutSeven({
+  openModalButton,
+  movePosition,
+  deleteComponent,
+}: SectionProps) {
   const { theme } = useTheme();
 
   const [header, setHeader] = useState<string>("Delicious Indian Cuisine!");
@@ -26,17 +37,20 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
     {
       id: 1,
       itemName: "Butter Chicken",
-      itemText: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+      itemText:
+        "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
     },
     {
       id: 2,
       itemName: "Paneer Tikka Masala",
-      itemText: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+      itemText:
+        "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
     },
     {
       id: 3,
       itemName: "Biriyani Feast",
-      itemText: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget."
+      itemText:
+        "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
     },
   ]);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
@@ -47,9 +61,14 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
 
-  const [editingField, setEditingField] = useState<"header" | "itemName" | "itemText" | null>(null);
-  
-  function handleEditClick(field: "header" | "itemName" | "itemText", id?: number) {
+  const [editingField, setEditingField] = useState<
+    "header" | "itemName" | "itemText" | null
+  >(null);
+
+  function handleEditClick(
+    field: "header" | "itemName" | "itemText",
+    id?: number
+  ) {
     if (field === "header") {
       setEditingField("header");
       setEditingObjectId(null);
@@ -57,10 +76,10 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
       setEditingField(field);
       setEditingObjectId(id ?? null);
     }
-  
+
     setIsModalOpen(true);
   }
-  
+
   function handleSave(newValue: string) {
     if (editingField === "header") {
       setHeader(newValue);
@@ -68,14 +87,15 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
       setObjects((prev) =>
         prev.map((obj) => {
           if (obj.id === editingObjectId) {
-            if (editingField === "itemName") return { ...obj, itemName: newValue };
+            if (editingField === "itemName")
+              return { ...obj, itemName: newValue };
             if (editingField === "itemText") return { ...obj, text: newValue };
           }
           return obj;
         })
       );
     }
-  
+
     // Reset states
     setEditingObjectId(null);
     setEditingField(null);
@@ -102,21 +122,22 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
 
   async function fetchLayout7Data() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {},
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
       const sectionData = homepage?.data?.layout7;
-  
+
       if (sectionData) {
         setHeader(sectionData.header);
         setObjects(sectionData.objects);
@@ -133,16 +154,16 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
         console.error("Error fetching data:", error.message);
       }
     } finally {
-      setDataFetched(true)
+      setDataFetched(true);
     }
   }
-  
+
   useEffect(() => {
     fetchLayout7Data();
   }, []);
 
   const { updateSection } = usePageContent();
-  
+
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "layout7", {
@@ -153,8 +174,10 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
   }, [header, objects, buttons]);
 
   return (
-    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
-      
+    <div
+      className="relative container mx-auto px-5 pt-15"
+      style={{ color: theme["--text"] }}
+    >
       <div className="relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -204,7 +227,6 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
       </div>
 
       <div className="pt-15 flex flex-col w-full gap-8">
-
         <div className="flex items-center justify-center">
           <div className="relative group flex items-center justify-center">
             <p
@@ -226,7 +248,11 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
               <div key={object.id} className="flex flex-col gap-3">
                 <div className="flex items-center justify-center gap-2 sm:gap-3">
                   <button
-                    className="px-4 py-2 text-xl font-bold rounded-md" style={{ color: theme["--button-text"], backgroundColor: theme["--button-bg"] }}
+                    className="px-4 py-2 text-xl font-bold rounded-md"
+                    style={{
+                      color: theme["--button-text"],
+                      backgroundColor: theme["--button-bg"],
+                    }}
                   >
                     {index + 1}
                   </button>
@@ -261,7 +287,6 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
             ))}
           </div>
         </div>
-        
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-7">
@@ -307,7 +332,6 @@ export default function LayoutSeven({ openModalButton, movePosition, deleteCompo
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
-
     </div>
   );
 }

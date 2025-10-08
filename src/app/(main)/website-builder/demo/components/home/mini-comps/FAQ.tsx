@@ -88,8 +88,12 @@ export default function FAQ({
 
   async function fetchFAQData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
         {
           headers: { "Content-Type": "application/json" },
         }

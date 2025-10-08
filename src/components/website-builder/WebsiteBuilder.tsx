@@ -509,8 +509,14 @@ export default function WebsiteBuilder() {
       });
 
       // Save to website contect
+      let slug = window.localStorage.getItem("website_slug");
+      if (!slug) {
+        slug = `website-${new Date().getTime()}`;
+        window.localStorage.setItem("website_slug", slug);
+      }
       await axios.post("https://api.fuvii.com/website/content/update", {
         content: payload,
+        slug,
       });
 
       setShowDemo(true);

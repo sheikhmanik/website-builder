@@ -26,7 +26,7 @@ import LayoutFour from "./mini-comps/layouts/4";
 import LayoutFive from "./mini-comps/layouts/5";
 import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
-import CardOne from "./mini-comps/layouts/Card1";
+import CardOne from "./mini-comps/layouts/card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
@@ -54,8 +54,7 @@ export type Comp =
   | "card1"
   | "card2"
   | "card3"
-  | "card4"
-  ;
+  | "card4";
 
 export type SectionProps = {
   // sectionId?: string;
@@ -115,7 +114,7 @@ export default function Homepage() {
     }
     return result;
   }
-  
+
   const [sections, setSections] = useState<SectionItem[]>([
     { id: randomString(10), type: "aboutus" },
     { id: randomString(10), type: "highlights" },
@@ -218,12 +217,14 @@ export default function Homepage() {
 
   async function fetchHomepageSections() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -259,7 +260,7 @@ export default function Homepage() {
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepageSectionsOrder", "sections", {
-      sections
+      sections,
     });
   }, [sections, dataFetched]);
 

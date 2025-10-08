@@ -13,7 +13,6 @@ import { useTheme } from "../theme/ThemeContext";
 import axios from "axios";
 
 export default function Reviews() {
-  
   const { theme } = useTheme();
 
   const [layout, setLayout] = useState<number>(1);
@@ -63,7 +62,10 @@ export default function Reviews() {
   }
 
   function addItem() {
-    const newId = reviewsData.length > 0 ? Math.max(...reviewsData.map(r => r.id)) + 1 : 1;
+    const newId =
+      reviewsData.length > 0
+        ? Math.max(...reviewsData.map((r) => r.id)) + 1
+        : 1;
 
     const newReview = {
       id: newId,
@@ -76,7 +78,7 @@ export default function Reviews() {
   }
 
   function deleteItem(id: number) {
-    const filtered = reviewsData.filter(r => r.id !== id);
+    const filtered = reviewsData.filter((r) => r.id !== id);
     setReviewsData(filtered);
   }
 
@@ -116,22 +118,23 @@ export default function Reviews() {
 
   async function fetchTestimonialData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
-        {},
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const testimonial = res.data.find(
         (section: any) => section.sectionName === "testimonial"
       );
-  
+
       const reviews = testimonial?.data?.reviewsSection;
-  
+
       if (reviews) {
         setLayout(reviews.layout);
         setHeadline1(reviews.headline1);
@@ -150,7 +153,7 @@ export default function Reviews() {
         console.error("Error fetching data:", error.message);
       }
     }
-  
+
     setDataFetched(true);
   }
 
@@ -171,7 +174,6 @@ export default function Reviews() {
 
   return (
     <div className="relative container mx-auto py-10 px-4 mt-32">
-
       <div className="absolute right-4 z-30">
         <button
           onClick={regenerate}
@@ -181,7 +183,10 @@ export default function Reviews() {
         </button>
       </div>
 
-      <div className="flex flex-col items-center text-center gap-4 mb-10" style={{color: theme["--card-text"]}}>
+      <div
+        className="flex flex-col items-center text-center gap-4 mb-10"
+        style={{ color: theme["--card-text"] }}
+      >
         <p
           className="text-lg border border-transparent hover:border-dashed hover:border-gray-400"
           onClick={() => handleEditClick("headline1")}
@@ -204,7 +209,8 @@ export default function Reviews() {
           <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {reviewsData.map((t) => (
               <div key={t.id} className="px-2 pb-2">
-                <div className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full"
+                <div
+                  className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full"
                   style={{
                     background: theme["--card"],
                     color: theme["--card-text"],
@@ -416,7 +422,7 @@ export default function Reviews() {
 
       <div className="flex flex-col items-center justify-center pt-10 gap-2">
         <button onClick={addItem}>
-          <AddItemButton/>
+          <AddItemButton />
         </button>
       </div>
 

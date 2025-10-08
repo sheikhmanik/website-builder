@@ -3,7 +3,16 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../theme/ThemeContext";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FilePlus2,
+  Plus,
+  SquarePen,
+  Trash,
+  Upload,
+  WandSparkles,
+} from "lucide-react";
 import { SectionProps } from "../../Homepage";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
@@ -19,8 +28,11 @@ type CustomButton = {
   url: string;
 };
 
-export default function LayoutSix({ openModalButton, movePosition, deleteComponent }: SectionProps) {
-
+export default function LayoutSix({
+  openModalButton,
+  movePosition,
+  deleteComponent,
+}: SectionProps) {
   const { theme } = useTheme();
 
   const [header, setHeader] = useState<string>("Delicious cuisine meals!");
@@ -28,24 +40,24 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
     {
       id: 1,
       img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
-      
-      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
     },
     {
       id: 2,
       img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
-      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!"
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
     },
     {
       id: 3,
       img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
-      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget."
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
     },
     {
       id: 4,
       img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
-      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate."
-    }
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+    },
   ]);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
 
@@ -59,7 +71,7 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
   const [editingField, setEditingField] = useState<
     "header" | `object${number}` | null
   >(null);
-  
+
   function handleEditClick(field: "header" | number) {
     const textId = typeof field === "number" ? field : null;
     setEditingObjectId(textId);
@@ -68,16 +80,17 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
   }
 
   function handleSave(newValue: string) {
-
     if (editingObjectId) {
       setObjects((prev) =>
-        prev.map((obj) => (obj.id === editingObjectId ? { ...obj, text: newValue } : obj))
+        prev.map((obj) =>
+          obj.id === editingObjectId ? { ...obj, text: newValue } : obj
+        )
       );
       setEditingObjectId(null);
       setIsModalOpen(false);
       return;
     }
-    setHeader(newValue);  
+    setHeader(newValue);
     setEditingObjectId(null);
     setIsModalOpen(false);
   }
@@ -102,20 +115,22 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
 
   async function fetchlayout6Data() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
-  
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
       const sectionData = homepage?.data?.layout6;
-  
+
       if (sectionData) {
         setHeader(sectionData.header);
         setObjects(sectionData.objects);
@@ -132,16 +147,16 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
         console.error("Error fetching data:", error.message);
       }
     } finally {
-      setDataFetched(true)
+      setDataFetched(true);
     }
   }
-  
+
   useEffect(() => {
     fetchlayout6Data();
   }, []);
 
   const { updateSection } = usePageContent();
-  
+
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "layout6", {
@@ -152,8 +167,10 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
   }, [header, objects, buttons]);
 
   return (
-    <div className="relative container mx-auto px-5 pt-15" style={{ color: theme["--text"] }}>
-      
+    <div
+      className="relative container mx-auto px-5 pt-15"
+      style={{ color: theme["--text"] }}
+    >
       <div className="relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -203,7 +220,6 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
       </div>
 
       <div className="pt-15 flex flex-col w-full gap-8">
-
         <div className="flex items-center justify-center">
           <div className="relative group flex items-center justify-center">
             <p
@@ -221,7 +237,7 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
 
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 text-start gap-5 sm:gap-10">
           {objects.map((object) => (
-            <div key={object.id} className="flex flex-col gap-3" >
+            <div key={object.id} className="flex flex-col gap-3">
               <div className="relative group w-full h-30 md:h-40 rounded-t-2xl overflow-hidden">
                 <Image
                   src={object.img}
@@ -258,7 +274,6 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
             </div>
           ))}
         </div>
-        
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
@@ -312,7 +327,6 @@ export default function LayoutSix({ openModalButton, movePosition, deleteCompone
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
-
     </div>
   );
 }

@@ -22,9 +22,8 @@ import { usePageContent } from "../store/PageContent";
 import { menuMetadata } from "../metadata/menu";
 
 export default function Menus() {
-
   const [metadata, setMetadata] = useState(menuMetadata);
-  
+
   const { theme } = useTheme();
 
   const [layout, setLayout] = useState<number>(1);
@@ -58,12 +57,14 @@ export default function Menus() {
 
   async function fetchMenuData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
 

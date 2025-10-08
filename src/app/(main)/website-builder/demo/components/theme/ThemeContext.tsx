@@ -1,14 +1,36 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 import axios from "axios";
 
 export type ThemeName =
-  | "theme1" | "theme2" | "theme3" | "theme4" | "theme5"
-  | "theme6" | "theme7" | "theme8" | "theme9" | "theme10"
-  | "theme11" | "theme12" | "theme13" | "theme14" | "theme15"
-  | "theme16" | "theme17" | "theme18" | "theme19" | "theme20" | "custom"
-;
+  | "theme1"
+  | "theme2"
+  | "theme3"
+  | "theme4"
+  | "theme5"
+  | "theme6"
+  | "theme7"
+  | "theme8"
+  | "theme9"
+  | "theme10"
+  | "theme11"
+  | "theme12"
+  | "theme13"
+  | "theme14"
+  | "theme15"
+  | "theme16"
+  | "theme17"
+  | "theme18"
+  | "theme19"
+  | "theme20"
+  | "custom";
 
 const themes: Record<string, Theme> = {
   theme1: {
@@ -305,7 +327,6 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
 
@@ -313,14 +334,25 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const fetchActiveTheme = async () => {
     try {
       // Check localStorage first
-      const storedTheme = localStorage.getItem("activeTheme") as ThemeName | null;
+      const storedTheme = localStorage.getItem(
+        "activeTheme"
+      ) as ThemeName | null;
       if (storedTheme === "custom") {
         // Load custom theme from DB
-        const res = await axios.post("https://api.fuvii.com/website/content/get", {}, {
-          headers: { "Content-Type": "application/json" },
-        });
+        const slug = window.localStorage.getItem("website_slug");
+        const res = await axios.post(
+          "https://api.fuvii.com/website/draft/get",
+          {
+            slug,
+          },
+          {
+            headers: { "Content-Type": "application/json" },
+          }
+        );
 
-        const data = res.data.find((section: any) => section.sectionName === "customTheme");
+        const data = res.data.find(
+          (section: any) => section.sectionName === "customTheme"
+        );
         if (data?.customTheme) {
           setThemeName("custom");
           setTheme(data.customTheme);
@@ -335,16 +367,27 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       }
 
       // Fallback → fetch from DB
-      const res = await axios.post("https://api.fuvii.com/website/content/get", {}, {
-        headers: { "Content-Type": "application/json" },
-      });
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
 
-      const activeThemeData = res.data.find((s: any) => s.sectionName === "activeTheme");
+      const activeThemeData = res.data.find(
+        (s: any) => s.sectionName === "activeTheme"
+      );
       if (activeThemeData?.activeTheme) {
         const dbTheme = activeThemeData.activeTheme as ThemeName;
 
         if (dbTheme === "custom") {
-          const customData = res.data.find((s: any) => s.sectionName === "customTheme");
+          const customData = res.data.find(
+            (s: any) => s.sectionName === "customTheme"
+          );
           if (customData?.customTheme) {
             setThemeName("custom");
             setTheme(customData.customTheme);
@@ -416,7 +459,9 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, themeName, setThemeByName, updateCustomTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, themeName, setThemeByName, updateCustomTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );

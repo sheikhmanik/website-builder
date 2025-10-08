@@ -1,19 +1,41 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 
 import axios from "axios";
-import { useTheme } from "./ThemeContext";
+//import { useTheme } from "./ThemeContext";
 
 export type ThemeName =
-    | "theme1" | "theme2" | "theme3" | "theme4" | "theme5"
-    | "theme6" | "theme7" | "theme8" | "theme9" | "theme10"
-    | "theme11" | "theme12" | "theme13" | "theme14" | "theme15"
-    | "theme16" | "theme17" | "theme18" | "theme19" | "theme20" | "custom"
-;
+  | "theme1"
+  | "theme2"
+  | "theme3"
+  | "theme4"
+  | "theme5"
+  | "theme6"
+  | "theme7"
+  | "theme8"
+  | "theme9"
+  | "theme10"
+  | "theme11"
+  | "theme12"
+  | "theme13"
+  | "theme14"
+  | "theme15"
+  | "theme16"
+  | "theme17"
+  | "theme18"
+  | "theme19"
+  | "theme20"
+  | "custom";
 
 const themes: Record<string, Theme> = {
-theme1: {
+  theme1: {
     "--background": "#FFF7EE",
     "--text": "#4A4A3F",
     "--navbar-bg": "#D1495B",
@@ -26,8 +48,8 @@ theme1: {
     "--button-bg": "#D1495B",
     "--button-text": "#FFF7EE",
     "--navbar-active-text": "#F2A65A",
-},
-theme2: {
+  },
+  theme2: {
     "--background": "#F0F4F8",
     "--text": "#2E3A59",
     "--navbar-bg": "#005F73",
@@ -40,8 +62,8 @@ theme2: {
     "--button-bg": "#0A9396",
     "--button-text": "#FFF",
     "--navbar-active-text": "#EE9B00",
-},
-theme3: {
+  },
+  theme3: {
     "--background": "#E6F6F9",
     "--text": "#105D7A",
     "--navbar-bg": "#0288A8",
@@ -54,8 +76,8 @@ theme3: {
     "--button-bg": "#0288A8",
     "--button-text": "#FFFFFF",
     "--navbar-active-text": "#FFD166",
-},
-theme4: {
+  },
+  theme4: {
     "--background": "#1B1B1B",
     "--text": "#CBB77B",
     "--navbar-bg": "#6B2020",
@@ -68,8 +90,8 @@ theme4: {
     "--button-bg": "#CBB77B",
     "--button-text": "#1B1B1B",
     "--navbar-active-text": "#FFD966",
-},
-theme5: {
+  },
+  theme5: {
     "--background": "#FFF7F1",
     "--text": "#322E2B",
     "--navbar-bg": "#E07A5F",
@@ -82,8 +104,8 @@ theme5: {
     "--button-bg": "#E74C3C",
     "--button-text": "#FFF7F1",
     "--navbar-active-text": "#F1C40F",
-},
-theme6: {
+  },
+  theme6: {
     "--background": "#F6FBF5",
     "--text": "#4B4A3F",
     "--navbar-bg": "#2E8B57",
@@ -96,8 +118,8 @@ theme6: {
     "--button-bg": "#2E8B57",
     "--button-text": "#F6FBF5",
     "--navbar-active-text": "#FAD02E",
-},
-theme7: {
+  },
+  theme7: {
     "--background": "#FEF6F0",
     "--text": "#2C2C2C",
     "--navbar-bg": "#C62828",
@@ -110,8 +132,8 @@ theme7: {
     "--button-bg": "#FF9800",
     "--button-text": "#FEF6F0",
     "--navbar-active-text": "#FFD54F",
-},
-theme8: {
+  },
+  theme8: {
     "--background": "#FEF2E9",
     "--text": "#2C3A67",
     "--navbar-bg": "#C77C5B",
@@ -124,8 +146,8 @@ theme8: {
     "--button-bg": "#2C3A67",
     "--button-text": "#FFFFFF",
     "--navbar-active-text": "#FDD786",
-},
-theme9: {
+  },
+  theme9: {
     "--background": "#FFF3F0",
     "--text": "#5A3E36",
     "--navbar-bg": "#F48FB1",
@@ -138,8 +160,8 @@ theme9: {
     "--button-bg": "#5A3E36",
     "--button-text": "#FFF3F0",
     "--navbar-active-text": "#FFE082",
-},
-theme10: {
+  },
+  theme10: {
     "--background": "#161616",
     "--text": "#B9A676",
     "--navbar-bg": "#4B1E1E",
@@ -152,8 +174,8 @@ theme10: {
     "--button-bg": "#B9A676",
     "--button-text": "#161616",
     "--navbar-active-text": "#FFD54F",
-},
-theme11: {
+  },
+  theme11: {
     "--background": "#FAF3E0",
     "--text": "#3B2F2F",
     "--navbar-bg": "#8B3A3A",
@@ -166,8 +188,8 @@ theme11: {
     "--button-bg": "#A0522D",
     "--button-text": "#FAF3E0",
     "--navbar-active-text": "#E4B169",
-},
-theme12: {
+  },
+  theme12: {
     "--background": "#FDFCF7",
     "--text": "#333333",
     "--navbar-bg": "#6D4C41",
@@ -180,8 +202,8 @@ theme12: {
     "--button-bg": "#FF7043",
     "--button-text": "#FDFCF7",
     "--navbar-active-text": "#FFD54F",
-},
-theme13: {
+  },
+  theme13: {
     "--background": "#F8F7F4",
     "--text": "#2A2A2A",
     "--navbar-bg": "#2C2C54",
@@ -194,8 +216,8 @@ theme13: {
     "--button-bg": "#BFA14A",
     "--button-text": "#F8F7F4",
     "--navbar-active-text": "#F7C873",
-},
-theme14: {
+  },
+  theme14: {
     "--background": "#E8F6F9",
     "--text": "#084C61",
     "--navbar-bg": "#0277BD",
@@ -208,8 +230,8 @@ theme14: {
     "--button-bg": "#0288D1",
     "--button-text": "#FFFFFF",
     "--navbar-active-text": "#FFD166",
-},
-theme15: {
+  },
+  theme15: {
     "--background": "#F5FBF3",
     "--text": "#2D3A2E",
     "--navbar-bg": "#4CAF50",
@@ -222,8 +244,8 @@ theme15: {
     "--button-bg": "#81C784",
     "--button-text": "#2D3A2E",
     "--navbar-active-text": "#FDD835",
-},
-theme16: {
+  },
+  theme16: {
     "--background": "#FFF9F7",
     "--text": "#3E2723",
     "--navbar-bg": "#D2691E",
@@ -236,8 +258,8 @@ theme16: {
     "--button-bg": "#F06292",
     "--button-text": "#FFF9F7",
     "--navbar-active-text": "#FFD54F",
-},
-theme17: {
+  },
+  theme17: {
     "--background": "#FFF8F2",
     "--text": "#2E2E2E",
     "--navbar-bg": "#FF5722",
@@ -250,8 +272,8 @@ theme17: {
     "--button-bg": "#009688",
     "--button-text": "#FFF8F2",
     "--navbar-active-text": "#FFC107",
-},
-theme18: {
+  },
+  theme18: {
     "--background": "#FFFDF6",
     "--text": "#2D1B2E",
     "--navbar-bg": "#6A0572",
@@ -264,8 +286,8 @@ theme18: {
     "--button-bg": "#E63946",
     "--button-text": "#FFFDF6",
     "--navbar-active-text": "#FFB347",
-},
-theme19: {
+  },
+  theme19: {
     "--background": "#FAFAFA",
     "--text": "#1A1A40",
     "--navbar-bg": "#1A1A40",
@@ -278,8 +300,8 @@ theme19: {
     "--button-bg": "#FFB400",
     "--button-text": "#1A1A40",
     "--navbar-active-text": "#FFDD57",
-},
-theme20: {
+  },
+  theme20: {
     "--background": "#F9FAF7",
     "--text": "#2F5233",
     "--navbar-bg": "#2F5233",
@@ -292,64 +314,62 @@ theme20: {
     "--button-bg": "#A7C957",
     "--button-text": "#2F5233",
     "--navbar-active-text": "#FFD54F",
-},
+  },
 };
 
 type Theme = Record<string, string>;
 
 export default function FetchTheme() {
+  //const { theme, setTheme } = useTheme();
 
-    const { theme, setTheme } = useTheme();
+  useEffect(() => {
+    const fetchThemeData = async () => {
+      try {
+        const res = await axios.post(
+          "https://api.fuvii.com/website/content/get",
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
 
-    useEffect(() => {
-        const fetchThemeData = async () => {
-            try {
-                const res = await axios.post(
-                    "https://api.fuvii.com/website/content/get",
-                    {
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                    }
-                );
-    
-                const themeData = res.data.find(
-                    (section: any) => section.sectionName === "activeTheme"
-                )
+        const themeData = res.data.find(
+          (section: any) => section.sectionName === "activeTheme"
+        );
 
-                if (themeData.activeTheme !== "custom") {
-                    const themeName = themeData.activeTheme;
-                    const selectedTheme = themes[themeName];
-                    console.log("Predefined theme:");
-                    // console.log(selectedTheme);
-                    setTheme(selectedTheme);
-                    // localStorage.setItem("activeTheme", JSON.stringify(selectedTheme));
-                    // console.log(localStorage.getItem("activeTheme"));
-                } else {
-                    const customThemeObj = res.data.find(
-                        (section: any) => section.sectionName === "customTheme"
-                    )
-                    const selectedTheme = customThemeObj.customTheme
-                    // console.log(selectedTheme);
-                    setTheme(selectedTheme);
-                    // localStorage.setItem("activeTheme", selectedTheme);
-                    // console.log(localStorage.getItem("activeTheme"));
-                }
-
-            } catch (error: any) {
-                if (error.response) {
-                    console.error(
-                        "Error fetching data:",
-                        `Status: ${error.response.status}, Response:`,
-                        error.response.data
-                    );
-                } else {
-                    console.error("Error fetching data:", error.message);
-                }
-            } 
+        if (themeData.activeTheme !== "custom") {
+          const themeName = themeData.activeTheme;
+          const selectedTheme = themes[themeName];
+          console.log("Predefined theme:");
+          // console.log(selectedTheme);
+          //setTheme(selectedTheme);
+          // localStorage.setItem("activeTheme", JSON.stringify(selectedTheme));
+          // console.log(localStorage.getItem("activeTheme"));
+        } else {
+          const customThemeObj = res.data.find(
+            (section: any) => section.sectionName === "customTheme"
+          );
+          const selectedTheme = customThemeObj.customTheme;
+          // console.log(selectedTheme);
+          // setTheme(selectedTheme);
+          // localStorage.setItem("activeTheme", selectedTheme);
+          // console.log(localStorage.getItem("activeTheme"));
         }
-        fetchThemeData();
-    }, [])
+      } catch (error: any) {
+        if (error.response) {
+          console.error(
+            "Error fetching data:",
+            `Status: ${error.response.status}, Response:`,
+            error.response.data
+          );
+        } else {
+          console.error("Error fetching data:", error.message);
+        }
+      }
+    };
+    fetchThemeData();
+  }, []);
 
-    return null;
+  return null;
 }

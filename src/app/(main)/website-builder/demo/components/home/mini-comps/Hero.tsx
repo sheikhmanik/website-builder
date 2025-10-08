@@ -36,7 +36,7 @@ export default function Hero({
 }) {
   const [layout, setLayout] = useState<number>(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-  
+
   // Metadata is editable here, hero section will decide metadata for the homepage
   const [metadata, setMetadata] = useState(homepageMetadata);
 
@@ -61,12 +61,14 @@ export default function Hero({
 
   async function fetchHomepageHeroData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -147,7 +149,6 @@ export default function Hero({
 
   return (
     <>
-
       <div className="relative container mx-auto">
         <div className="absolute top-13 right-3 flex bg-orange-500 rounded z-30">
           {[

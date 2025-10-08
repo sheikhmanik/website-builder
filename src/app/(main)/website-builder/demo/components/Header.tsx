@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Palette, PlusCircle, Triangle, X } from "lucide-react";
 import ColorTheme from "./theme/ColorTheme";
 import Brand from "./theme/Brand";
 import { useModalContext } from "./store/Modal";
+import { IoClose } from "react-icons/io5";
+import { useUser } from "@/context/user_context";
+import Signup from "@/components/signup";
+import { useRestaurant } from "@/app/(main)/dashboard/context/restaurant_context";
 
 export default function Header() {
   const { setIsModalFromOutside } = useModalContext();
@@ -14,8 +18,24 @@ export default function Header() {
   const [activeTab, setActiveTab] = useState<"colorTheme" | "brand">(
     "colorTheme"
   );
+  const [slugName, setSlugName] = useState<string | null>(null);
+  const [showSignup, setShowSignup] = useState(false);
+  const { token } = useUser();
+  const { restaurant } = useRestaurant();
+
+  useEffect(() => {
+    const slug = window.localStorage.getItem("website_slug");
+    if (slug) {
+      setSlugName(slug);
+    }
+  }, []);
 
   const handlePublish = () => {
+    if (!token) {
+      setShowSignup(true);
+      return;
+    }
+
     setShowPublishModal(true);
   };
 
@@ -47,7 +67,11 @@ export default function Header() {
             <button className="cursor-pointer">Change theme</button>
           </div>
 
-          <a href="/website-demo" target="_blank" rel="noopener noreferrer">
+          <a
+            href={`/demo-${slugName}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <div className="flex items-center justify-center border border-gray-300 text-gray-500 px-3 py-[7px] rounded gap-2">
               <Triangle className="rotate-90" size={16} />
               <p>Preview</p>
@@ -116,8 +140,8 @@ export default function Header() {
       {/* Publish Modal */}
       {showPublishModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-xl shadow-lg p-6 w-80 text-center">
-            <p className="text-lg font-semibold mb-4">
+          <div className="bg-white rounded-xl shadow-lg p-6 w-[90%] sm:max-w-[50%]">
+            {/* <p className="text-lg font-semibold mb-4">
               Are you sure you want to publish?
             </p>
             <div className="flex justify-center gap-4">
@@ -133,9 +157,35 @@ export default function Header() {
               >
                 Yes
               </button>
-            </div>
+            </div> */}
+            <>
+              <div className="flex flex-row items-center mb-4">
+                <p className="text-lg font-semibold flex-1">
+                  Ready to publish your website?
+                </p>
+                <IoClose
+                  size={25}
+                  className="text-black"
+                  onClick={() => setShowPublishModal(false)}
+                />
+              </div>
+              <p>Below is your website url</p>
+              <p>https://fuvii.com/{restaurant?.brand.name}</p>
+              <button className="bg-fuviiblue text-white text-base font-medium mt-3 px-5 py-2 rounded-md">
+                Pusblish My Website
+              </button>
+
+              <p className="text-lg font-semibold mt-5">
+                Have a custom domain?
+              </p>
+              <p>Map this website to your custom domain in minutes.</p>
+            </>
           </div>
         </div>
+      )}
+
+      {showSignup && (
+        <Signup onClose={() => setShowSignup(false)} onShowLogin={() => {}} />
       )}
     </>
   );

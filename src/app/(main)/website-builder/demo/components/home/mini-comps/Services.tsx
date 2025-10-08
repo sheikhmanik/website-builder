@@ -1,7 +1,18 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
-import { ArrowDown, ArrowUp, FilePlus2, Plus, RotateCw, Save, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FilePlus2,
+  Plus,
+  RotateCw,
+  Save,
+  SquarePen,
+  Trash,
+  Upload,
+  WandSparkles,
+} from "lucide-react";
 import Image from "next/image";
 import { useTheme } from "../../theme/ThemeContext";
 import { debounce } from "lodash";
@@ -12,417 +23,491 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 
 interface Component {
-    header: string;
-    subHeader: string;
-    src: string;
-};
+  header: string;
+  subHeader: string;
+  src: string;
+}
 
 type CustomButton = {
-    id: number;
-    text: string;
-    bgColor: string;
-    textColor: string;
-    url: string;
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
 };
 
-export default function Services({ openModalButton, movePosition, deleteComponent }: SectionProps) {
+export default function Services({
+  openModalButton,
+  movePosition,
+  deleteComponent,
+}: SectionProps) {
+  const { theme } = useTheme();
 
-    const { theme } = useTheme();
+  const [layout, setLayout] = useState<number>(1);
 
-    const [layout, setLayout] = useState<number>(1);
+  function regenerate() {
+    setLayout((prevLayout) => (prevLayout % 2) + 1);
+  }
 
-    function regenerate() {
-        setLayout(prevLayout => (prevLayout % 2) + 1);
-    }
+  const [header, setHeader] = useState("Our Services");
 
-    const [header, setHeader] = useState("Our Services");
-      
-    const [component1, setComponent1] = useState<Component>({
-        header: "Fine Dining Experience",
-        subHeader:
-          "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
-    });
-      
-    const [component2, setComponent2] = useState<Component>({
-        header: "Event & Catering Services",
-        subHeader:
-          "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
-    });
-      
-    const [component3, setComponent3] = useState<Component>({
-        header: "Dedicated Customer Care",
-        subHeader:
-            "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
-    });
+  const [component1, setComponent1] = useState<Component>({
+    header: "Fine Dining Experience",
+    subHeader:
+      "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
+  });
 
-    const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-    const [selectedComp, setSelectedComp] = useState<number | null>(null);
+  const [component2, setComponent2] = useState<Component>({
+    header: "Event & Catering Services",
+    subHeader:
+      "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
+  });
 
-    const [isButtonModification, setIsButtonModification] = useState(false);
-    const [buttons, setButtons] = useState<CustomButton[]>([]);
-    const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-    const [dataFetched, setDataFetched] = useState(false);
+  const [component3, setComponent3] = useState<Component>({
+    header: "Dedicated Customer Care",
+    subHeader:
+      "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
+  });
 
-    async function fetchServicesData() {
-        try {
-            const res = await axios.post(
-                "https://api.fuvii.com/website/content/get",
-                {
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                }
-            );
-        
-            const homepage = res.data.find(
-                (section: any) => section.sectionName === "homepage"
-            );
-            const servicesSection = homepage.data.services;
-        
-            if (servicesSection) {
-                setLayout(servicesSection.layout);
-                setHeader(servicesSection.header);
-                setComponent1(servicesSection.component1);
-                setComponent2(servicesSection.component2);
-                setComponent3(servicesSection.component3);
-                setButtons(servicesSection.buttons);
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [selectedComp, setSelectedComp] = useState<number | null>(null);
+
+  const [isButtonModification, setIsButtonModification] = useState(false);
+  const [buttons, setButtons] = useState<CustomButton[]>([]);
+  const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [dataFetched, setDataFetched] = useState(false);
+
+  async function fetchServicesData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
+      );
 
-        setDataFetched(true);
-    }
-    
-    useEffect(() => {
-        fetchServicesData();
-    }, []);
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const servicesSection = homepage.data.services;
 
-    function handleAddButton() {
-        const newButton: CustomButton = {
-            id: Date.now(),
-            text: "New Button",
-            bgColor: "#3B82F6", // default blue background
-            textColor: "#FFFFFF", // default white text
-            url: "#",
-        };
-        setButtons((prevButtons) => [...prevButtons, newButton]);
-    }
-
-    function handleDeleteButton(id: number | null) {
-        if (id === null) return;
-        setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
-        setIsButtonModification(false);
-        setEditingButtonId(null);
+      if (servicesSection) {
+        setLayout(servicesSection.layout);
+        setHeader(servicesSection.header);
+        setComponent1(servicesSection.component1);
+        setComponent2(servicesSection.component2);
+        setComponent3(servicesSection.component3);
+        setButtons(servicesSection.buttons);
+      }
+    } catch (error) {
+      console.error("Error fetching data:", error);
     }
 
-    function imageClicked(compNumber: number) {
-        setSelectedComp(compNumber);
-        setIsImageModalOpen(true);
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchServicesData();
+  }, []);
+
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
+  function imageClicked(compNumber: number) {
+    setSelectedComp(compNumber);
+    setIsImageModalOpen(true);
+  }
+
+  type EditingField =
+    | "header"
+    | "c1header"
+    | "c2header"
+    | "c3header"
+    | "c1subHeader"
+    | "c2subHeader"
+    | "c3subHeader";
+
+  const [editingField, setEditingField] = useState<EditingField | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  function handleEditClick(field: EditingField) {
+    setEditingField(field);
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+    if (!editingField) return;
+
+    switch (editingField) {
+      case "header":
+        setHeader(newValue);
+        break;
+      case "c1header":
+        setComponent1((prev) => ({ ...prev, header: newValue }));
+        break;
+      case "c2header":
+        setComponent2((prev) => ({ ...prev, header: newValue }));
+        break;
+      case "c3header":
+        setComponent3((prev) => ({ ...prev, header: newValue }));
+        break;
+      case "c1subHeader":
+        setComponent1((prev) => ({ ...prev, subHeader: newValue }));
+        break;
+      case "c2subHeader":
+        setComponent2((prev) => ({ ...prev, subHeader: newValue }));
+        break;
+      case "c3subHeader":
+        setComponent3((prev) => ({ ...prev, subHeader: newValue }));
+        break;
     }
 
-    type EditingField = "header" | "c1header" | "c2header" | "c3header" | "c1subHeader" | "c2subHeader" | "c3subHeader";
+    setIsModalOpen(false);
+  }
 
-    const [editingField, setEditingField] = useState<EditingField | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    
-    function handleEditClick(field: EditingField) {
-        setEditingField(field);
-        setIsModalOpen(true);
-    }
+  const { updateSection } = usePageContent();
 
-    function handleSave(newValue: string) {
-        if (!editingField) return;
-    
-        switch (editingField) {
-            case "header":
-                setHeader(newValue);
-                break;
-            case "c1header":
-                setComponent1(prev => ({ ...prev, header: newValue }));
-                break;
-            case "c2header":
-                setComponent2(prev => ({ ...prev, header: newValue }));
-                break;
-            case "c3header":
-                setComponent3(prev => ({ ...prev, header: newValue }));
-                break;
-            case "c1subHeader":
-                setComponent1(prev => ({ ...prev, subHeader: newValue }));
-                break;
-            case "c2subHeader":
-                setComponent2(prev => ({ ...prev, subHeader: newValue }));
-                break;
-            case "c3subHeader":
-                setComponent3(prev => ({ ...prev, subHeader: newValue }));
-                break;
-        }
-    
-        setIsModalOpen(false);
-    }
+  useEffect(() => {
+    if (!dataFetched) return;
+    updateSection("homepage", "services", {
+      layout,
+      header,
+      component1,
+      component2,
+      component3,
+      buttons,
+    });
+  }, [layout, header, component1, component2, component3, buttons]);
 
-    const { updateSection } = usePageContent();
-
-    useEffect(() => {
-        if(!dataFetched) return;
-        updateSection("homepage", "services", {
-            layout,
-            header,
-            component1,
-            component2,
-            component3,
-            buttons,
-        });
-    }, [layout, header, component1, component2, component3, buttons]);
-    
-    return (
-        <div className="relative container mx-auto pt-15 px-5"
-            style={{ color: theme["--text"] }}
-        >
-
-            <div className="relative container mx-auto">
-                <div className="absolute right-0 flex bg-orange-500 rounded z-30">
-                    {[
-                        { icon: <RotateCw size={15} />, tooltip: "Regenerate", onClick: regenerate },
-                        { icon: <FilePlus2 size={15} />, tooltip: "Add Section", onClick: () => openModalButton("services") },
-                        { icon: <ArrowUp size={15} />, tooltip: "Move Up", onClick: () => movePosition("services", "up") },
-                        { icon: <ArrowDown size={15} />, tooltip: "Move Down", onClick: () => movePosition("services", "down") },
-                        { icon: <Trash size={15} />, tooltip: "Delete", onClick: () => deleteComponent("services") },
-                        { icon: <WandSparkles size={15} />, tooltip: "Edit With Ai", onClick: () => console.log("This button is for Ai") },
-                        { icon: <Plus size={15} />, tooltip: "Add Button", onClick: () => handleAddButton() },
-                    ].map(({ icon, tooltip, onClick }, idx) => (
-                        <button
-                            key={idx}
-                            onClick={onClick}
-                            className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
-                        >
-                            {icon}
-                            <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                                {tooltip}
-                            </span>
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <div className="mt-15 flex items-center justify-center">
-                <div className="relative group">
-                    <p
-                        className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
-                        onClick={() => handleEditClick("header")}
-                        dangerouslySetInnerHTML={{ __html: header }}
-                    />
-                    <SquarePen
-                        size={24}
-                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                        onClick={() => handleEditClick("header")}
-                    />
-                </div>
-            </div>
-
-            {layout === 1 && (
-            <div className="grid md:grid-cols-3 gap-8 mt-10">
-                {[component1, component2, component3].map((comp, idx) => (
-                <div
-                    key={idx}
-                    className="bg-[var(--card)] rounded-2xl shadow-lg overflow-hidden transition hover:scale-105"
-                    style={{ color: theme["--card-text"] }}
-                >
-                    <div className="relative w-full min-h-[250px] md:min-h-[400px] group">
-                    <Image
-                        src={comp.src}
-                        alt={comp.header}
-                        fill
-                        className="object-cover rounded-xl"
-                    />
-                    <div
-                        className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl"
-                        onClick={() => imageClicked(idx + 1)}
-                    >
-                        <div className="bg-orange-500 p-3 rounded-full shadow-lg">
-                            <Upload size={28} className="text-white" />
-                        </div>
-                    </div>
-                    </div>
-
-                    <div className="p-6">
-                    {/* Header */}
-                    <div className="relative group inline-block">
-                        <h3
-                        className="text-xl font-semibold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
-                        onClick={() => handleEditClick(`c${idx + 1}header` as EditingField)}
-                        dangerouslySetInnerHTML={{ __html: comp.header }}
-                        />
-                        <SquarePen
-                        size={20}
-                        className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer transition"
-                        onClick={() => handleEditClick(`c${idx + 1}header` as EditingField)}
-                        />
-                    </div>
-
-                    {/* Subheader */}
-                    <div className="relative group inline-block mt-2">
-                        <p
-                        className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
-                        onClick={() => handleEditClick(`c${idx + 1}subHeader` as EditingField)}
-                        dangerouslySetInnerHTML={{ __html: comp.subHeader }}
-                        />
-                        <SquarePen
-                        size={20}
-                        className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer transition"
-                        onClick={() => handleEditClick(`c${idx + 1}subHeader` as EditingField)}
-                        />
-                    </div>
-                    </div>
-                </div>
-                ))}
-            </div>
-            )}
-
-            {layout === 2 && (
-            <div className="relative mt-10 space-y-12">
-                {[component1, component2, component3].map((comp, idx) => (
-                <div
-                    key={idx}
-                    className={`flex flex-col md:flex-row ${
-                    idx % 2 === 1 ? "md:flex-row-reverse" : ""
-                    } items-center gap-8`}
-                >
-                    {/* Image Section */}
-                    <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
-                    <Image
-                        src={comp.src}
-                        alt={comp.header}
-                        fill
-                        className="object-cover rounded-xl"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
-                        <div
-                        className="bg-orange-500 p-3 rounded-full shadow-lg"
-                        onClick={() =>
-                            document.getElementById(`c${idx + 1}ImgServices`)?.click()
-                        }
-                        >
-                        <Upload size={28} className="text-white" />
-                        </div>
-                    </div>
-                    </div>
-                    <input
-                    id={`c${idx + 1}ImgServices`}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                        const reader = new FileReader();
-                        reader.onloadend = () => {
-                            if (idx === 0) setComponent1((prev) => (prev ? { ...prev, src: reader.result as string } : prev));
-                            if (idx === 1) setComponent2((prev) => (prev ? { ...prev, src: reader.result as string } : prev));
-                            if (idx === 2) setComponent3((prev) => (prev ? { ...prev, src: reader.result as string } : prev));
-                            e.target.value = "";
-                        };
-                        reader.readAsDataURL(file);
-                        }
-                    }}
-                    />
-
-                    {/* Text Section */}
-                    <div className="flex-1 space-y-2">
-                    <div className="relative group">
-                        <h3
-                        className="text-2xl font-bold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] inline-block"
-                        onClick={() =>
-                            handleEditClick(`c${idx + 1}header` as EditingField)
-                        }
-                        dangerouslySetInnerHTML={{ __html: comp.header }}
-                        />
-                        <SquarePen
-                        size={20}
-                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                        onClick={() =>
-                            handleEditClick(`c${idx + 1}header` as EditingField)
-                        }
-                        />
-                    </div>
-                    <div className="relative group">
-                        <p
-                        className="text-base text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
-                        onClick={() =>
-                            handleEditClick(`c${idx + 1}subHeader` as EditingField)
-                        }
-                        dangerouslySetInnerHTML={{ __html: comp.subHeader }}
-                        />
-                        <SquarePen
-                        size={20}
-                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                        onClick={() =>
-                            handleEditClick(`c${idx + 1}subHeader` as EditingField)
-                        }
-                        />
-                    </div>
-                    </div>
-                </div>
-                ))}
-            </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons.map((button) => (
-                    <div key={button.id} className="relative">
-                        <a
-                            style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                            className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                            onClick={() => {
-                                setIsButtonModification(true);
-                                setEditingButtonId(button.id);
-                            }}
-                        >
-                            {button.text}
-                        </a>
-                    </div>
-                ))}
-            </div>
-
-
-            <EditModal
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                onSave={handleSave}
-                value={
-                    editingField === "header" ? header :
-                    editingField === "c1header" ? component1.header :
-                    editingField === "c2header" ? component2.header :
-                    editingField === "c3header" ? component3.header :
-                    editingField === "c1subHeader" ? component1.subHeader :
-                    editingField === "c2subHeader" ? component2.subHeader :
-                    editingField === "c3subHeader" ? component3.subHeader :
-                    ""
-                }
-            />
-
-            <ImageBoard
-                isOpen={isImageModalOpen}
-                onClose={() => setIsImageModalOpen(false)}
-                onSelectImage={(url => {
-                    if (selectedComp === 1) setComponent1(prev => prev ? { ...prev, src: url } : prev);
-                    if (selectedComp === 2) setComponent2(prev => prev ? { ...prev, src: url } : prev);
-                    if (selectedComp === 3) setComponent3(prev => prev ? { ...prev, src: url } : prev);
-                })}
-            />
-
-            <EditButtonModal
-                isOpen={isButtonModification}
-                buttons={buttons}
-                editingButtonId={editingButtonId}
-                setButtons={setButtons}
-                setIsOpen={setIsButtonModification}
-                handleDeleteButton={handleDeleteButton}
-            />
-
+  return (
+    <div
+      className="relative container mx-auto pt-15 px-5"
+      style={{ color: theme["--text"] }}
+    >
+      <div className="relative container mx-auto">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+          {[
+            {
+              icon: <RotateCw size={15} />,
+              tooltip: "Regenerate",
+              onClick: regenerate,
+            },
+            {
+              icon: <FilePlus2 size={15} />,
+              tooltip: "Add Section",
+              onClick: () => openModalButton("services"),
+            },
+            {
+              icon: <ArrowUp size={15} />,
+              tooltip: "Move Up",
+              onClick: () => movePosition("services", "up"),
+            },
+            {
+              icon: <ArrowDown size={15} />,
+              tooltip: "Move Down",
+              onClick: () => movePosition("services", "down"),
+            },
+            {
+              icon: <Trash size={15} />,
+              tooltip: "Delete",
+              onClick: () => deleteComponent("services"),
+            },
+            {
+              icon: <WandSparkles size={15} />,
+              tooltip: "Edit With Ai",
+              onClick: () => console.log("This button is for Ai"),
+            },
+            {
+              icon: <Plus size={15} />,
+              tooltip: "Add Button",
+              onClick: () => handleAddButton(),
+            },
+          ].map(({ icon, tooltip, onClick }, idx) => (
+            <button
+              key={idx}
+              onClick={onClick}
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+            >
+              {icon}
+              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                {tooltip}
+              </span>
+            </button>
+          ))}
         </div>
-    )
+      </div>
+
+      <div className="mt-15 flex items-center justify-center">
+        <div className="relative group">
+          <p
+            className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+            onClick={() => handleEditClick("header")}
+            dangerouslySetInnerHTML={{ __html: header }}
+          />
+          <SquarePen
+            size={24}
+            className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+            onClick={() => handleEditClick("header")}
+          />
+        </div>
+      </div>
+
+      {layout === 1 && (
+        <div className="grid md:grid-cols-3 gap-8 mt-10">
+          {[component1, component2, component3].map((comp, idx) => (
+            <div
+              key={idx}
+              className="bg-[var(--card)] rounded-2xl shadow-lg overflow-hidden transition hover:scale-105"
+              style={{ color: theme["--card-text"] }}
+            >
+              <div className="relative w-full min-h-[250px] md:min-h-[400px] group">
+                <Image
+                  src={comp.src}
+                  alt={comp.header}
+                  fill
+                  className="object-cover rounded-xl"
+                />
+                <div
+                  className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl"
+                  onClick={() => imageClicked(idx + 1)}
+                >
+                  <div className="bg-orange-500 p-3 rounded-full shadow-lg">
+                    <Upload size={28} className="text-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6">
+                {/* Header */}
+                <div className="relative group inline-block">
+                  <h3
+                    className="text-xl font-semibold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)]"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}header` as EditingField)
+                    }
+                    dangerouslySetInnerHTML={{ __html: comp.header }}
+                  />
+                  <SquarePen
+                    size={20}
+                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer transition"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}header` as EditingField)
+                    }
+                  />
+                </div>
+
+                {/* Subheader */}
+                <div className="relative group inline-block mt-2">
+                  <p
+                    className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}subHeader` as EditingField)
+                    }
+                    dangerouslySetInnerHTML={{ __html: comp.subHeader }}
+                  />
+                  <SquarePen
+                    size={20}
+                    className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer transition"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}subHeader` as EditingField)
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {layout === 2 && (
+        <div className="relative mt-10 space-y-12">
+          {[component1, component2, component3].map((comp, idx) => (
+            <div
+              key={idx}
+              className={`flex flex-col md:flex-row ${
+                idx % 2 === 1 ? "md:flex-row-reverse" : ""
+              } items-center gap-8`}
+            >
+              {/* Image Section */}
+              <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px] group">
+                <Image
+                  src={comp.src}
+                  alt={comp.header}
+                  fill
+                  className="object-cover rounded-xl"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
+                  <div
+                    className="bg-orange-500 p-3 rounded-full shadow-lg"
+                    onClick={() =>
+                      document.getElementById(`c${idx + 1}ImgServices`)?.click()
+                    }
+                  >
+                    <Upload size={28} className="text-white" />
+                  </div>
+                </div>
+              </div>
+              <input
+                id={`c${idx + 1}ImgServices`}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                      if (idx === 0)
+                        setComponent1((prev) =>
+                          prev
+                            ? { ...prev, src: reader.result as string }
+                            : prev
+                        );
+                      if (idx === 1)
+                        setComponent2((prev) =>
+                          prev
+                            ? { ...prev, src: reader.result as string }
+                            : prev
+                        );
+                      if (idx === 2)
+                        setComponent3((prev) =>
+                          prev
+                            ? { ...prev, src: reader.result as string }
+                            : prev
+                        );
+                      e.target.value = "";
+                    };
+                    reader.readAsDataURL(file);
+                  }
+                }}
+              />
+
+              {/* Text Section */}
+              <div className="flex-1 space-y-2">
+                <div className="relative group">
+                  <h3
+                    className="text-2xl font-bold mb-3 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] inline-block"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}header` as EditingField)
+                    }
+                    dangerouslySetInnerHTML={{ __html: comp.header }}
+                  />
+                  <SquarePen
+                    size={20}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}header` as EditingField)
+                    }
+                  />
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-base text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}subHeader` as EditingField)
+                    }
+                    dangerouslySetInnerHTML={{ __html: comp.subHeader }}
+                  />
+                  <SquarePen
+                    size={20}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() =>
+                      handleEditClick(`c${idx + 1}subHeader` as EditingField)
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+        {buttons.map((button) => (
+          <div key={button.id} className="relative">
+            <a
+              style={{
+                backgroundColor: button.bgColor,
+                color: button.textColor,
+              }}
+              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+              onClick={() => {
+                setIsButtonModification(true);
+                setEditingButtonId(button.id);
+              }}
+            >
+              {button.text}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <EditModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+        value={
+          editingField === "header"
+            ? header
+            : editingField === "c1header"
+            ? component1.header
+            : editingField === "c2header"
+            ? component2.header
+            : editingField === "c3header"
+            ? component3.header
+            : editingField === "c1subHeader"
+            ? component1.subHeader
+            : editingField === "c2subHeader"
+            ? component2.subHeader
+            : editingField === "c3subHeader"
+            ? component3.subHeader
+            : ""
+        }
+      />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(url) => {
+          if (selectedComp === 1)
+            setComponent1((prev) => (prev ? { ...prev, src: url } : prev));
+          if (selectedComp === 2)
+            setComponent2((prev) => (prev ? { ...prev, src: url } : prev));
+          if (selectedComp === 3)
+            setComponent3((prev) => (prev ? { ...prev, src: url } : prev));
+        }}
+      />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
+      />
+    </div>
+  );
 }

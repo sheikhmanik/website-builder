@@ -55,7 +55,7 @@ export default function Footer(payload: { slug: string }) {
               <ul className="space-y-5">
                 {footerItems.map((item: any, index: number) => (
                   <a
-                    href={item.href}
+                    href={`/${payload.slug}${item.href}`}
                     key={item.href}
                     className="flex items-center justify-between"
                   >
@@ -125,7 +125,7 @@ export default function Footer(payload: { slug: string }) {
             <ul className="flex items-center justify-center flex-wrap py-5 gap-7">
               {footerItems.map((item: any, index: number) => (
                 <a
-                  href={item.href}
+                  href={`/${payload.slug}${item.href}`}
                   key={item.href}
                   className="flex items-center justify-between"
                 >
@@ -186,7 +186,7 @@ export default function Footer(payload: { slug: string }) {
               <ul className="flex items-center justify-center flex-wrap py-5 gap-7">
                 {footerItems.map((item: any, index: number) => (
                   <a
-                    href={item.href}
+                    href={`/${payload.slug}${item.href}`}
                     key={item.href}
                     className="flex items-center justify-between"
                   >

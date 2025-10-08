@@ -52,14 +52,56 @@ export default function Navbar() {
   const [navbarItems, setNavbarItems] = useState<NavbarItem[]>([
     { href: "/", label: "Home", title: "", description: "", keywords: "" },
     { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
-    { href: "/gallery", label: "Gallery", title: "", description: "", keywords: "" },
+    {
+      href: "/gallery",
+      label: "Gallery",
+      title: "",
+      description: "",
+      keywords: "",
+    },
     { href: "/map", label: "Map", title: "", description: "", keywords: "" },
-    { href: "/blogs", label: "Blogs", title: "", description: "", keywords: "" },
-    { href: "/about", label: "About", title: "", description: "", keywords: "" },
-    { href: "/contact", label: "Contact", title: "", description: "", keywords: "" },
-    { href: "/testimonials", label: "Testimonials", title: "", description: "", keywords: "" },
-    { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
-    { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
+    {
+      href: "/blogs",
+      label: "Blogs",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/about",
+      label: "About",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/contact",
+      label: "Contact",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/testimonials",
+      label: "Testimonials",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/order-online",
+      label: "Order Online",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/reserve-table",
+      label: "Book a Table",
+      title: "",
+      description: "",
+      keywords: "",
+    },
   ]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const handleChange = (
@@ -134,34 +176,41 @@ export default function Navbar() {
 
   async function fetchNavbarData() {
     try {
-        const res = await axios.post("https://api.fuvii.com/website/content/get", {
-            headers: { "Content-Type": "application/json" },
-        });
-
-        const navbar = res.data.find(
-          (section: any) => section.sectionName === "navbar"
-        );
-
-        const navbarData = navbar.data.navbarData;
-        console.log(navbarData);
-
-        if (navbarData) {
-          setLayout(navbarData.layout);
-          setLogo(navbarData.logo);
-          setNavbarItems(navbarData.navbarItems ?? []);
-          setDeletedItems(navbarData.deletedItems ?? []);
-          setCallUs(navbarData.callUs);
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
+      );
+
+      const navbar = res.data.find(
+        (section: any) => section.sectionName === "navbar"
+      );
+
+      const navbarData = navbar.data.navbarData;
+      //console.log(navbarData);
+
+      if (navbarData) {
+        setLayout(navbarData.layout);
+        setLogo(navbarData.logo);
+        setNavbarItems(navbarData.navbarItems ?? []);
+        setDeletedItems(navbarData.deletedItems ?? []);
+        setCallUs(navbarData.callUs);
+      }
     } catch (error: any) {
-        if (error.response) {
-            console.error(
-                "Error fetching footer data:",
-                `Status: ${error.response.status}, Response:`,
-                error.response.data
-            );
-        } else {
-            console.error("Error fetching footer data:", error.message);
-        }
+      if (error.response) {
+        console.error(
+          "Error fetching footer data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching footer data:", error.message);
+      }
     }
 
     setDataFetched(true);
@@ -174,8 +223,12 @@ export default function Navbar() {
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("navbar", "navbarData", {
-      layout, logo, navbarItems, deletedItems, callUs
-    })
+      layout,
+      logo,
+      navbarItems,
+      deletedItems,
+      callUs,
+    });
   }, [layout, logo, navbarItems, deletedItems, callUs]);
 
   // =========================================================
@@ -184,7 +237,6 @@ export default function Navbar() {
 
   return (
     <>
-
       {layout === 1 && (
         <header
           style={{
@@ -595,13 +647,14 @@ export default function Navbar() {
                 {/* Dropdown editor */}
                 {editingIndex === index && (
                   <div className="mt-2 flex flex-col gap-2 bg-white border p-2 rounded shadow-sm w-full">
-                    
                     <div className="flex flex-col gap-1">
                       <p className="text-sm">Menu display name</p>
                       <input
                         type="text"
                         value={item.label}
-                        onChange={(e) => handleChange(index, "label", e.target.value)}
+                        onChange={(e) =>
+                          handleChange(index, "label", e.target.value)
+                        }
                         className="border px-2 py-1 rounded"
                         placeholder="Enter page title"
                       />
@@ -612,17 +665,23 @@ export default function Navbar() {
                       <input
                         type="text"
                         value={item.title}
-                        onChange={(e) => handleChange(index, "title", e.target.value)}
+                        onChange={(e) =>
+                          handleChange(index, "title", e.target.value)
+                        }
                         className="border px-2 py-1 rounded"
                         placeholder="Enter page title"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1">
-                      <p className="text-sm">Meta / Page Description (optional)</p>
+                      <p className="text-sm">
+                        Meta / Page Description (optional)
+                      </p>
                       <textarea
                         value={item.description}
-                        onChange={(e) => handleChange(index, "description", e.target.value)}
+                        onChange={(e) =>
+                          handleChange(index, "description", e.target.value)
+                        }
                         className="border px-2 py-1 rounded min-h-[80px] resize-y"
                         placeholder="Enter page description"
                       />
@@ -632,12 +691,13 @@ export default function Navbar() {
                       <p className="text-sm">Meta / Page Keywords (optional)</p>
                       <textarea
                         value={item.keywords}
-                        onChange={(e) => handleChange(index, "keywords", e.target.value)}
+                        onChange={(e) =>
+                          handleChange(index, "keywords", e.target.value)
+                        }
                         className="border px-2 py-1 rounded min-h-[60px] resize-y"
                         placeholder="Enter keywords (comma separated)"
                       />
                     </div>
-
                   </div>
                 )}
               </div>

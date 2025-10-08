@@ -297,13 +297,20 @@ export const metadata: Metadata = {
 };
 
 // Fetch theme from backend (runs on the server)
-async function getThemeFromBackend() {
+async function getThemeFromBackend(slug: string) {
   try {
-    const res = await axios.post("https://api.fuvii.com/website/content/get", {
-      headers: {
-        "Content-Type": "application/json",
+    const brandSlug = slug.replace("demo-", "");
+    const res = await axios.post(
+      slug.includes("demo-")
+        ? "https://api.fuvii.com/website/draft/get"
+        : "https://api.fuvii.com/website/content/get",
+      {
+        slug: brandSlug,
       },
-    });
+      {
+        headers: { "Content-Type": "application/json" },
+      }
+    );
 
     const themeData = res.data.find(
       (section: any) => section.sectionName === "activeTheme"
@@ -344,7 +351,7 @@ export default async function RootLayout({
     brandslug: string;
   };
 }>) {
-  const theme = await getThemeFromBackend();
+  const theme = await getThemeFromBackend(params.brandslug);
 
   // Convert theme object into CSS variables
   const cssVars = Object.entries(theme)
@@ -353,7 +360,7 @@ export default async function RootLayout({
 
   return (
     <Suspense>
-      <WebsiteDataProvider>
+      <WebsiteDataProvider brandslug={params.brandslug}>
         <style>{`:root { ${cssVars} }`}</style>
         <Navbar slug={params.brandslug} />
         {children}

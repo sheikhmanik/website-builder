@@ -193,7 +193,8 @@ export default function Testimonials({
       id: Date.now(),
       name: "New Customer",
       role: "Customer",
-      image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
       testimonial: "This is a new testimonial. Click the edit icon to modify.",
     };
     setTestimonialsData((prev) => [...prev, newTestimonial]);
@@ -203,14 +204,17 @@ export default function Testimonials({
 
   async function fetchTestimonialsData() {
     try {
+      const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/content/get",
+        "https://api.fuvii.com/website/draft/get",
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
         }
       );
+
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
