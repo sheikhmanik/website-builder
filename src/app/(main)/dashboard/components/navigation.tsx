@@ -184,7 +184,7 @@ export default function AdminNavigation() {
               Interacive Orders
             </Link>
             <Link
-              href={"#"}
+              href={"/dashboard/interactive-dining/staff"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-white hover:font-semibold hover:underline"
             >

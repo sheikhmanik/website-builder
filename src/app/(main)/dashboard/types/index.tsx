@@ -1266,3 +1266,16 @@ export type BillBoostUpsellData = {
   isOn: boolean;
   items: RestaurantMenuItem[];
 };
+
+export type StaffData = {
+  id: string;
+  isActive: string;
+  joinedAt: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    mobile: string;
+    permissions: string[];
+  };
+};

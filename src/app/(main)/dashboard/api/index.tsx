@@ -770,3 +770,25 @@ export const postRestaurant = async ({
   const { data } = await API.post(`/brands/${brandId}/restaurants`, input);
   return data;
 };
+
+// Get staff list
+export const getRestaurantStaff = async (restaurantId: string) => {
+  const { data } = await API.post("/staff/list", {
+    restaurantId,
+  });
+  return data;
+};
+
+// Create / update staff
+export const createStaff = async (payload: {
+  restaurantId: string;
+  id?: string;
+  name: string;
+  mobile: string;
+  email?: string;
+  password: string;
+  permissions: string[];
+}) => {
+  const { data } = await API.post("/staff/create", payload);
+  return data;
+};

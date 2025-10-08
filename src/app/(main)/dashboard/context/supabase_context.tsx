@@ -14,6 +14,7 @@ import { RealtimeChannel } from "@supabase/supabase-js";
 import { supabase } from "@/utils/supabase_client";
 import { refreshCart } from "../api";
 import { useRestaurant } from "./restaurant_context";
+import { KotQueueItem } from "@/types";
 
 type Props = {
   loadCompleted: boolean;
@@ -27,7 +28,9 @@ const LocalStateProvider = LocalStateContext.Provider;
 const SupabaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [loadCompleted, setLoadCompleted] = useState(false);
   const updateGroupId = useStateProvider((state) => state.addToGroupId);
+  const removeGroupId = useStateProvider((state) => state.removeGroupId);
   const updateCart = useStateProvider((state) => state.updateCart);
+  const updateKotQueue = useStateProvider((state) => state.updateKotQueue);
   const updateItems = useStateProvider((state) => state.updateItems);
   const { token } = useAuth();
   const { restaurant } = useRestaurant();
@@ -141,7 +144,12 @@ const SupabaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
           }
 
           const payload = resp.new;
-          reloadCart(payload.groupId);
+
+          if (payload.status == "completed" || payload.status == "cancelled") {
+            removeGroupId(payload.groupId);
+          } else {
+            reloadCart(payload.groupId);
+          }
         }
       )
       .subscribe();
@@ -172,6 +180,10 @@ const SupabaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
         total: 0,
       });
 
+      if (data.kotQueue) {
+        updateKotQueue(groupId, data.kotQueue);
+      }
+
       await reloadCart(groupId);
     }
   };
@@ -188,6 +200,10 @@ const SupabaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
           discounts: resp.discounts,
           total: resp.total,
         });
+
+        if (resp.kotQueue) {
+          updateKotQueue(groupId, resp.kotQueue);
+        }
       }
     }
   };
