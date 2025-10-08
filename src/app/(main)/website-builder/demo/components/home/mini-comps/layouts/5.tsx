@@ -19,6 +19,7 @@ import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
+import AddItemButton from "../../../ui/AddItemButton";
 
 type CustomButton = {
   id: number;
@@ -73,6 +74,19 @@ export default function LayoutFive({
     setEditingObjectId(textId);
     setEditingField(typeof field === "number" ? `object${field}` : "header");
     setIsModalOpen(true);
+  }
+
+  function addItem() {
+    const newItem = {
+      id: Date.now(),
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    };
+    setObjects((prev) => [...prev, newItem]);
+  }
+
+  function removeItem(id: number) {
+    setObjects((prev) => prev.filter((obj) => obj.id !== id));
   }
 
   function handleSave(newValue: string) {
@@ -255,17 +269,25 @@ export default function LayoutFive({
                   </div>
                 </div>
               </div>
-              <div className="relative group">
-                <p
-                  className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
-                  onClick={() => handleEditClick(object.id)}
-                  dangerouslySetInnerHTML={{ __html: object.text }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick(object.id)}
-                />
+              <div>
+                <div className="relative group">
+                  <p
+                    className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
+                    onClick={() => handleEditClick(object.id)}
+                    dangerouslySetInnerHTML={{ __html: object.text }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick(object.id)}
+                  />
+                </div>
+                <div
+                  className="cursor-pointer pt-1"
+                  onClick={() => removeItem(object.id)}
+                >
+                  <Trash2 size={16} />
+                </div>
               </div>
             </div>
           ))}
@@ -290,6 +312,12 @@ export default function LayoutFive({
             </a>
           </div>
         ))}
+      </div>
+
+      <div className="mt-5 flex items-center justify-center">
+        <button onClick={() => addItem()}>
+          <AddItemButton />
+        </button>
       </div>
 
       <EditModal

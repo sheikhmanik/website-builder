@@ -16,6 +16,7 @@ import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
+import AddItemButton from "../../../ui/AddItemButton";
 
 type CustomButton = {
   id: number;
@@ -243,7 +244,7 @@ export default function LayoutSeven({
         </div>
 
         <div className="flex items-center justify-center">
-          <div className="w-full flex flex-col items-center justify-start max-w-xl text-start gap-5 sm:gap-10">
+          <div className="w-full flex flex-col items-start justify-start max-w-xl text-start gap-5 sm:gap-10">
             {objects.map((object: any, index: number) => (
               <div key={object.id} className="flex flex-col gap-3">
                 <div className="flex items-center justify-center gap-2 sm:gap-3">
@@ -281,6 +282,12 @@ export default function LayoutSeven({
                         onClick={() => handleEditClick("itemText", object.id)}
                       />
                     </div>
+                    <div
+                      className="cursor-pointer pt-1"
+                      onClick={() => removeItem(object.id)}
+                    >
+                      <Trash2 size={16} />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -307,6 +314,12 @@ export default function LayoutSeven({
             </a>
           </div>
         ))}
+      </div>
+
+      <div className="mt-5 flex items-center justify-center">
+        <button onClick={() => addItem()}>
+          <AddItemButton />
+        </button>
       </div>
 
       <EditModal
