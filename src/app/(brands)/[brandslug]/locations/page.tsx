@@ -36,7 +36,7 @@ export default function LocationPage({
   };
 
   return (
-    <div className="bg-[var(--background)]">
+    <div className="bg-[var(--background)] px-5">
       <div className="w-full sm:max-w-[80%] mx-auto py-8">
         <div className="flex flex-row items-center w-full">
           <h1 className="text-2xl font-semibold text-[var(--text)] flex-[1.5]">
@@ -52,7 +52,7 @@ export default function LocationPage({
             />
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-5 w-full mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full mt-8">
           {restaurants
             ?.filter(
               (r) =>
