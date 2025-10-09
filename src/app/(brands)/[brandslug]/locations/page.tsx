@@ -1,14 +1,12 @@
 "use client";
 import axios from "axios";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 export default function LocationPage({
   params,
 }: {
-  params: {
-    brandslug: string;
-  };
+  params: Promise<{ brandslug: string }>;
 }) {
   //const userId = "cm2vy84o100018mxubwmdsy03";
   const [query, setQuery] = useState("");
@@ -21,6 +19,7 @@ export default function LocationPage({
       slug: string;
     }[]
   >([]);
+  const payload = use(params);
 
   useEffect(() => {
     loadRestaurants();
@@ -30,7 +29,7 @@ export default function LocationPage({
     const { data } = await axios.post(
       "https://api.fuvii.com/brand/slug/restaurants",
       {
-        slug: params.brandslug,
+        slug: payload.brandslug,
       }
     );
     setRestaurants(data);
@@ -55,8 +54,7 @@ export default function LocationPage({
         </div>
         <div className="grid grid-cols-3 gap-5 w-full mt-8">
           {restaurants
-            ?.filter((r) => r.name.toLowerCase().includes("haven"))
-            .filter(
+            ?.filter(
               (r) =>
                 !query ||
                 query.length < 2 ||
@@ -72,7 +70,7 @@ export default function LocationPage({
                 <p className="text-sm">{r.area}</p>
                 <Link
                   href={`/restaurant/${
-                    params.brandslug
+                    payload.brandslug
                   }/${r.city.toLowerCase()}/${r.slug}`}
                   className="block text-center bg-[var(--button-bg)] text-[var(--button-text)] text-base font-medium mt-3 py-2 rounded-md hover:bg-black hover:text-white"
                 >

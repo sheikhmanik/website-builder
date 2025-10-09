@@ -113,6 +113,7 @@ export type RestaurantItem = {
   ambience?: string;
   service?: string;
   parking?: string;
+  jsonData?: string;
   RestaurantTiming?: {
     id: string;
     restaurantId: string;

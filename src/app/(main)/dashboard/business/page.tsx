@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Modal from "../components/modal";
+import axios from "axios";
 
 export default function ManageBusiness() {
   const [loading, setLoading] = useState(false);
@@ -28,6 +29,20 @@ export default function ManageBusiness() {
   const [openBrandModal, setOpenBrandModal] = useState(false);
   const [selectedBrand, setSelectedBrand] = useState<Brand | null>(null);
   const [brandName, setBrandName] = useState("");
+  const [restaurantId, setRestaurantId] = useState<string | null>(null);
+  const [showCreatePage, setShowCreatePage] = useState(false);
+
+  const [query, setQuery] = useState("");
+  const [description, setDescription] = useState("");
+  const [place, setPlace] = useState<{
+    description: string;
+    place_id: string;
+  } | null>(null);
+
+  const [results, setResults] = useState<
+    Array<{ description: string; place_id: string }>
+  >([]);
+
   const {
     restaurant,
     restaurants,
@@ -47,6 +62,42 @@ export default function ManageBusiness() {
     dataLoaded.current = true;
     loadUserBusiness();
   }, []);
+
+  useEffect(() => {
+    // Search via API with debounce
+    const delayDebounceFn = setTimeout(() => {
+      if (query.length > 2) {
+        doAutoComplete(query);
+      } else {
+        doAutoComplete(null);
+      }
+    }, 300);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [query]);
+
+  const doAutoComplete = async (input: string | null) => {
+    if (!input) {
+      setResults([]);
+      return;
+    }
+
+    try {
+      const { data } = await axios.get(
+        `https://aiagent.fuvii.com/autocomplete?input_text=${input}`,
+        {
+          headers: { "ngrok-skip-browser-warning": "1" },
+        }
+      );
+      if (data) {
+        setResults(data);
+      } else {
+        setResults([]);
+      }
+    } catch (error) {
+      console.error("Error fetching autocomplete results:", error);
+    }
+  };
 
   const loadUserBusiness = async () => {
     if (!token) return;
@@ -117,6 +168,127 @@ export default function ManageBusiness() {
       return;
     }
     push("/dashboard/business/restaurant");
+  };
+
+  const uploadImageToS3 = async (photoUrl: string) => {
+    const pts = photoUrl.split("=");
+    const resp = await axios
+      .post("https://api.fuvii.com/image/download", {
+        image: `${pts[0]}=w800-h800`,
+      })
+      .catch((err) => {
+        console.log("error in getting image from Google");
+      });
+
+    return resp?.data?.message;
+  };
+
+  const generatedSlug = (name: string) => {
+    const trash = /[^0-9a-z]/gi;
+    return name.replace(trash, " ").trim().replace(/\s+/g, "-").toLowerCase();
+  };
+
+  const getRestaurantDetails = async () => {
+    setLoading(true);
+    const { data } = await axios.get(
+      `https://aiagent.fuvii.com/restaurant-details?place_id=${place?.place_id}`
+    );
+
+    const imgResp = await axios.post(
+      `https://aiagent.fuvii.com/competition/placedetails`,
+      {
+        place_id: place?.place_id,
+      }
+    );
+
+    if (data.additional_info) {
+      // Get restaurant details json
+      // Update to S3
+      let mainImage = null;
+      if (imgResp?.data?.mainImage) {
+        mainImage = await uploadImageToS3(imgResp?.data?.mainImage);
+      }
+
+      let otherImages = [];
+      if (imgResp?.data?.otherImages) {
+        otherImages = await Promise.all(
+          imgResp?.data?.otherImages.map((p: string) => uploadImageToS3(p))
+        );
+      }
+
+      const jsonData = {
+        aboutus: data.additional_info.what_we_stand_for,
+        contactus: {
+          address: data.additional_info.formatted_address,
+          number: data.additional_info.formatted_phone_number,
+        },
+        banner: mainImage,
+        otherImages: otherImages,
+        header: `Welcome to ${data.additional_info?.name}!`,
+        subHeader: data.additional_info?.tagline,
+        faqs: data.additional_info?.faq?.map((f: any) => ({
+          question: f.question,
+          answer: f.answer,
+        })),
+        reviews: data.additional_info?.reviews?.map((r: any, idx: number) => ({
+          id: idx + 1,
+          rating: r.rating,
+          title: r.author_name,
+          review: r.text,
+        })),
+        topDishes: data.additional_info?.dishes_list
+          ?.filter((d: any) => !d.dish.toLowerCase().includes("chef"))
+          .map((d: any, idx: number) => ({
+            id: idx + 1,
+            name: d.dish,
+            description: d.description,
+          })),
+        dishProfiles: [],
+      };
+
+      /**
+       * dishProfiles = {
+       * slug, dishName, overview, cookingStyleAndUniqueness, pairingSuggestions, customerFavoritesAndRecognition, ingredients
+       * }
+       */
+
+      const selected = restaurants.find((r) => r.id == restaurantId);
+      if (selected) {
+        const resp = await axios.post(
+          "http://localhost:9900/generate-dish-profiles",
+          {
+            restaurant: {
+              id: selected.id,
+              name: selected.name,
+              area: selected.area,
+              city: selected.city,
+            },
+            menuHighlights: jsonData.topDishes.map((d: any) => d.name),
+          }
+        );
+
+        if (resp?.data?.dishProfiles) {
+          jsonData.dishProfiles = resp?.data?.dishProfiles.map((item: any) => ({
+            ...item,
+            slug: generatedSlug(item.dishName),
+          }));
+        }
+      }
+
+      // Save places_info
+      await axios.post("https://api.fuvii.com/restaurant/page/json/update", {
+        restaurantId,
+        jsonData: jsonData,
+      });
+      //setShowDemo(true);
+      toast.success("Restaurant page sucessfully created");
+      setRestaurantId(null);
+      setShowCreatePage(false);
+    } else {
+      alert("Something went wrong. Please try again.");
+      setPlace(null);
+    }
+    setLoading(false);
   };
 
   return (
@@ -286,10 +458,94 @@ export default function ManageBusiness() {
                   </button>
                 </Link>
               </div>
+              <button
+                onClick={() => {
+                  setRestaurantId(item.id);
+                  setShowCreatePage(true);
+                }}
+                className="text-xs text-fuviiblue underline mt-1.5"
+              >
+                Click to Create Restaurant Page
+              </button>
             </div>
           ))}
         </div>
       </div>
+
+      <Modal
+        isOpen={showCreatePage}
+        onClose={() => {
+          setRestaurantId(null);
+          setShowCreatePage(false);
+        }}
+      >
+        <div className="p-10">
+          <h2 className="text-lg text-black font-bold">
+            Create Restaurant Page for{" "}
+            {restaurants.find((r) => r.id == restaurantId)?.name}
+          </h2>
+          <p className="text-base">
+            {restaurants.find((r) => r.id == restaurantId)?.area}
+          </p>
+
+          <div className="flex flex-col items-center justify-center w-full max-w-2xl gap-5 p-7 rounded-2xl shadow-2xl mt-5">
+            {place ? (
+              <div>
+                <p className="text-left text-base font-medium">
+                  Selected Restaurant:
+                </p>
+                <p className="text-left text-base">{place.description}</p>
+                <button
+                  onClick={() => setPlace(null)}
+                  className="text-sm text-fuviiblue underline text-left block mt-2"
+                >
+                  Change Restaurant
+                </button>
+              </div>
+            ) : (
+              <input
+                type="text"
+                placeholder="Enter Your Restaurant Name"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="px-4 py-3 rounded-xl border outline-0 w-full"
+              />
+            )}
+            {results.length > 0 && (
+              <div className="w-full max-h-72 overflow-y-auto border border-[#999999] rounded-xl">
+                {results.map((item) => (
+                  <div
+                    key={item.place_id}
+                    onClick={async () => {
+                      setQuery("");
+                      setPlace(item);
+                    }}
+                    className="p-4 border-b border-[#999999] cursor-pointer hover:bg-gray-300 "
+                  >
+                    {item.description}
+                  </div>
+                ))}
+              </div>
+            )}
+            {/* <textarea
+            placeholder="Describe Your Restaurant e.g. Fine dining restaurant, Casual dining restaurant, Cloud Kitchen etc."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="px-4 py-2 rounded-xl border outline-0 w-full resize-none h-32"
+          /> */}
+            <button
+              //href="/website-builder/demo"
+              onClick={() => {
+                if (loading) return;
+                getRestaurantDetails();
+              }}
+              className="flex items-center justify-center w-full py-3 bg-[#7061F0] text-white rounded-xl font-bold text-xl"
+            >
+              {loading ? "Loading..." : "Create Page Now"}
+            </button>
+          </div>
+        </div>
+      </Modal>
 
       <Modal isOpen={openBusinessModal} onClose={setOpenBusinessModal}>
         <div className="p-10">

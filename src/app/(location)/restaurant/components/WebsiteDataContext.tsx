@@ -58,6 +58,10 @@ export const WebsiteDataProvider = ({
     fetchWebsiteData();
   }, []);
 
+  if (loading) {
+    return <p className="text-base p-10 font-medium">Loading...</p>;
+  }
+
   return (
     <WebsiteDataContext.Provider value={{ data, loading, error }}>
       {children}

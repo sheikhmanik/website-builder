@@ -1,13 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { FC, useState } from "react";
 import { Menu, X } from "lucide-react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css"; // import default styles
+import { RestaurantItem } from "@/types";
 
-export default function MenuItemPage() {
+type Props = {
+  logo: string;
+  restaurant: RestaurantItem;
+  jsonData: any;
+  itemslug: string;
+};
+
+const MenuItemPage: FC<Props> = ({ logo, restaurant, jsonData, itemslug }) => {
   const [isOpen, setIsOpen] = useState(false);
+
+  //console.log(jsonData.dishProfiles, itemslug);
+  const menuItem = jsonData.dishProfiles.find(
+    (item: any) => item.slug == itemslug
+  );
+  //console.log(menuItem);
 
   const [isDateTimeOpen, setIsDateTimeOpen] = useState(false);
   const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
@@ -17,15 +31,15 @@ export default function MenuItemPage() {
   });
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-5">
       <nav className="w-full bg-white">
         <div className="container mx-auto flex items-center justify-between px-4 py-3">
           {/* Logo */}
           <Image
-            alt="Haven Logo"
+            alt="Logo"
             width={500}
             height={500}
-            src="/images/haven-logo.png"
+            src={logo}
             className="w-28"
           />
 
@@ -80,14 +94,10 @@ export default function MenuItemPage() {
         <div className="container mx-auto flex flex-col sm:flex-row items-center justify-between py-10">
           <div className="flex flex-col w-full sm:w-1/2 p-8 gap-5 z-10">
             <p className="text-2xl sm:text-3xl md:text-4xl font-bold">
-              Malai Broccoli
+              {menuItem?.dishName}
             </p>
             <p className="text-lg sm:text-xl md:text-2xl">
-              Indulge in this creamy, smoky delight fresh broccoli florets
-              marinated in rich malai, cheese, and aromatic spices, then
-              char-grilled to perfection. A crowd-favorite vegetarian starter,
-              it melts in your mouth with every bite, blending comfort, flavor,
-              and finesse.
+              {menuItem?.overview}
             </p>
           </div>
           <div className="w-full sm:w-1/2 flex items-center justify-center">
@@ -117,7 +127,7 @@ export default function MenuItemPage() {
                 ["Category:", "Main Course"],
                 ["Cuisine:", "Hyderabadi, Indian"],
                 ["Spice Level:", "Medium"],
-                ["Preparation Time:", "30 minutes"],
+                ["Preparation Time:", "20 minutes"],
                 ["Price:", "₹470"],
                 ["Availability:", "Dine-in, Takeaway, Delivery"],
               ].map(([label, value], index) => (
@@ -149,68 +159,54 @@ export default function MenuItemPage() {
 
       <div className="container mx-auto flex flex-col items-center justify-center gap-3 px-5 pt-10">
         <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#2A514E]">
-          Top Rated Dish in Chennai
+          Top Rated Dish in {restaurant.city}
         </p>
         <p className="text-lg sm:text-xl md:text-2xl">
           Rated 4.8/5 based on 256 reviews
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-5 gap-8">
-          {[
-            {
-              name: "Michael Kors",
-              img: "/images/reviewer1.png",
-              text: "Food quality is excellent, portion sizes are generous. Seating is more spacious.",
-            },
-            {
-              name: "Ashley Brook",
-              img: "/images/reviewer2.png",
-              text: "Authentic flavors and perfect spice balance. The ambience is cozy and family-friendly.",
-            },
-            {
-              name: "Jennifer Rose",
-              img: "/images/reviewer3.png",
-              text: "A true taste of Continental. The Malai Broccoli is perfectly cooked and flavorful.",
-            },
-          ].map((review, i) => (
-            <div
-              key={i}
-              className="relative flex flex-col items-center justify-center text-white bg-[#2A514E] p-8 pt-20 pb-10 w-full gap-5  shadow-md mt-16"
-            >
-              <div className="absolute -top-16 md:-top-18 flex justify-center w-full">
-                <Image
-                  alt=""
-                  width={700}
-                  height={700}
-                  src={review.img}
-                  className="w-32 md:w-36 rounded-full border-4 border-white shadow-md"
-                />
-              </div>
-              <p className="text-sm sm:text-lg md:text-xl text-center">
-                {review.text}
-              </p>
-              <div className="flex items-center justify-center gap-2">
-                {[...Array(5)].map((_, idx) => (
+          {jsonData?.reviews
+            .filter((i: any, idx: number) => idx <= 2)
+            .map((review: any, i: number) => (
+              <div
+                key={i}
+                className="relative flex flex-col items-center justify-center text-white bg-[#2A514E] p-8 pt-20 pb-10 w-full gap-5  shadow-md mt-16"
+              >
+                <div className="absolute -top-16 md:-top-18 flex justify-center w-full">
                   <Image
-                    key={idx}
-                    alt="star"
-                    width={100}
-                    height={100}
-                    src="/images/star4.png"
-                    className="w-6 sm:w-7"
+                    alt=""
+                    width={700}
+                    height={700}
+                    src="/images/male-user.png"
+                    className="w-32 md:w-36 rounded-full border-4 border-white shadow-md"
                   />
-                ))}
+                </div>
+                <p className="text-sm sm:text-lg md:text-xl text-center">
+                  {review.review.toString().substr(0, 200)}...
+                </p>
+                <div className="flex items-center justify-center gap-2">
+                  {[...Array(5)].map((_, idx) => (
+                    <Image
+                      key={idx}
+                      alt="star"
+                      width={100}
+                      height={100}
+                      src="/images/star4.png"
+                      className="w-6 sm:w-7"
+                    />
+                  ))}
+                </div>
+                <p className="text-lg sm:text-xl md:text-xl font-bold">
+                  {review.title}
+                </p>
               </div>
-              <p className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                {review.name}
-              </p>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
 
       <div className="flex flex-col gap-10 pt-10">
         <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-center">
-          Malai Broccoli served at Haven in Anna Nagar
+          {menuItem?.dishName} served at {restaurant.name}, {restaurant.area}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
           <div className="relative w-full h-[400px]">
@@ -256,12 +252,7 @@ export default function MenuItemPage() {
             <div className="flex flex-col items-start justify-start z-10 gap-3">
               <p className="text-xl md:text-2xl font-medium">Ingredients:</p>
               <p className="text-sm sm:text-base font-light">
-                At the heart of our Malai Broccoli lies simplicity done right -
-                fresh, tender broccoli marinated in a rich mixture of cream,
-                cheese, yogurt, and mild spices like cardamom, kasuri methi, and
-                white pepper. The addition of a touch of garlic and lime
-                enhances its freshness, while the slow marination process
-                ensures every floret absorbs deep, layered flavors.
+                {menuItem?.ingredients}
               </p>
             </div>
             <div className="flex flex-col items-start justify-start z-10 gap-3">
@@ -269,14 +260,7 @@ export default function MenuItemPage() {
                 Cooking Style & Uniqueness:
               </p>
               <p className="text-sm sm:text-base font-light">
-                Our chefs use the traditional tandoor to char-grill the
-                marinated broccoli, giving it that signature smoky aroma and
-                golden crust. Unlike heavy, spicy starters, Malai Broccoli
-                stands out for its subtle richness and creamy melt-in-mouth
-                texture. The balance of cream and spice makes it a
-                crowd-favorite even among non-vegetarians, offering the same
-                satisfaction as a classic tandoori dish but with a lighter,
-                refined twist.
+                {menuItem?.cookingStyleAndUniqueness}
               </p>
             </div>
             <div className="flex flex-col items-start justify-start z-10 gap-3">
@@ -284,11 +268,7 @@ export default function MenuItemPage() {
                 Pairing Suggestions:
               </p>
               <p className="text-sm sm:text-base font-light">
-                Malai Broccoli pairs beautifully with a refreshing mint chutney
-                and a side of butter naan or roomali roti. It also complements
-                refreshing drinks like a lemon mint cooler or sweet lassi. As a
-                starter, it opens up your appetite perfectly before a rich
-                biryani or curry course.
+                {menuItem?.pairingSuggestions}
               </p>
             </div>
             <div className="flex flex-col items-start justify-start z-10 gap-3">
@@ -296,12 +276,7 @@ export default function MenuItemPage() {
                 Customer Favorites & Recognition:
               </p>
               <p className="text-sm sm:text-base font-light">
-                A consistent favorite among our guests, Malai Broccoli often
-                tops our list of most-ordered vegetarian appetizers. It’s loved
-                for its creamy taste, elegant presentation, and the way it
-                transforms a simple vegetable into a fine-dining experience.
-                Regulars call it the “star starter” a must-try for anyone
-                visiting for the first time.
+                {menuItem?.customerFavoritesAndRecognition}
               </p>
             </div>
           </div>
@@ -319,15 +294,13 @@ export default function MenuItemPage() {
           />
           <div className="flex flex-col items-center justify-center p-15">
             <p className="text-2xl sm:text-3xl md:text-4xl font-bold z-10 text-[#2A514E]">
-              Available at Haven in Anna Nagar
+              Available at {restaurant.name}, {restaurant.area}
             </p>
             <div className="z-10 flex flex-col md:flex-row items-center justify-center py-10 gap-10">
               <div className="flex flex-col items-start justify-start gap-5 text-md sm:text-lg md:text-xl">
                 <p className="">
-                  Available fresh daily at Haven Sampoorna, Anna Nagar, Chennai,
-                  and now also served at our Velachery and Besant Nagar
-                  locations. A favorite among food lovers from Mylapore,
-                  Nungambakkam, and Saidapet.
+                  Available fresh daily at {restaurant.name}, {restaurant.area}.
+                  A favorite dish among food lovers.
                 </p>
                 <p>
                   You can <a className="text-[#1E73E8]">order online</a>,{" "}
@@ -379,9 +352,9 @@ export default function MenuItemPage() {
             </div>
           ))}
         </div>
-        <button className="text-[#2A514E] underline font-light">
+        {/* <button className="text-[#2A514E] underline font-light">
           View More Dishes
-        </button>
+        </button> */}
       </div>
 
       <div className="px-5">
@@ -490,4 +463,6 @@ export default function MenuItemPage() {
       </div>
     </div>
   );
-}
+};
+
+export default MenuItemPage;

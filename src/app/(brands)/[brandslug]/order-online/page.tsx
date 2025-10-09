@@ -1,14 +1,12 @@
 "use client";
 import axios from "axios";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 export default function BrandOrderPage({
   params,
 }: {
-  params: {
-    brandslug: string;
-  };
+  params: Promise<{ brandslug: string }>;
 }) {
   //const userId = "cm2vy84o100018mxubwmdsy03";
   const [query, setQuery] = useState("");
@@ -21,6 +19,7 @@ export default function BrandOrderPage({
       slug: string;
     }[]
   >([]);
+  const payload = use(params);
 
   useEffect(() => {
     loadRestaurants();
@@ -30,7 +29,7 @@ export default function BrandOrderPage({
     const { data } = await axios.post(
       "https://api.fuvii.com/brand/slug/restaurants",
       {
-        slug: params.brandslug,
+        slug: payload.brandslug,
       }
     );
     setRestaurants(data);
@@ -71,7 +70,7 @@ export default function BrandOrderPage({
                 <h2 className="text-lg font-medium">{r.name}</h2>
                 <p className="text-sm">{r.area}</p>
                 <Link
-                  href={`/${params.brandslug}/${r.city.toLowerCase()}/${
+                  href={`/${payload.brandslug}/${r.city.toLowerCase()}/${
                     r.slug
                   }/order-online`}
                   className="block text-center bg-[var(--button-bg)] text-[var(--button-text)] text-base font-medium mt-3 py-2 rounded-md hover:bg-black hover:text-white"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, use } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { format } from "date-fns";
 import DatePicker from "react-datepicker";
@@ -8,13 +8,23 @@ import "react-datepicker/dist/react-datepicker.css";
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
 import Link from "next/link";
+import { useWebsiteData } from "../../../components/WebsiteDataContext";
+import { RestaurantItem } from "@/types";
+import { getRestaurantBySlug } from "@/app/(brands)/[brandslug]/[city]/[slug]/order-online/api";
+import Loading from "@/components/shimmer_loading";
+import axios from "axios";
 
 interface FaqItem {
   Question: string;
   Answer: string;
 }
 
-export default function RestaurantPage() {
+export default function RestaurantPage({
+  params,
+}: {
+  params: Promise<{ brandslug: string; city: string; slug: string }>;
+}) {
+  const { brandslug, slug } = use(params);
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [selectedOutlet, setSelectedOutlet] = useState("");
@@ -25,12 +35,51 @@ export default function RestaurantPage() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
+  const [jsonData, setJsonData] = useState<any>();
+  const [restaurants, setRestaurants] = useState<
+    {
+      id: string;
+      name: string;
+      area: string;
+      city: string;
+      slug: string;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    loadRestaurant();
+  }, [slug]);
+
+  const loadRestaurant = async () => {
+    const resp = await getRestaurantBySlug(slug);
+    setRestaurant(resp);
+    setJsonData(JSON.parse(resp.jsonData));
+
+    const { data } = await axios.post(
+      "https://api.fuvii.com/brand/slug/restaurants",
+      {
+        slug: brandslug,
+      }
+    );
+    setRestaurants(data);
+  };
+
+  const generatedSlug = (name: string) => {
+    const trash = /[^0-9a-z]/gi;
+    return name.replace(trash, " ").trim().replace(/\s+/g, "-").toLowerCase();
+  };
 
   const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
     const hour = i % 12 === 0 ? 12 : i % 12;
     const period = i < 12 ? "AM" : "PM";
     return `${hour}:00 ${period}`;
   });
+
+  const { data } = useWebsiteData();
+  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data
+    ?.navbarData;
+  const { layout, logo, callUs, navbarItems = [] } = navbarSection;
 
   // Close dropdown if clicked outside
   useEffect(() => {
@@ -46,68 +95,68 @@ export default function RestaurantPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const stories = [
-    {
-      name: "Sarah, Owner, Maple & Co. Bistro",
-      text: "Our guests started bringing friends within days. It feels like free marketing.",
-      img: "/images/female-user.png",
-      bg: "bg-[#FFFFF0]",
-    },
-    {
-      name: "David, Manager, The Harvest Table",
-      text: "Referrals now bring 20% of our new customers. Setup was super easy.",
-      img: "/images/male-user.png",
-      bg: "bg-[#F0F1FF]",
-    },
-    {
-      name: "Anthony, Owner, Oceanview Grill",
-      text: "We love how guests share links on WhatsApp. New diners arrive already trusting us.",
-      img: "/images/male-user.png",
-      bg: "bg-[#F3FFF6]",
-    },
-    {
-      name: "Rachel, Owner, The Rustic Spoon",
-      text: "Referral Rewards cut our ad spend. Happy customers are our best promoters now.",
-      img: "/images/female-user.png",
-      bg: "bg-[#FFEEEE]",
-    },
-  ];
+  // const stories = [
+  //   {
+  //     name: "Sarah, Owner, Maple & Co. Bistro",
+  //     text: "Our guests started bringing friends within days. It feels like free marketing.",
+  //     img: "/images/female-user.png",
+  //     bg: "bg-[#FFFFF0]",
+  //   },
+  //   {
+  //     name: "David, Manager, The Harvest Table",
+  //     text: "Referrals now bring 20% of our new customers. Setup was super easy.",
+  //     img: "/images/male-user.png",
+  //     bg: "bg-[#F0F1FF]",
+  //   },
+  //   {
+  //     name: "Anthony, Owner, Oceanview Grill",
+  //     text: "We love how guests share links on WhatsApp. New diners arrive already trusting us.",
+  //     img: "/images/male-user.png",
+  //     bg: "bg-[#F3FFF6]",
+  //   },
+  //   {
+  //     name: "Rachel, Owner, The Rustic Spoon",
+  //     text: "Referral Rewards cut our ad spend. Happy customers are our best promoters now.",
+  //     img: "/images/female-user.png",
+  //     bg: "bg-[#FFEEEE]",
+  //   },
+  // ];
 
-  const faq: FaqItem[] = [
-    {
-      Question: "What is Dindigul Thalapakatti Anna Nagar famous for?",
-      Answer:
-        " The restaurant is renowned for its authentic Seeraga Samba Biryani, prepared with traditional Dindigul spices.",
-    },
-    {
-      Question: "Do you offer vegetarian options?",
-      Answer:
-        "Yes, we have a range of vegetarian dishes, including vegetable biryani and South Indian specialties.",
-    },
-    {
-      Question: "What are your opening hours?",
-      Answer: "We are open daily from 10:00 AM to 10:00 PM.",
-    },
-    {
-      Question: "Is there parking available?",
-      Answer: "Yes, we have parking facilities for both cars and two-wheelers.",
-    },
-    {
-      Question: "Is the restaurant family-friendly?",
-      Answer:
-        "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
-    },
-    {
-      Question: "Do you have outdoor seating?",
-      Answer:
-        "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
-    },
-    {
-      Question: "Is the biryani spicy?",
-      Answer:
-        "Our Seeraga Samba Biryani has a balanced spice level, flavorful but not overly hot.",
-    },
-  ];
+  // const faq: FaqItem[] = [
+  //   {
+  //     Question: "What is Dindigul Thalapakatti Anna Nagar famous for?",
+  //     Answer:
+  //       " The restaurant is renowned for its authentic Seeraga Samba Biryani, prepared with traditional Dindigul spices.",
+  //   },
+  //   {
+  //     Question: "Do you offer vegetarian options?",
+  //     Answer:
+  //       "Yes, we have a range of vegetarian dishes, including vegetable biryani and South Indian specialties.",
+  //   },
+  //   {
+  //     Question: "What are your opening hours?",
+  //     Answer: "We are open daily from 10:00 AM to 10:00 PM.",
+  //   },
+  //   {
+  //     Question: "Is there parking available?",
+  //     Answer: "Yes, we have parking facilities for both cars and two-wheelers.",
+  //   },
+  //   {
+  //     Question: "Is the restaurant family-friendly?",
+  //     Answer:
+  //       "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
+  //   },
+  //   {
+  //     Question: "Do you have outdoor seating?",
+  //     Answer:
+  //       "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
+  //   },
+  //   {
+  //     Question: "Is the biryani spicy?",
+  //     Answer:
+  //       "Our Seeraga Samba Biryani has a balanced spice level, flavorful but not overly hot.",
+  //   },
+  // ];
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -115,29 +164,38 @@ export default function RestaurantPage() {
     setOpenIndex(openIndex === index ? null : index);
   }
 
+  if (!restaurant) {
+    return <Loading />;
+  }
+
   return (
     <div className="bg-[var(--background)] w-full mx-auto space-y-15 sm:space-y-20 pb-10">
       {/* hero section */}
       <div className="max-w-7xl mx-auto flex flex-col w-full gap-1 sm:gap-2 p-1 sm:p-2 relative">
-        <div className="flex items-center justify-center w-full">
+        <div className="flex relative items-center justify-center w-full rounded-md max-h-[500px] overflow-hidden">
           <img
-            src="/images/foodImage-1.png"
+            src={jsonData?.banner}
             alt=""
-            className="bg-cover object-cover"
+            className="bg-cover w-full object-cover"
           />
+          <div className="absolute w-full h-full bg-black/20"></div>
         </div>
-        <div className="grid grid-cols-3 gap-1 sm:gap-2">
-          <img src="/images/foodImage-2.png" alt="" />
-          <img src="/images/foodImage-3.png" alt="" />
-          <img src="/images/foodImage-4.png" alt="" />
-        </div>
+        {jsonData?.otherImages?.length > 0 && (
+          <div className="grid grid-cols-3 gap-1 sm:gap-2 max-h-[250px] overflow-hidden rounded-md">
+            {jsonData.otherImages.map((imgUrl: string, idx: number) => (
+              <img
+                key={idx}
+                src={imgUrl}
+                alt=""
+                className="w-full h-full object-cover object-center"
+              />
+            ))}
+          </div>
+        )}
+
         <div className="absolute w-full flex flex-col pl-3 sm:pl-5 lg:pl-10 pr-5 sm:pr-10 lg:pr-15 py-3 sm:py-6 lg:py-10">
           <div className="flex items-center justify-between w-full">
-            <img
-              src="/images/thalapakatti-logo.png"
-              alt=""
-              className="w-10 sm:w-20 lg:w-28"
-            />
+            <img src={logo} alt="" className="w-10 sm:w-20 lg:w-28" />
 
             <div className="hidden md:flex items-center justify-center gap-2 sm:gap-3 md:gap-5 text-white font-bold md:text-md lg:text-xl">
               <button>HOME</button>
@@ -182,17 +240,27 @@ export default function RestaurantPage() {
               <div className="flex items-center justify-center gap-1 sm:gap-2">
                 <select
                   className="font-semibold text-gray-700 bg-white outline-none"
-                  value={selectedOutlet}
+                  value={restaurant.id}
                   onChange={(e) => setSelectedOutlet(e.target.value)}
                 >
-                  <option value="anna-nagar">Anna Nagar</option>
-                  <option value="t-nagar">T. Nagar</option>
-                  <option value="adyar">Adyar</option>
-                  <option value="velachery">Velachery</option>
+                  {restaurants.map((r) => (
+                    <option value={r.id} key={r.id}>
+                      {r.area}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="w-full px-14 text-center absolute left-0 bottom-[60%]">
+          <h1 className="text-2xl text-white font-bold">
+            Welcome to {restaurant.name}, {restaurant.area}!
+          </h1>
+          <h3 className="text-lg font-medium text-white mt-3">
+            {jsonData?.subHeader}
+          </h3>
         </div>
       </div>
 
@@ -205,7 +273,7 @@ export default function RestaurantPage() {
                 Address:
               </p>
               <p className="font-medium text-xs sm:text-sm md:text-base lg:text-lg">
-                abc, 123, xyz road, abco street, XYZ
+                {jsonData?.contactus.address}
               </p>
             </div>
 
@@ -214,7 +282,7 @@ export default function RestaurantPage() {
                 Contact info:
               </p>
               <p className="font-medium text-xs sm:text-sm md:text-base lg:text-lg">
-                +91 9831738290, +044 14437890
+                {jsonData?.contactus.number}
               </p>
             </div>
 
@@ -242,7 +310,7 @@ export default function RestaurantPage() {
 
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 sm:gap-2">
               <p className="p-1 sm:p-2 md:p-3 rounded-md bg-white text-sm md:text-base font-semibold text-center">
-                Dindigul Thalapakati Anna Nagar
+                {restaurant.name}, {restaurant.area}
               </p>
               <img
                 src="/images/locator.png"
@@ -258,13 +326,10 @@ export default function RestaurantPage() {
       <div className="mx-auto w-full flex flex-col sm:flex-row items-center justify-center px-5 lg:px-0 gap-5 max-w-5xl">
         <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-start justify-between gap-3 sm:gap-4 md:gap-5">
           <p className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--text)]">
-            Overview of Anna Nagar Outlet:
+            Overview of {restaurant.name}, {restaurant.area}
           </p>
           <p className="text-sm sm:text-base md:text-lg font-semibold text-[var(--text)] leading-relaxed">
-            "Experience authentic South Indian flavors at Dindigul Thalapakatti,
-            Anna Nagar, famous for its fragrant Seeraga Samba Biryani. Enjoy a
-            warm, vibrant ambience with traditional décor and a welcoming
-            atmosphere, perfect for family meals or casual dining with friends."
+            {jsonData?.aboutus}
           </p>
         </div>
         <div className="flex-1 h-full">
@@ -279,21 +344,28 @@ export default function RestaurantPage() {
       {/* Highlights */}
       <div className="mx-auto w-full flex flex-col items-center justify-center px-5 lg:px-0 gap-5 max-w-5xl">
         <p className="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--text)]">
-          Menu Highlights of Anna Nagar Outlet
+          Menu Highlights of {restaurant.name}, {restaurant.area}
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-          <div className="flex flex-col items-center justify-center gap-2">
-            <Link href={`${document.location.href}/menuitem/chicken-tikke`}>
-              <img src="/images/foodImage-2.png" alt="" />
-            </Link>
-            <p className="text-xl font-light text-[var(--text)]">
-              Chicken Tikka
-            </p>
-            <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
-              Order Online
-            </button>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          {jsonData.topDishes.map((item: any, idx: number) => (
+            <div className="flex flex-col items-center justify-center gap-2">
+              <Link
+                href={`${document.location.href}/menuitem/${generatedSlug(
+                  item.name
+                )}`}
+              >
+                <img src="/images/foodImage-2.png" alt="" />
+              </Link>
+              <p className="text-xl font-semibold text-[var(--text)]">
+                {item.name}
+              </p>
+              <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
+                Order Online
+              </button>
+            </div>
+          ))}
+
+          {/* <div className="flex flex-col items-center justify-center gap-2">
             <Link href={`${document.location.href}/menuitem/chicken-tikke`}>
               <img src="/images/foodImage-3.png" alt="" />
             </Link>
@@ -314,12 +386,12 @@ export default function RestaurantPage() {
             <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
               Order Online
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
 
       {/* Events & Offers */}
-      <div className="mx-auto w-full flex flex-col items-center justify-center px-5 lg:px-0 gap-5 max-w-5xl">
+      {/* <div className="mx-auto w-full flex flex-col items-center justify-center px-5 lg:px-0 gap-5 max-w-5xl">
         <p className="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--text)]">
           Events & Offers of Anna Nagar Outlet
         </p>
@@ -337,7 +409,7 @@ export default function RestaurantPage() {
         <button className="bg-white py-2 rounded-md font-bold w-full sm:w-1/3">
           Contact us
         </button>
-      </div>
+      </div> */}
 
       {/* Reservation */}
       <div className="px-5">
@@ -455,31 +527,45 @@ export default function RestaurantPage() {
 
       {/* Branches */}
       <div className="mx-auto w-full flex flex-col items-center justify-center px-5 lg:px-0 gap-5 max-w-5xl">
-        <p className="text-xl sm:text-2xl md:text-3xl font-bold text-white">
+        <p className="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--text)]">
           Checkout our other branches
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-          <div className="flex flex-col items-center justify-center gap-2">
-            <img src="/images/foodImage-2.png" alt="" />
-            <p className="text-xl font-light text-white">Guindy</p>
-            <button className="font-bold bg-white text-black w-full rounded-md py-2">
-              Visit Now
-            </button>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-2">
+          {restaurants
+            .filter((r) => r.id != restaurant.id)
+            .map((r) => (
+              <div
+                className="flex flex-col items-center justify-center gap-2"
+                key={r.id}
+              >
+                <img src="/images/foodImage-2.png" alt="" />
+                <p className="text-xl capitalize font-semibold text-[var(--text)]">
+                  {r.area.toLowerCase()}
+                </p>
+                <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
+                  Visit Now
+                </button>
+              </div>
+            ))}
+
+          {/* <div className="flex flex-col items-center justify-center gap-2">
             <img src="/images/foodImage-3.png" alt="" />
-            <p className="text-xl font-light text-white">Ashok Nagar</p>
-            <button className="font-bold bg-white text-black w-full rounded-md py-2">
+            <p className="text-xl font-semibold text-[var(--text)]">
+              Ashok Nagar
+            </p>
+            <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
               Visit Now
             </button>
           </div>
           <div className="flex flex-col items-center justify-center gap-1">
             <img src="/images/foodImage-4.png" alt="" />
-            <p className="text-xl font-light text-white">Vadapalani</p>
-            <button className="font-bold bg-white text-black w-full rounded-md py-2">
+            <p className="text-xl font-semibold text-[var(--text)]">
+              Vadapalani
+            </p>
+            <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
               Visit Now
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -495,26 +581,26 @@ export default function RestaurantPage() {
             direction="left"
             className="py-10"
           >
-            {[...stories, ...stories].map((story, index) => (
+            {jsonData?.reviews.map((story: any, index: number) => (
               <div
                 key={index}
                 className={`flex items-start justify-center gap-5 min-w-[22rem] max-w-[32rem] ${story.bg} p-7 rounded-4xl shadow-xl mx-3`}
               >
                 <Image
-                  src={story.img}
-                  alt={story.name}
+                  src="/images/male-user.png"
+                  alt={story.title}
                   width={300}
                   height={300}
                   className="w-20 h-20 rounded-full object-cover"
                 />
                 <div className="flex flex-col gap-2">
-                  <p className="font-semibold text-lg">{story.name}</p>
-                  <p>"{story.text}"</p>
+                  <p className="font-semibold text-lg">{story.title}</p>
+                  <p>"{story.review.toString().substr(0, 200)}..."</p>
                 </div>
               </div>
             ))}
           </Marquee>
-          <Marquee
+          {/* <Marquee
             gradient={false}
             speed={40}
             direction="right"
@@ -538,7 +624,7 @@ export default function RestaurantPage() {
                 </div>
               </div>
             ))}
-          </Marquee>
+          </Marquee> */}
         </div>
       </div>
 
@@ -548,7 +634,7 @@ export default function RestaurantPage() {
           Frequently Asked Questions
         </p>
         <div className="flex flex-col gap-5 lg:gap-7 w-full lg:w-3/5">
-          {faq.map((item, index) => (
+          {jsonData?.faqs.map((item: any, index: number) => (
             <div
               key={index}
               className="p-5 border-b border border-[#7061F0] bg-white rounded-xl"
@@ -557,14 +643,14 @@ export default function RestaurantPage() {
                 className="flex items-start justify-between py-2 cursor-pointer gap-2"
                 onClick={() => toggleAnswer(index)}
               >
-                <p className="font-semibold text-lg mb-2">{item.Question}</p>
+                <p className="font-semibold text-lg mb-2">{item.question}</p>
                 <button className="text-2xl font-bold text-gray-500 focus:outline-none cursor-pointer">
                   {openIndex === index ? "-" : "+"}
                 </button>
               </div>
               {openIndex === index && (
                 <p className="text-gray-700 py-2 border-t border-gray-300">
-                  {item.Answer}
+                  {item.answer}
                 </p>
               )}
             </div>
