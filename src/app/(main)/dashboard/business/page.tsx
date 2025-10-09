@@ -255,7 +255,7 @@ export default function ManageBusiness() {
       const selected = restaurants.find((r) => r.id == restaurantId);
       if (selected) {
         const resp = await axios.post(
-          "http://localhost:9900/generate-dish-profiles",
+          "https:/aiagent.fuvii.com/generate-dish-profiles",
           {
             restaurant: {
               id: selected.id,

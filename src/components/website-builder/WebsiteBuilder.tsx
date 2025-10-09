@@ -8,6 +8,7 @@ import Marquee from "react-fast-marquee";
 import { IoClose } from "react-icons/io5";
 import Auth from "../auth";
 import axios from "axios";
+import { abort } from "process";
 
 interface FaqItem {
   Question: string;
@@ -215,54 +216,70 @@ export default function WebsiteBuilder() {
       if (data.additional_info.what_we_stand_for) {
         payload.push({
           sectionName: "aboutus",
-          layout: 1,
-          header: "What we stand for?",
-          subHeader: data.additional_info.description,
-          image:
-            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
-          foundingHeader: "📜 The Beginning",
-          foundingStory1: data.additional_info.what_we_stand_for,
-          foundingStory2: "",
+          data: {
+            about: {
+              layout: 1,
+              header: "What we stand for?",
+              subHeader: data.additional_info.description,
+              image:
+                "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+              foundingHeader: "📜 The Beginning",
+              foundingStory1: data.additional_info.what_we_stand_for,
+              foundingStory2: "",
+            },
+          },
         });
 
         payload.push({
           sectionName: "about",
-          layout: 1,
-          header: "What we stand for?",
-          subHeader: data.additional_info.description,
-          image:
-            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
-          foundingHeader: "📜 The Beginning",
-          foundingStory1: data.additional_info.what_we_stand_for,
-          foundingStory2: "",
+          data: {
+            about: {
+              layout: 1,
+              header: "What we stand for?",
+              subHeader: data.additional_info.description,
+              image:
+                "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+              foundingHeader: "📜 The Beginning",
+              foundingStory1: data.additional_info.what_we_stand_for,
+              foundingStory2: "",
+            },
+          },
         });
       }
 
       // Contact
       payload.push({
         sectionName: "contactus",
-        layout: 1,
-        header: "Get in Touch With Us",
-        subHeader:
-          "Contact for a delightful dining experience. We are here to answer your queries.",
-        email: "info@restaurant.com",
-        address: data.additional_info.formatted_address,
-        number: data.additional_info.formatted_phone_number,
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+        data: {
+          contactus: {
+            layout: 1,
+            header: "Get in Touch With Us",
+            subHeader:
+              "Contact for a delightful dining experience. We are here to answer your queries.",
+            email: "info@restaurant.com",
+            address: data.additional_info.formatted_address,
+            number: data.additional_info.formatted_phone_number,
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+          },
+        },
       });
 
       payload.push({
         sectionName: "contact",
-        layout: 1,
-        header: "Get in Touch With Us",
-        subHeader:
-          "Contact for a delightful dining experience. We are here to answer your queries.",
-        email: "info@restaurant.com",
-        address: data.additional_info.formatted_address,
-        number: data.additional_info.formatted_phone_number,
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+        data: {
+          contact: {
+            layout: 1,
+            header: "Get in Touch With Us",
+            subHeader:
+              "Contact for a delightful dining experience. We are here to answer your queries.",
+            email: "info@restaurant.com",
+            address: data.additional_info.formatted_address,
+            number: data.additional_info.formatted_phone_number,
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+          },
+        },
       });
 
       // Menu
@@ -270,6 +287,21 @@ export default function WebsiteBuilder() {
         sectionName: "menu",
         data: {
           menuSection: {
+            layout: 1,
+            header: "Menu",
+            subHeader: "Tantalizing Menu",
+            menuImg:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg",
+            menusData: data.additional_info?.dishes_list?.map(
+              (d: any, idx: number) => ({
+                id: idx + 1,
+                title: d.dish,
+                description: d.description,
+                price: d.price,
+              })
+            ),
+          },
+          menuData: {
             layout: 1,
             header: "Menu",
             subHeader: "Tantalizing Menu",
