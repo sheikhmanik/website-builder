@@ -222,6 +222,7 @@ export default function Homepage() {
   }
 
   const [dataFetched, setDataFetched] = useState(false);
+  const [visited, setVisited] = useState<boolean>();
 
   async function fetchHomepageSections() {
     try {
@@ -236,6 +237,16 @@ export default function Homepage() {
         }
       );
 
+      // ========== Just for the visitor check
+      const websiteContent = res.data;
+      console.log("Website content fetched:", websiteContent);
+      if (websiteContent.length > 0) {
+        setVisited(true);
+      } else {
+        setVisited(false);
+      }
+      // ========== Just for the visitor check
+
       const homepageSections = res.data.find(
         (section: any) => section.sectionName === "homepageSectionsOrder"
       );
@@ -244,6 +255,7 @@ export default function Homepage() {
       if (sectionOrder) {
         setSections(sectionOrder.sections);
       }
+
     } catch (error: any) {
       if (error.response) {
         console.error(
@@ -291,7 +303,10 @@ export default function Homepage() {
         console.error("Error sending initial data:", error);
       }
     };
-    sendInitialData();
+    if (dataFetched && visited === false) {
+      sendInitialData();
+      console.log("Sent initial data");
+    };
   }, []);
   
   return (
