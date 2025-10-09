@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Auth from "../auth";
 import HavenPage from "../HavenPage";
+import Dashboard from "../admin-dashboard/Dashboard";
 
 export default function Pricing() {
   const [showSignup, setShowSignup] = useState(false);
@@ -60,7 +61,8 @@ export default function Pricing() {
 
   return (
     <>
-      <HavenPage />
+      <Dashboard/>
+      {/* <HavenPage /> */}
       <div className="container mx-auto px-4 py-10 flex flex-col items-center justify-center gap-10">
         <div className="flex flex-col items-center justify-center text-center gap-4 px-4 py-8">
           <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold">
