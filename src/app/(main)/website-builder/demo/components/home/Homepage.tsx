@@ -37,6 +37,7 @@ import { sendGalleryData, sendGalleryHeroData } from "../async_functions/gallery
 import { sendMapData } from "../async_functions/map";
 import { sendMenuData } from "../async_functions/menu";
 import { sendTestimonialsData, sendTestimonialsHeroData, sendTestimonialsReviewsData } from "../async_functions/testimonials";
+import { set } from "lodash";
 
 export type Comp =
   | "aboutus"
@@ -254,7 +255,6 @@ export default function Homepage() {
         console.error("Error fetching blogs data:", error.message);
       }
     }
-
     setDataFetched(true);
   }
 
@@ -272,28 +272,28 @@ export default function Homepage() {
   }, [sections, dataFetched]);
 
   useEffect(() => {
-    async function sendInitialData() {
+    const sendInitialData = async () => {
       try {
-        sendAboutUsData(updateSection);
-        sendBlogsData(updateSection);
-        sendContactUsData(updateSection);
-        sendGalleryHeroData(updateSection);
-        sendGalleryData(updateSection);
-        sendMapData(updateSection);
-        sendMenuData(updateSection);
-        sendTestimonialsHeroData(updateSection);
-        sendTestimonialsData(updateSection);
-        sendTestimonialsReviewsData(updateSection);
-        console.log("Sent all pages data");
+        await Promise.all([
+          sendAboutUsData(updateSection),
+          sendBlogsData(updateSection),
+          sendContactUsData(updateSection),
+          sendGalleryHeroData(updateSection),
+          sendGalleryData(updateSection),
+          sendMapData(updateSection),
+          sendMenuData(updateSection),
+          sendTestimonialsHeroData(updateSection),
+          sendTestimonialsData(updateSection),
+          sendTestimonialsReviewsData(updateSection),
+        ]);
+        console.log("Dummy data sent and marked as visited");
       } catch (error) {
         console.error("Error sending initial data:", error);
       }
-    }
+    };
     sendInitialData();
   }, []);
-  console.log("Pages content:", content);
   
-
   return (
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
