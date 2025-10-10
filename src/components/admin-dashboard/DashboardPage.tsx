@@ -19,7 +19,7 @@ export default function DashboardPage() {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-5">
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-5 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-7 gap-5 w-full">
         
         <div className="w-full md:col-span-2 h-full md:border-r-3 border-[#F1EFFF] pr-2 flex flex-col items-start justify-start">
           <Image 
@@ -51,7 +51,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           {activeTab === "Dashboard" && (
             <Dashboard/>
           )}

@@ -159,14 +159,12 @@ export default function Restaurants() {
             <p className="text-2xl font-semibold">Total Restaurants</p>
             <p className="text-lg font-medium">Today</p>
           </div>
-          <div className="w-full lg:w-1/2 flex items-end justify-between">
-            <div
-              className="flex gap-1 items-center justify-center border rounded-md p-1 cursor-pointer"
-              onClick={() => setIsOpenCalendar(!isOpenCalender)}
-            >
-              <Calendar size={14} />
-              <p className="text-xs">21 Jun 2025  -  21 Dec 2025</p>
-            </div>
+          <div
+            className="flex gap-1 items-center justify-center border rounded-md p-1 cursor-pointer"
+            onClick={() => setIsOpenCalendar(!isOpenCalender)}
+          >
+            <Calendar size={14} />
+            <p className="text-xs">21 Jun 2025  -  21 Dec 2025</p>
           </div>
         </div>
         <div className="w-full lg:w-1/2 flex items-end justify-between gap-3">
