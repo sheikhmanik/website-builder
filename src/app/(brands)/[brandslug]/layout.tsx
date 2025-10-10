@@ -355,8 +355,8 @@ export default async function RootLayout({
 
   // Convert theme object into CSS variables
   const cssVars = Object.entries(theme)
-    .map(([key, value]) => `${key}: ${value};`)
-    .join(" ");
+    ?.map(([key, value]) => `${key}: ${value};`)
+    ?.join(" ");
 
   return (
     <Suspense>

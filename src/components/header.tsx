@@ -136,7 +136,7 @@ export default function WebsiteHeader() {
               Pricing
             </Link>
             <Link
-              href={"#demo"}
+              href={"/#demo"}
               className="text-base text-white font-semibold hover:underline"
             >
               Demo
@@ -251,7 +251,7 @@ export default function WebsiteHeader() {
             Pricing
           </Link>
           <Link
-            href={"#demo"}
+            href={"/#demo"}
             className="text-xs text-white font-semibold hover:underline"
           >
             Demo

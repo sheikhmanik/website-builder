@@ -792,3 +792,24 @@ export const createStaff = async (payload: {
   const { data } = await API.post("/staff/create", payload);
   return data;
 };
+
+export const getMarketingSettings = async (businessId: string) => {
+  const { data } = await API.post("/marketing/settings/get", { businessId });
+  return data;
+};
+
+export const updateMarketingSettings = async (payload: {
+  businessId: string;
+  channel: string;
+  isOn: boolean;
+  credits: number;
+  maxSendLimit: number;
+  inactivityInterval: number;
+  enableGreetings: boolean;
+  greetingsInterval: number;
+  enableFeedback: boolean;
+  maxFollowupLimit: number;
+}) => {
+  const { data } = await API.post("/marketing/settings/update", payload);
+  return data;
+};

@@ -46,6 +46,10 @@ export default function RootLayout({
     pathname.indexOf("/dashboard") >= 0;
 
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
 

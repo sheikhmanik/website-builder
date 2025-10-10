@@ -31,7 +31,7 @@ export default function InteractiveDining() {
 
   return (
     <div className="w-full h-full flex flex-col">
-      <h3 className="text-xl font-semibold text-black">Interative Ordering</h3>
+      <h3 className="text-xl font-semibold text-black">Interactive Ordering</h3>
       <div className="mt-5 grid grid-cols-3 gap-5">
         {groupIds.map((groupId) => (
           <div

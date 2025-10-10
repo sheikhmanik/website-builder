@@ -208,6 +208,15 @@ export default function AdminNavigation() {
         </div>
         <div className="flex flex-col">
           <Link
+            href={"/dashboard/marketing-automation"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-white font-bold hover:underline"
+          >
+            Email, SMS & Whatsapp Marketing
+          </Link>
+        </div>
+        <div className="flex flex-col">
+          <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
             className="text-base text-white font-bold hover:underline"

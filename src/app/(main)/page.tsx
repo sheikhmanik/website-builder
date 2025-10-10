@@ -507,7 +507,8 @@ export default function Home() {
 
       <div
         className="w-[92%] mx-auto px-5 py-10 border-solid border-b-[1px] border-b-black/20 mt-16"
-        id="products"
+        id="demo"
+        style={{ scrollMarginTop: "100px" }}
       >
         <h2 className="text-3xl font-bold text-center text-black">
           &ldquo;One platform to power all customer touchpoints&rdquo;
@@ -1330,6 +1331,7 @@ export default function Home() {
       <div
         className="w-[92%] mx-auto px-6 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14"
         id="whyfuvii"
+        style={{ scrollMarginTop: "100px" }}
       >
         <h2 className="text-3xl text-black font-bold text-center">
           &ldquo;Stop Juggling Tools. Start Growing.&rdquo;
