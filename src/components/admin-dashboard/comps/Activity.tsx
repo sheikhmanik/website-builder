@@ -11,10 +11,15 @@ import {
   Legend
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
+import { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css"; // import default styles
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 export default function Activity() {
+
+  const [isOpenCalender, setIsOpenCalendar] = useState(false);
 
   // 🟩 1️⃣ Chart 1 — Digital Foundation
   const data1 = {
@@ -35,7 +40,7 @@ export default function Activity() {
   const options1 = {
     responsive: true,
     maintainAspectRatio: false,
-    barThickness: window.innerWidth < 640 ? 20 : 40, // 📱 smaller bars on mobile
+    barThickness: 30, // 📱 smaller bars on mobile
     plugins: {
       legend: {
         position: "top" as const,
@@ -80,7 +85,7 @@ export default function Activity() {
   const options2 = {
     responsive: true,
     maintainAspectRatio: false,
-    barThickness: window.innerWidth < 640 ? 20 : 40, // 📱 smaller bars on mobile
+    barThickness: 30, // 📱 smaller bars on mobile
     plugins: {
       legend: { position: "top" as const },
       title: {
@@ -109,7 +114,7 @@ export default function Activity() {
   const options3 = {
     responsive: true,
     maintainAspectRatio: false,
-    barThickness: window.innerWidth < 640 ? 20 : 40, // 📱 smaller bars on mobile
+    barThickness: 30, // 📱 smaller bars on mobile
     plugins: {
       legend: { position: "top" as const },
       title: {
@@ -154,9 +159,14 @@ export default function Activity() {
             <p className="text-2xl font-semibold">Activity</p>
             <p className="text-lg font-medium">Today</p>
           </div>
-          <div className="flex gap-1 items-center justify-center">
-            <Calendar size={16} />
-            <p className="text-sm">21 Jun 2025  -  21 Dec 2025</p>
+          <div className="w-full lg:w-1/2 flex items-end justify-between">
+            <div
+              className="flex gap-1 items-center justify-center border rounded-md p-1 cursor-pointer"
+              onClick={() => setIsOpenCalendar(!isOpenCalender)}
+            >
+              <Calendar size={14} />
+              <p className="text-xs">21 Jun 2025  -  21 Dec 2025</p>
+            </div>
           </div>
         </div>
         <div className="w-full lg:w-1/2 flex items-end justify-between gap-3">
@@ -174,6 +184,22 @@ export default function Activity() {
           </div>
         </div>
       </div>
+
+      {isOpenCalender && (
+        <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row items-center justify-center w-full py-5 gap-2">
+          <div>
+            <DatePicker
+              inline // shows the calendar inline instead of a popup
+            />
+          </div>
+          <p className="text-xs">To</p>
+          <div>
+            <DatePicker
+              inline // shows the calendar inline instead of a popup
+            />
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 pt-10 w-full">
         <div className="flex flex-col text-start items-start min-h-24 justify-center bg-[#1CC0CB] p-3 text-white rounded-md">
