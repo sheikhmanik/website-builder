@@ -1,5 +1,6 @@
 import Auth from "@/components/auth";
 import Signup from "@/components/signup";
+import { useUser } from "@/context/user_context";
 import axios from "axios";
 import Link from "next/link";
 import { FC, useEffect, useState } from "react";
@@ -18,7 +19,9 @@ type Props = {
     };
     seo_keywords: {
       primary_keywords: string[];
-      long_tail_keywords: string[];
+      positive_keywords: string[];
+      negative_keywords: string[];
+      //long_tail_keywords: string[];
     };
     extracted_data: {
       user_reviews_summary: string[];
@@ -71,6 +74,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
       }
     >
   >({});
+  const { userId } = useUser();
   //   const keywordData = [
   //     {
   //       keyword: "biryani near me",
@@ -152,10 +156,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
     setProcessKeyword(true);
     for (let i = 0; i < keywordsToProcess.length; i++) {
       const { data } = await axios.get(
-        `https://aiagent.fuvii.com/competitors?place_id=${place.place_id}&keyword=${keywordsToProcess[i]}`,
-        {
-          headers: { "ngrok-skip-browser-warning": "1" },
-        }
+        `https://aiagent.fuvii.com/competitors?place_id=${place.place_id}&keyword=${keywordsToProcess[i]}`
       );
 
       if (
@@ -254,7 +255,8 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
         {result.keywords.length && (
           <div className="border-solid border-[1px] border-[#999] rounded-md p-5">
             <h3 className="text-lg font-medium">
-              We have found top 15 keywords for your business
+              We have found top {result.keywords.length} keywords for your
+              business
             </h3>
             <div className="flex flex-wrap gap-3 mt-3">
               {!showAllKeywords &&
@@ -287,9 +289,12 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
                       <span
                         className="bg-fuviiblue inline-block text-sm text-white px-2 py-2"
                         onClick={() => {
-                          setShowSignup(true);
-                          // setProcessKeywordText("Analysing your keyword...");
-                          // setKeywordsToProcess([kw]);
+                          if (!userId) {
+                            setShowSignup(true);
+                          } else {
+                            setProcessKeywordText("Analysing your keyword...");
+                            setKeywordsToProcess([kw]);
+                          }
                         }}
                       >
                         Analyse

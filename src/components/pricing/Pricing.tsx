@@ -517,7 +517,12 @@ export default function Pricing() {
                   </p>
                   <div className="flex flex-col gap-2">
                     <div>
-                      <p className="text-sm sm:text-lg font-semibold">₹3,900</p>
+                      <p className="text-sm sm:text-lg font-semibold">
+                        <span className="line-through text-black/50 inline-block mr-2">
+                          ₹4,900
+                        </span>
+                        ₹2,900
+                      </p>
                       <p className="text-gray-500 font-semibold text-sm sm:text-base">
                         {" "}
                         per month/location
@@ -1173,7 +1178,10 @@ export default function Pricing() {
             <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
               <div className="flex flex-wrap items-end justify-center text-center gap-1">
                 <p className="font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
-                  ₹3,900
+                  {/* <span className="line-through text-black/50 inline-block mr-2">
+                    ₹4,900
+                  </span> */}
+                  ₹2,900
                 </p>
                 <span className="font-semibold text-sm sm:text-base md:text-lg">
                   per month / location

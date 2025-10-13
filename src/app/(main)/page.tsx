@@ -4,7 +4,7 @@ import Auth from "@/components/auth";
 import MetaTags from "@/components/meta_tags";
 import axios from "axios";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaStar } from "react-icons/fa";
 
 export default function Home() {
@@ -27,8 +27,11 @@ export default function Home() {
       dishes_list: string[];
     };
     seo_keywords: {
+      //primary_keywords: string[];
+      //long_tail_keywords: string[];
       primary_keywords: string[];
-      long_tail_keywords: string[];
+      positive_keywords: string[];
+      negative_keywords: string[];
     };
     extracted_data: {
       user_reviews_summary: string[];
@@ -48,6 +51,28 @@ export default function Home() {
       }
     >;
   } | null>(null);
+  const sessionToken = useRef(crypto.randomUUID());
+
+  function mixArrays(arr1: string[], arr2: string[], chunkSize = 3) {
+    const result = [];
+    let i = 0,
+      j = 0;
+
+    while (i < arr1.length || j < arr2.length) {
+      // take chunk from arr1
+      if (i < arr1.length) {
+        result.push(...arr1.slice(i, i + chunkSize));
+        i += chunkSize;
+      }
+      // take chunk from arr2
+      if (j < arr2.length) {
+        result.push(...arr2.slice(j, j + chunkSize));
+        j += chunkSize;
+      }
+    }
+
+    return result;
+  }
 
   const doSavePlace = async () => {
     if (!place) return;
@@ -72,7 +97,7 @@ export default function Home() {
           }
         );*/
 
-      setLoadText("Analyzing keywords...");
+      setLoadText("Analyzing keywords. Please wait...");
       const { data: competitorsData } = await axios.get(
         //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
         `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`
@@ -83,9 +108,21 @@ export default function Home() {
         title: place.description,
         //keywords: competitorsData.primary_keywords,
         llm_info: competitorsData.llm_info,
-        seo_keywords: competitorsData.seo_keywords,
+        seo_keywords: {
+          positive_keywords: competitorsData.seo_keywords.positive_keywords,
+          negative_keywords: competitorsData.seo_keywords.negative_keywords,
+          primary_keywords: mixArrays(
+            competitorsData.seo_keywords.negative_keywords,
+            competitorsData.seo_keywords.positive_keywords,
+            3
+          ),
+        },
         extracted_data: competitorsData.extracted_data,
-        keywords: competitorsData.seo_keywords.primary_keywords,
+        keywords: mixArrays(
+          competitorsData.seo_keywords.negative_keywords,
+          competitorsData.seo_keywords.positive_keywords,
+          3
+        ),
         competition: {},
         //competition: competitorsData.competition,
       });
@@ -121,10 +158,7 @@ export default function Home() {
 
     try {
       const { data } = await axios.get(
-        `https://aiagent.fuvii.com/autocomplete?input_text=${input}`,
-        {
-          headers: { "ngrok-skip-browser-warning": "1" },
-        }
+        `https://aiagent.fuvii.com/autocomplete?input_text=${input}&sessionToken=${sessionToken.current}`
       );
       if (data) {
         setResults(data);
@@ -157,7 +191,7 @@ export default function Home() {
               <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900 text-center sm:text-left">
                 {/* AI Agents that grow your Restaurant 24/7 */}
                 {/*Restaurant AI that Brings More Revenue and Glowing Reviews*/}
-                Your AI Restaurant Growth Platform
+                Your Agentic AI Restaurant Growth Platform
               </h1>
               <p className="text-lg text-black font-normal mt-4 text-center sm:text-left">
                 {/* Fuvii's AI agents never sleep. They optimize your SEO, fine-tune
@@ -167,12 +201,15 @@ export default function Home() {
                 {/*From reservations to self-ordering to collecting 5 star reviews
                 — Fuvii&apos;s AI keeps your tables full and your customers
                 happy*/}
-                Fill More Seats, Drive Repeat Orders, Collect Glowing Reviews &
-                Build Customer Loyalty—Automatically with Fuvii AI
+                Fill More Seats, Drive Repeat Orders, Collect Glowing Reviews,
+                Build Customer Loyalty & Increase your sales — Automatically
+                with Fuvii AI
               </p>
               <p className="mt-8 font-bold text-base">
-                See how you stack up against competitors and win more local
-                searches.
+                {/* See how you stack up against competitors and win more local
+              searches. */}
+                Check your restaurant&apos;s ranking on Google Maps and Search
+                &ndash; and compare it with nearby competitors.
               </p>
               <div className="flex flex-col items-start justify-center w-full gap-4 mt-4">
                 {place ? (
@@ -224,9 +261,10 @@ export default function Home() {
                 {!result?.title && (
                   <button
                     onClick={() => doSavePlace()}
-                    className="flex items-center justify-center px-10 py-2 bg-[#7061F0] text-white rounded-lg font-bold text-lg"
+                    className="flex items-center justify-center px-10 py-2 bg-[#7061F0] text-white rounded-lg font-bold text-lg w-full"
                   >
-                    Analyze
+                    {/* Analyze */}
+                    See your ranking & competitors in 2 mins
                   </button>
                 )}
               </div>

@@ -105,7 +105,11 @@ const MenuItemPage: FC<Props> = ({ logo, restaurant, jsonData, itemslug }) => {
               alt=""
               width={500}
               height={500}
-              src="/images/malai-broccoli.png"
+              src={
+                menuItem.images?.[0]
+                  ? `${menuItem.images[0]}`
+                  : "/images/malai-broccoli.png"
+              }
               className="w-3/4 z-10"
             />
           </div>
@@ -124,11 +128,24 @@ const MenuItemPage: FC<Props> = ({ logo, restaurant, jsonData, itemslug }) => {
             />
             <div className="relative z-10 flex flex-col justify-center h-full p-5 sm:p-8">
               {[
-                ["Category:", "Main Course"],
-                ["Cuisine:", "Hyderabadi, Indian"],
-                ["Spice Level:", "Medium"],
-                ["Preparation Time:", "20 minutes"],
-                ["Price:", "₹470"],
+                [
+                  "Category:",
+                  menuItem?.additionalInfo?.Category ?? "Main Course",
+                ],
+                [
+                  "Cuisine:",
+                  menuItem?.additionalInfo?.Cuisine ?? "Hyderabadi, Indian",
+                ],
+                [
+                  "Spice Level:",
+                  menuItem?.additionalInfo?.["Spice Level"] ?? "Medium",
+                ],
+                [
+                  "Preparation Time:",
+                  menuItem?.additionalInfo?.["Preparation Time"] ??
+                    "20 minutes",
+                ],
+                //["Price:", "₹470"],
                 ["Availability:", "Dine-in, Takeaway, Delivery"],
               ].map(([label, value], index) => (
                 <div
@@ -150,7 +167,11 @@ const MenuItemPage: FC<Props> = ({ logo, restaurant, jsonData, itemslug }) => {
               alt="Broccoli Cuisine"
               width={1000}
               height={500}
-              src="/images/broccoli-cuisine.png"
+              src={
+                menuItem.images?.[1]
+                  ? `${menuItem.images[1]}`
+                  : "/images/broccoli-cuisine.png"
+              }
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
@@ -204,40 +225,44 @@ const MenuItemPage: FC<Props> = ({ logo, restaurant, jsonData, itemslug }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-10 pt-10">
-        <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-center">
-          {menuItem?.dishName} served at {restaurant.name}, {restaurant.area}
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-          <div className="relative w-full h-[400px]">
-            <Image
-              alt=""
-              width={500}
-              height={500}
-              src="/images/gallery-1.png"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="relative w-full h-[400px]">
-            <Image
-              alt=""
-              width={500}
-              height={500}
-              src="/images/gallery-2.png"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="relative w-full h-[400px]">
-            <Image
-              alt=""
-              width={500}
-              height={500}
-              src="/images/gallery-3.png"
-              className="w-full h-full object-cover"
-            />
+      {menuItem.images?.length > 0 && (
+        <div className="flex flex-col gap-10 pt-10">
+          <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-center">
+            {menuItem?.dishName} served at {restaurant.name}, {restaurant.area}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            {menuItem.images.map((image: string, idx: number) => (
+              <div key={idx} className="relative w-full h-[400px]">
+                <Image
+                  alt=""
+                  width={500}
+                  height={500}
+                  src={`${image}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+            {/* <div className="relative w-full h-[400px]">
+              <Image
+                alt=""
+                width={500}
+                height={500}
+                src="/images/gallery-2.png"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative w-full h-[400px]">
+              <Image
+                alt=""
+                width={500}
+                height={500}
+                src="/images/gallery-3.png"
+                className="w-full h-full object-cover"
+              />
+            </div> */}
           </div>
         </div>
-      </div>
+      )}
 
       <div className="px-5">
         <div className="container mx-auto relative w-full h-auto overflow-hidden bg-[#FFF9D6]">

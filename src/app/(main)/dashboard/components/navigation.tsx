@@ -173,7 +173,7 @@ export default function AdminNavigation() {
             onClick={() => setShowMenu(false)}
             className="text-base text-black font-medium hover:underline"
           >
-            Interactive Dine-in
+            Interactive Dining
           </Link>
           <div className="flex flex-col ml-3 mt-3 gap-3">
             <Link
@@ -191,7 +191,14 @@ export default function AdminNavigation() {
               Manage Staff
             </Link>
             <Link
-              href={"#"}
+              href={"/dashboard/booking/tables"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Manage Floors & Tables
+            </Link>
+            <Link
+              href={"/dashboard/interactive-dining/qrcodes"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-black hover:font-semibold hover:underline"
             >

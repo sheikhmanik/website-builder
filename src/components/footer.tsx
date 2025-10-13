@@ -37,7 +37,7 @@ export default function WebsiteFooter() {
                 Interactive Dine-In
               </Link>
               <Link
-                href={"/ai-agent"}
+                href={"/free-keyword-analysis-tool"}
                 className="text-sm text-white font-normal"
               >
                 Free Keyword Analysis Tool
