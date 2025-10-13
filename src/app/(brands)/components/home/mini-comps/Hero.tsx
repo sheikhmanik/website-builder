@@ -40,13 +40,13 @@ export default function Hero() {
                     <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
                         <div className="relative group">
                             <h1
-                                className="text-emerald-900 text-3xl sm:text-4xl font-semibold"
+                                className="text-emerald-900 text-3xl sm:text-4xl font-semibold text-center"
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
                         <div className="relative group">
                             <h2
-                                className="text-md sm:text-lg font-semibold text-green-900"
+                                className="text-md sm:text-lg font-semibold text-green-900 text-center"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
                             />
                         </div>

@@ -384,7 +384,7 @@ export default function MiniContactDetails({
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5 mt-6">
               <div className="flex flex-col items-center justify-center gap-1">
-                <Mail className="w-6 h-6 text-black" />
+                <Mail className="w-6 h-6 text-orange-500" />
                 <div className="relative group">
                   <p
                     className="text-lg sm:text-xl text-center max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
@@ -399,7 +399,7 @@ export default function MiniContactDetails({
                 </div>
               </div>
               <div className="flex flex-col items-center justify-center gap-1">
-                <MapPin className="w-6 h-6 text-black" />
+                <MapPin className="w-6 h-6 text-orange-500" />
                 <div className="relative group">
                   <p
                     className="text-lg sm:text-xl text-center max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
@@ -414,7 +414,7 @@ export default function MiniContactDetails({
                 </div>
               </div>
               <div className="flex flex-col items-center justify-center gap-1">
-                <Phone className="w-6 h-6 text-black" />
+                <Phone className="w-6 h-6 text-orange-500" />
                 <div className="relative group">
                   <p
                     className="text-lg sm:text-xl text-center max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"

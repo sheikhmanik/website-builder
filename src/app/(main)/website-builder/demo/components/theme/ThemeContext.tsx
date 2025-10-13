@@ -30,7 +30,8 @@ export type ThemeName =
   | "theme18"
   | "theme19"
   | "theme20"
-  | "custom";
+  | "custom"
+;
 
 const themes: Record<string, Theme> = {
   theme1: {

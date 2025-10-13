@@ -25,9 +25,9 @@ export default function LayouFour() {
   const { imageSrc, texts, buttons } = sectionData;
 
   return (
-    <div className="relative container mx-auto px-5 text-var(--text)">
+    <div className="relative text-var(--text)">
 
-      <div className="relative w-full h-30 md:h-40 rounded-lg overflow-hidden">
+      <div className="relative w-full h-40 md:h-60 overflow-hidden">
         <Image
           src={imageSrc}
           alt="Layout Image"
@@ -36,10 +36,10 @@ export default function LayouFour() {
         />
       </div>
 
-      <div className="w-full flex flex-col text-start gap-1 mt-8">
-        {texts?.map((t: any, index: number) => (
+      <div className="container mx-auto w-full flex flex-col text-start gap-1 mt-8 px-5">
+        {texts?.map((t: any) => (
           <p
-            key={index}
+            key={t.id}
             className="mb-2 md:mb-4 text-start"
             dangerouslySetInnerHTML={{ __html: t.text }}
           />

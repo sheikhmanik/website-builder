@@ -40,7 +40,7 @@ export default function LayouSeven() {
     </div>
 
     <div className="flex items-center justify-center">
-      <div className="w-full flex flex-col items-center justify-start max-w-xl text-start gap-5 sm:gap-10">
+      <div className="w-full flex flex-col items-start justify-start max-w-xl text-start gap-5 sm:gap-10">
         {objects.map((object: any, index: number) => (
           <div key={object.id} className="flex flex-col gap-3">
             <div className="flex items-center justify-center gap-2 sm:gap-3">

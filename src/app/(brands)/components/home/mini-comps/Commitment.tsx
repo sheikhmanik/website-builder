@@ -22,7 +22,7 @@ export default function Commitment() {
         <div className="px-3">
 
             {layout === 1 && (
-                <div className="relative container bg-[var(--card)] text-[var(--cardtext)] mx-auto w-full flex items-center justify-center py-15 rounded-2xl">
+                <div className="relative container bg-[var(--card)] text-[var(--card-text)] mx-auto w-full flex items-center justify-center py-15 rounded-2xl">
                     <div className="relative z-10 flex flex-col items-center text-center px-6 ">
                         <div className="relative group">
                             <p

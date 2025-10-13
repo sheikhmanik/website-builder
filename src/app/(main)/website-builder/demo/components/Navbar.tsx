@@ -279,6 +279,7 @@ export default function Navbar() {
                 <button
                   className="cursor-pointer"
                   onClick={() => setMobileOpen((prev) => !prev)}
+                  style={{ color: theme["--navbar-text"] }}
                 >
                   {mobileOpen ? <X /> : <Menu />}
                 </button>
@@ -328,19 +329,27 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
-              <button
+              <div
                 onClick={() => fileInputRef.current?.click()}
-                className="focus:outline-none"
+                className="relative group cursor-pointer inline-block"
               >
                 <Image
                   src={logo}
                   alt="Logo"
-                  width={120}
-                  height={50}
-                  className="h-10 sm:h-12 lg:h-14 object-cover cursor-pointer"
+                  width={150}
+                  height={60}
+                  className="h-12 object-contain"
                   onClick={() => setIsImageModalOpen(true)}
                 />
-              </button>
+
+                {/* Hover overlay */}
+                <div
+                  className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <img src="/images/upload-icon.png" alt="Upload" className="w-10" />
+                </div>
+              </div>
 
               <ul className="flex gap-5">
                 {navbarItems.map((item) => (
@@ -431,6 +440,7 @@ export default function Navbar() {
               <button
                 className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-lg shadow-lg"
                 onClick={() => setMobileOpen((prev) => !prev)}
+                style={{ color: theme["--navbar-text"] }}
               >
                 {mobileOpen ? <X /> : <Menu />}
               </button>
@@ -512,19 +522,27 @@ export default function Navbar() {
               }}
             >
               {/* Logo left */}
-              <button
+              <div
                 onClick={() => fileInputRef.current?.click()}
-                className="focus:outline-none"
+                className="relative group cursor-pointer inline-block"
               >
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain cursor-pointer"
+                  className="h-12 object-contain"
                   onClick={() => setIsImageModalOpen(true)}
                 />
-              </button>
+
+                {/* Hover overlay */}
+                <div
+                  className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <img src="/images/upload-icon.png" alt="Upload" className="w-10" />
+                </div>
+              </div>
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">

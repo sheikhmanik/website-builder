@@ -31,9 +31,9 @@ export default function LayoutOne() {
   const { imageSrc, texts, buttons } = sectionData;
 
   return (
-    <div className="relative container mx-auto px-5 text-var(--text)">
+    <div className="relative text-var(--text)">
       <div className="flex flex-col items-center justify-center gap-8">
-        <div className="relative group w-full h-40 md:h-60 rounded-lg overflow-hidden">
+        <div className="relative group w-full h-40 md:h-60 overflow-hidden">
           <Image
             src={imageSrc}
             alt="Layout Image"
@@ -42,9 +42,9 @@ export default function LayoutOne() {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 md:gap-10 w-full">
+        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-3 gap-1 md:gap-10 w-full">
           {texts.map((t: any) => (
-            <div className="relative group">
+            <div key={t.id} className="relative group">
               <p
                 className="text-start"
                 dangerouslySetInnerHTML={{ __html: t.text }}
@@ -54,7 +54,7 @@ export default function LayoutOne() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-4 pt-5">
+      <div className="flex flex-wrap items-center justify-center gap-4 pt-5 px-5">
         {buttons?.map((button: CustomButton) => (
           <div key={button.id} className="relative">
             <a

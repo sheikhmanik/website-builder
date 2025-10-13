@@ -258,7 +258,7 @@ export default function LayoutThree({
           ))}
         </div>
 
-        <div className="md:col-span-2 relative group w-full h-40 md:h-full rounded-lg overflow-hidden">
+        <div className="md:col-span-2 relative group w-full h-40 md:h-full overflow-hidden">
           <Image
             src={imageSrc}
             alt="Layout Image"

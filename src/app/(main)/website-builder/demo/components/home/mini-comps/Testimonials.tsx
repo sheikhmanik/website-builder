@@ -333,7 +333,7 @@ export default function Testimonials({
                   className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex h-full p-3 rounded-2xl"
                   style={{
                     backgroundColor: theme["--card"],
-                    color: theme["--text"],
+                    color: theme["--card-text"],
                   }}
                 >
                   <div className="flex items-start gap-4">
@@ -405,7 +405,7 @@ export default function Testimonials({
                     className=" p-4 flex flex-col items-center text-center gap-2"
                     style={{
                       backgroundColor: theme["--card"],
-                      color: theme["--text"],
+                      color: theme["--card-text"],
                     }}
                   >
                     <Image
@@ -470,7 +470,7 @@ export default function Testimonials({
                     className="shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-5 h-full"
                     style={{
                       backgroundColor: theme["--card"],
-                      color: theme["--text"],
+                      color: theme["--card-text"],
                     }}
                   >
                     <div className="relative group">

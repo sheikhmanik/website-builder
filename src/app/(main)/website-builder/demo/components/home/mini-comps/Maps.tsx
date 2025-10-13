@@ -224,10 +224,9 @@ export default function HomeMap({
   }, [layout, header, addressData, buttons]);
 
   return (
-    <div
-      style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
-    >
+    <div>
       <div className="relative container mx-auto px-5">
+        
         <div className="relative container mx-auto">
           <div className="absolute top-15 right-0 flex bg-orange-500 rounded z-30">
             {[
@@ -286,6 +285,7 @@ export default function HomeMap({
             <div className="relative group">
               <h1
                 className="text-2xl sm:text-4xl font-semibold border border-transparent hover:border-dashed group-hover:border-[var(--foreground)] p-1"
+                style={{ color: theme["--text"] }}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -313,10 +313,15 @@ export default function HomeMap({
                   className="p-3 rounded border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0"
                   onClick={() => setSelectedMapUrl(addr.mapUrl)}
                 >
-                  <div>
+                  <div
+                    style={{ color: theme["--card-text"] }}
+                  >
                     <div className="relative group">
                       <p
                         className="font-semibold border border-transparent hover:border-dashed group-hover:border-[var(--foreground)]"
+                        style={{
+                          color: theme["--card-text"],
+                        }}
                         onClick={() => handleEditClick("street", addr.id)}
                         dangerouslySetInnerHTML={{ __html: addr.street }}
                       />
@@ -329,6 +334,9 @@ export default function HomeMap({
                     <div className="relative group">
                       <p
                         className="text-sm border border-transparent hover:border-dashed group-hover:border-[var(--foreground)]"
+                        style={{
+                          color: theme["--card-text"],
+                        }}
                         onClick={() => handleEditClick("location", addr.id)}
                         dangerouslySetInnerHTML={{ __html: addr.location }}
                       />
@@ -344,6 +352,7 @@ export default function HomeMap({
                     <div
                       className="flex items-center justify-center"
                       onClick={() => handleEditClick("url", addr.id)}
+                      style={{ color: theme["--card-text"] }}
                     >
                       <div className="relative group">
                         <div className="border border-transparent hover:border-dashed group-hover:border-[var(--foreground)] flex items-center justify-center gap-1">

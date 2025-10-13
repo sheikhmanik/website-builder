@@ -189,10 +189,11 @@ export default function LayoutOne({
 
   return (
     <div
-      className="relative container mx-auto px-5 pt-15"
+      className="relative pt-15"
       style={{ color: theme["--text"] }}
     >
-      <div className="relative mx-auto">
+
+      <div className="container relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
             {
@@ -241,14 +242,14 @@ export default function LayoutOne({
       </div>
 
       <div className="pt-15 flex flex-col items-center justify-center gap-8">
-        <div className="relative group w-full h-40 md:h-60 rounded-lg overflow-hidden">
+        <div className="relative group w-full h-40 md:h-60 overflow-hidden">
           <Image
             src={imageSrc}
             alt="Layout Image"
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl">
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <div className="absolute inset-0 flex items-center justify-center">
               <div
                 className="bg-orange-500 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer shadow-lg"
@@ -260,7 +261,7 @@ export default function LayoutOne({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 md:gap-10 w-full">
+        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-3 gap-1 md:gap-10 w-full px-5">
           {texts.map((t) => (
             <div key={t.id} className="relative group">
               <p

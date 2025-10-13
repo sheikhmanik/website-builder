@@ -91,7 +91,7 @@ export default function LayoutSeven({
           if (obj.id === editingObjectId) {
             if (editingField === "itemName")
               return { ...obj, itemName: newValue };
-            if (editingField === "itemText") return { ...obj, text: newValue };
+            if (editingField === "itemText") return { ...obj, itemText: newValue };
           }
           return obj;
         })
@@ -121,6 +121,20 @@ export default function LayoutSeven({
     setIsButtonModification(false);
     setEditingButtonId(null);
   }
+
+  function handleAddItem() {
+    const newItem = {
+      id: Date.now(),
+      itemName: "New Item",
+      itemText: "Write something about this item...",
+    };
+  
+    setObjects((prev) => [...prev, newItem]);
+  }
+  
+  function handleDeleteItem(id: number) {
+    setObjects((prev) => prev.filter((obj) => obj.id !== id));
+  }  
 
   async function fetchLayout7Data() {
     try {
@@ -206,7 +220,6 @@ export default function LayoutSeven({
             {
               icon: <WandSparkles size={15} />,
               tooltip: "Edit With Ai",
-              // onClick: () => setShowEditWithAI(true),
             },
             {
               icon: <Plus size={15} />,
@@ -285,7 +298,7 @@ export default function LayoutSeven({
                     </div>
                     <div
                       className="cursor-pointer pt-1"
-                      //onClick={() => removeItem(object.id)}
+                      onClick={() => handleDeleteItem(object.id)}
                     >
                       <Trash2 size={16} />
                     </div>
@@ -319,7 +332,7 @@ export default function LayoutSeven({
 
       <div className="mt-5 flex items-center justify-center">
         <button
-        //onClick={() => addItem()}
+        onClick={() => handleAddItem()}
         >
           <AddItemButton />
         </button>

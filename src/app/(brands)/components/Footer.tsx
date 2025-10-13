@@ -33,6 +33,7 @@ export default function Footer(payload: { slug: string }) {
 
   return (
     <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] py-5 relative">
+      
       {layout === 1 && (
         <>
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 py-5">

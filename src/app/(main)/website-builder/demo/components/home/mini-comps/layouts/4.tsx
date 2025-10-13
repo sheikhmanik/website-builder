@@ -189,10 +189,10 @@ export default function LayoutFour({
 
   return (
     <div
-      className="relative container mx-auto px-5 pt-15"
+      className="relative pt-15"
       style={{ color: theme["--text"] }}
     >
-      <div className="relative mx-auto">
+      <div className="container relative mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
             {
@@ -241,7 +241,7 @@ export default function LayoutFour({
       </div>
 
       <div className="pt-15 flex flex-col w-full gap-8">
-        <div className="relative group w-full h-30 md:h-40 rounded-lg overflow-hidden">
+        <div className="relative group w-full h-40 md:h-60 overflow-hidden">
           <Image
             src={imageSrc}
             alt="Layout Image"
@@ -260,7 +260,7 @@ export default function LayoutFour({
           </div>
         </div>
 
-        <div className="w-full flex flex-col text-start gap-1">
+        <div className="container mx-auto px-5 w-full flex flex-col text-start gap-1">
           {texts.map((t) => (
             <div key={t.id} className="relative group">
               <p

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "./ui/EditModal";
 import {
   RotateCw,
@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import { useTheme } from "./theme/ThemeContext";
-import { debounce } from "lodash";
 import { usePageContent } from "./store/PageContent";
 
 type fields =
@@ -50,6 +49,9 @@ const footerItemFieldMap: Record<string, fields> = {
 export default function Footer() {
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
+  useEffect(() => {
+    console.log(theme)
+  }, [theme]);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);

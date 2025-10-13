@@ -29,8 +29,8 @@ export default function LayoutThree() {
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
 
         <div className="md:col-span-3 w-full flex flex-col items-center justify-center gap-1">
-          {texts?.map((t: any, index: number) => (
-            <div key={index} className="relative">
+          {texts?.map((t: any) => (
+            <div key={t.id} className="relative">
               <p
                 className="mb-2 md:mb-4 text-start"
                 dangerouslySetInnerHTML={{ __html: t.text }}
@@ -39,7 +39,7 @@ export default function LayoutThree() {
           ))}
         </div>
 
-        <div className="md:col-span-2 relative w-full h-40 md:h-full rounded-lg overflow-hidden">
+        <div className="md:col-span-2 relative w-full h-40 md:h-full overflow-hidden">
           <Image
             src={imageSrc}
             alt="Layout Image"

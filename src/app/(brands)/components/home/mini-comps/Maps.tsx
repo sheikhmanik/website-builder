@@ -55,13 +55,13 @@ export default function Map() {
                   <div>
                     <div className="relative group">
                       <p
-                        className="font-semibold"
+                        className="font-semibold text-[var(--card-text)]"
                         dangerouslySetInnerHTML={{ __html: addr.street }}
                       />
                     </div>
                     <div className="relative group">
                       <p
-                        className="text-sm"
+                        className="text-sm text-[var(--card-text)]"
                         dangerouslySetInnerHTML={{ __html: addr.location }}
                       />
                     </div>
@@ -84,7 +84,7 @@ export default function Map() {
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-          {buttons?.map((button: any) => (
+          {buttons?.map((button: CustomButton) => (
             <div key={button.id} className="relative">
               <a
                 style={{

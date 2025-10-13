@@ -202,10 +202,7 @@ export default function Services({
   }, [layout, header, component1, component2, component3, buttons]);
 
   return (
-    <div
-      className="relative container mx-auto pt-15 px-5"
-      style={{ color: theme["--text"] }}
-    >
+    <div className="relative container mx-auto pt-15 px-5">
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -263,6 +260,7 @@ export default function Services({
         <div className="relative group">
           <p
             className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+            style={{ color: theme["--text"] }}
             onClick={() => handleEditClick("header")}
             dangerouslySetInnerHTML={{ __html: header }}
           />
@@ -280,7 +278,10 @@ export default function Services({
             <div
               key={idx}
               className="bg-[var(--card)] rounded-2xl shadow-lg overflow-hidden transition hover:scale-105"
-              style={{ color: theme["--card-text"] }}
+              style={{
+                backgroundColor: theme["--card"],
+                color: theme["--card-text"],
+              }}
             >
               <div className="relative w-full min-h-[250px] md:min-h-[400px] group">
                 <Image
