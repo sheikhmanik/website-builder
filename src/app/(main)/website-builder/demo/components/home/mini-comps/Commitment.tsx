@@ -118,7 +118,7 @@ export default function Commitment({
   }
 
   return (
-    <div className="text-[var(--text)] px-3">
+    <div className="text-[var(--text)] px-3 pt-15">
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[

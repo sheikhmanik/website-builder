@@ -316,13 +316,14 @@ export default function Footer() {
       </div>
 
       <div className="pt-10">
+
         {layout === 1 && (
           <>
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 pt-10">
               <div>
                 <div className="relative group">
                   <p
-                    className="text-xl font-bold mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                    className="text-xl font-medium mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
                     onClick={() => handleEditClick("header")}
                     dangerouslySetInnerHTML={{ __html: header }}
                   />
@@ -334,7 +335,7 @@ export default function Footer() {
                 </div>
                 <div className="relative group">
                   <p
-                    className="text-sm border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]"
+                    className="text-md font-light border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]"
                     onClick={() => handleEditClick("subHeader")}
                     dangerouslySetInnerHTML={{ __html: subHeader }}
                   />

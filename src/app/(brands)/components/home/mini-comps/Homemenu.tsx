@@ -1,9 +1,6 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { useSectionData } from "../../store/useSectionData";
+import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
@@ -41,13 +38,13 @@ export default function Homemenu() {
           <div className="text-center mb-8 max-w-2xl">
             <div className="relative group">
               <h1
-                className="text-lg sm:text-xl font-semibold"
+                className="text-md sm:text-lg font-light uppercase"
                 dangerouslySetInnerHTML={{ __html: header }}
               />
             </div>
             <div className="relative group">
               <h2
-                className="text-2xl sm:text-4xl max-w-72 font-bold  mt-2"
+                className="text-3xl sm:text-5xl font-bold"
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
             </div>

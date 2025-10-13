@@ -318,7 +318,7 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={baseUrlPath + item.href}
-                    className="hover:underline px-2 py-1"
+                    className="hover:underline px-2 py-1 font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -349,8 +349,8 @@ export default function Navbar() {
                       href={baseUrlPath + item.href}
                       className={`hover:underline ${
                         pathname === baseUrlPath + item.href
-                          ? "font-semibold"
-                          : ""
+                          ? "font-bold"
+                          : "font-semibold"
                       }`}
                       style={{
                         color:
@@ -468,7 +468,7 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={baseUrlPath + item.href}
-                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition"
+                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -534,8 +534,8 @@ export default function Navbar() {
                       href={baseUrlPath + item.href}
                       className={`px-2 py-1 rounded-md transition ${
                         pathname === baseUrlPath + item.href
-                          ? "bg-orange-500 text-white shadow-md"
-                          : "hover:text-orange-600"
+                          ? "bg-orange-500 text-white shadow-md font-bold"
+                          : "hover:text-orange-600 font-semibold"
                       }`}
                       style={{
                         color:

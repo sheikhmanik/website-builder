@@ -298,10 +298,10 @@ export default function Homemenu({
         </div>
 
         <div className="flex items-center justify-center">
-          <div className="text-center mb-8 pt-10 max-w-2xl">
+          <div className="text-center mb-8 pt-10">
             <div className="relative group">
               <h1
-                className="text-lg sm:text-xl font-semibold border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                className="text-md sm:text-lg font-light border border-transparent hover:border-dashed group-hover:border-[var(--text)] uppercase"
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -313,7 +313,7 @@ export default function Homemenu({
             </div>
             <div className="relative group">
               <h2
-                className="text-2xl sm:text-4xl max-w-72 font-bold  mt-2 border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                className="text-3xl sm:text-5xl font-bold border border-transparent hover:border-dashed group-hover:border-[var(--text)]"
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -486,31 +486,12 @@ export default function Homemenu({
                   className="object-cover object-center"
                 />
               </div>
-              <input
-                id="imageUpload"
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                      setMenuImg(reader.result as string);
-                      e.target.value = "";
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                }}
-              />
               <div className="absolute inset-0 bg-black/20 w-full h-full"></div>
 
               <div className="absolute inset-0 flex items-center justify-center">
                 <div
                   className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                  onClick={() =>
-                    document.getElementById(`imageUpload`)?.click()
-                  }
+                  onClick={() => setIsImageModalOpen(true)}
                 >
                   <Upload size={28} className="text-white" />
                 </div>

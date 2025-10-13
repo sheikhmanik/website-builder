@@ -68,7 +68,7 @@ export default function Navbar(payload: { slug: string }) {
                   <Link
                     key={item.href}
                     href={`/${payload.slug}${item.href}`}
-                    className="hover:underline px-2 py-1"
+                    className="hover:underline px-2 py-1 font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -95,8 +95,8 @@ export default function Navbar(payload: { slug: string }) {
                       href={`/${payload.slug}${item.href}`}
                       className={`hover:underline ${
                         pathname === `/${payload.slug}${item.href}`
-                          ? "font-semibold text-[var(--navbar-active-text)] "
-                          : ""
+                          ? "font-bold text-[var(--navbar-active-text)] "
+                          : "font-semibold"
                       }`}
                     >
                       {item.label}
@@ -159,7 +159,7 @@ export default function Navbar(payload: { slug: string }) {
                   <Link
                     key={item.href}
                     href={`/${payload.slug}${item.href}`}
-                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition"
+                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -188,8 +188,8 @@ export default function Navbar(payload: { slug: string }) {
                       href={`/${payload.slug}${item.href}`}
                       className={`px-2 py-1 rounded-md transition ${
                         pathname === `/${payload.slug}${item.href}`
-                          ? "bg-orange-500 shadow-md text-[var(--navbar-active-text)]"
-                          : "hover:text-orange-600 text-[var(--navbar-text)] "
+                          ? "bg-orange-500 shadow-md font-bold text-[var(--navbar-active-text)]"
+                          : "hover:text-orange-600 font-semibold text-[var(--navbar-text)] "
                       }`}
                     >
                       {item.label}

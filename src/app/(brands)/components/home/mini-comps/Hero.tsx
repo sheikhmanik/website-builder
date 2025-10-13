@@ -34,21 +34,19 @@ export default function Hero() {
                         fill
                         src={image}
                         alt="Testimonial Image"
-                        className="w-full h-full object-cover border-b-2 border-orange-300"
+                        className="w-full h-full object-cover"
                     />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
                     
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
+                    <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
                         <div className="relative group">
                             <h1
-                                className="text-orange-400 text-lg sm:text-2xl font-semibold"
+                                className="text-emerald-900 text-3xl sm:text-4xl font-semibold"
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
                         <div className="relative group">
                             <h2
-                                className="text-2xl sm:text-4xl font-bold text-white mt-2"
+                                className="text-md sm:text-lg font-semibold text-green-900"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
                             />
                         </div>
@@ -79,7 +77,7 @@ export default function Hero() {
                         fill
                         src={image}
                         alt="Testimonial Image"
-                        className="w-full h-full object-cover border-b-2 border-orange-300"
+                        className="w-full h-full object-cover"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
