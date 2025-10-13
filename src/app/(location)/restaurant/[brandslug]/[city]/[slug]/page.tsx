@@ -347,17 +347,16 @@ export default function RestaurantPage({
           Menu Highlights of {restaurant.name}, {restaurant.area}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {jsonData.topDishes.map((item: any, idx: number) => (
+          {jsonData.dishProfiles.map((item: any, idx: number) => (
             <div className="flex flex-col items-center justify-center gap-2">
-              <Link
-                href={`${document.location.href}/menuitem/${generatedSlug(
-                  item.name
-                )}`}
-              >
-                <img src="/images/foodImage-2.png" alt="" />
+              <Link href={`${document.location.href}/menuitem/${item.slug}`}>
+                <img
+                  src={`${item.images?.[0] ?? "/images/foodImage-2.png"}`}
+                  alt=""
+                />
               </Link>
               <p className="text-xl font-semibold text-[var(--text)]">
-                {item.name}
+                {item.dishName}
               </p>
               <button className="font-bold bg-[var(--button-bg)] text-[var(--button-text)] w-full rounded-md py-2">
                 Order Online

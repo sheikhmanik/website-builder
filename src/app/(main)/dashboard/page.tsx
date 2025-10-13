@@ -656,98 +656,98 @@ export default function Home() {
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center bg-[#F1A82F] p-3 text-white rounded-md">
             <p className="">New Signups</p>
-            <p className="text-2xl font-semibold">125</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Table Reservations</p>
             <div className="text-2xl font-semibold flex items-end gap-[2px]">
-              <p>650</p>
+              <p>0</p>
               <span className="text-xs pb-[2px]">Orders</span>
             </div>
-            <p className="text-2xl font-semibold">₹2,50,000</p>
+            <p className="text-2xl font-semibold">₹0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Interactive Dining Orders</p>
             <div className="text-2xl font-semibold flex items-end gap-[2px]">
-              <p>780</p>
+              <p>0</p>
               <span className="text-xs pb-[2px]">Orders</span>
             </div>
-            <p className="text-2xl font-semibold">₹2,50,000</p>
+            <p className="text-2xl font-semibold">₹0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Takeout Orders</p>
             <div className="text-2xl font-semibold flex items-end gap-[2px]">
-              <p>5000</p>
+              <p>0</p>
               <span className="text-xs pb-[2px]">Orders</span>
             </div>
-            <p className="text-2xl font-semibold">₹2,50,000</p>
+            <p className="text-2xl font-semibold">₹0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Delivery Orders</p>
             <div className="text-2xl font-semibold flex items-end gap-[2px]">
-              <p>3000</p>
+              <p>0</p>
               <span className="text-xs pb-[2px]">Orders</span>
             </div>
-            <p className="text-2xl font-semibold">₹2,50,000</p>
+            <p className="text-2xl font-semibold">₹0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Reviews Collected</p>
-            <p className="text-2xl font-semibold">10250</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">GBP Posts Made</p>
-            <p className="text-2xl font-semibold">760</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Auto Replies Sent</p>
-            <p className="text-2xl font-semibold">9500</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Smart Upsell Added</p>
-            <p className="text-2xl font-semibold">750</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Retention Messages Sent</p>
-            <p className="text-2xl font-semibold">7500</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Retention Emails Sent</p>
-            <p className="text-2xl font-semibold">120</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Retention Whatsapp Sent</p>
-            <p className="text-2xl font-semibold">120</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Referrals Made</p>
-            <p className="text-2xl font-semibold">120</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Social Posts Made</p>
-            <p className="text-2xl font-semibold">2350</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Loyalty Redemptions</p>
-            <p className="text-2xl font-semibold">370</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
 
           <div className="flex flex-col text-start items-start min-h-24 justify-center border border-gray-300 p-3 rounded-md">
             <p className="text-[#999999]">Website’s Live</p>
-            <p className="text-2xl font-semibold">120</p>
+            <p className="text-2xl font-semibold">0</p>
           </div>
         </div>
 

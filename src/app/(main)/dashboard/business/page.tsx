@@ -14,9 +14,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Modal from "../components/modal";
 import axios from "axios";
+import { image } from "html2canvas/dist/types/css/types/image";
+import { getS3UploadUrl } from "../../website-builder/demo/components/utils/s3Upload";
 
 export default function ManageBusiness() {
   const [loading, setLoading] = useState(false);
+  const [loadText, setLoadText] = useState("Loading...");
   const [data, setData] = useState<
     | (Business & {
         brands: Brand[];
@@ -183,6 +186,38 @@ export default function ManageBusiness() {
     return resp?.data?.message;
   };
 
+  // Upload base64 image to S3
+  const uploadBase64Image = async (base64Data: string) => {
+    try {
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: "image/jpeg" });
+      const uploadUrl = await getS3UploadUrl(".jpg");
+
+      if (uploadUrl.url) {
+        // Convert to Blob
+        const filename = `${uploadUrl.fileName}.jpg`;
+
+        // Upload via PUT request
+        const response = await fetch(uploadUrl.url, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "image/jpeg",
+          },
+          body: blob,
+        });
+
+        return `https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/${filename}`;
+      }
+    } catch (e) {}
+
+    return null;
+  };
+
   const generatedSlug = (name: string) => {
     const trash = /[^0-9a-z]/gi;
     return name.replace(trash, " ").trim().replace(/\s+/g, "-").toLowerCase();
@@ -190,10 +225,12 @@ export default function ManageBusiness() {
 
   const getRestaurantDetails = async () => {
     setLoading(true);
+    setLoadText("Getting restaurant details...");
     const { data } = await axios.get(
       `https://aiagent.fuvii.com/restaurant-details?place_id=${place?.place_id}`
     );
 
+    setLoadText("Getting location details..");
     const imgResp = await axios.post(
       `https://aiagent.fuvii.com/competition/placedetails`,
       {
@@ -252,6 +289,7 @@ export default function ManageBusiness() {
        * }
        */
 
+      setLoadText("Generating top items profile...");
       const selected = restaurants.find((r) => r.id == restaurantId);
       if (selected) {
         const resp = await axios.post(
@@ -271,7 +309,40 @@ export default function ManageBusiness() {
           jsonData.dishProfiles = resp?.data?.dishProfiles.map((item: any) => ({
             ...item,
             slug: generatedSlug(item.dishName),
+            images: [],
           }));
+
+          // Gerenare images
+          for (let i = 0; i < jsonData.topDishes.length; i++) {
+            const dishName = jsonData.topDishes[i].name;
+            const ex = jsonData.dishProfiles.findIndex(
+              (p: any) => p.slug == generatedSlug(dishName)
+            );
+            if (ex >= 0) {
+              setLoadText(`Getting images for ${dishName}...`);
+              const imgresp = await axios.post(
+                "https:/aiagent.fuvii.com/generate-dish-images",
+                {
+                  dish_name: dishName,
+                  num_images: 3,
+                }
+              );
+
+              if (imgresp?.data?.generated_images?.length > 0) {
+                // (jsonData.dishProfiles[ex] as any).images =
+                //   imgresp?.data?.generated_images;
+                const s3Images = [];
+                for (let j = 0; j < imgresp.data.generated_images.length; j++) {
+                  const imgUrl = await uploadBase64Image(
+                    imgresp.data.generated_images[i]
+                  );
+                  s3Images.push(imgUrl);
+                }
+
+                (jsonData.dishProfiles[ex] as any).images = s3Images;
+              }
+            }
+          }
         }
       }
 
@@ -541,7 +612,7 @@ export default function ManageBusiness() {
               }}
               className="flex items-center justify-center w-full py-3 bg-[#7061F0] text-white rounded-xl font-bold text-xl"
             >
-              {loading ? "Loading..." : "Create Page Now"}
+              {loading ? loadText ?? "Loading..." : "Create Page Now"}
             </button>
           </div>
         </div>

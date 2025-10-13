@@ -3,7 +3,7 @@
 import { useUser } from "@/context/user_context";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Marquee from "react-fast-marquee";
 import { IoClose } from "react-icons/io5";
 import Auth from "../auth";
@@ -31,6 +31,7 @@ export default function WebsiteBuilder() {
   const [showDemo, setShowDemo] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const { userId } = useUser();
+  const sessionToken = useRef(crypto.randomUUID());
 
   const features = [
     {
@@ -165,7 +166,7 @@ export default function WebsiteBuilder() {
 
     try {
       const { data } = await axios.get(
-        `https://aiagent.fuvii.com/autocomplete?input_text=${input}`,
+        `https://aiagent.fuvii.com/autocomplete?input_text=${input}&sessionToken=${sessionToken.current}`,
         {
           headers: { "ngrok-skip-browser-warning": "1" },
         }
