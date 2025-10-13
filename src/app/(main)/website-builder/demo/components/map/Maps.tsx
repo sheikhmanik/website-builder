@@ -265,7 +265,7 @@ export default function Map() {
               <div
                 className="w-full md:w-96 max-h-64 md:max-h-96 overflow-y-auto space-y-4 border border-[var(--border)] p-3 shadow-2xl"
                 style={{
-                  backgroundColor: theme["--card-bg"],
+                  backgroundColor: theme["--card"],
                   color: theme["--card-text"],
                 }}
               >

@@ -209,7 +209,7 @@ export default function Hero({
           <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
               <h1
-                className="text-emerald-900 text-3xl sm:text-4xl font-bold text-center border border-transparent hover:border-dashed hover:border-black p-1 text-center"
+                className="text-emerald-900 text-3xl sm:text-4xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center"
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -221,7 +221,7 @@ export default function Hero({
             </div>
             <div className="relative group px-8">
               <h2
-                className="text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black text-center text-center"
+                className="text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black text-center"
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />

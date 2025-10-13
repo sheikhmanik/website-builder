@@ -37,7 +37,6 @@ import { sendGalleryData, sendGalleryHeroData } from "../async_functions/gallery
 import { sendMapData } from "../async_functions/map";
 import { sendMenuData } from "../async_functions/menu";
 import { sendTestimonialsData, sendTestimonialsHeroData, sendTestimonialsReviewsData } from "../async_functions/testimonials";
-import { set } from "lodash";
 
 export type Comp =
   | "aboutus"

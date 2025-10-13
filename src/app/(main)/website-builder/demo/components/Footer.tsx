@@ -47,11 +47,9 @@ const footerItemFieldMap: Record<string, fields> = {
 };
 
 export default function Footer() {
+  
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
-  useEffect(() => {
-    console.log(theme)
-  }, [theme]);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);

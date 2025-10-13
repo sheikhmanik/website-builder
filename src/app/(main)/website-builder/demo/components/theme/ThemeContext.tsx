@@ -328,46 +328,13 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
 
   // Fetch active theme (predefined or custom)
   const fetchActiveTheme = async () => {
-    try {
-      // Check localStorage first
-      const storedTheme = localStorage.getItem(
-        "activeTheme"
-      ) as ThemeName | null;
-      if (storedTheme === "custom") {
-        // Load custom theme from DB
-        const slug = window.localStorage.getItem("website_slug");
-        const res = await axios.post(
-          "https://api.fuvii.com/website/draft/get",
-          {
-            slug,
-          },
-          {
-            headers: { "Content-Type": "application/json" },
-          }
-        );
-
-        const data = res.data.find(
-          (section: any) => section.sectionName === "customTheme"
-        );
-        if (data?.customTheme) {
-          setThemeName("custom");
-          setTheme(data.customTheme);
-          return;
-        }
-      }
-
-      if (storedTheme && themes[storedTheme]) {
-        setThemeName(storedTheme);
-        setTheme(themes[storedTheme]);
-        return;
-      }
-
-      // Fallback → fetch from DB
+    try {      
       const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
         "https://api.fuvii.com/website/draft/get",
@@ -382,6 +349,9 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       const activeThemeData = res.data.find(
         (s: any) => s.sectionName === "activeTheme"
       );
+
+      console.log(res.data);
+
       if (activeThemeData?.activeTheme) {
         const dbTheme = activeThemeData.activeTheme as ThemeName;
 
@@ -392,7 +362,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
           if (customData?.customTheme) {
             setThemeName("custom");
             setTheme(customData.customTheme);
-            localStorage.setItem("activeTheme", "custom");
             return;
           }
         }
@@ -400,7 +369,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         if (themes[dbTheme]) {
           setThemeName(dbTheme);
           setTheme(themes[dbTheme]);
-          localStorage.setItem("activeTheme", dbTheme);
           return;
         }
       }
@@ -414,17 +382,18 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     if (name === "custom") {
       // custom theme handled by Brand updates
       setThemeName("custom");
-      localStorage.setItem("activeTheme", "custom");
       return;
     }
 
     if (!themes[name]) return;
+
+    const slug = window.localStorage.getItem("website_slug");
     setThemeName(name);
     setTheme(themes[name]);
-    localStorage.setItem("activeTheme", name);
 
     try {
       await axios.post("https://api.fuvii.com/website/content/update", {
+        slug,
         content: [{ sectionName: "activeTheme", activeTheme: name }],
       });
       console.log("✅ Theme saved to DB:", name);
@@ -438,14 +407,16 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const updated = { ...theme, [variable]: value };
     setTheme(updated);
     setThemeName("custom");
-    localStorage.setItem("activeTheme", "custom");
+    const slug = window.localStorage.getItem("website_slug");
 
     try {
       await axios.post("https://api.fuvii.com/website/content/update", {
+        slug,
         content: [{ sectionName: "customTheme", customTheme: updated }],
       });
 
       await axios.post("https://api.fuvii.com/website/content/update", {
+        slug,
         content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
       });
 
