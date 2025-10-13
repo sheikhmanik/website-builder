@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRestaurant } from "../context/restaurant_context";
 import { useEffect, useState } from "react";
 import { IoClose } from "react-icons/io5";
+import LocationCard from "../components/location_card";
 
 export default function SetupTools() {
   const { restaurant, setRestaurant } = useRestaurant();
@@ -90,20 +91,7 @@ export default function SetupTools() {
         <h1 className="text-[25px] text-black font-bold flex-1">
           Restaurant / Outlet Setup
         </h1>
-        <div>
-          <div className="flex flex-row items-center gap-3">
-            <p className="text-xs flex-1">Current Location:</p>
-            <button
-              onClick={() => setRestaurant(null)}
-              className="text-xs text-fuviiblue underline"
-            >
-              Change
-            </button>
-          </div>
-          <p className="text-sm font-medium">
-            {restaurant?.name}, {restaurant?.area}{" "}
-          </p>
-        </div>
+        <LocationCard />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 w-full mt-5">

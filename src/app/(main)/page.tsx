@@ -1,4 +1,5 @@
 "use client";
+import AiAgent2 from "@/components/ai-agent/comps/AiAgent2";
 import Auth from "@/components/auth";
 import MetaTags from "@/components/meta_tags";
 import axios from "axios";
@@ -12,6 +13,92 @@ export default function Home() {
   const [results, setResults] = useState<
     Array<{ description: string; place_id: string }>
   >([]);
+  const [loading, setLoading] = useState(false);
+  const [loadText, setLoadText] = useState("Analyzing...");
+  const [place, setPlace] = useState<{
+    description: string;
+    place_id: string;
+  } | null>(null);
+  const [result, setResult] = useState<{
+    title: string;
+    keywords: string[];
+    llm_info: {
+      locality: string[];
+      dishes_list: string[];
+    };
+    seo_keywords: {
+      primary_keywords: string[];
+      long_tail_keywords: string[];
+    };
+    extracted_data: {
+      user_reviews_summary: string[];
+      most_relevant_descriptions: string[];
+    };
+    competition: Record<
+      string,
+      {
+        my_rank: number;
+        competitors: {
+          name: string;
+          address: string;
+          rating: number;
+          reviews: number;
+          distance_km: number;
+        }[];
+      }
+    >;
+  } | null>(null);
+
+  const doSavePlace = async () => {
+    if (!place) return;
+    setLoading(true);
+    try {
+      /*const { data } = await axios.get(
+        `https://aiagent.fuvii.com/save-place-details?place_id=${place.place_id}`,
+        {
+          headers: { "ngrok-skip-browser-warning": "1" },
+        }
+      );
+
+      // Analyze keywords
+      const filename = data?.filename;
+      //const filename = "place_16747910430417942352.json"; // For testing purpose, use static file
+      if (filename) {
+        setLoadText("Analyzing keywords...");
+        const { data } = await axios.get(
+          `https://aiagent.fuvii.com/generate-meta-tags?filename=${filename}`,
+          {
+            headers: { "ngrok-skip-browser-warning": "1" },
+          }
+        );*/
+
+      setLoadText("Analyzing keywords...");
+      const { data: competitorsData } = await axios.get(
+        //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
+        `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`
+      );
+
+      setLoadText("Analyzing results...");
+      setResult({
+        title: place.description,
+        //keywords: competitorsData.primary_keywords,
+        llm_info: competitorsData.llm_info,
+        seo_keywords: competitorsData.seo_keywords,
+        extracted_data: competitorsData.extracted_data,
+        keywords: competitorsData.seo_keywords.primary_keywords,
+        competition: {},
+        //competition: competitorsData.competition,
+      });
+      // } else {
+      //   setLoading(false);
+      //   alert("Error saving place. Please try again.");
+      // }
+    } catch (error) {
+      console.error("Error saving place:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     // Search via API with debounce
@@ -88,35 +175,60 @@ export default function Home() {
                 searches.
               </p>
               <div className="flex flex-col items-start justify-center w-full gap-4 mt-4">
-                <input
-                  type="text"
-                  //ref={inputRef}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  //onFocus={handleFocus}
-                  placeholder="Enter Your Restaurant Name"
-                  className="px-4 py-4 rounded-xl border border-[#999999] outline-0 w-full"
-                />
-                {results.length > 0 && (
-                  <div className="w-full max-h-72 overflow-y-auto border border-[#999999] rounded-xl">
-                    {results.map((item) => (
-                      <div
-                        key={item.place_id}
-                        onClick={async () => {
-                          setQuery("");
-                          //setPlace(item);
-                          setShowSignup(true);
-                        }}
-                        className="p-4 border-b border-[#999999] cursor-pointer hover:bg-gray-300 "
-                      >
-                        {item.description}
-                      </div>
-                    ))}
+                {place ? (
+                  <div>
+                    <p className="text-left text-base font-medium">
+                      Selected Restaurant:
+                    </p>
+                    <p className="text-left text-base">{place.description}</p>
+                    <button
+                      onClick={() => {
+                        setResult(null);
+                        setPlace(null);
+                      }}
+                      className="text-sm text-fuviiblue underline text-left block mt-2"
+                    >
+                      Change Restaurant
+                    </button>
                   </div>
+                ) : (
+                  <>
+                    <input
+                      type="text"
+                      //ref={inputRef}
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      //onFocus={handleFocus}
+                      placeholder="Enter Your Restaurant Name"
+                      className="px-4 py-4 rounded-xl border border-[#999999] outline-0 w-full"
+                    />
+                    {results.length > 0 && (
+                      <div className="w-full max-h-72 overflow-y-auto border border-[#999999] rounded-xl">
+                        {results.map((item) => (
+                          <div
+                            key={item.place_id}
+                            onClick={async () => {
+                              setQuery("");
+                              setPlace(item);
+                              //setShowSignup(true);
+                            }}
+                            className="p-4 border-b border-[#999999] cursor-pointer hover:bg-gray-300 "
+                          >
+                            {item.description}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
-                <button className="flex items-center justify-center px-10 py-2 bg-[#7061F0] text-white rounded-lg font-bold text-lg">
-                  Analyze
-                </button>
+                {!result?.title && (
+                  <button
+                    onClick={() => doSavePlace()}
+                    className="flex items-center justify-center px-10 py-2 bg-[#7061F0] text-white rounded-lg font-bold text-lg"
+                  >
+                    Analyze
+                  </button>
+                )}
               </div>
               {/* <div className="flex flex-row items-center mt-5 gap-3 w-[90%] sm:w-full mx-auto">
                 <Link
@@ -167,6 +279,12 @@ export default function Home() {
           </div> */}
         </div>
       </div>
+
+      {place && result?.title && (
+        <div className="w-[92%] mx-auto my-16">
+          <AiAgent2 result={result} place={place} />
+        </div>
+      )}
 
       <div className="w-[92%] mx-auto my-16">
         <h2 className="text-3xl font-bold text-center text-black">
@@ -539,7 +657,7 @@ export default function Home() {
             Table Booking
           </Link>
           <Link
-            href={"/interactive-dinein"}
+            href={"/interactive-dining"}
             className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
           >
             Interactive Dine-In
@@ -1745,6 +1863,14 @@ export default function Home() {
           </button>
         </div>
       </div>
+      {loading && (
+        <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
+            <p className="text-lg font-semibold">{loadText}</p>
+            <div className="loader mt-4"></div>
+          </div>
+        </div>
+      )}
       {showSignup && <Auth onClose={() => setShowSignup(false)} />}
     </>
   );

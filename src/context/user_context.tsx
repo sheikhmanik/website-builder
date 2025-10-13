@@ -39,7 +39,8 @@ const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [popLogin, setPopupLogin] = useState<LoginAction | null>(null);
 
   useEffect(() => {
-    const usrId = window.localStorage.getItem("userId");
+    //const usrId = window.localStorage.getItem("userId");
+    const usrId = window.localStorage.getItem("merchantId");
     if (usrId) {
       setUserId(usrId);
       setToken(usrId);
@@ -58,7 +59,8 @@ const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const logout = (callback: () => void) => {
     setUserId(null);
     setUserName(null);
-    window.localStorage.removeItem("userId");
+    //window.localStorage.removeItem("userId");
+    window.localStorage.removeItem("merchantId");
     window.localStorage.removeItem("name");
     callback();
   };
@@ -67,7 +69,8 @@ const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
     setUserId(id);
     setToken(id);
     setUserName(name);
-    window.localStorage.setItem("userId", id);
+    //window.localStorage.setItem("userId", id);
+    window.localStorage.setItem("merchantId", id);
     window.localStorage.setItem("name", name);
   };
 

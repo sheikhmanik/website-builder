@@ -5,6 +5,7 @@ import { LoyaltyData, ReferralProgramData } from "../types";
 import { RestaurantMenu } from "@/types";
 import { getRestaurantMenu, listReferralProgram } from "../api";
 import ReferralProgramItem from "./referral_item";
+import LocationCard from "../components/location_card";
 
 export default function ReferralRewardSetup() {
   const [loading, setLoading] = useState(false);
@@ -111,20 +112,7 @@ export default function ReferralRewardSetup() {
             Add new / more referral reward setup
           </button>
         </div>
-        <div>
-          <div className="flex flex-row items-center gap-3">
-            <p className="text-xs flex-1">Current Location:</p>
-            <button
-              onClick={() => setRestaurant(null)}
-              className="text-xs text-fuviiblue underline"
-            >
-              Change
-            </button>
-          </div>
-          <p className="text-sm font-medium">
-            {restaurant?.name}, {restaurant?.area}{" "}
-          </p>
-        </div>
+        <LocationCard />
       </div>
       <div className="mt-5">
         <p>

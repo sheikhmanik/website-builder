@@ -7,7 +7,7 @@ import { FaPhoneAlt } from "react-icons/fa";
 import Link from "next/link";
 import { getCountryCodes } from "@/utils/index";
 import { getNames } from "country-list";
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useMemo, useRef, useState } from "react";
 import {
   getCountryPhoneCode,
   registerUser,
@@ -16,6 +16,10 @@ import {
   createBusiness,
   createBrand,
   createRestaurant,
+  resendEmailOtp,
+  resendMobileOtp,
+  getBusiness,
+  getBrand,
 } from "@/api/index";
 import parsePhoneNumberFromString, { CountryCode } from "libphonenumber-js";
 import { getExampleNumber } from "libphonenumber-js";
@@ -54,6 +58,10 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
   const [verifyMobile, setVerifyMobile] = useState(false);
   const [mobileOtp, setMobileOtp] = useState("");
   const [mobileVerified, setMobileVerified] = useState(false);
+  const [enableResendEmailOtp, setEnableResendEmailOtp] = useState(false);
+  const [enableResendMobileOtp, setEnableResendMobileOtp] = useState(false);
+  const [emailCounter, setEmailCounter] = useState(0);
+  const [mobileCounter, setMobileCounter] = useState(0);
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [setupBusiness, setSetupBusiness] = useState(false);
   const [brandId, setBrandId] = useState<string | null>(null);
@@ -71,6 +79,8 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     fssai: "",
   });
   const [growthTootls, setGrowthTootls] = useState<string[]>([]);
+  const emailOtpCounter = useRef(0);
+  const mobileOtpCounter = useRef(0);
   const { data: session } = useSession();
   const { setLogin } = useUser();
   const { replace } = useRouter();
@@ -153,6 +163,44 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
       setEmailVerified(true);
     }
   }, [session]);
+
+  useEffect(() => {
+    if (!userId || enableResendEmailOtp) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      emailOtpCounter.current += 1;
+      setEmailCounter((prev) => prev + 1);
+
+      if (emailOtpCounter.current >= 60) {
+        setEnableResendEmailOtp(true);
+      }
+    }, 1500);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, [userId, enableResendEmailOtp]);
+
+  useEffect(() => {
+    if (!userId || enableResendMobileOtp) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      mobileOtpCounter.current += 1;
+      setMobileCounter((prev) => prev + 1);
+
+      if (mobileOtpCounter.current >= 60) {
+        setEnableResendMobileOtp(true);
+      }
+    }, 1500);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, [userId, enableResendMobileOtp]);
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -303,6 +351,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     if (!userId) return;
 
     const resp = await createBusiness({
+      id: businessId ?? undefined,
       name: formData.businessName,
       address: formData.address,
       city: formData.city,
@@ -334,6 +383,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     if (!userId || !businessId) return;
 
     const resp = await createBrand({
+      id: brandId ?? undefined,
       name: formData.businessName,
       businessId,
       userId,
@@ -380,6 +430,24 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
       onClose();
       replace("/dashboard/setup");
     }
+  };
+
+  const doResendEmailOtp = async () => {
+    if (!userId || !enableResendEmailOtp) return;
+    await resendEmailOtp(userId);
+    setEmailCounter(0);
+    emailOtpCounter.current = 0;
+    setEnableResendEmailOtp(false);
+    toast.success("OTP has been sent to your email");
+  };
+
+  const doResendMobileOtp = async () => {
+    if (!userId || !enableResendMobileOtp) return;
+    await resendMobileOtp(userId);
+    setMobileCounter(0);
+    mobileOtpCounter.current = 0;
+    setEnableResendMobileOtp(false);
+    toast.success("OTP has been sent to your mobile");
   };
 
   return (
@@ -567,6 +635,22 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                     </button>
                   )}
                 </div>
+                {!emailVerified && (
+                  <button
+                    onClick={() => doResendEmailOtp()}
+                    className={`text-xs ${
+                      enableResendEmailOtp
+                        ? "text-fuviiblue underline"
+                        : "text-black/50"
+                    } cursor-pointer mt-1.5 w-full text-left`}
+                  >
+                    Resend Email OTP{" "}
+                    {emailCounter < 60 &&
+                      `(00:${60 - emailCounter < 10 && "0"}${
+                        60 - emailCounter
+                      })`}
+                  </button>
+                )}
                 {error.emailOtp && (
                   <p className="text-xs text-red-500 mt-1">{error.emailOtp}</p>
                 )}
@@ -614,6 +698,23 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                     </button>
                   )}
                 </div>
+                {!mobileVerified && (
+                  <button
+                    onClick={() => doResendMobileOtp()}
+                    className={`text-xs ${
+                      enableResendMobileOtp
+                        ? "text-fuviiblue underline"
+                        : "text-black/50"
+                    } cursor-pointer mt-1.5 w-full text-left`}
+                  >
+                    Resend Mobile OTP{" "}
+                    {mobileCounter < 60 &&
+                      `(00:${60 - mobileCounter < 10 && "0"}${
+                        60 - mobileCounter
+                      })`}
+                  </button>
+                )}
+
                 {error.mobileOtp && (
                   <p className="text-xs text-red-500 mt-1">{error.mobileOtp}</p>
                 )}
@@ -627,7 +728,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                 className="w-full bg-fuviiblue py-3 rounded-md text-lg font-medium text-white cursor-pointer"
                 onClick={() => onSubmit()}
               >
-                {loading ? "Loading..." : "Sign Up"}
+                {loading ? "Loading..." : "Continue"}
               </button>
               <p className="text-xs text-black text-center">
                 By continuing, you agree to our{" "}
@@ -746,6 +847,30 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
               <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
                 Create Brand
               </p>
+              <button
+                className="text-xs text-fuviiblue underline mt-1.5"
+                onClick={async () => {
+                  if (!businessId) return;
+                  setSetupBrand(false);
+                  setSetupBusiness(true);
+                  const resp = await getBusiness(businessId);
+                  if (resp) {
+                    setFormData({
+                      businessName: resp.name,
+                      country: resp.country,
+                      address: resp.address,
+                      city: resp.city,
+                      location: resp.location,
+                      pin: resp.pincode,
+                      contact: resp.contact,
+                      gstVat: resp.gstin,
+                      fssai: "",
+                    });
+                  }
+                }}
+              >
+                Go back & edit business details
+              </button>
 
               <div className="flex flex-col gap-5 max-w-lg w-full">
                 <input
@@ -773,6 +898,30 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
               <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
                 Create Restaurant / Outlet
               </p>
+              <button
+                className="text-xs text-fuviiblue underline mt-1.5"
+                onClick={async () => {
+                  if (!brandId) return;
+                  setSetupRestaurant(false);
+                  setSetupBrand(true);
+                  const resp = await getBrand(brandId);
+                  if (resp) {
+                    setFormData({
+                      businessName: resp.name,
+                      country: "",
+                      address: "",
+                      city: "",
+                      location: "",
+                      pin: "",
+                      contact: "",
+                      gstVat: "",
+                      fssai: "",
+                    });
+                  }
+                }}
+              >
+                Go back & edit brand details
+              </button>
 
               <div className="flex flex-col gap-5 max-w-lg w-full">
                 <input

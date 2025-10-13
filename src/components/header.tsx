@@ -85,10 +85,10 @@ export default function WebsiteHeader() {
                     AI Smart Upsell & Bill Boost
                   </Link>
                   <Link
-                    href={"/interactive-dinein"}
+                    href={"/interactive-dining"}
                     className="text-base text-fuviiblue font-semibold hover:underline relative group"
                   >
-                    Interactive Dine-in
+                    Interactive Dining
                   </Link>
                   <Link
                     href={"/table-reservation"}
@@ -115,7 +115,7 @@ export default function WebsiteHeader() {
                     Customer Reviews
                   </Link>
                   <Link
-                    href={"/referral"}
+                    href={"/referral-rewards"}
                     className="text-base text-fuviiblue font-semibold hover:underline relative group"
                   >
                     Referral Rewards
@@ -123,12 +123,12 @@ export default function WebsiteHeader() {
                 </div>
               </div>
             </div>
-            <Link
+            {/* <Link
               href={"/#whyfuvii"}
               className="text-base text-white font-semibold hover:underline"
             >
               Why Fuvii?
-            </Link>
+            </Link> */}
             <Link
               href={"/pricing"}
               className="text-base text-white font-semibold hover:underline"
@@ -136,10 +136,10 @@ export default function WebsiteHeader() {
               Pricing
             </Link>
             <Link
-              href={"/#demo"}
+              href={"/live-demo"}
               className="text-base text-white font-semibold hover:underline"
             >
-              Demo
+              Live Demo
             </Link>
           </div>
           {userId ? (
@@ -199,10 +199,10 @@ export default function WebsiteHeader() {
                     AI Smart Upsell & Bill Boost
                   </Link>
                   <Link
-                    href={"/interactive-dinein"}
+                    href={"/interactive-dining"}
                     className="text-xs text-fuviiblue font-semibold hover:underline relative group"
                   >
-                    Interactive Dine-in
+                    Interactive Dining
                   </Link>
                   <Link
                     href={"/table-reservation"}
@@ -229,7 +229,7 @@ export default function WebsiteHeader() {
                     Customer Reviews
                   </Link>
                   <Link
-                    href={"/referral"}
+                    href={"/referral-rewards"}
                     className="text-xs text-fuviiblue font-semibold hover:underline relative group"
                   >
                     Referral Rewards
@@ -238,12 +238,12 @@ export default function WebsiteHeader() {
               </div>
             )}
           </div>
-          <Link
+          {/* <Link
             href={"#whyfuvii"}
             className="text-xs text-white font-semibold hover:underline"
           >
             Why Fuvii?
-          </Link>
+          </Link> */}
           <Link
             href={"/pricing"}
             className="text-xs text-white font-semibold hover:underline"
@@ -251,10 +251,10 @@ export default function WebsiteHeader() {
             Pricing
           </Link>
           <Link
-            href={"/#demo"}
+            href={"/live-demo"}
             className="text-xs text-white font-semibold hover:underline"
           >
-            Demo
+            Live Demo
           </Link>
         </div>
       </div>

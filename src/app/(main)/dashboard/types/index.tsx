@@ -1058,6 +1058,10 @@ export type LocalStaff = {
 export type ReportSummary = {
   today: number;
   count: number;
+  yesterday?: {
+    amount: number;
+    count: number;
+  };
   totalSales: number;
   totalCount: number;
   orderTypes: {

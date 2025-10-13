@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRestaurant } from "../context/restaurant_context";
 import { getMarketingSettings, updateMarketingSettings } from "../api";
 import { toast } from "react-toastify";
+import LocationCard from "../components/location_card";
 
 export default function MarketingAutomation() {
   const [tab, setTab] = useState<"email" | "sms" | "whatsapp">("email");
@@ -109,20 +110,7 @@ export default function MarketingAutomation() {
         <h1 className="text-[25px] text-black font-bold flex-1">
           Email, SMS & Whatsapp Marketing Automation
         </h1>
-        <div>
-          <div className="flex flex-row items-center gap-3">
-            <p className="text-xs flex-1">Current Location:</p>
-            <button
-              onClick={() => setRestaurant(null)}
-              className="text-xs text-fuviiblue underline"
-            >
-              Change
-            </button>
-          </div>
-          <p className="text-sm font-medium">
-            {restaurant?.name}, {restaurant?.area}{" "}
-          </p>
-        </div>
+        <LocationCard />
       </div>
       <div className="mt-5">
         {/* <div className="flex flex-row items-center max-w-[500px] gap-8">

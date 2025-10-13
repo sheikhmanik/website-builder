@@ -75,35 +75,29 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
     <div className="relative">
       {/* <WebsiteHeader /> */}
       <div className="flex flex-col w-full">
-        <div className="w-[92%] sm:w-full max-w-4xl mx-auto flex flex-col">
+        <div className="w-[92%] sm:w-full max-w-5xl mx-auto flex flex-col">
           <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-            <div className="flex flex-row flex-1">
+            <div className="flex flex-col flex-1 text-center sm:text-left">
               <p className="text-lg font-medium text-white">
                 You are in preview mode
               </p>
+              <p className="text-sm text-white">
+                Signup now to save your changes instantly
+              </p>
             </div>
             <div className="flex flex-row items-center mt-2">
-              {userId ? (
-                <Link
-                  href={"#"}
-                  className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-                >
-                  Edit Menu & other settigs
-                </Link>
-              ) : (
-                <button
-                  onClick={() => setShowSignup(true)}
-                  className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-                >
-                  Signup
-                </button>
-              )}
-              <IoClose
+              <button
+                onClick={() => setShowSignup(true)}
+                className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+              >
+                Free Signup
+              </button>
+              {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
-              />
+              /> */}
             </div>
           </div>
           {restaurant && (
@@ -142,7 +136,7 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
             </div>
           )}
           <div className="flex flex-row items-start gap-5">
-            <div className="hidden sm:block sm:flex-1">
+            <div className="hidden sm:block sm:flex-1 h-dvh overflow-auto sticky top-0">
               <div className="flex flex-col border-solid border-r-[2px] border-r-black/20 pr-3">
                 {items.map((mi) => (
                   <button

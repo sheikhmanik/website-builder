@@ -149,7 +149,9 @@ const WebLogin: FC<Props> = ({ onClose, onShowSignup }) => {
               <div className="flex flex-row gap-3 items-center bg-black/10 rounded-sm py-3 px-5">
                 <MdOutlineKey size={25} color="#000" />
                 <div className="flex flex-col flex-1 gap-[2px]">
-                  <p className="text-sm font-normal text-black">Enter PIN</p>
+                  <p className="text-sm font-normal text-black">
+                    Enter {useEmailLogin ? "Email" : "Mobile"} OTP
+                  </p>
                   <input
                     type="PIN"
                     value={otp}
@@ -234,7 +236,7 @@ const WebLogin: FC<Props> = ({ onClose, onShowSignup }) => {
                 onClick={() => handleSendOtp()}
                 className="w-full bg-fuviiblue py-3 rounded-md text-lg font-medium text-white cursor-pointer"
               >
-                Send OTP
+                Send {useEmailLogin ? "Email" : "Mobile"} OTP
               </button>
             </>
           )}

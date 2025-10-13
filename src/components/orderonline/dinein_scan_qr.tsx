@@ -153,7 +153,7 @@ const DineinScanQR: FC<Props> = ({
   }, []);
 
   return (
-    <div className="w-full h-dvh bg-white p-5 flex flex-col overflow-auto">
+    <div className="w-full sm:max-w-4xl mx-auto bg-white p-5 flex flex-col overflow-auto">
       <div className="flex flex-row items-center">
         <h2 className="flex-1 text-lg font-semibold">Scan Fuvii QR</h2>
         <IoClose

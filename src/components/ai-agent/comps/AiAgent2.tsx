@@ -197,7 +197,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
   }
 
   return (
-    <div className="container mx-auto p-5 flex flex-col gap-5">
+    <div className="flex flex-col gap-5">
       {/* Ai Agent 1 */}
       <div className="flex flex-col gap-5">
         <p className="text-2xl font-semibold text-center sm:text-left">
