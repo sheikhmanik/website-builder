@@ -11,7 +11,7 @@ import {
 } from "react";
 import { Business, Restaurant } from "../types";
 import Loading from "../components/loading";
-import { useAuth } from "../context/auth_context";
+import { useAuth } from "./auth_context";
 import { getRestaurantByOwnerId, getRestaurants } from "../api";
 import ChooseRestaurant from "../components/choose_restaurant";
 

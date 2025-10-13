@@ -14,19 +14,19 @@ export default function AdminNavigation() {
   const { replace } = useRouter();
 
   return (
-    <div className="bg-fuviiblue px-5 py-3 overflow-auto sm:flex-1 sm:max-w-[250px]">
+    <div className="bg-white px-5 py-3 overflow-auto sm:flex-1 sm:max-w-[250px]">
       <div className="flex flex-row items-center gap-3">
         {showMenu ? (
           <IoClose
             size={30}
-            color="#fff"
+            color="#000"
             className="block"
             onClick={() => setShowMenu((prev) => !prev)}
           />
         ) : (
           <IoIosMenu
             size={30}
-            color="#fff"
+            color="#000"
             className="block"
             onClick={() => setShowMenu((prev) => !prev)}
           />
@@ -34,7 +34,7 @@ export default function AdminNavigation() {
 
         <Link href={"/"}>
           <img
-            src="/images/logo_white.svg"
+            src="/images/fuvii.png"
             alt="Fuvii"
             width={100}
             height={100}
@@ -50,35 +50,35 @@ export default function AdminNavigation() {
         <Link
           href={"/dashboard/"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-white font-bold hover:underline"
+          className="text-base text-black font-medium hover:underline"
         >
           Dashboard
         </Link>
         <Link
           href={"/dashboard/setup"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-white font-bold hover:underline"
+          className="text-base text-black font-medium hover:underline"
         >
           Setup Your Restaurant
         </Link>
         <Link
           href={"/dashboard/business"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-white font-bold hover:underline"
+          className="text-base text-black font-medium hover:underline"
         >
           Manage Business
         </Link>
         <Link
           href={"/dashboard/gbp"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-white font-bold hover:underline"
+          className="text-base text-black font-medium hover:underline"
         >
           Google Business Profile
         </Link>
         <Link
           href={"/dashboard/website-builder"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-white font-bold hover:underline"
+          className="text-base text-black font-medium hover:underline"
         >
           Website Builder
         </Link>
@@ -86,7 +86,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Online Ordering
           </Link>
@@ -94,42 +94,42 @@ export default function AdminNavigation() {
             <Link
               href={"/dashboard/onlineorder/manage"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Orders
             </Link>
             <Link
               href={"/dashboard/onlineorder/ordertypes"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Order Types
             </Link>
             <Link
               href={"/dashboard/onlineorder/settings"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Online Order Settings
             </Link>
             <Link
               href={"/dashboard/onlineorder/menu"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Menu
             </Link>
             <Link
               href={"/dashboard/onlineorder/category"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Categories
             </Link>
             <Link
               href={"/dashboard/onlineorder/staff"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Your Drivers
             </Link>
@@ -139,7 +139,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Table Booking
           </Link>
@@ -147,21 +147,21 @@ export default function AdminNavigation() {
             <Link
               href={"/dashboard/booking/floorview"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Floor View
             </Link>
             <Link
               href={"/dashboard/booking/tables"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Floors & Tables
             </Link>
             <Link
               href={"/dashboard/booking/settings"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Booking Settings
             </Link>
@@ -171,7 +171,7 @@ export default function AdminNavigation() {
           <Link
             href={"/dashboard/interactive-dining"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Interactive Dine-in
           </Link>
@@ -179,28 +179,28 @@ export default function AdminNavigation() {
             <Link
               href={"/dashboard/interactive-dining/orders"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Interacive Orders
             </Link>
             <Link
               href={"/dashboard/interactive-dining/staff"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Manage Staff
             </Link>
             <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Download Table QR Codes
             </Link>
             <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Download Apps (Interactive dining captain apps)
             </Link>
@@ -210,7 +210,7 @@ export default function AdminNavigation() {
           <Link
             href={"/dashboard/marketing-automation"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Email, SMS & Whatsapp Marketing
           </Link>
@@ -219,7 +219,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Loyalty Program
           </Link>
@@ -227,24 +227,33 @@ export default function AdminNavigation() {
             <Link
               href={"/dashboard/loyalty/spendbased"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Spend Based Loyalty
             </Link>
             <Link
               href={"/dashboard/loyalty/tierbased"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Tier Based Loyalty
             </Link>
           </div>
         </div>
+        <div className="flex flex-col">
+          <Link
+            href={"/dashboard/referral-rewards"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-black font-medium hover:underline"
+          >
+            Referral & Rewards
+          </Link>
+        </div>
         <div>
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-white font-bold hover:underline"
+            className="text-base text-black font-medium hover:underline"
           >
             Reviews & Feedback
           </Link>
@@ -252,21 +261,21 @@ export default function AdminNavigation() {
             <Link
               href={"/dashboard/googlereviews"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Latest Reviews
             </Link>
             <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Auto Reply Settings
             </Link>
             <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
-              className="text-sm text-white hover:font-semibold hover:underline"
+              className="text-sm text-black hover:font-semibold hover:underline"
             >
               Settings
             </Link>
@@ -282,7 +291,7 @@ export default function AdminNavigation() {
               });
             }
           }}
-          className="text-base text-white font-bold hover:underline text-left cursor-pointer"
+          className="text-base text-black font-medium hover:underline text-left cursor-pointer"
         >
           Logout
         </button>

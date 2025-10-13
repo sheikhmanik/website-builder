@@ -22,17 +22,18 @@ const AuthContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [token, setToken] = useState<string | null>(null);
 
   const updateLogin = (userToken: string) => {
-    window.localStorage.setItem("userId", userToken);
+    //window.localStorage.setItem("userId", userToken);
+    window.localStorage.setItem("merchantId", userToken);
     setToken(userToken);
   };
 
   const logout = () => {
-    window.localStorage.removeItem("userId");
+    window.localStorage.removeItem("merchantId");
     setToken(null);
   };
 
   useEffect(() => {
-    const userToken = window.localStorage.getItem("userId");
+    const userToken = window.localStorage.getItem("merchantId");
     setToken(userToken);
   }, []);
 

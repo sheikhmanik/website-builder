@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick-theme.css";
 
 import Image from "next/image";
 import testimonials from "../../testimonial/data/testimonial.json";
-import EditModal from "../..//ui/EditModal";
+import EditModal from "../../ui/EditModal";
 import AddItemButton from "../../ui/AddItemButton";
 import Slider from "react-slick";
 import { useCallback, useEffect, useState } from "react";

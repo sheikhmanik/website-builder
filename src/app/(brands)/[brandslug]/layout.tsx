@@ -354,7 +354,7 @@ export default async function RootLayout({
   const theme = await getThemeFromBackend(params.brandslug);
 
   // Convert theme object into CSS variables
-  const cssVars = Object.entries(theme)
+  const cssVars = Object.entries(theme ?? {})
     ?.map(([key, value]) => `${key}: ${value};`)
     ?.join(" ");
 

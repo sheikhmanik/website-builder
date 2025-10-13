@@ -31,7 +31,7 @@ export default function WebsiteFooter() {
                 Online Ordering
               </Link>
               <Link
-                href={"/interactive-dinein"}
+                href={"/interactive-dining"}
                 className="text-sm text-white font-normal"
               >
                 Interactive Dine-In

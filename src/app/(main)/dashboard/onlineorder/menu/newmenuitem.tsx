@@ -379,7 +379,7 @@ const NewMenuItem: FC<Props> = ({
   return (
     <>
       <div className="w-full flex flex-row gap-5 justify-end mt-5">
-        <button
+        {/* <button
           onClick={() => {
             const prices: NewMenuItemType["prices"] = orderTypes.reduce(
               (acc: NewMenuItemType["prices"], ot) => {
@@ -424,7 +424,7 @@ const NewMenuItem: FC<Props> = ({
           className="text-sm font-semibold text-blue-500 underline"
         >
           Add Another Menu Item
-        </button>
+        </button> */}
         <button
           className="bg-slate-400 text-white text-sm font-semibold px-5 py-3 rounded-md"
           onClick={() => onCancel()}

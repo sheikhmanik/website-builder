@@ -39,6 +39,22 @@ export const sendLoginOtp = async (username: string, code: string) => {
   return data;
 };
 
+// Resend login OTP
+export const resendEmailOtp = async (id: string) => {
+  const { data } = await API.post("/fuvii/user/otp/email/resend", {
+    id,
+  });
+  return data;
+};
+
+// Resend login OTP
+export const resendMobileOtp = async (id: string) => {
+  const { data } = await API.post("/fuvii/user/otp/mpbile/resend", {
+    id,
+  });
+  return data;
+};
+
 export const registerUser = async (payload: {
   name: string;
   email: string;
@@ -67,6 +83,7 @@ export const verifyUserMobileOtp = async (payload: {
 };
 
 export const createBusiness = async (payload: {
+  id?: string;
   name: string;
   address: string;
   city: string;
@@ -80,6 +97,7 @@ export const createBusiness = async (payload: {
 };
 
 export const createBrand = async (payload: {
+  id?: string;
   name: string;
   userId: string;
   businessId: string;
@@ -104,6 +122,21 @@ export const createRestaurant = async (payload: {
   brandId: string;
 }) => {
   const { data } = await API.post("/merchant/restaurant/create", payload);
+  return data;
+};
+
+// Get business
+export const getBusiness = async (id: string) => {
+  const { data } = await API.post("/fuvii/signup/business/get", {
+    id,
+  });
+  return data;
+};
+
+export const getBrand = async (id: string) => {
+  const { data } = await API.post("/fuvii/signup/brand/get", {
+    id,
+  });
   return data;
 };
 
@@ -482,6 +515,26 @@ export const getRestaurantByOwnerId = async (
 export const getRestaurants = async (userId: string) => {
   const { data } = await API.post("/merchant/business", {
     userId,
+  });
+  return data;
+};
+
+// Get "post a review" data
+export const getPostReviewData = async () => {
+  const { data } = await API.post("/review/data/get", {});
+  return data;
+};
+
+export const postReview = async (payload: any) => {
+  const { data } = await API.post("/postreview", payload);
+  return data;
+};
+
+export const getUploadUrl = async (ext: string) => {
+  const { data } = await API.get("/s3/presignedurl", {
+    params: {
+      ext,
+    },
   });
   return data;
 };

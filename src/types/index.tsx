@@ -786,3 +786,45 @@ export type RestaurantType = Restaurant & {
     };
   };
 };
+
+export type FeedbackInput = {
+  orderId: string;
+  restaurantId: string;
+  customer: {
+    name: string;
+    mobile: string;
+    email?: string;
+  };
+  overall: number;
+  food: number;
+  service: number;
+  comment?: string;
+  items: {
+    id: string;
+    rating: number;
+    comment: string;
+  }[];
+};
+
+export type PostReviewData = {
+  service: {
+    id: number;
+    name: string;
+  }[];
+  ambience: {
+    id: number;
+    name: string;
+  }[];
+  value_for_money: {
+    id: number;
+    name: string;
+  }[];
+  parking: {
+    id: string;
+    name: string;
+  }[];
+  pricing: {
+    id: number;
+    name: string;
+  }[];
+};

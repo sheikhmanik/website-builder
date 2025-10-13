@@ -103,7 +103,9 @@ export default function AiAgent() {
     <>
       <div className="space-y-30 pb-32">
         {place ? (
-          <AiAgent2 result={result} place={place} />
+          <div className="container mx-auto p-5">
+            <AiAgent2 result={result} place={place} />
+          </div>
         ) : (
           <AiAgent1 setPlace={setPlace} />
         )}

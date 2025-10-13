@@ -413,7 +413,7 @@ export default function OrderPage() {
         </div>
         {cartItemCount > 0 && cartTotal > 0 && (
           <Link
-            href={`/interactive-dinein/demo/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}
+            href={`/interactive-dining/demo/order/cart?restaurantId=${restaurantId}&brandId=${brandId}`}
             className="w-full flex flex-row bg-fuviigreen text-left items-center py-2 px-3"
           >
             <div className="flex flex-col flex-1">

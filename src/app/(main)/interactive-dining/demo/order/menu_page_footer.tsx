@@ -45,7 +45,7 @@ const MenuPageFooter: FC<Props> = ({ activeTab }) => {
         </p>
       </Link> */}
       <Link
-        href={`/interactive-dinein/demo/order/?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
+        href={`/interactive-dining/demo/order/?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
         className="flex flex-col flex-1 items-center"
       >
         <MdOutlineRestaurantMenu
@@ -63,7 +63,7 @@ const MenuPageFooter: FC<Props> = ({ activeTab }) => {
         </p>
       </Link>
       <Link
-        href={`/interactive-dinein/demo/order/cart?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
+        href={`/interactive-dining/demo/order/cart?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
         className="flex flex-col flex-1 items-center"
       >
         <MdOutlineShop2
@@ -81,7 +81,7 @@ const MenuPageFooter: FC<Props> = ({ activeTab }) => {
         </p>
       </Link>
       <Link
-        href={`/interactive-dinein/demo/order/payment?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
+        href={`/interactive-dining/demo/order/payment?restaurantId=${restaurantId}&brandId=${brandId}&orderType=${orderType}&tableName=${tableName}`}
         className="flex flex-col flex-1 items-center"
       >
         <MdOutlinePayment

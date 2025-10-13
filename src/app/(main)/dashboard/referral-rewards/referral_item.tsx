@@ -15,7 +15,7 @@ type Props = {
 };
 
 const ReferralProgramItem: FC<Props> = ({ item, menuItems, index }) => {
-  console.log(item);
+  //console.log(item);
   const [loading, setLoading] = useState(false);
   const [referReward, setReferReward] = useState<{
     referrer: LoyaltyData;

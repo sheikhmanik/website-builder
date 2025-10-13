@@ -441,12 +441,7 @@ const BookaTable: FC<Props> = ({ onClose }) => {
               <Loading />
             ) : (
               <div className="flex flex-col">
-                <div className="flex flex-row items-center gap-4 bg-black p-4">
-                  {/* <IoArrowBackOutline
-                    size={22}
-                    color="#fff"
-                    onClick={() => back()}
-                  /> */}
+                {/* <div className="flex flex-row items-center gap-4 bg-black p-4">
                   <h3 className="text-sm font-semibold text-white flex-1">
                     Book a Table Demo
                   </h3>
@@ -464,6 +459,30 @@ const BookaTable: FC<Props> = ({ onClose }) => {
                   >
                     Close
                   </button>
+                </div> */}
+                <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+                  <div className="flex flex-col flex-1">
+                    <p className="text-lg font-medium text-white">
+                      You are in preview mode
+                    </p>
+                    <p className="text-sm text-white">
+                      Signup now to save your changes instantly
+                    </p>
+                  </div>
+                  <div className="flex flex-row items-center mt-2">
+                    <button
+                      onClick={() => setShowSignup(true)}
+                      className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                    >
+                      Free Signup
+                    </button>
+                    {/* <IoClose
+                size={27}
+                color="#fff"
+                className="ml-5"
+                onClick={() => onClose()}
+              /> */}
+                  </div>
                 </div>
                 <div className="flex flex-col p-4">
                   {!config ||

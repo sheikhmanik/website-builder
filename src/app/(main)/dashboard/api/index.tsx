@@ -283,6 +283,20 @@ export const getMenuItems = async (
   return data;
 };
 
+export const getMenuItemsList = async (
+  brandId: string,
+  restaurantId: string,
+  categoryId?: string
+) => {
+  const { data } = await API.post(
+    `/brands/${brandId}/${restaurantId}/items/list`,
+    {
+      categoryId,
+    }
+  );
+  return data;
+};
+
 export const addTaxToItem = async ({
   itemId,
   orderTypeId,

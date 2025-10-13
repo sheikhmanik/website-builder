@@ -53,7 +53,7 @@ export default function DineIn() {
     {
       Question: "Can customers still call staff if needed?",
       Answer:
-        "Yes. Staff are always available. Interactive Dine-In is meant to make ordering faster, not replace personal service.",
+        "Yes. Staff are always available. Interactive Dining is meant to make ordering faster, not replace personal service.",
     },
     {
       Question: "Does it integrate with takeout or delivery?",
@@ -84,7 +84,7 @@ export default function DineIn() {
         {/* Left text section */}
         <div className="flex-1 flex flex-col items-start justify-center gap-5 sm:gap-7 px-4 sm:px-6 md:px-0">
           <p className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900">
-            Interactive Dine-In The Future of Ordering
+            Interactive Dining - The Future of Dining Experiences
           </p>
 
           <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
@@ -181,7 +181,7 @@ export default function DineIn() {
 
       <div className="flex flex-col items-center text-center gap-5 md:gap-10 shadow-2xl rounded-4xl py-15 px-5 lg:px-10">
         <p className="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl max-w-full sm:max-w-3xl md:max-w-4xl lg:max-w-5xl leading-tight">
-          Why Restaurants Choose Fuvii Interactive Dine-In
+          Why Restaurants Choose Fuvii Interactive Dining
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-10">
           <div className="rounded-3xl sm:rounded-4xl bg-[#FFEEEE] p-6 sm:p-10 gap-3 flex flex-col min-h-[24rem] text-start">
@@ -258,7 +258,7 @@ export default function DineIn() {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-              With Fuvii Interactive Dine-In, you collect valuable customer data
+              With Fuvii Interactive Dining, you collect valuable customer data
               - fueling smarter marketing, stronger retention, & better
               feedback.
             </p>
@@ -311,7 +311,7 @@ export default function DineIn() {
         </div>
         <div className="flex flex-col items-center justify-center gap-3 md:gap-5 mt-5 md:mt-10">
           <p className="font-semibold text-lg">
-            Checkout Fuvii Interactive Dine-In Demo
+            Checkout Fuvii Interactive Dining Demo
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
             <button
@@ -448,7 +448,7 @@ export default function DineIn() {
       <div className="flex flex-col items-center justify-center gap-10">
         <div className="flex flex-col items-center justify-center text-center gap-3">
           <p className="font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-gray-900 max-w-3xl">
-            Interactive Dine-In is even better with other Fuvii products
+            Interactive Dining is even better with other Fuvii products
           </p>
           <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
             Connect it with Fuvii’s Online Ordering, Reservations, and Loyalty
@@ -633,7 +633,7 @@ export default function DineIn() {
             </div>
             <iframe
               className="w-full h-full flex-1"
-              src="/interactive-dinein/demo"
+              src="/interactive-dining/demo"
             ></iframe>
           </div>
         </div>
