@@ -32,7 +32,7 @@ export default function Homemenu() {
   const { layout, header, subHeader, menuImg, menusData = [], buttons } = menuData;
 
   return (
-    <div className="bg-[var(--background)] text-[var(--text)]">
+    <div className="bg-[var(--background)] text-[var(--text)] px-5">
       <div className="container mx-auto pb-8">
         <div className="flex items-center justify-center ">
           <div className="text-center mb-8 max-w-2xl">

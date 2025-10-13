@@ -56,7 +56,7 @@ export const WebsiteDataProvider = ({
 
   useEffect(() => {
     fetchWebsiteData();
-  }, []);
+  }, [brandslug]);
 
   return (
     <WebsiteDataContext.Provider value={{ data, loading, error }}>

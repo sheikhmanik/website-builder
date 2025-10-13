@@ -73,9 +73,10 @@ export default function Homepage({ slug }: { slug: string }) {
       const homepageSectionsOrder = res.data.find(
         (section: any) => section.sectionName === "homepageSectionsOrder"
       );
-
+      
       const sectionData = homepageSectionsOrder.data.sections.sections;
       const orderedSections = sectionData.map((s: any) => s.type);
+      console.log(orderedSections);
 
       if (orderedSections) {
         setSections(orderedSections);
@@ -157,7 +158,7 @@ export default function Homepage({ slug }: { slug: string }) {
         {sections.map((key, index) => {
           const Component = componentMap[key];
           if (!Component) return null;
-          return <Component key={`${key}-${index}`} />;
+          return <Component key={`${key}-${index}`} slug={slug} />;
         })}
       </div>
     </div>

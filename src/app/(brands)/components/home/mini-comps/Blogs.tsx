@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useEffect } from "react";
 
 interface Blog {
   title: string;
@@ -16,7 +16,7 @@ type CustomButton = {
   url: string;
 };
 
-export default function Blogs() {
+export default function Blogs({ slug }: { slug : string }) {
 
   const { data, loading } = useWebsiteData();
 
@@ -49,7 +49,7 @@ export default function Blogs() {
 
       {layout === 1 && (
         <div className="space-y-8 mt-10">
-          {blogs.map((blog, idx) => (
+          {blogs.map((blog: Blog, idx: number) => (
             <div
               key={idx}
               className="flex flex-col md:flex-row bg-[var(--card)] text-[var(--card-text)] rounded-2xl shadow-lg overflow-hidden transition hover:scale-[1.02]"
@@ -87,7 +87,7 @@ export default function Blogs() {
 
       {layout === 2 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
-          {blogs.map((blog, idx) => (
+          {blogs.map((blog: Blog, idx: number) => (
             <div
               key={idx}
               className="flex flex-col items-center text-center bg-[var(--card)] rounded-xl shadow-lg overflow-hidden transition hover:shadow-xl hover:-translate-y-1"
@@ -119,7 +119,7 @@ export default function Blogs() {
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-          {buttons?.map((button) => (
+          {buttons?.map((button: CustomButton) => (
               <div key={button.id} className="relative">
                   <a
                       style={{ backgroundColor: button.bgColor, color: button.textColor }}

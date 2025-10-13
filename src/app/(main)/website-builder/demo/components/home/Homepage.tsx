@@ -148,6 +148,10 @@ export default function Homepage() {
     { id: randomString(10), type: "card4" },
   ]);
 
+  useEffect(() => {
+    console.log(sections);
+  }, [sections]);
+
   const [selectedComponent, setSelectedComponent] = useState<Comp | null>(null);
   const [insertAfter, setInsertAfter] = useState<Comp | null>(null);
 
@@ -280,7 +284,7 @@ export default function Homepage() {
     updateSection("homepageSectionsOrder", "sections", {
       sections,
     });
-  }, [sections, dataFetched]);
+  }, [sections]);
 
   useEffect(() => {
     const sendInitialData = async () => {
