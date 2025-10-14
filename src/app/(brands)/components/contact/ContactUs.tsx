@@ -7,16 +7,25 @@ import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function ContactUs() {
 
+    const fallbackContactData = {
+        layout: 1,
+        header: "Get in Touch With Us",
+        subHeader:
+          "Contact for a delightful dining experience. We are here to answer your queries.",
+        email: "info@restaurant.com",
+        address: "123, ABC Street, Surat, India",
+        number: "+91 1234567890",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f6cfa1232f34ae88eb7b9c84f51faed.jpg",
+    };
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
     if (!data) return <p>No data available</p>;
 
     const contactSection = data.find((s: any) => s.sectionName === "contact");
-    console.log(contactSection);
     const contactUsData = contactSection?.data?.contactus;
-
-    if (!contactUsData) return null;
 
     const {
         layout,
@@ -26,7 +35,7 @@ export default function ContactUs() {
         address,
         number,
         image,
-    } = contactUsData;
+    } = { ...fallbackContactData, ...contactUsData };
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">

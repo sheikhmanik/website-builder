@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-//import food from "@/public/images/foods.png"
 import { useEffect, useState } from "react";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";

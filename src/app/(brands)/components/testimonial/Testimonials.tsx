@@ -9,6 +9,83 @@ import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Testimonials() {
 
+    const fallbackTestimonialsSection = {
+        layout: 1,
+        headline: "What Our Customers Say",
+        testimonialsData: [
+            {
+              "id": 1,
+              "name": "Sophia Johnson",
+              "role": "Restaurant Owner",
+              "testimonial": "The no-code builder made my website launch painless. Our sales have increased by 40% since we added online ordering!",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/4de045aba17247928852c7b4192637fa.webp"
+            },
+            {
+              "id": 2,
+              "name": "Liam Carter",
+              "role": "Food Blogger",
+              "testimonial": "I was able to create a beautiful, responsive site without writing a single line of code. Highly recommended!",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/80450d5b528c4c71a8dc2787cd67c918.webp"
+            },
+            {
+              "id": 3,
+              "name": "Ava Patel",
+              "role": "Catering Manager",
+              "testimonial": "The testimonial section with rich text editing is fantastic — our customers love sharing their experiences.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/386c01792011439fb6f023d319be389d.jpeg"
+            },
+            {
+              "id": 4,
+              "name": "Noah Williams",
+              "role": "Chef",
+              "testimonial": "The builder is intuitive and powerful. My site looks better than I ever imagined!",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/899de08ebe48424395585ade58bec9f0.jpeg"
+            },
+            {
+              "id": 5,
+              "name": "Emily Davis",
+              "role": "Bakery Owner",
+              "testimonial": "With the drag-and-drop editor, I built my online store in under an hour. Now I get orders from across the city!",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/f7e0d736b614446e8cffdbd33bcd81e0.jpeg"
+            },
+            {
+              "id": 6,
+              "name": "James Wilson",
+              "role": "Café Manager",
+              "testimonial": "The pre-made layouts are gorgeous. I switched designs in seconds without breaking anything.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a02c22885ec5471890b5700e0e82c842.webp"
+            },
+            {
+              "id": 7,
+              "name": "Olivia Thompson",
+              "role": "Event Planner",
+              "testimonial": "Having the ability to add and edit testimonials live on the site has been a game-changer for client trust.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c43960c040c34118a338127f825c183a.jpg"
+            },
+            {
+              "id": 8,
+              "name": "Benjamin Lee",
+              "role": "Food Photographer",
+              "testimonial": "The website builder integrates perfectly with my portfolio. Clients can now book me directly online.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/12533cc6e7a645ffa49679911431b52c.webp"
+            },
+            {
+              "id": 9,
+              "name": "Isabella Martinez",
+              "role": "Small Business Owner",
+              "testimonial": "I love how customizable everything is. The builder truly adapts to my brand style.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/0b6c6dab21e04b36a45367952cc2a8d0.jpg"
+            },
+            {
+              "id": 10,
+              "name": "Ethan Robinson",
+              "role": "Food Truck Owner",
+              "testimonial": "My business went from being local-only to taking orders from the entire state — all thanks to the website.",
+              "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/99a7caddb59e4eaf9d65ec9d961fc0b2.webp"
+            }
+        ],
+    };
+
     const { data, loading } = useWebsiteData();
     
     if (loading) return null;
@@ -18,10 +95,8 @@ export default function Testimonials() {
     const testimonialPage = data.find((s: any) => s.sectionName === "testimonial");
     
     const testimonialSection = testimonialPage?.data?.testimonialsSection;
-  
-    if (!testimonialSection) return null;
 
-    const { layout, headline, testimonialsData = [] } = testimonialSection;
+    const { layout, headline, testimonialsData = [] } = { ...fallbackTestimonialsSection, ...testimonialSection };
   
     const settings = {
       dots: true,

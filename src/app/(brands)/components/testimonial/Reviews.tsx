@@ -5,6 +5,75 @@ import "slick-carousel/slick/slick-theme.css";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Reviews() {
+
+    const fallbackReviewsSection = {
+        layout: 1,
+        headline1: "Reviews",
+        headline2: "Welcome to Your Ultimate Destination for Delectable Dining Experiences!",
+        headline3: "Creating Memorable Moments, One Bite at a Time",
+        reviewsData: [
+            {
+              "id": 1,
+              "rating": 4.8,
+              "title": "Excellent Customer Service",
+              "review": "The staff was incredibly friendly and attentive. They made my experience unforgettable."
+            },
+            {
+              "id": 2,
+              "rating": 4.6,
+              "title": "Fast and Reliable Delivery",
+              "review": "My order arrived on time and in perfect condition. Very satisfied with the service."
+            },
+            {
+              "id": 3,
+              "rating": 4.7,
+              "title": "User-Friendly Interface",
+              "review": "Navigating the website was a breeze. I could find what I needed in seconds."
+            },
+            {
+              "id": 4,
+              "rating": 4.9,
+              "title": "Amazing Quality",
+              "review": "The product exceeded my expectations in terms of quality and performance. Highly recommend!"
+            },
+            {
+              "id": 5,
+              "rating": 4.5,
+              "title": "Great Value for Money",
+              "review": "Affordable pricing without compromising on quality. Will definitely buy again."
+            },
+            {
+              "id": 6,
+              "rating": 4.7,
+              "title": "Quick Support Response",
+              "review": "I had an issue with my order and support resolved it within hours. Excellent service!"
+            },
+            {
+              "id": 7,
+              "rating": 4.6,
+              "title": "Seamless Booking Experience",
+              "review": "Booking my appointment online was simple and hassle-free. Very convenient."
+            },
+            {
+              "id": 8,
+              "rating": 4.8,
+              "title": "High-Quality Product",
+              "review": "The item arrived exactly as described and works perfectly. Very happy with my purchase."
+            },
+            {
+              "id": 9,
+              "rating": 4.7,
+              "title": "Friendly and Helpful Staff",
+              "review": "Everyone I interacted with was polite and helpful. Made my visit enjoyable."
+            },
+            {
+              "id": 10,
+              "rating": 4.9,
+              "title": "Excellent Overall Experience",
+              "review": "From start to finish, the entire experience was smooth, professional, and satisfying."
+            }
+        ],
+    };
     
     const { data, loading } = useWebsiteData();
     
@@ -16,9 +85,7 @@ export default function Reviews() {
     
     const reviewsSection = testimonialPage?.data?.reviewsSection;
 
-    if (!reviewsSection) return null;
-
-    const { layout, headline1, headline2, headline3, reviewsData = [] } = reviewsSection;
+    const { layout, headline1, headline2, headline3, reviewsData = [] } = { ...fallbackReviewsSection, ...reviewsSection };
 
     return (
         <div className="relative container mx-auto py-10 px-4 mt-32">

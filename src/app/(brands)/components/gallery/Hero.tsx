@@ -1,12 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { SquarePen, Upload } from "lucide-react";
-import axios from "axios";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Hero() {
+
+    const fallbackHeroData = {
+        layout: 1,
+        header: "culinary delights",
+        subHeader: "Explore Exquisite Cuisine",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
+    };
 
     const { data, loading } = useWebsiteData();
 
@@ -16,9 +20,7 @@ export default function Hero() {
     const gallerySection = data.find((s: any) => s.sectionName === "gallery");
     const galleryHeroData = gallerySection?.data?.hero;
 
-    if (!galleryHeroData) return null;
-
-    const { layout, header, subHeader, image } = galleryHeroData;
+    const { layout, header, subHeader, image } = { ...fallbackHeroData, ...galleryHeroData };
 
     return (
         <>

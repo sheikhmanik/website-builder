@@ -1,7 +1,5 @@
 "use client";
 
-import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
@@ -13,6 +11,35 @@ interface Blog {
 
 export default function Blogs() {
 
+  const fallbackBlogsData = {
+    layout: 1,
+    header: "Latest Blogs",
+    subHeader: "Stay updated with our latest news and articles",
+    blogs: [
+      {
+        title: "How to Enjoy Fine Dining",
+        excerpt:
+          "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/cb255eceb6ec44a6a1bbc536d9a0b2c9.webp",
+      },
+      {
+        title: "Catering Trends 2025",
+        excerpt:
+          "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/cc175d0f92ff4315affd9018c70ca904.webp",
+      },
+      {
+        title: "The Future of Customer Care",
+        excerpt:
+          "A look at how businesses are evolving customer care for a more personalized and human touch.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/acc1d8c2f2184df4ba787fbfdc6a93c5.jpg",
+      },
+    ],
+  };
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return <p>Loading...</p>;
@@ -22,14 +49,12 @@ export default function Blogs() {
   const blogSection = data.find((s: any) => s.sectionName === "blogs");
   const blogsData = blogSection?.data?.blogData;
 
-  if (!blogsData) return null;
-
   const {
     layout,
     header,
     subHeader,
     blogs = [],
-  } = blogsData;
+  } = { ...fallbackBlogsData, ...blogsData };
 
   return (
     <div className="pb-20 bg-[var(--background)] text-[var(--text)] ">
@@ -55,7 +80,7 @@ export default function Blogs() {
 
         {layout === 1 && (
         <div className="space-y-8 mt-10">
-            {blogs.map((blog, idx) => (
+            {blogs.map((blog: Blog, idx: number) => (
             <div
                 key={idx}
                 className="flex flex-col md:flex-row bg-[var(--card)] text-[var(--text)] rounded-2xl shadow-lg overflow-hidden transition hover:scale-[1.02]"
@@ -88,7 +113,7 @@ export default function Blogs() {
 
         {layout === 2 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
-            {blogs.map((blog, idx) => (
+            {blogs.map((blog: Blog, idx: number) => (
             <div
                 key={idx}
                 className="flex flex-col items-center text-center bg-[var(--card)] text-[var(--card-text)] rounded-xl shadow-lg overflow-hidden transition hover:shadow-xl hover:-translate-y-1"

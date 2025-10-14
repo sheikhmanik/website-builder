@@ -1,24 +1,26 @@
 "use client";
 
-import Image from "next/image";
-//import food from "@/public/images/foods.png";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Hero() {
+
+  const fallbackHero = {
+    layout: 1,
+    header: "Customer testimonials",
+    subHeader: "Happy Customer Speak",
+  };
   
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
+  
   if (!data) return <p>No data available</p>;
-  console.log("testimonial data", data);
 
   const testimonialPage = data.find((s: any) => s.sectionName === "testimonial");
   
   const heroSection = testimonialPage?.data?.heroSection;
 
-  if (!heroSection) return null;
-
-  const { layout, header, subHeader } = heroSection;
+  const { layout, header, subHeader } = {...fallbackHero, ...heroSection };
 
   return (
     <div className="relative">

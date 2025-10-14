@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function Map() {
+
+    const fallbackMapData = {
+        layout: 1,
+        header: "Where to Find Us",
+        subHeader:
+          "Discover our location on the map and let us welcome you in person. Your journey to authentic flavors begins right here.",
+        addressData: [
+          {
+            id: 1,
+            street: "123, ABC Street",
+            location: "Surat, India",
+            mapUrl: "https://www.google.com/maps?q=21.1702,72.8311&output=embed",
+          },
+        ],
+    };
 
     const { data, loading } = useWebsiteData();
 
@@ -14,9 +28,7 @@ export default function Map() {
     const mapSection = data.find((s: any) => s.sectionName === "map");
     const mapData = mapSection?.data?.mapData;
 
-    if (!mapData) return null;
-
-    const { layout, header, subHeader, addressData = [] } = mapData;
+    const { layout, header, subHeader, addressData = [] } = { ...fallbackMapData, ...mapData };
     const [selectedMapUrl, setSelectedMapUrl] = useState<string>(
         addressData[0]?.mapUrl || ""
     );

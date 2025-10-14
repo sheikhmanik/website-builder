@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 
@@ -13,6 +11,64 @@ interface Menu {
 }
 
 export default function Menus() {
+
+  const fallbackMenuData = {
+    layout: 1,
+    header: "Menu",
+    subHeader: "Tantalizing Menu",
+    menuImg: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg",
+    menusData: [
+      {
+        "id": 1,
+        "title": "Margherita Pizza",
+        "description": "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+        "price": "$9.99"
+      },
+      {
+        "id": 2,
+        "title": "Grilled Chicken Salad",
+        "description": "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+        "price": "$11.50"
+      },
+      {
+        "id": 3,
+        "title": "Spaghetti Carbonara",
+        "description": "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+        "price": "$13.75"
+      },
+      {
+        "id": 4,
+        "title": "Cheeseburger",
+        "description": "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+        "price": "$10.25"
+      },
+      {
+        "id": 5,
+        "title": "Vegetable Stir-Fry",
+        "description": "Assorted fresh vegetables stir-fried with garlic soy sauce and served with steamed rice.",
+        "price": "$9.50"
+      },
+      {
+        "id": 6,
+        "title": "Tandoori Chicken",
+        "description": "Chicken marinated in yogurt and spices, roasted in a traditional clay oven.",
+        "price": "$12.99"
+      },
+      {
+        "id": 7,
+        "title": "Chocolate Lava Cake",
+        "description": "Warm chocolate cake with a gooey molten center, served with vanilla ice cream.",
+        "price": "$6.75"
+      },
+      {
+        "id": 8,
+        "title": "Mango Lassi",
+        "description": "Refreshing yogurt-based drink blended with ripe mango pulp.",
+        "price": "$3.99"
+      }
+    ]
+  };
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
@@ -21,15 +77,13 @@ export default function Menus() {
   const menuSection = data.find((s: any) => s.sectionName === "menu");
   const menuData = menuSection?.data?.menuData;
 
-  if (!menuData) return null;
-
   const {
     layout,
     header,
     subHeader,
     menuImg: image,
     menusData = [],
-  } = menuData;
+  } = { ...fallbackMenuData, ...menuData };
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
@@ -66,7 +120,7 @@ export default function Menus() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {menusData.map((menu: any) => (
+              {menusData.map((menu: Menu) => (
                 <div
                   key={menu.id}
                   className="border-b pb-2 flex items-start justify-between gap-3"
@@ -101,7 +155,7 @@ export default function Menus() {
         {layout === 2 && (
           <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
             <div className="md:col-span-3">
-              {menusData.map((menu: any) => (
+              {menusData.map((menu: Menu) => (
                 <div
                   key={menu.id}
                   className="border-b pb-4 flex items-start justify-between mb-5"
@@ -147,7 +201,7 @@ export default function Menus() {
 
         {layout === 3 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
-            {menusData.map((item: any, idx: number) => (
+            {menusData.map((item: Menu, idx: number) => (
               <div
                 key={idx}
                 className="rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col justify-between bg-[var(--card)] text-[--card-text]"

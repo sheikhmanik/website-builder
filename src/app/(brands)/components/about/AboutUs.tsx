@@ -5,19 +5,26 @@ import { useWebsiteData } from "../store/WebsiteDataContext";
 
 export default function AboutUsFetch() {
 
+    const fallbackAboutUsData = {
+        layout: 1,
+        header: "What we stand for?",
+        subHeader:
+          "Indulge in a culinary journey, where flavors and traditions blend seamlessly to create memorable dining experiences. Our passion for authentic cuisine and warm hospitality sets us apart.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+        foundingHeader: "📜 The Beginning",
+        foundingStory1:
+          "Founded in 1995 by Chef Antonio Rossi, our restaurant started as a humble family-owned eatery in the heart of the city. Driven by a deep passion for authentic culinary traditions, Chef Antonio dedicated himself to crafting dishes that celebrated time-honored recipes handed down through generations. The first years were a challenge, but through unwavering commitment to quality ingredients and heartfelt service, the restaurant began to gain recognition among local food enthusiasts.",
+        foundingStory2:
+          "As our reputation grew, so did our vision. By 2005, we expanded our menu to blend classic dishes with modern culinary techniques, offering a unique fusion that attracted food lovers from around the region. Today, we continue to honor our roots while innovating for the future, aiming to be a global destination for those seeking an unforgettable dining experience. Our story is not just about food, but about creating moments of joy, community, and cultural connection.",
+    };
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
-    
-    if (!data) return <p>No data available</p>;
 
-    const aboutSection = data.find((s: any) => s.sectionName === "about");
-    // console.log("About Section Data:", aboutSection);
-    
+    const aboutSection = data?.find((s: any) => s.sectionName === "about");
     const aboutUsData = aboutSection?.data?.aboutus;
-    // console.log("About Us Data:", aboutUsData);
-
-    if (!aboutUsData) return null;
 
     const {
         layout,
@@ -27,7 +34,7 @@ export default function AboutUsFetch() {
         foundingHeader,
         foundingStory1,
         foundingStory2,
-    } = aboutUsData;
+    } = { ...fallbackAboutUsData, ...aboutUsData };
 
   return (
         <div className="bg-[var(--background)] text-[var(--text)]">
