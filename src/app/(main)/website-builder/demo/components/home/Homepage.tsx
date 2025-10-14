@@ -44,7 +44,6 @@ import {
   sendTestimonialsHeroData,
   sendTestimonialsReviewsData,
 } from "../async_functions/testimonials";
-import { useUser } from "@/context/user_context";
 
 export type Comp =
   | "aboutus"
@@ -110,8 +109,8 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { userId } = useUser();
 
   useEffect(() => {
     if (isModalFromOutside) {
@@ -317,6 +316,39 @@ export default function Homepage() {
       sendInitialData();
       console.log("Sent initial data");
     }
+  }, []);
+
+  async function sendThemeToDB() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const activeThemeData = res.data.find(
+        (s: any) => s.sectionName === "activeTheme"
+      );
+
+      const customThemeData = res.data.find(
+        (s: any) => s.sectionName === "activeTheme"
+      );
+
+      if (!activeThemeData && !customThemeData) {
+        setThemeByName("theme1");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    sendThemeToDB();
   }, []);
 
   return (
