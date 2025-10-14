@@ -538,3 +538,15 @@ export const getUploadUrl = async (ext: string) => {
   });
   return data;
 };
+
+// Search restaurant
+export const searchRestaurant = async (query: string) => {
+  const { data } = await API.post("/restaurants/search", { query });
+  return data;
+};
+
+// Search menu items
+export const searchItems = async (query: string) => {
+  const { data } = await API.post("/hashtag/search", { query });
+  return data;
+};

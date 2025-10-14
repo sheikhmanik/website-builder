@@ -765,14 +765,17 @@ export default function WebsiteBuilder() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
                 <Link
-                  href="/website-builder/demo"
+                  href="/interactive-dining/demo"
                   className="block font-semibold py-2 px-4 text-base sm:text-md md:text-lg transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
                 >
                   View Live Demo
                 </Link>
-                <button className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+                <Link
+                  href="/interactive-dining"
+                  className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+                >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -786,14 +789,17 @@ export default function WebsiteBuilder() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
                 <Link
-                  href="/website-builder/demo"
+                  href="/online-ordering/demo"
                   className="font-semibold py-2 px-4 text-base sm:text-md md:text-lg transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
                 >
                   View Live Demo
                 </Link>
-                <button className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+                <Link
+                  href="/online-ordering"
+                  className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+                >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -807,14 +813,17 @@ export default function WebsiteBuilder() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
                 <Link
-                  href="/website-builder/demo"
+                  href="/table-reservation/demo"
                   className="font-semibold py-2 px-4 text-base sm:text-md md:text-lg transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
                 >
                   View Live Demo
                 </Link>
-                <button className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+                <Link
+                  href="/table-reservation"
+                  className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+                >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -828,14 +837,17 @@ export default function WebsiteBuilder() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
                 <Link
-                  href="/website-builder/demo"
+                  href="/loyalty-program/demo"
                   className="font-semibold py-2 px-4 text-base sm:text-md md:text-lg transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
                 >
                   View Live Demo
                 </Link>
-                <button className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+                <Link
+                  href="/loyalty-program"
+                  className="border border-black text-black px-4 py-2 rounded-lg text-sm sm:text-base md:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+                >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>

@@ -53,25 +53,36 @@ export default function Home() {
   } | null>(null);
   const sessionToken = useRef(crypto.randomUUID());
 
-  function mixArrays(arr1: string[], arr2: string[], chunkSize = 3) {
-    const result = [];
+  function mixArrays(
+    arr1: string[],
+    arr2: string[],
+    chunkSize = 3,
+    locality = []
+  ) {
+    const resultArr = [];
+    const location = locality[locality.length - 1];
     let i = 0,
       j = 0;
 
     while (i < arr1.length || j < arr2.length) {
       // take chunk from arr1
       if (i < arr1.length) {
-        result.push(...arr1.slice(i, i + chunkSize));
+        resultArr.push(...arr1.slice(i, i + chunkSize));
         i += chunkSize;
       }
       // take chunk from arr2
       if (j < arr2.length) {
-        result.push(...arr2.slice(j, j + chunkSize));
+        resultArr.push(...arr2.slice(j, j + chunkSize));
         j += chunkSize;
       }
     }
 
-    return result;
+    return resultArr.map((r) => {
+      if (r.includes("near me") && location) {
+        r = r.replace("near me", `in ${location}`);
+      }
+      return r;
+    });
   }
 
   const doSavePlace = async () => {
@@ -114,14 +125,16 @@ export default function Home() {
           primary_keywords: mixArrays(
             competitorsData.seo_keywords.negative_keywords,
             competitorsData.seo_keywords.positive_keywords,
-            3
+            3,
+            competitorsData.llm_info.locality
           ),
         },
         extracted_data: competitorsData.extracted_data,
         keywords: mixArrays(
           competitorsData.seo_keywords.negative_keywords,
           competitorsData.seo_keywords.positive_keywords,
-          3
+          3,
+          competitorsData.llm_info.locality
         ),
         competition: {},
         //competition: competitorsData.competition,

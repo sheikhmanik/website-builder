@@ -11,7 +11,7 @@ export default function TableReservationDemo() {
         keywords="online food ordering for restaurants, commission-free restaurant ordering, direct online orders, restaurant delivery software, takeout ordering system"
       /> */}
 
-      <div className="bg-white w-[95%] sm:w-[90%] mx-auto h-full overflow-auto">
+      <div className="bg-white w-[95%] sm:w-[90%] mx-auto">
         <BookaTable onClose={() => {}} />
       </div>
     </>

@@ -76,30 +76,44 @@ const OrderOnlinePage: FC<Props> = ({ onClose }) => {
       {/* <WebsiteHeader /> */}
       <div className="flex flex-col w-full">
         <div className="w-[92%] sm:w-full max-w-5xl mx-auto flex flex-col">
-          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-            <div className="flex flex-col flex-1 text-center sm:text-left">
-              <p className="text-lg font-medium text-white">
-                You are in preview mode
-              </p>
-              <p className="text-sm text-white">
-                Signup now to save your changes instantly
-              </p>
-            </div>
-            <div className="flex flex-row items-center mt-2">
-              <button
-                onClick={() => setShowSignup(true)}
-                className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-              >
-                Free Signup
-              </button>
-              {/* <IoClose
+          {userId ? (
+            <>
+              <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+                <div className="flex flex-col flex-1">
+                  <p className="text-lg font-medium text-white">
+                    You are in demo mode
+                  </p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+                <div className="flex flex-col flex-1">
+                  <p className="text-lg font-medium text-white">
+                    You are in preview mode
+                  </p>
+                  <p className="text-sm text-white">
+                    Signup now to save your changes instantly
+                  </p>
+                </div>
+                <div className="flex flex-row items-center mt-2">
+                  <button
+                    onClick={() => setShowSignup(true)}
+                    className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                  >
+                    Free Signup
+                  </button>
+                  {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
               /> */}
-            </div>
-          </div>
+                </div>
+              </div>
+            </>
+          )}
           {restaurant && (
             <div className="flex flex-col sm:flex-row sm:items-end gap-5 sm:mb-5">
               <div className="flex-1">

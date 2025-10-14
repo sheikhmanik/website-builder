@@ -4,6 +4,7 @@ import { useState } from "react";
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
 import BookaTable from "../book_table";
+import Link from "next/link";
 
 interface FaqItem {
   Question: string;
@@ -128,15 +129,18 @@ export default function TableReservation() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
-            <button
-              onClick={() => setShowDemo(true)}
+            <Link
+              href="/table-reservation/demo"
               className="bg-[#285241] text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-[#1f4033] cursor-pointer"
             >
               Get a Free Demo
-            </button>
-            <button className="border border-black text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+            </Link>
+            <Link
+              href="/pricing"
+              className="border border-black text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+            >
               See Pricing
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -308,12 +312,12 @@ export default function TableReservation() {
             Checkout Fuvii Table Reservations Demo
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
-            <button
-              onClick={() => setShowDemo(true)}
+            <Link
+              href="/table-reservation/demo"
               className="font-semibold py-3 px-6 text-lg sm:text-xl transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
             >
               View Live Demo
-            </button>
+            </Link>
             <button className="border border-[#46DE23] text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
               Learn More
             </button>

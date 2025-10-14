@@ -33,10 +33,18 @@ import CardFour from "./mini-comps/layouts/Card4";
 import { sendAboutUsData } from "../async_functions/about";
 import { sendBlogsData } from "../async_functions/blogs";
 import { sendContactUsData } from "../async_functions/contact";
-import { sendGalleryData, sendGalleryHeroData } from "../async_functions/gallery";
+import {
+  sendGalleryData,
+  sendGalleryHeroData,
+} from "../async_functions/gallery";
 import { sendMapData } from "../async_functions/map";
 import { sendMenuData } from "../async_functions/menu";
-import { sendTestimonialsData, sendTestimonialsHeroData, sendTestimonialsReviewsData } from "../async_functions/testimonials";
+import {
+  sendTestimonialsData,
+  sendTestimonialsHeroData,
+  sendTestimonialsReviewsData,
+} from "../async_functions/testimonials";
+import { useUser } from "@/context/user_context";
 
 export type Comp =
   | "aboutus"
@@ -102,8 +110,8 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { userId } = useUser();
 
   useEffect(() => {
     if (isModalFromOutside) {
@@ -258,7 +266,6 @@ export default function Homepage() {
       if (sectionOrder) {
         setSections(sectionOrder.sections);
       }
-
     } catch (error: any) {
       if (error.response) {
         console.error(
@@ -309,9 +316,9 @@ export default function Homepage() {
     if (dataFetched && visited === false) {
       sendInitialData();
       console.log("Sent initial data");
-    };
+    }
   }, []);
-  
+
   return (
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}

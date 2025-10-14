@@ -434,8 +434,8 @@ const BookaTable: FC<Props> = ({ onClose }) => {
         />
       )} */}
 
-      <div className="h-dvh flex flex-col">
-        <div className="flex-1 flex flex-col overflow-auto">
+      <div className="flex flex-col">
+        <div className="flex-1 flex flex-col">
           <div className="flex-1 flex flex-col">
             {loading ? (
               <Loading />
@@ -460,30 +460,45 @@ const BookaTable: FC<Props> = ({ onClose }) => {
                     Close
                   </button>
                 </div> */}
-                <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-                  <div className="flex flex-col flex-1">
-                    <p className="text-lg font-medium text-white">
-                      You are in preview mode
-                    </p>
-                    <p className="text-sm text-white">
-                      Signup now to save your changes instantly
-                    </p>
-                  </div>
-                  <div className="flex flex-row items-center mt-2">
-                    <button
-                      onClick={() => setShowSignup(true)}
-                      className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-                    >
-                      Free Signup
-                    </button>
-                    {/* <IoClose
+                {userId ? (
+                  <>
+                    <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+                      <div className="flex flex-col flex-1">
+                        <p className="text-lg font-medium text-white">
+                          You are in demo mode
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+                      <div className="flex flex-col flex-1">
+                        <p className="text-lg font-medium text-white">
+                          You are in preview mode
+                        </p>
+                        <p className="text-sm text-white">
+                          Signup now to save your changes instantly
+                        </p>
+                      </div>
+                      <div className="flex flex-row items-center mt-2">
+                        <button
+                          onClick={() => setShowSignup(true)}
+                          className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                        >
+                          Free Signup
+                        </button>
+                        {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
               /> */}
-                  </div>
-                </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+
                 <div className="flex flex-col p-4">
                   {!config ||
                     (config.length == 0 && (
@@ -506,6 +521,24 @@ const BookaTable: FC<Props> = ({ onClose }) => {
                       <p className="text-base font-semibold">
                         Choose No. of Guest(s)
                       </p>
+                      <p className="text-xs">
+                        Want to add more customers?{" "}
+                        {userId ? (
+                          <Link
+                            href={"/dashboard/booking/settings"}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => setShowSignup(true)}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </button>
+                        )}
+                      </p>
                       <div className="flex flex-row items-center gap-2.5 whitespace-nowrap overflow-auto mt-3 no-scrollbar">
                         {Array.from({ length: covers }).map((_, i) => (
                           <button
@@ -526,6 +559,24 @@ const BookaTable: FC<Props> = ({ onClose }) => {
                     <div className="p-4 border-solid border-[1px] border-black/50 rounded-lg mt-3">
                       <p className="text-base font-semibold">
                         Select your date of visit
+                      </p>
+                      <p className="text-xs">
+                        Want to show more dates?{" "}
+                        {userId ? (
+                          <Link
+                            href={"/dashboard/booking/settings"}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => setShowSignup(true)}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </button>
+                        )}
                       </p>
                       <div className="flex flex-row items-center gap-2.5 whitespace-nowrap overflow-auto mt-3 no-scrollbar">
                         {nextBookingDates.map((item, i) => (
@@ -551,6 +602,24 @@ const BookaTable: FC<Props> = ({ onClose }) => {
                     <div className="p-4 border-solid border-[1px] border-black/50 rounded-lg mt-3">
                       <p className="text-base font-semibold">
                         Select your time of visit
+                      </p>
+                      <p className="text-xs">
+                        Want to adjust booking timings?{" "}
+                        {userId ? (
+                          <Link
+                            href={"/dashboard/booking/settings"}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => setShowSignup(true)}
+                            className="text-fuviiblue underline"
+                          >
+                            Edit Settings
+                          </button>
+                        )}
                       </p>
                       {loadingTimeSlots ? (
                         <p className="text-sm font-medium mt-2">

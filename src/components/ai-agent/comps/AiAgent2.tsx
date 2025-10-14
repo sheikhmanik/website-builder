@@ -153,6 +153,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
   };
 
   const doProcessKeywords = async () => {
+    setLoading(true);
     setProcessKeyword(true);
     for (let i = 0; i < keywordsToProcess.length; i++) {
       const { data } = await axios.get(
@@ -165,33 +166,45 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
         data[keywordsToProcess[i]]?.competitors?.length > 0
       ) {
         setCompetition((prev) => ({ ...prev, ...data }));
+        // Scroll to position
       }
     }
     setProcessKeyword(false);
-  };
-
-  const doGeneratePost = async () => {
-    setLoading(true);
-    const filename = `place_${place.place_id}.json`;
-
-    const formData = new URLSearchParams();
-    formData.append("json_filename", filename);
-    formData.append("highlight_dish", postItem);
-
-    const { data } = await axios.post(
-      "https://aiagent.fuvii.com/generate_update_post",
-      formData,
-      {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      }
-    );
-
-    //console.log(data);
-    if (data?.post) {
-      setPosts([...posts, data.post]);
-    }
     setLoading(false);
+
+    setTimeout(() => {
+      // const keyword = keywordsToProcess[0].toLowerCase().replaceAll(" ", "_");
+      // alert(keyword);
+      const el = document.getElementById("competition_results");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 500);
   };
+
+  // const doGeneratePost = async () => {
+  //   setProcessKeywordText("Creating a post for you...");
+  //   setLoading(true);
+  //   const filename = `place_${place.place_id}.json`;
+
+  //   const formData = new URLSearchParams();
+  //   formData.append("json_filename", filename);
+  //   formData.append("highlight_dish", postItem);
+
+  //   const { data } = await axios
+  //     .post("https://aiagent.fuvii.com/generate_update_post", formData, {
+  //       headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  //     })
+  //     .catch((err) => {
+  //       return { data: null };
+  //     });
+
+  //   //console.log(data);
+  //   if (data?.post) {
+  //     setPosts([...posts, data.post]);
+  //   }
+  //   setLoading(false);
+  // };
 
   if (!result) {
     return <div>Loading...</div>;
@@ -258,7 +271,11 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
               We have found top {result.keywords.length} keywords for your
               business
             </h3>
-            <div className="flex flex-wrap gap-3 mt-3">
+            <p className="text-sm">
+              You can analyse upto <strong>6 keywords</strong>. For more
+              keywords, please <strong>upgrade your plan.</strong>
+            </p>
+            <div className="flex flex-wrap gap-3 mt-5">
               {!showAllKeywords &&
                 result.keywords.slice(0, 3).map((kw, idx) => (
                   <button
@@ -292,6 +309,12 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
                           if (!userId) {
                             setShowSignup(true);
                           } else {
+                            if (Object.keys(competition).length >= 6) {
+                              alert(
+                                "Please upgrade your plan to analyse more keywords"
+                              );
+                              return;
+                            }
                             setProcessKeywordText("Analysing your keyword...");
                             setKeywordsToProcess([kw]);
                           }
@@ -312,6 +335,12 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
                     <span
                       className="bg-fuviiblue inline-block text-sm text-white px-2 py-2"
                       onClick={() => {
+                        if (Object.keys(competition).length >= 6) {
+                          alert(
+                            "Please upgrade your plan to analyse more keywords"
+                          );
+                          return;
+                        }
                         setProcessKeywordText("Analysing your keyword...");
                         setKeywordsToProcess([kw]);
                       }}
@@ -322,8 +351,8 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
                 </button>
               ))}
             </div>
-            <div className="flex flex-row mt-6 w-full gap-2 border-solid border-t-[1px] border-t-fuviigreen pt-5">
-              <div className="flex-1">
+            <div className="flex flex-row mt-6 w-full gap-4 border-solid border-t-[1px] border-t-fuviigreen pt-5">
+              <div>
                 <button
                   onClick={() => setShowAllKeywords(true)}
                   className="text-base font-medium text-fuviiblue underline"
@@ -372,6 +401,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
           <div className="visible sm:hidden w-full flex flex-col gap-4 mt-4">
             {Object.keys(competition).map((keyword) => (
               <div
+                id={keyword.toLowerCase().replaceAll(" ", "_")}
                 key={keyword}
                 className="border-solid border-[1px] border-[#bbb] rounded-md p-4"
               >
@@ -467,7 +497,10 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
                 </tr>
               </thead>
               {Object.keys(competition).map((keyword) => (
-                <tbody key={keyword}>
+                <tbody
+                  key={keyword}
+                  id={keyword.toLowerCase().replaceAll(" ", "_")}
+                >
                   <tr className="bg-[#ECEAFF] rounded-2xl">
                     <td className="px-5 py-2">
                       <div className="flex flex-col gap-1">
@@ -552,9 +585,13 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
             </div>
           </div>
         )}
+        <div
+          id="competition_results"
+          style={{ scrollMarginTop: "300px" }}
+        ></div>
       </div>
       {/* Extra information */}
-      <div className="flex flex-col gap-5 mt-5">
+      {/* <div className="flex flex-col gap-5 mt-5">
         <h2 className="text-lg font-medium">
           Create AI Posts for your Google Business Page
         </h2>
@@ -593,7 +630,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
       {/* <div className="flex flex-col gap-5">
         <div>
           <h3 className="text-lg font-medium underline">Extracted Data</h3>
@@ -657,6 +694,15 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
           </div>
         </div>
       </div>s */}
+
+      {loading && (
+        <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
+            <p className="text-lg font-semibold">{processKeywordText}</p>
+            <div className="loader mt-4"></div>
+          </div>
+        </div>
+      )}
 
       {showSignup && <Auth onClose={() => setShowSignup(false)} />}
     </div>

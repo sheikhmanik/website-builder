@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import OrderOnlinePage from "../orderonline/order_online";
+import Link from "next/link";
 
 interface FaqItem {
   Question: string;
@@ -91,15 +92,18 @@ export default function OnlineOrdering() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2 w-full sm:w-auto">
-              <button
-                onClick={() => setShowDemo(true)}
+              <Link
+                href="/online-ordering/demo"
                 className="bg-[#285241] text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-[#1f4033] cursor-pointer"
               >
                 Get a Free Demo
-              </button>
-              <button className="border border-black text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+              </Link>
+              <Link
+                href="/pricing"
+                className="border border-black text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+              >
                 See Pricing
-              </button>
+              </Link>
             </div>
           </div>
           {/* Right image section */}
@@ -375,15 +379,18 @@ export default function OnlineOrdering() {
             Checkout Fuvii Whatsapp Marketing Demo
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
-            <button
-              onClick={() => setShowDemo(true)}
+            <Link
+              href="/sms-whatsapp-marketing/demo"
               className="font-semibold py-3 px-6 text-lg sm:text-xl transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
             >
               View Live Demo
-            </button>
-            <button className="border border-[#46DE23] text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+            </Link>
+            <Link
+              href="/sms-whatsapp-marketing"
+              className="border border-[#46DE23] text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer"
+            >
               Learn More
-            </button>
+            </Link>
           </div>
         </div>
       </div>

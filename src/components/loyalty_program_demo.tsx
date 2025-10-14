@@ -6,6 +6,7 @@ import { TierSetupData } from "@/app/(main)/dashboard/types";
 import { RestaurantMenu } from "@/types";
 import { getRestaurantMenu } from "@/api";
 import { IoCheckmark, IoClose, IoSearchSharp } from "react-icons/io5";
+import { useUser } from "@/context/user_context";
 
 export default function LoyaltyProgramDemo() {
   const [loading, setLoading] = useState(true);
@@ -28,6 +29,7 @@ export default function LoyaltyProgramDemo() {
   const [selectedReward, setSelectedReward] =
     useState<TierSetupData["rewardType"]>("flat_discount");
   const [showItems, setShowItems] = useState(false);
+  const { userId } = useUser();
 
   useEffect(() => {
     loadMenu();
@@ -44,30 +46,44 @@ export default function LoyaltyProgramDemo() {
   return (
     <div className="flex flex-col">
       <div className="flex-1 flex flex-col">
-        <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-          <div className="flex flex-col flex-1">
-            <p className="text-lg font-medium text-white">
-              You are in preview mode
-            </p>
-            <p className="text-sm text-white">
-              Signup now to save your changes instantly
-            </p>
-          </div>
-          <div className="flex flex-row items-center mt-2">
-            <button
-              onClick={() => setShowSignup(true)}
-              className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-            >
-              Free Signup
-            </button>
-            {/* <IoClose
+        {userId ? (
+          <>
+            <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+              <div className="flex flex-col flex-1">
+                <p className="text-lg font-medium text-white">
+                  You are in demo mode
+                </p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+              <div className="flex flex-col flex-1">
+                <p className="text-lg font-medium text-white">
+                  You are in preview mode
+                </p>
+                <p className="text-sm text-white">
+                  Signup now to save your changes instantly
+                </p>
+              </div>
+              <div className="flex flex-row items-center mt-2">
+                <button
+                  onClick={() => setShowSignup(true)}
+                  className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+                >
+                  Free Signup
+                </button>
+                {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
               /> */}
-          </div>
-        </div>
+              </div>
+            </div>
+          </>
+        )}
 
         <div className="flex flex-col sm:flex-row gap-8">
           <div className="flex-1 border-solid border-[1px] border-[#ccc] rounded-2xl p-5">

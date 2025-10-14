@@ -28,6 +28,8 @@ import { toast } from "react-toastify";
 import moment from "moment";
 import Loading from "./shimmer_loading";
 import Auth from "./auth";
+import { IoIosSearch } from "react-icons/io";
+import ItemSearchPopup from "./item_search_popup";
 
 export default function PostReview() {
   //const searchParams = useSearchParams();
@@ -47,6 +49,7 @@ export default function PostReview() {
     }[]
   >([]);
   const [overallRatings, setOverallRatings] = useState(0);
+  const [showItemSearch, setShowItemSearch] = useState(false);
   const [selectedItems, setSelectedItems] = useState<
     { id: string; name: string }[]
   >([]);
@@ -197,30 +200,44 @@ export default function PostReview() {
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
-        <div className="flex flex-col flex-1">
-          <p className="text-lg font-medium text-white">
-            You are in preview mode
-          </p>
-          <p className="text-sm text-white">
-            Signup now to save your changes instantly
-          </p>
-        </div>
-        <div className="flex flex-row items-center mt-2">
-          <button
-            onClick={() => setShowSignup(true)}
-            className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-          >
-            Free Signup
-          </button>
-          {/* <IoClose
+      {userId ? (
+        <>
+          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+            <div className="flex flex-col flex-1">
+              <p className="text-lg font-medium text-white">
+                You are in demo mode
+              </p>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+            <div className="flex flex-col flex-1">
+              <p className="text-lg font-medium text-white">
+                You are in preview mode
+              </p>
+              <p className="text-sm text-white">
+                Signup now to save your changes instantly
+              </p>
+            </div>
+            <div className="flex flex-row items-center mt-2">
+              <button
+                onClick={() => setShowSignup(true)}
+                className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+              >
+                Free Signup
+              </button>
+              {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
               /> */}
-        </div>
-      </div>
+            </div>
+          </div>
+        </>
+      )}
       <div className="w-full p-4 bg-[#bad341]/50">
         <div className="w-full max-w-3xl mx-auto">
           <h2 className="text-xl font-semibold text-black">
@@ -257,21 +274,29 @@ export default function PostReview() {
               </div>
             </div>
 
-            {selectedItems.length > 0 && (
-              <div className="bg-white rounded-xl p-4">
-                <h3 className="text-lg font-semibold">
-                  Rate the dishes you had
-                </h3>
-                <p className="text-xs">on {orderedAt}</p>
+            <div className="bg-white rounded-xl p-4">
+              <h3 className="text-lg font-semibold">
+                Select your recommeded dishes here
+              </h3>
+              <button
+                onClick={() => setShowItemSearch(true)}
+                className="flex flex-row items-center mt-2 border-solid border-[1px] border-black/40 rounded-lg w-full py-3 text-left px-3"
+              >
+                <p className="text-sm text-[#999] flex-1">
+                  Search & select menu items
+                </p>
+                <IoIosSearch size={20} color="#999" />
+              </button>
 
+              {selectedItems.length > 0 && (
                 <div className="flex flex-col mt-2">
                   {selectedItems.map((si) => (
                     <div
                       className="flex flex-row items-center py-3 border-solid border-b-[1px] border-b-black/30"
                       key={si.id}
                     >
-                      <p className="text-base font-semibold flex-1 capitalize">
-                        {si.name.toLowerCase()}
+                      <p className="text-base font-semibold flex-1">
+                        {si.name}
                       </p>
                       <StarRating
                         size={22}
@@ -284,25 +309,25 @@ export default function PostReview() {
                           }));
                         }}
                       />
-                      {/* <IoClose
-                      size={22}
-                      color="#000"
-                      className="ml-3"
-                      onClick={() => {
-                        setSelectedItems(
-                          selectedItems.filter((mi) => mi.id != si.id)
-                        );
-                        setItemRatings((prev) => {
-                          delete prev[si.id];
-                          return prev;
-                        });
-                      }}
-                    /> */}
+                      <IoClose
+                        size={22}
+                        color="#000"
+                        className="ml-3"
+                        onClick={() => {
+                          setSelectedItems(
+                            selectedItems.filter((mi) => mi.id != si.id)
+                          );
+                          setItemRatings((prev) => {
+                            delete prev[si.id];
+                            return prev;
+                          });
+                        }}
+                      />
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             <div className="bg-white rounded-xl p-4">
               <h3 className="text-lg font-semibold">Write your short review</h3>
@@ -534,6 +559,22 @@ export default function PostReview() {
             </button>
           </div>
         </div>
+
+        {showItemSearch && (
+          <ItemSearchPopup
+            onClose={() => setShowItemSearch(false)}
+            onSelectItem={(item) => {
+              const ex = selectedItems.find((si) => si.id == item.id);
+              if (!ex) {
+                setSelectedItems([
+                  ...selectedItems,
+                  { id: item.id, name: item.name },
+                ]);
+              }
+              setShowItemSearch(false);
+            }}
+          />
+        )}
 
         {capturePhoto && (
           <CapturePhoto

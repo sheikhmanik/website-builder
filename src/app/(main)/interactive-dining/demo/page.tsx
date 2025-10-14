@@ -5,6 +5,7 @@ import BookaTable from "@/components/book_table";
 import DineinScanQR from "@/components/orderonline/dinein_scan_qr";
 import Loading from "@/components/shimmer_loading";
 import { useDineinOrder } from "@/context/dinein_order";
+import { useUser } from "@/context/user_context";
 import { RestaurantItem } from "@/types";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,6 +17,7 @@ export default function InteractiveOrderDemo() {
   const [showSignup, setShowSignup] = useState(false);
   const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
   const { setDineinOptions } = useDineinOrder();
+  const { userId } = useUser();
   const { push } = useRouter();
 
   useEffect(() => {
@@ -38,30 +40,44 @@ export default function InteractiveOrderDemo() {
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5 sm:max-w-4xl mx-auto">
-        <div className="flex flex-col flex-1">
-          <p className="text-lg font-medium text-white">
-            You are in preview mode
-          </p>
-          <p className="text-sm text-white">
-            Signup now to save your changes instantly
-          </p>
-        </div>
-        <div className="flex flex-row items-center mt-2">
-          <button
-            onClick={() => setShowSignup(true)}
-            className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
-          >
-            Free Signup
-          </button>
-          {/* <IoClose
+      {userId ? (
+        <>
+          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+            <div className="flex flex-col flex-1">
+              <p className="text-lg font-medium text-white">
+                You are in demo mode
+              </p>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
+            <div className="flex flex-col flex-1">
+              <p className="text-lg font-medium text-white">
+                You are in preview mode
+              </p>
+              <p className="text-sm text-white">
+                Signup now to save your changes instantly
+              </p>
+            </div>
+            <div className="flex flex-row items-center mt-2">
+              <button
+                onClick={() => setShowSignup(true)}
+                className="bg-fuviiblue text-sm sm:text-lg text-white rounded-md font-medium px-5 py-2.5 cursor-pointer"
+              >
+                Free Signup
+              </button>
+              {/* <IoClose
                 size={27}
                 color="#fff"
                 className="ml-5"
                 onClick={() => onClose()}
               /> */}
-        </div>
-      </div>
+            </div>
+          </div>
+        </>
+      )}
       <DineinScanQR
         restaurant={restaurant}
         onClose={() => {}}

@@ -828,3 +828,13 @@ export type PostReviewData = {
     name: string;
   }[];
 };
+
+export type HashtagSearchItem = {
+  id: string;
+  name: string;
+  slug: string;
+  name_suggest: string;
+  mentions: number;
+  type: "item" | "restaurant";
+  location?: string;
+};

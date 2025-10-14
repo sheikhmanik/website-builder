@@ -14,6 +14,14 @@ export default function Home() {
     if (restaurant && restaurant.brand.websiteSlug) {
       window.localStorage.setItem("website_slug", restaurant.brand.websiteSlug);
     }
+
+    const slug = window.localStorage.getItem("website_slug");
+    if (!slug) {
+      window.localStorage.setItem(
+        "website_slug",
+        `website-${new Date().getTime()}`
+      );
+    }
   }, [restaurant]);
 
   return <Homepage />;
