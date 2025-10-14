@@ -100,7 +100,7 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
 type SectionItem = { id: string; type: Comp };
 
 export default function Homepage() {
-  const { theme } = useTheme();
+  const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -310,6 +310,40 @@ export default function Homepage() {
       sendInitialData();
       console.log("Sent initial data");
     };
+  }, []);
+
+  async function sendThemeToDB() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const activeThemeData = res.data.find(
+        (s: any) => s.sectionName === "activeTheme"
+      );
+
+      const customThemeData = res.data.find(
+        (s: any) => s.sectionName === "activeTheme"
+      );
+
+      if (!activeThemeData && !customThemeData) {
+        setThemeByName("theme1");
+      }
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    sendThemeToDB();
   }, []);
   
   return (
