@@ -316,9 +316,12 @@ async function getThemeFromBackend(slug: string) {
       (section: any) => section.sectionName === "activeTheme"
     );
 
+    console.log(res.data);
+
     if (themeData.activeTheme !== "custom") {
       const themeName = themeData.activeTheme;
       const selectedTheme = themes[themeName];
+      console.log(selectedTheme);
       return selectedTheme;
     } else {
       const customThemeObj = res.data.find(

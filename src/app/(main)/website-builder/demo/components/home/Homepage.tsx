@@ -108,7 +108,7 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
 type SectionItem = { id: string; type: Comp };
 
 export default function Homepage() {
-  const { theme } = useTheme();
+  const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { userId } = useUser();
