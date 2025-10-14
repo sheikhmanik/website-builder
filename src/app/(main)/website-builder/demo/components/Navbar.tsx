@@ -31,9 +31,7 @@ export default function Navbar() {
   // ===== States =====
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
-  const [logo, setLogo] = useState(
-    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a71ceb06c6a748908c528ba091a6f48b.png"
-  );
+  const [logo, setLogo] = useState("demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
   const [layout, setLayout] = useState<number>(1);
@@ -247,10 +245,10 @@ export default function Navbar() {
           className={`px-4 py-3 shadow-md sticky top-14 z-40`}
         >
           <nav className="container mx-auto mt-2 w-full">
+            
             {/* ================= Mobile Navbar ================= */}
-            <div className="flex lg:hidden items-center justify-between">
+            <div className="relative flex lg:hidden items-center justify-between">
               <button
-                onClick={() => fileInputRef.current?.click()}
                 className="focus:outline-none"
               >
                 <Image
@@ -258,7 +256,7 @@ export default function Navbar() {
                   alt="Logo"
                   width={120}
                   height={50}
-                  className="h-10 sm:h-12 lg:h-14 object-cover cursor-pointer"
+                  className="h-10 sm:h-12 lg:h-14 object-contain cursor-pointer"
                   onClick={() => setIsImageModalOpen(true)}
                 />
               </button>
@@ -311,21 +309,27 @@ export default function Navbar() {
                   ))}
                 </div>
               </div>
+              {mobileOpen && (
+                <div
+                  className="absolute top-10 py-5 w-full flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden"
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"]
+                  }}
+                >
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline px-2 py-1 font-semibold"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-
-            {mobileOpen && (
-              <div className="flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
-                {navbarItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={baseUrlPath + item.href}
-                    className="hover:underline px-2 py-1 font-semibold"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            )}
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
@@ -428,90 +432,97 @@ export default function Navbar() {
           className="px-4 py-4 sticky top-14 z-40"
         >
           <nav className="container mx-auto">
+            
             {/* ================= Mobile Navbar ================= */}
             <div
-              className="flex lg:hidden items-center justify-between px-5 py-3 rounded-xl"
+              className="relative flex lg:hidden items-center justify-between py-3 rounded-xl"
               style={{
                 backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
               }}
             >
               {/* Floating menu toggle (left) */}
-              <button
-                className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-lg shadow-lg"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                style={{ color: theme["--navbar-text"] }}
-              >
-                {mobileOpen ? <X /> : <Menu />}
-              </button>
+              <div className="flex items-center justify-between w-full px-5">
+                <button
+                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-lg shadow-lg"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  style={{ color: theme["--navbar-text"] }}
+                >
+                  {mobileOpen ? <X /> : <Menu />}
+                </button>
 
-              {/* Logo in center */}
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="focus:outline-none"
-              >
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={140}
-                  height={55}
-                  className="h-10 object-contain cursor-pointer"
-                  onClick={() => setIsImageModalOpen(true)}
-                />
-              </button>
+                {/* Logo in center */}
+                <button className="focus:outline-none">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={140}
+                    height={55}
+                    className="h-10 object-contain cursor-pointer"
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                </button>
 
-              {/* Call button on right */}
-              <button
-                className="p-2 rounded-full shadow-lg transition"
-                style={{
-                  backgroundColor: theme["--button-bg"],
-                  color: theme["--button-text"],
-                }}
-              >
-                <Phone size={18} />
-              </button>
+                {/* Call button on right */}
+                <button
+                  className="p-2 rounded-full shadow-lg transition"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                </button>
+              </div>
+              {mobileOpen && (
+                <div
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-xl shadow-lg"
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                  }}
+                >
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                  {/* Controls */}
+                  <div className="bg-orange-500 mt-5">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {mobileOpen && (
-              <div className="flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-4">
-                {navbarItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={baseUrlPath + item.href}
-                    className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-
-                {/* Controls */}
-                <div className="bg-orange-500">
-                  {[
-                    {
-                      icon: <RotateCw size={16} />,
-                      tooltip: "Regenerate",
-                      onClick: regenerate,
-                    },
-                    {
-                      icon: <SquarePen size={16} />,
-                      tooltip: "Edit",
-                      onClick: () => setNavbarEdit(true),
-                    },
-                  ].map(({ icon, tooltip, onClick }, idx) => (
-                    <button
-                      key={idx}
-                      onClick={onClick}
-                      className="relative hover:bg-orange-600 text-white p-2 transition group"
-                    >
-                      {icon}
-                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                        {tooltip}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* ================= Desktop Navbar ================= */}
             <div

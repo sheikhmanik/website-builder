@@ -4,15 +4,42 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Footer(payload: { slug: string }) {
+
+  const footerFallbackData = {
+    layout: 1,
+    header: "No 1 Restaurant in Surat",
+    subHeader: "Experience the best dining with us",
+    links: "Quick Links",
+    about: "About Us",
+    features: "Features",
+    pricing: "Pricing",
+    contact: "Contact Us",
+    follow: "Follow Us",
+    bottmomText: "Your Cuisine. All rights reserved.",
+    more: "More",
+    facebook: "www.facebook.com",
+    instagram: "www.instagram.com",
+    linkedIn: "www.linkedin.com",
+    gallery: "Gallery",
+    menu: "Menu",
+    map: "Map",
+    testimonials: "Testimonials",
+    footerItems: [
+      { href: "/about", label: "About Us" },
+      { href: "/contact", label: "Contact Us" },
+      { href: "/map", label: "Map" },
+      { href: "/testimonials", label: "Testimonials" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "/menu", label: "Menu" },
+    ],
+  };
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;
 
-  const footerSection = data.find((s: any) => s.sectionName === "footer")?.data
-    ?.footerData;
-
-  if (!footerSection) return null;
+  const footerSection = data.find((s: any) => s.sectionName === "footer")?.data?.footerData;
 
   const {
     layout,
@@ -29,7 +56,7 @@ export default function Footer(payload: { slug: string }) {
     instagram,
     linkedIn,
     footerItems,
-  } = footerSection;
+  } = { ...footerFallbackData, ...footerSection };
 
   return (
     <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] py-5 relative">

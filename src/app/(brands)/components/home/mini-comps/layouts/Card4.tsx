@@ -31,7 +31,7 @@ export default function CardFour() {
   const { imageSrc, text, buttons } = { ...fallbackCardFour, ...sectionData };
 
   return (
-    <div className="relative container mx-auto">
+    <div className="relative container mx-auto px-5">
 
       <div className="relative container mx-auto w-full min-h-[250px] flex items-center justify-center py-10">
         <Image
