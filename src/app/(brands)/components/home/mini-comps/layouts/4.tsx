@@ -12,6 +12,27 @@ type CustomButton = {
 };
 
 export default function LayouFour() {
+
+  const fallbackLayoutFourData = {
+    imageSrc:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+    texts: [
+      {
+        id: 1,
+        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+      },
+      {
+        id: 2,
+        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+      {
+        id: 3,
+        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
@@ -20,9 +41,7 @@ export default function LayouFour() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const sectionData = homepage?.data?.layout4;
 
-  if (!sectionData) return null;
-
-  const { imageSrc, texts, buttons } = sectionData;
+  const { imageSrc, texts, buttons } = { ...fallbackLayoutFourData, ...sectionData };
 
   return (
     <div className="relative text-var(--text)">

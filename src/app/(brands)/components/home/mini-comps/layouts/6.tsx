@@ -12,6 +12,33 @@ type CustomButton = {
 };
 
 export default function LayouSix() {
+
+  const fallbackData = {
+    header: "Delicious cuisine meals!",
+    objects: [
+      {
+        id: 1,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 2,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 3,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+      {
+        id: 4,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
+        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
   
   const { data, loading } = useWebsiteData();
 
@@ -21,9 +48,7 @@ export default function LayouSix() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const sectionData = homepage?.data?.layout6;
 
-  if (!sectionData) return null;
-
-  const { header, objects, buttons } = sectionData;
+  const { header, objects, buttons } = { ...fallbackData, ...sectionData };
 
   return (
     <div className="relative container mx-auto px-5 text-[var(--text)]">

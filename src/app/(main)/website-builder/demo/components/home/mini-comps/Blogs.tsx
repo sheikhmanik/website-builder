@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
@@ -9,7 +9,6 @@ import {
   FilePlus2,
   Plus,
   RotateCw,
-  Save,
   SquarePen,
   Trash,
   Trash2,
@@ -18,7 +17,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTheme } from "../../theme/ThemeContext";
-import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import AddItemButton from "../../ui/AddItemButton";
 import ImageBoard from "../../ui/ImageBoard";

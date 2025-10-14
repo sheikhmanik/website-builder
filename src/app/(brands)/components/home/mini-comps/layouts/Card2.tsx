@@ -13,6 +13,12 @@ type CustomButton = {
 
 export default function CardTwo() {
 
+  const fallbackCardTwo = {
+    imageSrc: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+    text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+    buttons: [] as CustomButton[],
+  };
+
   const { data, loading } = useWebsiteData();
   
   if (loading) return null;
@@ -21,9 +27,7 @@ export default function CardTwo() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const sectionData = homepage?.data?.card2;
 
-  if (!sectionData) return null;
-
-  const { imageSrc, text, buttons } = sectionData;
+  const { imageSrc, text, buttons } = { ...fallbackCardTwo, ...sectionData };
 
   return (
     <div className="relative container mx-auto">

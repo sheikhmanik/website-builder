@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
-import { useEffect } from "react";
 
 interface Blog {
   title: string;
@@ -18,6 +17,35 @@ type CustomButton = {
 
 export default function Blogs({ slug }: { slug : string }) {
 
+  const fallbackBlogsData = {
+    layout: 1,
+    header: "Latest Blogs",
+    blogs: [
+      {
+        title: "How to Enjoy Fine Dining",
+        excerpt:
+          "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+      },
+      {
+        title: "Catering Trends 2025",
+        excerpt:
+          "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9153542ab3684476a4ce0899eb9a6b45.jpg",
+      },
+      {
+        title: "The Future of Customer Care",
+        excerpt:
+          "A look at how businesses are evolving customer care for a more personalized and human touch.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/269cbaae5b71447087294d6f3df9d600.jpg",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
@@ -26,9 +54,7 @@ export default function Blogs({ slug }: { slug : string }) {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const blogsData = homepage?.data?.blogs;
 
-  if (!blogsData) return null;
-
-  const { layout, header, blogs, buttons } = blogsData;
+  const { layout, header, blogs, buttons } = { ...fallbackBlogsData, ...blogsData };
 
   return (
     <div className="relative container mx-auto px-5">

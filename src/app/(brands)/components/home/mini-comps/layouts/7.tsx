@@ -13,6 +13,31 @@ type CustomButton = {
 
 export default function LayouSeven() {
   
+  const fallbackData = {
+    header: "Delicious Indian Cuisine!",
+    objects: [
+      {
+        id: 1,
+        itemName: "Butter Chicken",
+        itemText:
+          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 2,
+        itemName: "Paneer Tikka Masala",
+        itemText:
+          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 3,
+        itemName: "Biriyani Feast",
+        itemText:
+          "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+  
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
@@ -21,9 +46,7 @@ export default function LayouSeven() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const sectionData = homepage?.data?.layout7;
 
-  if (!sectionData) return null;
-
-  const { header, objects, buttons } = sectionData;
+  const { header, objects, buttons } = { ...fallbackData, ...sectionData };
 
   return (
     <div className="relative container mx-auto px-5 text-[var(--text)]">

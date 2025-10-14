@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
@@ -14,6 +13,16 @@ type CustomButton = {
 
 export default function HomeAbout() {
 
+    const fallbackData = {
+        layout: 1,
+        header: "What We Stand For?",
+        subHeader:
+          "At Fuvii, we value quality, creativity, and excellence. Our mission is to deliver exceptional experiences to every visitor.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+        buttons: [] as CustomButton[],
+    };
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
@@ -22,9 +31,7 @@ export default function HomeAbout() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const aboutData = homepage?.data?.about;
     
-    if (!aboutData) return null;
-    
-    const { layout, header, subHeader, image, buttons } = aboutData;
+    const { layout, header, subHeader, image, buttons } = { ...fallbackData, ...aboutData };
 
     return (
         <div className="text-[var(--text)] bg-[var(--background)] px-5">

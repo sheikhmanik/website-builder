@@ -26,7 +26,7 @@ import LayoutFour from "./mini-comps/layouts/4";
 import LayoutFive from "./mini-comps/layouts/5";
 import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
-import CardOne from "./mini-comps/layouts/card1";
+import CardOne from "./mini-comps/layouts/Card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";

@@ -12,6 +12,28 @@ type CustomButton = {
 };
 
 export default function LayouFive() {
+
+  const fallbackData = {
+    header: "Welcome and enjoy our delicious meals!",
+    objects: [
+      {
+        id: 1,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/114c08760576420dbba802ef42b15c18.jpg",
+        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+      },
+      {
+        id: 2,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
+        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+      {
+        id: 3,
+        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/52a7de495c9d405993e6c2799705ea8c.jpg",
+        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
   
   const { data, loading } = useWebsiteData();
 
@@ -21,9 +43,7 @@ export default function LayouFive() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const sectionData = homepage?.data?.layout5;
 
-  if (!sectionData) return null;
-
-  const { header, objects, buttons } = sectionData;
+  const { header, objects, buttons } = { ...fallbackData, ...sectionData };
 
   return (
     <div className="relative container mx-auto px-5 text-[var(--text)]">
