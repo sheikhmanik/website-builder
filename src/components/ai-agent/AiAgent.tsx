@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import AiAgent1 from "./comps/AiAgent1";
 import AiAgent2 from "./comps/AiAgent2";
 import axios from "axios";
+import { useSearchParams } from "next/navigation";
 
 export default function AiAgent() {
   const [loading, setLoading] = useState(false);
@@ -19,8 +20,11 @@ export default function AiAgent() {
       dishes_list: string[];
     };
     seo_keywords: {
+      //primary_keywords: string[];
+      //long_tail_keywords: string[];
       primary_keywords: string[];
-      long_tail_keywords: string[];
+      positive_keywords: string[];
+      negative_keywords: string[];
     };
     extracted_data: {
       user_reviews_summary: string[];
@@ -40,17 +44,58 @@ export default function AiAgent() {
       }
     >;
   } | null>(null);
+  const payload = useSearchParams();
+
+  useEffect(() => {
+    if (payload.get("place_id") && payload.get("description")) {
+      setPlace({
+        place_id: payload.get("place_id")!,
+        description: payload.get("description")!,
+      });
+    }
+  }, [payload]);
 
   useEffect(() => {
     if (!place) return;
     setLoading(true);
-    doSavePlace(place);
+    doSavePlace();
   }, [place]);
 
-  const doSavePlace = async (place: {
-    description: string;
-    place_id: string;
-  }) => {
+  function mixArrays(
+    arr1: string[],
+    arr2: string[],
+    chunkSize = 3,
+    locality = []
+  ) {
+    const resultArr = [];
+    const location = locality[locality.length - 1];
+    let i = 0,
+      j = 0;
+
+    while (i < arr1.length || j < arr2.length) {
+      // take chunk from arr1
+      if (i < arr1.length) {
+        resultArr.push(...arr1.slice(i, i + chunkSize));
+        i += chunkSize;
+      }
+      // take chunk from arr2
+      if (j < arr2.length) {
+        resultArr.push(...arr2.slice(j, j + chunkSize));
+        j += chunkSize;
+      }
+    }
+
+    return resultArr.map((r) => {
+      if (r.includes("near me") && location) {
+        r = r.replace("near me", `in ${location}`);
+      }
+      return r;
+    });
+  }
+
+  const doSavePlace = async () => {
+    if (!place) return;
+    setLoading(true);
     try {
       /*const { data } = await axios.get(
         `https://aiagent.fuvii.com/save-place-details?place_id=${place.place_id}`,
@@ -71,7 +116,7 @@ export default function AiAgent() {
           }
         );*/
 
-      setLoadText("Analyzing keywords...");
+      setLoadText("Analyzing keywords. Please wait...");
       const { data: competitorsData } = await axios.get(
         //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
         `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`
@@ -82,9 +127,23 @@ export default function AiAgent() {
         title: place.description,
         //keywords: competitorsData.primary_keywords,
         llm_info: competitorsData.llm_info,
-        seo_keywords: competitorsData.seo_keywords,
+        seo_keywords: {
+          positive_keywords: competitorsData.seo_keywords.positive_keywords,
+          negative_keywords: competitorsData.seo_keywords.negative_keywords,
+          primary_keywords: mixArrays(
+            competitorsData.seo_keywords.negative_keywords,
+            competitorsData.seo_keywords.positive_keywords,
+            3,
+            competitorsData.llm_info.locality
+          ),
+        },
         extracted_data: competitorsData.extracted_data,
-        keywords: competitorsData.seo_keywords.primary_keywords,
+        keywords: mixArrays(
+          competitorsData.seo_keywords.negative_keywords,
+          competitorsData.seo_keywords.positive_keywords,
+          3,
+          competitorsData.llm_info.locality
+        ),
         competition: {},
         //competition: competitorsData.competition,
       });

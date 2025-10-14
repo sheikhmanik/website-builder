@@ -4,6 +4,7 @@ import Auth from "@/components/auth";
 import MetaTags from "@/components/meta_tags";
 import axios from "axios";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FaStar } from "react-icons/fa";
 
@@ -51,104 +52,8 @@ export default function Home() {
       }
     >;
   } | null>(null);
+  const { push } = useRouter();
   const sessionToken = useRef(crypto.randomUUID());
-
-  function mixArrays(
-    arr1: string[],
-    arr2: string[],
-    chunkSize = 3,
-    locality = []
-  ) {
-    const resultArr = [];
-    const location = locality[locality.length - 1];
-    let i = 0,
-      j = 0;
-
-    while (i < arr1.length || j < arr2.length) {
-      // take chunk from arr1
-      if (i < arr1.length) {
-        resultArr.push(...arr1.slice(i, i + chunkSize));
-        i += chunkSize;
-      }
-      // take chunk from arr2
-      if (j < arr2.length) {
-        resultArr.push(...arr2.slice(j, j + chunkSize));
-        j += chunkSize;
-      }
-    }
-
-    return resultArr.map((r) => {
-      if (r.includes("near me") && location) {
-        r = r.replace("near me", `in ${location}`);
-      }
-      return r;
-    });
-  }
-
-  const doSavePlace = async () => {
-    if (!place) return;
-    setLoading(true);
-    try {
-      /*const { data } = await axios.get(
-        `https://aiagent.fuvii.com/save-place-details?place_id=${place.place_id}`,
-        {
-          headers: { "ngrok-skip-browser-warning": "1" },
-        }
-      );
-
-      // Analyze keywords
-      const filename = data?.filename;
-      //const filename = "place_16747910430417942352.json"; // For testing purpose, use static file
-      if (filename) {
-        setLoadText("Analyzing keywords...");
-        const { data } = await axios.get(
-          `https://aiagent.fuvii.com/generate-meta-tags?filename=${filename}`,
-          {
-            headers: { "ngrok-skip-browser-warning": "1" },
-          }
-        );*/
-
-      setLoadText("Analyzing keywords. Please wait...");
-      const { data: competitorsData } = await axios.get(
-        //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
-        `https://aiagent.fuvii.com/pipeline?place_id=${place.place_id}`
-      );
-
-      setLoadText("Analyzing results...");
-      setResult({
-        title: place.description,
-        //keywords: competitorsData.primary_keywords,
-        llm_info: competitorsData.llm_info,
-        seo_keywords: {
-          positive_keywords: competitorsData.seo_keywords.positive_keywords,
-          negative_keywords: competitorsData.seo_keywords.negative_keywords,
-          primary_keywords: mixArrays(
-            competitorsData.seo_keywords.negative_keywords,
-            competitorsData.seo_keywords.positive_keywords,
-            3,
-            competitorsData.llm_info.locality
-          ),
-        },
-        extracted_data: competitorsData.extracted_data,
-        keywords: mixArrays(
-          competitorsData.seo_keywords.negative_keywords,
-          competitorsData.seo_keywords.positive_keywords,
-          3,
-          competitorsData.llm_info.locality
-        ),
-        competition: {},
-        //competition: competitorsData.competition,
-      });
-      // } else {
-      //   setLoading(false);
-      //   alert("Error saving place. Please try again.");
-      // }
-    } catch (error) {
-      console.error("Error saving place:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
     // Search via API with debounce
@@ -273,7 +178,12 @@ export default function Home() {
                 )}
                 {!result?.title && (
                   <button
-                    onClick={() => doSavePlace()}
+                    onClick={() => {
+                      if (!place) return;
+                      push(
+                        `/free-keyword-analysis-tool?place_id=${place.place_id}&description=${place.description}`
+                      );
+                    }}
                     className="flex items-center justify-center px-10 py-2 bg-[#7061F0] text-white rounded-lg font-bold text-lg w-full"
                   >
                     {/* Analyze */}

@@ -396,6 +396,10 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
             </div>
           </div>
         )}
+        <div
+          id="competition_results"
+          style={{ scrollMarginTop: "300px" }}
+        ></div>
         <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between w-full border border-x-0 border-b-0 border-[#B7B7B7] gap-5">
           {/* Mobile view */}
           <div className="visible sm:hidden w-full flex flex-col gap-4 mt-4">
@@ -585,10 +589,6 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
             </div>
           </div>
         )}
-        <div
-          id="competition_results"
-          style={{ scrollMarginTop: "300px" }}
-        ></div>
       </div>
       {/* Extra information */}
       {/* <div className="flex flex-col gap-5 mt-5">
