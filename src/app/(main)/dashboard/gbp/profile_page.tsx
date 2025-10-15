@@ -10,22 +10,13 @@ import { format } from "date-fns";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import GBP_PostItem from "./gbp_post_item";
+import { useRestaurant } from "@/context/restaurant_context";
+import { createGbpPost, getGbpLocations, getSavedGbpLocations } from "@/api";
 
 export default function GoogleProfilePage() {
-  const params = useSearchParams();
-  const [refreshToken, setRefreshToken] = useState(params.get("refresh_token"));
-  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [tokenFound, setTokenFound] = useState(false);
-  const [accounts, setAccounts] = useState<
-    {
-      name: string;
-      accountName: string;
-      type: string;
-      verificationState: string;
-    }[]
-  >([]);
   const [accountId, setAccountId] = useState<string | null>(null);
+  const [accountName, setAccountName] = useState<string | null>(null);
   const [locations, setLocations] = useState<
     {
       name: string;
@@ -51,14 +42,6 @@ export default function GoogleProfilePage() {
   >([]);
   const [postContent, setPostContent] = useState("");
   const [description, setDescription] = useState("");
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<
-    Array<{ description: string; place_id: string }>
-  >([]);
-  const [place, setPlace] = useState<{
-    description: string;
-    place_id: string;
-  } | null>(null);
   const [placesJson, setPlacesJson] = useState<{
     place_id: string;
     place_info: any;
@@ -135,6 +118,7 @@ export default function GoogleProfilePage() {
       }[];
     }[]
   >([]);
+  const { restaurant } = useRestaurant();
   // const hourlyTimes = Array.from({ length: 24 }, (_, i) => {
   //   const hour = i % 12 === 0 ? 12 : i % 12;
   //   const period = i < 12 ? "AM" : "PM";
@@ -153,75 +137,51 @@ export default function GoogleProfilePage() {
   });
 
   useEffect(() => {
-    if (!refreshToken) {
-      setRefreshToken(window.localStorage.getItem("gbpToken"));
-    }
-  }, []);
+    if (!restaurant) return;
+    loadSavedGbpInfo();
+  }, [restaurant]);
+
+  // useEffect(() => {
+  //   if (tokenFound) {
+  //     loadGooglePosts();
+  //     doGetAccounts();
+  //   }
+  // }, [tokenFound]);
+
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     loadGooglePosts();
+  //   }, 10000);
+
+  //   return () => {
+  //     clearInterval(interval);
+  //   };
+  // }, [tokenFound]);
+
+  // useEffect(() => {
+  //   if (!accountId) return;
+  //   doGetLocations();
+  // }, [accountId]);
+
+  // useEffect(() => {
+  //   if (locationId && accountId) {
+  //     doGetLocationKeywords();
+  //     doGetLocationPlacesAction();
+  //   }
+  // }, [locationId, accountId]);
+  const selectedLocation: any = useMemo(() => {
+    return locations.find((l) => l.name == locationId);
+  }, [locationId]);
 
   useEffect(() => {
-    if (refreshToken) {
-      // Update in local storage
-      window.localStorage.setItem("gbpToken", refreshToken);
-      getAccessToken();
-    }
-  }, [refreshToken]);
-
-  useEffect(() => {
-    if (refreshToken && accessToken) {
-      setTokenFound(true);
-    }
-  }, [accessToken, refreshToken]);
-
-  useEffect(() => {
-    if (tokenFound) {
-      loadGooglePosts();
-      doGetAccounts();
-    }
-  }, [tokenFound]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      loadGooglePosts();
-    }, 10000);
-
-    return () => {
-      clearInterval(interval);
-    };
-  }, [tokenFound]);
-
-  useEffect(() => {
-    if (!accountId) return;
-    doGetLocations();
-  }, [accountId]);
-
-  useEffect(() => {
-    if (locationId && accountId) {
-      doGetLocationKeywords();
-      doGetLocationPlacesAction();
-    }
-  }, [locationId, accountId]);
-
-  useEffect(() => {
-    // Search via API with debounce
-    const delayDebounceFn = setTimeout(() => {
-      if (query.length > 2) {
-        doAutoComplete(query);
-      } else {
-        doAutoComplete(null);
-      }
-    }, 300);
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [query]);
+    if (!selectedLocation) return;
+    doAnalyzeLocation();
+  }, [selectedLocation]);
 
   useEffect(() => {
     if (!postType) return;
     doCreateGBP_Post();
   }, [postType]);
-
-  const selectedLocation: any = useMemo(() => {
-    return locations.find((l) => l.name == locationId);
-  }, [locationId]);
 
   const hours = useMemo(() => {
     return selectedLocation?.regularHours?.periods?.reduce(
@@ -254,6 +214,51 @@ export default function GoogleProfilePage() {
     return { startDate, endDate };
   }, [postSchedule]);
 
+  const loadSavedGbpInfo = async () => {
+    if (!restaurant) return;
+    setLoading(true);
+    const resp = await getSavedGbpLocations(restaurant.brand.businessId);
+    if (resp) {
+      setAccountId(resp?.[0]?.accountId);
+      setAccountName(resp?.[0]?.accountName);
+      const data = await getGbpLocations(
+        restaurant.brand.businessId,
+        resp?.[0]?.accountId
+      );
+
+      const locs = resp.map((r: any) => ({
+        name: r.locationId,
+        title: r.locationName,
+      }));
+
+      setLocations(
+        data.locations.filter((d: any) =>
+          locs.find((l: any) => l.name == d.name)
+        ) || []
+      );
+      // Load existing posts
+      loadGooglePosts();
+    }
+    setLoading(false);
+  };
+
+  const connectGbpAccount = () => {
+    const windowRef = window.open(
+      "https://possier.com/oauth2",
+      "_blank",
+      "width=700,height=600"
+    );
+
+    const checkChildClosed = setInterval(() => {
+      if (windowRef?.closed) {
+        clearInterval(checkChildClosed);
+        console.log("Child window was closed");
+        // Do any cleanup or state update here
+        loadSavedGbpInfo();
+      }
+    }, 500);
+  };
+
   // const doGetLocationInfoV4 = async () => {
   //   const { data } = await axios.get(
   //     `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}`,
@@ -265,16 +270,16 @@ export default function GoogleProfilePage() {
   //   );
   // };
 
-  const getAccessToken = async () => {
-    setLoading(true);
-    const { data } = await axios.post("https://api.fuvii.com/gbp/post/token", {
-      token: refreshToken,
-    });
-    if (data) {
-      setAccessToken(data);
-    }
-    setLoading(false);
-  };
+  // const getAccessToken = async () => {
+  //   setLoading(true);
+  //   const { data } = await axios.post("https://api.fuvii.com/gbp/post/token", {
+  //     token: refreshToken,
+  //   });
+  //   if (data) {
+  //     setAccessToken(data);
+  //   }
+  //   setLoading(false);
+  // };
 
   const loadGooglePosts = async () => {
     const { data } = await axios.post(
@@ -316,129 +321,104 @@ export default function GoogleProfilePage() {
     setLoading(false);
   };
 
-  const doAutoComplete = async (input: string | null) => {
-    if (!input) {
-      setResults([]);
-      return;
-    }
-
-    try {
-      const { data } = await axios.get(
-        `https://aiagent.fuvii.com/autocomplete?input_text=${input}`,
-        {
-          headers: { "ngrok-skip-browser-warning": "1" },
-        }
-      );
-      if (data) {
-        setResults(data);
-      } else {
-        setResults([]);
-      }
-    } catch (error) {
-      console.error("Error fetching autocomplete results:", error);
-    }
-  };
-
   const doAnalyzeLocation = async () => {
-    if (!place) return;
+    if (!selectedLocation) return;
     setLoading(true);
     const { data } = await axios.get(
-      `https://aiagent.fuvii.com/getplacedetails?place_id=${place.place_id}`
+      `https://aiagent.fuvii.com/getplacedetails?place_id=${selectedLocation.metadata.placeId}`
     );
     setPlacesJson(data);
     setLoading(false);
-
-    // Get GBP connected accounts
-    doGetAccounts();
   };
 
-  const doGetLocations = async () => {
-    setLoading(true);
-    const { data } = await axios.get(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata,phoneNumbers,categories,storefrontAddress,websiteUri,serviceItems,regularHours,latlng,profile`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+  // const doGetLocations = async () => {
+  //   setLoading(true);
+  //   const { data } = await axios.get(
+  //     `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata,phoneNumbers,categories,storefrontAddress,websiteUri,serviceItems,regularHours,latlng,profile`,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
 
-    if (data?.locations) {
-      setLocations(data.locations);
-    }
-    setLoading(false);
-  };
+  //   if (data?.locations) {
+  //     setLocations(data.locations);
+  //   }
+  //   setLoading(false);
+  // };
 
-  const doGetLocationKeywords = async () => {
-    const { data } = await axios.get(
-      `https://businessprofileperformance.googleapis.com/v1/${locationId}/searchkeywords/impressions/monthly?monthly_range.start_month.year=${new Date().getFullYear()}&monthly_range.start_month.month=1&monthly_range.end_month.year=${new Date().getFullYear()}&monthly_range.end_month.month=12`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+  // const doGetLocationKeywords = async () => {
+  //   const { data } = await axios.get(
+  //     `https://businessprofileperformance.googleapis.com/v1/${locationId}/searchkeywords/impressions/monthly?monthly_range.start_month.year=${new Date().getFullYear()}&monthly_range.start_month.month=1&monthly_range.end_month.year=${new Date().getFullYear()}&monthly_range.end_month.month=12`,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
 
-    setLoctionKeywords(data?.searchKeywordsCounts || []);
-  };
+  //   setLoctionKeywords(data?.searchKeywordsCounts || []);
+  // };
 
-  const doGetLocationPlacesAction = async () => {
-    const { data } = await axios.get(
-      `https://mybusinessplaceactions.googleapis.com/v1/${locationId}/placeActionLinks`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+  // const doGetLocationPlacesAction = async () => {
+  //   const { data } = await axios.get(
+  //     `https://mybusinessplaceactions.googleapis.com/v1/${locationId}/placeActionLinks`,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
 
-    setPlacesActionLinks(data?.placeActionLinks || []);
+  //   setPlacesActionLinks(data?.placeActionLinks || []);
 
-    const resp = await axios.get(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${locationId}/attributes`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
-    setServices(resp?.data?.attributes);
+  //   const resp = await axios.get(
+  //     `https://mybusinessbusinessinformation.googleapis.com/v1/${locationId}/attributes`,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
+  //   setServices(resp?.data?.attributes);
 
-    // const resp1 = await axios.get(
-    //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/foodMenus`,
-    //   {
-    //     headers: {
-    //       Authorization: `Bearer ${accessToken}`,
-    //     },
-    //   }
-    // );
-  };
+  //   // const resp1 = await axios.get(
+  //   //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/foodMenus`,
+  //   //   {
+  //   //     headers: {
+  //   //       Authorization: `Bearer ${accessToken}`,
+  //   //     },
+  //   //   }
+  //   // );
+  // };
 
-  const doGetAccounts = async () => {
-    setLoading(true);
-    const { data } = await axios.get(
-      "https://mybusinessaccountmanagement.googleapis.com/v1/accounts",
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+  // const doGetAccounts = async () => {
+  //   setLoading(true);
+  //   const { data } = await axios.get(
+  //     "https://mybusinessaccountmanagement.googleapis.com/v1/accounts",
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${accessToken}`,
+  //       },
+  //     }
+  //   );
 
-    if (data?.accounts) {
-      setAccounts(data.accounts);
-      if (data.accounts.length == 1) {
-        setAccountId(data.accounts[0].name);
-      }
-    }
-    setLoading(false);
-  };
+  //   if (data?.accounts) {
+  //     setAccounts(data.accounts);
+  //     if (data.accounts.length == 1) {
+  //       setAccountId(data.accounts[0].name);
+  //     }
+  //   }
+  //   setLoading(false);
+  // };
 
   const doCreatePost = async () => {
     // if (postContent.length < 80) {
     //   toast.error("Post content should contain atleast 80 characters.");
     //   return;
     // }
+    if (!restaurant || !accountId || !locationId) return;
 
     const resp = confirm(
       "Do you want send this post to your Google Business Profile now?"
@@ -447,32 +427,49 @@ export default function GoogleProfilePage() {
     if (!resp || !gbpContent) return;
 
     setLoading(true);
-    const { data } = await axios.post(
-      `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/localPosts`,
-      {
-        summary: gbpContent.summary,
-        topicType:
-          postType == "update"
-            ? "STANDARD"
-            : postType == "events"
-            ? "EVENT"
-            : "OFFER",
-        /*STANDARD → general announcement / news
-        EVENT → event post
-        OFFER → promotion or discount
-        PRODUCT → product-specific post*/
-        callToAction: {
-          actionType: "LEARN_MORE",
-          url: "https://fuvii.com",
-        },
-        languageCode: "en-US",
+    // const { data } = await axios.post(
+    //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/localPosts`,
+    //   {
+    //     summary: gbpContent.summary,
+    //     topicType:
+    //       postType == "update"
+    //         ? "STANDARD"
+    //         : postType == "events"
+    //         ? "EVENT"
+    //         : "OFFER",
+    //     /*STANDARD → general announcement / news
+    //     EVENT → event post
+    //     OFFER → promotion or discount
+    //     PRODUCT → product-specific post*/
+    //     callToAction: {
+    //       actionType: "LEARN_MORE",
+    //       url: "https://fuvii.com",
+    //     },
+    //     languageCode: "en-US",
+    //   },
+    //   {
+    //     headers: {
+    //       Authorization: `Bearer ${accessToken}`,
+    //     },
+    //   }
+    // );
+
+    const data = await createGbpPost({
+      businessId: restaurant?.brand.businessId,
+      accountId,
+      locationId,
+      summary: gbpContent.summary,
+      topicType:
+        postType == "update"
+          ? "STANDARD"
+          : postType == "events"
+          ? "EVENT"
+          : "OFFER",
+      callToAction: {
+        actionType: "LEARN_MORE",
+        url: "https://fuvii.com",
       },
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+    });
 
     if (data?.name) {
       await axios.post("https://api.fuvii.com/gbp/post/create", {
@@ -484,10 +481,10 @@ export default function GoogleProfilePage() {
             : "offer",
         postContent: gbpContent.summary,
         accountId,
-        accountName: accounts.find((a) => a.name == accountId)?.accountName,
+        accountName,
         locationId,
         locationName: locations.find((l) => l.name == locationId)?.title,
-        accessToken: refreshToken,
+        accessToken: "",
         postId: data.name,
         status: "posted",
         postTime: new Date().toISOString(),
@@ -583,10 +580,10 @@ export default function GoogleProfilePage() {
           : "offer",
       postContent: gbpContent.summary,
       accountId,
-      accountName: accounts.find((a) => a.name == accountId)?.accountName,
+      accountName,
       locationId,
       locationName: locations.find((l) => l.name == locationId)?.title,
-      accessToken: refreshToken,
+      accessToken: "",
       status: "pending",
       postTime,
     });
@@ -604,11 +601,11 @@ export default function GoogleProfilePage() {
 
   const doDeletePost = async (postId: string, gbpId: string) => {
     //accounts/113988509418825695215/locations/14462480253438467301/localPosts/577296156404908990
-    await axios.delete(`https://mybusiness.googleapis.com/v4/${gbpId}`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
+    // await axios.delete(`https://mybusiness.googleapis.com/v4/${gbpId}`, {
+    //   headers: {
+    //     Authorization: `Bearer ${accessToken}`,
+    //   },
+    // });
 
     toast.success("Post successfully deleted");
   };
@@ -709,116 +706,23 @@ export default function GoogleProfilePage() {
   return (
     <div>
       <h3 className="text-xl font-semibold">Manage Google Business Profile</h3>
-      {!tokenFound && (
+      {locations.length == 0 && (
         <div className="mt-5">
           <p className="text-base font-medium">
             Connect Your Google Business Profile
           </p>
-          <Link
+          <button
+            onClick={() => connectGbpAccount()}
             className="inline-block bg-fuviiblue px-5 py-3 text-base font-medium text-white rounded-md mt-3"
-            href="https://possier.com/oauth2"
+            //href="https://possier.com/oauth2"
           >
             Connect Now
-          </Link>
+          </button>
         </div>
       )}
 
-      {tokenFound && (
-        <div className="mt-5">
-          <p className="text-base font-medium">Tell us about your restaurant</p>
-          <div className="flex flex-col items-start justify-center w-full gap-4">
-            <div className="flex flex-row gap-3 mt-2.5 w-full max-w-[600px]">
-              {place ? (
-                <div className="px-4 py-4 rounded-md border border-[#999999] outline-0">
-                  <div className="flex flex-row items-center">
-                    <p className="text-sm flex-1">
-                      <strong>Selected Restaurant</strong>
-                    </p>
-                    {!placesJson?.place_id && (
-                      <button
-                        onClick={() => setPlace(null)}
-                        className="text-sm underline text-fuviiblue"
-                      >
-                        Change Location
-                      </button>
-                    )}
-                  </div>
-                  <p className="text-base mt-1.5">{place.description}</p>
-                  {!placesJson?.place_id && (
-                    <button
-                      onClick={() => doAnalyzeLocation()}
-                      className="flex items-center justify-center px-10 py-3 bg-[#7061F0] text-white rounded-md font-semibold text-base mt-2"
-                    >
-                      Analyze
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Enter Your Restaurant Name"
-                  className="px-4 py-4 rounded-md border border-[#999999] outline-0 w-full"
-                />
-              )}
-            </div>
-            {results.length > 0 && (
-              <div className="w-full max-h-72 overflow-y-auto border border-[#999999] rounded-xl">
-                {results.map((item) => (
-                  <div
-                    key={item.place_id}
-                    onClick={async () => {
-                      setQuery("");
-                      setPlace(item);
-                    }}
-                    className="p-4 border-b border-[#999999] cursor-pointer hover:bg-gray-300 "
-                  >
-                    {item.description}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {(placesJson?.place_id || accounts.length > 1) && (
+      {locations.length > 0 && (
         <>
-          {accounts.length > 1 && (
-            <div className="mt-5">
-              <p className="text-base font-medium">
-                Choose an Account to Manage
-              </p>
-              <div className="mt-5 flex flex-row flex-wrap gap-5">
-                {accounts.map((ac) => (
-                  <div
-                    key={ac.accountName}
-                    className="w-[30%] max-w-[400px] p-5 border-solid border-[1px] border-[#aaa] rounded-md"
-                  >
-                    <p className="text-sm">Account Name:</p>
-                    <h2 className="text-lg font-medium">{ac.accountName}</h2>
-                    <p className="text-xs font-medium mt-1">
-                      {ac.verificationState}
-                    </p>
-                    {accountId == ac.name ? (
-                      <button className="w-full py-2 bg-black text-white font-medium text-base rounded-md mt-3">
-                        Selected Account
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => setAccountId(ac.name)}
-                        className="w-full py-2 bg-fuviiblue text-white font-medium text-base rounded-md mt-3"
-                      >
-                        Select this Account
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {locations.length > 0 && (
             <div className="mt-5">
               <p className="text-base font-medium">

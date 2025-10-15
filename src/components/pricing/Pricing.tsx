@@ -502,9 +502,9 @@ export default function Pricing() {
           </p>
         </div> */}
 
-        <div className="w-full overflow-x-auto">
-          <div className="w-[135%] sm:w-full">
-            <div className="w-full grid grid-cols-3 gap-3 sm:gap-5">
+        <div className="w-full sm:max-w-[75%] mx-auto">
+          <div className="w-full">
+            <div className="w-full grid grid-cols-2 gap-3 sm:gap-5">
               <div className="col-span-1 flex items-center">
                 <p className="font-semibold text-xl sm:text-2xl md:text-3xl">
                   Features
@@ -518,19 +518,18 @@ export default function Pricing() {
                   <div className="flex flex-col gap-2">
                     <div>
                       <p className="text-sm sm:text-lg font-semibold">
-                        <span className="line-through text-black/50 inline-block mr-2">
+                        {/* <span className="line-through text-black/50 inline-block mr-2">
                           ₹4,900
-                        </span>
-                        ₹2,900
+                        </span> */}
+                        ₹8,000
                       </p>
                       <p className="text-gray-500 font-semibold text-sm sm:text-base">
                         {" "}
                         per month/location
                       </p>
                     </div>
-                    <p className="text-gray-600">
-                      Billed half-yearly or annually (2 months free)
-                    </p>
+                    <p className="text-gray-600">Billed annually (₹96,000)</p>
+                    <p className="text-xs">including GST</p>
                   </div>
                 </div>
                 <button
@@ -540,7 +539,7 @@ export default function Pricing() {
                   Sign Up
                 </button>
               </div>
-              <div className="col-span-1 flex flex-col justify-between gap-2 h-full border-solid border-[1px] border-[#999999] rounded-2xl p-3">
+              {/* <div className="col-span-1 flex flex-col justify-between gap-2 h-full border-solid border-[1px] border-[#999999] rounded-2xl p-3">
                 <div className="space-y-2">
                   <p className="font-semibold text-xl sm:text-2xl md:text-3xl">
                     Pay-as-you-go
@@ -563,7 +562,7 @@ export default function Pricing() {
                 >
                   Sign Up
                 </button>
-              </div>
+              </div> */}
             </div>
 
             {/* <div className="overflow-x-auto">
@@ -613,7 +612,7 @@ export default function Pricing() {
               </p>
 
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI-Powered Website Builder
@@ -624,7 +623,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -634,7 +633,7 @@ export default function Pricing() {
                     <p className="text-sm">Included</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -643,10 +642,10 @@ export default function Pricing() {
                     />
                     <p className="text-sm">Included</p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       Online Ordering System
@@ -657,7 +656,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -667,16 +666,16 @@ export default function Pricing() {
                     <p className="text-sm">Unlimited Orders</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 20 orders free Then ₹2 per order
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       Table Reservation System
@@ -687,7 +686,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -697,16 +696,16 @@ export default function Pricing() {
                     <p className="text-sm">Unlimited Bookings</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 20 bookings free, Then ₹2 per booking
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       QR Interactive Dining
@@ -717,7 +716,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -727,16 +726,16 @@ export default function Pricing() {
                     <p className="text-sm">Unlimited QR Orders</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 20 QR orders free, Then ₹2 per order
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       Advance Setup & Training
@@ -747,7 +746,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -757,19 +756,19 @@ export default function Pricing() {
                     <p className="text-sm">Included</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       One-time fee: ₹1000 (or DIY option)
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <p className="text-black/60 font-medium text-base pb-3 border-b border-gray-300 w-full mb-6">
                 Reputation & SEO
               </p>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Review Collection & Routing
@@ -780,7 +779,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -790,16 +789,16 @@ export default function Pricing() {
                     <p className="text-sm">Included</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 10 Review collections free Then ₹2 / each
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Google Business Profile Posts
@@ -810,7 +809,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -820,16 +819,16 @@ export default function Pricing() {
                     <p className="text-sm">Unlimited</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 10 posts free Then ₹2 / each
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Review Response Agent
@@ -840,7 +839,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -850,19 +849,19 @@ export default function Pricing() {
                     <p className="text-sm">Unlimited</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 10 replies free Then ₹2 each
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <p className="text-black/60 font-medium text-base pb-3 border-b border-gray-300 w-full mb-6">
                 Marketing & Retention
               </p>
               <div className="w-full flex border-b border-gray-300 pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Retention Marketing Agent
@@ -903,7 +902,7 @@ export default function Pricing() {
                 </div>*/}
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -953,7 +952,7 @@ export default function Pricing() {
                     </tbody>
                   </table>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex flex-col items-start justify-start gap-2 text-sm sm:text-sm">
                     <p className="">First 100 messages free. Then:</p>
                     <div className="flex flex-col">
@@ -962,10 +961,10 @@ export default function Pricing() {
                       <p>• WhatsApp: ₹1 / msg</p>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5 border-b border-gray-300">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Social Media Manager
@@ -976,7 +975,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col items-start justify-start gap-2">
                     <div className="flex flex-row gap-2">
                       <img
@@ -998,7 +997,7 @@ export default function Pricing() {
                     </div>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex flex-col items-start justify-start gap-2">
                     <p className="text-sm">First 10 posts free Then</p>
                     <div className="flex flex-col text-sm">
@@ -1007,10 +1006,10 @@ export default function Pricing() {
                       <p>• ₹40 / per 10 sec video post</p>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5 border-b border-gray-300">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       Loyalty Program
@@ -1021,7 +1020,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -1031,16 +1030,16 @@ export default function Pricing() {
                     <p className="text-sm">Included</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 10 loyalty redemptions free Then ₹2 / redemption
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       Referral Program
@@ -1051,7 +1050,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <img
                       src="/images/simple-tick.png"
@@ -1061,19 +1060,19 @@ export default function Pricing() {
                     <p className="text-sm">Included</p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex items-start justify-start gap-2">
                     <p className="text-sm">
                       First 10 referrals free Then ₹2 / per referral
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
               <p className="text-black/60 font-medium text-base pb-3 border-b border-gray-300 w-full mb-6">
                 Sales Booster
               </p>
               <div className="w-full flex pb-4 mb-4 gap-3 sm:gap-5">
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-1">
                     <p className="font-bold text-sm sm:text-md">
                       AI Order Boost Agent
@@ -1085,7 +1084,7 @@ export default function Pricing() {
                     </p>
                   </div>
                 </div>
-                <div className="w-1/3">
+                <div className="w-1/2">
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-row items-start justify-start gap-2">
                       <img
@@ -1100,7 +1099,7 @@ export default function Pricing() {
                     </div>
                   </div>
                 </div>
-                <div className="w-1/3">
+                {/* <div className="w-1/2">
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-row items-start justify-start gap-2">
                       <img
@@ -1112,18 +1111,15 @@ export default function Pricing() {
                         Included with Online order and Interactive dining. At no
                         extra cost
                       </p>
-                    </div>
-                    {/* <p className="text-sm">
-                  With Online order and Interactive dining. At no extra cost
-                </p> */}
+                    </div>                    
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-start gap-5 w-full">
+        {/* <div className="flex flex-col items-start justify-start gap-5 w-full">
           <p className="font-semibold text-2xl sm:text-3xl md:text-4xl text-center w-full">
             Which Plan is Right For You?
           </p>
@@ -1163,7 +1159,7 @@ export default function Pricing() {
           <p className="font-semibold text-lg sm:text-xl md:text-2xl">
             Both plans include all AI features - you only pay for usage!
           </p>
-        </div>
+        </div> */}
 
         <div className="flex flex-col items-center justify-center">
           <div className="flex flex-col items-center justify-center text-center gap-4 px-4 py-8">
@@ -1174,14 +1170,14 @@ export default function Pricing() {
               All the tools you need to grow - in one powerful platform.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5">
             <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
               <div className="flex flex-wrap items-end justify-center text-center gap-1">
                 <p className="font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
                   {/* <span className="line-through text-black/50 inline-block mr-2">
                     ₹4,900
                   </span> */}
-                  ₹2,900
+                  ₹8,000
                 </p>
                 <span className="font-semibold text-sm sm:text-base md:text-lg">
                   per month / location
@@ -1214,7 +1210,7 @@ export default function Pricing() {
                 Get Started
               </button>
             </div>
-            <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
+            {/* <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
               <div className="flex">
                 <p className="font-bold text-xl sm:text-2xl md:text-3xl text-center">
                   Pay-as-you-go
@@ -1246,7 +1242,7 @@ export default function Pricing() {
               >
                 Get Started
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
         {showSignup && <Auth onClose={() => setShowSignup(false)} />}

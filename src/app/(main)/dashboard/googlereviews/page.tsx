@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import StarRating from "../components/star_rating";
 import GoogleReviewCard from "./review_card";
 import Link from "next/link";
-import { getGbpReviews, getSavedGbpLocations } from "@/api";
+import { getGbpLocations, getGbpReviews, getSavedGbpLocations } from "@/api";
 import { useRestaurant } from "@/context/restaurant_context";
 
 export default function ManageGoogleReviews() {
@@ -56,11 +56,20 @@ export default function ManageGoogleReviews() {
     const resp = await getSavedGbpLocations(restaurant.brand.businessId);
     if (resp) {
       setAccountId(resp?.[0]?.accountId);
+      const data = await getGbpLocations(
+        restaurant.brand.businessId,
+        resp?.[0]?.accountId
+      );
+
+      const locs = resp.map((r: any) => ({
+        name: r.locationId,
+        title: r.locationName,
+      }));
+
       setLocations(
-        resp.map((r: any) => ({
-          name: r.locationId,
-          title: r.locationName,
-        }))
+        data.locations.filter((d: any) =>
+          locs.find((l: any) => l.name == d.name)
+        ) || []
       );
     }
     setLoading(false);
@@ -78,6 +87,7 @@ export default function ManageGoogleReviews() {
         clearInterval(checkChildClosed);
         console.log("Child window was closed");
         // Do any cleanup or state update here
+        loadSavedGbpInfo();
       }
     }, 500);
   };

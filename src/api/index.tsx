@@ -614,3 +614,15 @@ export const postGbpReviewReply = async (payload: {
   const { data } = await API.post("/gbp/reviews/reply/post", payload);
   return data;
 };
+
+export const createGbpPost = async (payload: {
+  businessId: string;
+  accountId: string;
+  locationId: string;
+  summary: string;
+  topicType: string;
+  callToAction: any;
+}) => {
+  const { data } = await API.post("/gbp/reviews/reply/post", payload);
+  return data;
+};
