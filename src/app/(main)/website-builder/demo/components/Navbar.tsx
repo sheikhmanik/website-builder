@@ -31,7 +31,7 @@ export default function Navbar() {
   // ===== States =====
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
-  const [logo, setLogo] = useState("demo_logo.png");
+  const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
   const [layout, setLayout] = useState<number>(1);
@@ -245,12 +245,9 @@ export default function Navbar() {
           className={`px-4 py-3 shadow-md sticky top-14 z-40`}
         >
           <nav className="container mx-auto mt-2 w-full">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between">
-              <button
-                className="focus:outline-none"
-              >
+              <button className="focus:outline-none">
                 <Image
                   src={logo}
                   alt="Logo"
@@ -314,7 +311,7 @@ export default function Navbar() {
                   className="absolute top-10 py-5 w-full flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden"
                   style={{
                     backgroundColor: theme["--card"],
-                    color: theme["--card-text"]
+                    color: theme["--card-text"],
                   }}
                 >
                   {navbarItems.map((item) => (
@@ -351,7 +348,11 @@ export default function Navbar() {
                   className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
                   onClick={() => setIsImageModalOpen(true)}
                 >
-                  <img src="/images/upload-icon.png" alt="Upload" className="w-10" />
+                  <img
+                    src="/images/upload-icon.png"
+                    alt="Upload"
+                    className="w-10"
+                  />
                 </div>
               </div>
 
@@ -432,7 +433,6 @@ export default function Navbar() {
           className="px-4 py-4 sticky top-14 z-40"
         >
           <nav className="container mx-auto">
-            
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3 rounded-xl"
@@ -523,7 +523,6 @@ export default function Navbar() {
               )}
             </div>
 
-
             {/* ================= Desktop Navbar ================= */}
             <div
               className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-2xl shadow-lg px-6 py-3"
@@ -551,7 +550,11 @@ export default function Navbar() {
                   className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
                   onClick={() => setIsImageModalOpen(true)}
                 >
-                  <img src="/images/upload-icon.png" alt="Upload" className="w-10" />
+                  <img
+                    src="/images/upload-icon.png"
+                    alt="Upload"
+                    className="w-10"
+                  />
                 </div>
               </div>
 

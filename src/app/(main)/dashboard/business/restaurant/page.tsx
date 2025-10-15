@@ -6,7 +6,8 @@ import { useRestaurant } from "../../context/restaurant_context";
 import { useRouter, useSearchParams } from "next/navigation";
 import { HourInput } from "../../types";
 import Loading from "../../components/loading";
-import { getRestaurant } from "../../api";
+import { getRestaurant, postRestaurant } from "../../api";
+import { toast } from "react-toastify";
 
 const allInput: {
   name: //| "code"
@@ -69,7 +70,8 @@ export default function EditRestaurant() {
   const [selectedBrand, setSelectedBrand] = useState<Brand | null>(null);
   const [loading, setLoading] = useState(false);
   const [hours, setHours] = useState<HourInput[]>([]);
-  const { setRestaurant, restaurants, restaurant } = useRestaurant();
+  const { setRestaurant, restaurants, restaurant, setRestaurants } =
+    useRestaurant();
   const query = useSearchParams();
   const { push, back } = useRouter();
   const initDataFetched = useRef(false);
@@ -171,36 +173,36 @@ export default function EditRestaurant() {
     } = inputs;
 
     try {
-      //   const data = await postRestaurant({
-      //     input: {
-      //       id: storeId as string,
-      //       address,
-      //       area,
-      //       city,
-      //       pincode,
-      //       hours,
-      //       name,
-      //       code,
-      //       contact,
-      //       fssai,
-      //       gst,
-      //       upi,
-      //     },
-      //     brandId: selectedBrand.id,
-      //   });
-      //   if (!storeId) setRestaurants((p) => [data, ...p]);
-      //   else
-      //     setRestaurants(
-      //       restaurants.map((p) => {
-      //         if (p.id === data.id) return data;
-      //         return p;
-      //       })
-      //     );
-      //   setRestaurant(data);
-      //   push("/restaurants");
-      //   setInputs(initialState);
+      const data = await postRestaurant({
+        input: {
+          id: storeId as string,
+          address,
+          area,
+          city,
+          pincode,
+          hours,
+          name,
+          code,
+          contact,
+          fssai,
+          gst,
+          upi,
+        },
+        brandId: selectedBrand.id,
+      });
+      if (!storeId) setRestaurants((p) => [data, ...p]);
+      else
+        setRestaurants(
+          restaurants.map((p) => {
+            if (p.id === data.id) return data;
+            return p;
+          })
+        );
+      setRestaurant(data);
+      toast.error("Changes successfully updated");
     } catch (error) {
       //   notify(error);
+      toast.error("Something went wrong. Please try again.");
     }
     setLoading(false);
   };
@@ -252,7 +254,7 @@ export default function EditRestaurant() {
             <button
               onClick={handleRestaurant}
               className={`mt-4 text-white font-bold rounded-md text-lg uppercase py-4 shadow-lg ${
-                canSubmit ? "bg-primary" : "bg-gray-400"
+                canSubmit ? "bg-fuviiblue" : "bg-gray-400"
               }`}
             >
               Submit

@@ -31,7 +31,9 @@ export default function WebsiteBuilder() {
   const [showDemo, setShowDemo] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const { userId } = useUser();
-  const sessionToken = useRef(crypto.randomUUID());
+  const sessionToken = useRef(
+    [...Array(24)].map(() => Math.random().toString(36)[2]).join("")
+  );
 
   const features = [
     {
