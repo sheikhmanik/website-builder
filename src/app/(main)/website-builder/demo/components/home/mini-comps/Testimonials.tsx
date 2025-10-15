@@ -8,7 +8,7 @@ import testimonials from "../../testimonial/data/testimonial.json";
 import EditModal from "../../ui/EditModal";
 import AddItemButton from "../../ui/AddItemButton";
 import Slider from "react-slick";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import { SectionProps } from "../Homepage";
 import axios from "axios";
-import { debounce } from "lodash";
 import { useTheme } from "../../theme/ThemeContext";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";

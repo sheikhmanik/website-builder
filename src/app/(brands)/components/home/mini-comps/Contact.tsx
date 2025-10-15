@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
-import { useSectionData } from "../../store/useSectionData";
 
 export default function MiniContactDetails() {
+
+    const fallbackMiniContactData = {
+        layout: 1,
+        header: "Get in Touch With Us",
+        subHeader:
+          "Contact for a delightful dining experience. We are here to answer your queries.",
+        email: "info@restaurant.com",
+        address: "123, ABC Street, Surat, India",
+        number: "+91 1234567890",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+    };      
 
     const { data, loading } = useWebsiteData();
 
@@ -15,9 +25,7 @@ export default function MiniContactDetails() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const contactUsSection = homepage?.data?.contactus;
 
-    if (!contactUsSection) return null;
-
-    const { layout, header, subHeader, email, address, number, image } = contactUsSection;
+    const { layout, header, subHeader, email, address, number, image } = { ...fallbackMiniContactData, ...contactUsSection };
 
     return (
         <div className="relative container mx-auto px-5 bg-[var(--background)] text-[var(--text)]">

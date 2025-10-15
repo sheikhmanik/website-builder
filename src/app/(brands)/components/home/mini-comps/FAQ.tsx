@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface FAQItem {
@@ -17,6 +16,26 @@ type CustomButton = {
 };
 
 export default function FAQ() {
+
+    const fallbackFAQData = {
+        layout: 1,
+        header: "Frequently Asked Questions",
+        faqs: [
+          {
+            question: "What are your opening hours?",
+            answer: "We are open daily from 9 AM to 10 PM, including weekends.",
+          },
+          {
+            question: "Do you offer home delivery?",
+            answer: "Yes, we provide home delivery services within 10km radius.",
+          },
+          {
+            question: "Can I book a table online?",
+            answer: "Absolutely! You can book a table directly through our website.",
+          },
+        ],
+        buttons: [],
+    };      
     
     const { data, loading } = useWebsiteData();
 
@@ -26,9 +45,7 @@ export default function FAQ() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const faqData = homepage?.data?.faq;
 
-    if (!faqData) return null;
-
-    const { layout, header, faqs = [], buttons } = faqData;
+    const { layout, header, faqs = [], buttons } = { ...fallbackFAQData, ...faqData };
 
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 

@@ -14,7 +14,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import { useTheme } from "../../theme/ThemeContext";
 import { SectionProps } from "../Homepage";

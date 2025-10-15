@@ -13,6 +13,15 @@ type CustomButton = {
 
 export default function Hero() {
 
+    const fallbackHeroData = {
+        layout: 1,
+        header: "Welcome to your restaurant!",
+        subHeader: "Explore Exquisite Cuisine",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg",
+        buttons: [],
+    };      
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
@@ -21,9 +30,7 @@ export default function Hero() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const homepageHeroData = homepage?.data?.hero;
 
-    if (!homepageHeroData) return null;
-
-    const { layout, header, subHeader, image, buttons } = homepageHeroData;
+    const { layout, header, subHeader, image, buttons } = { ...fallbackHeroData, ...homepageHeroData };
 
     return (
         <>
@@ -96,7 +103,7 @@ export default function Hero() {
                             />
                         </div>
                         <div className="flex flex-wrap items-start gap-4 py-3">
-                            {buttons.map((button) => (
+                            {buttons.map((button: CustomButton) => (
                                 <div key={button.id} className="relative">
                                     <a
                                         style={{ backgroundColor: button.bgColor, color: button.textColor }}
@@ -140,7 +147,7 @@ export default function Hero() {
                             />
                         </div>
                         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                            {buttons.map((button) => (
+                            {buttons.map((button: CustomButton) => (
                                 <div key={button.id} className="relative">
                                     <a
                                         style={{ backgroundColor: button.bgColor, color: button.textColor }}

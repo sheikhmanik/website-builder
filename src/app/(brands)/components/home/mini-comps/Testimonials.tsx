@@ -26,6 +26,56 @@ type CustomButton = {
 
 export default function Testimonials() {
 
+    const fallbackTestimonials = {
+        layout: 1,
+        headline: "What Our Customers Say",
+        testimonialsData: [
+          {
+            id: 1,
+            name: "John Doe",
+            role: "CEO, ExampleCorp",
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+            testimonial:
+              "Fuvii transformed our online presence! The service was outstanding and the results speak for themselves.",
+          },
+          {
+            id: 2,
+            name: "Jane Smith",
+            role: "Marketing Head, BrandX",
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+            testimonial:
+              "Absolutely amazing experience. The team was professional, attentive, and delivered beyond expectations.",
+          },
+          {
+            id: 3,
+            name: "Alice Johnson",
+            role: "Freelancer",
+            image:
+              "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+            testimonial:
+              "I love how intuitive and user-friendly everything is. Highly recommend Fuvii for anyone looking to level up their website.",
+          },
+        ],
+        buttons: [
+          {
+            id: 101,
+            text: "Read More",
+            bgColor: "#3B82F6",
+            textColor: "#FFFFFF",
+            url: "#",
+          },
+          {
+            id: 102,
+            text: "Contact Us",
+            bgColor: "#F97316",
+            textColor: "#FFFFFF",
+            url: "#",
+          },
+        ],
+    };      
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
@@ -34,9 +84,7 @@ export default function Testimonials() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const testimonialsSection = homepage?.data?.testimonials;
 
-    if (!testimonialsSection) return null;
-
-    const { layout, headline, testimonialsData = [], buttons } = testimonialsSection;
+    const { layout, headline, testimonialsData = [], buttons } = { ...fallbackTestimonials, ...testimonialsSection };
 
     const [slidesToShow, setSlidesToShow] = useState(5);
     const [slidesToScroll, setSlidesToScroll] = useState(5);

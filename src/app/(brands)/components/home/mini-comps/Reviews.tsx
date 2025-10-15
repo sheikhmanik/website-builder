@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Review {
@@ -21,6 +18,35 @@ type CustomButton = {
 };
 
 export default function Reviews() {
+
+    const fallbackReviewsData = {
+        layout: 1,
+        headline: "Customer Reviews",
+        reviewsData: [
+          {
+            id: 1,
+            rating: 5,
+            title: "Absolutely Loved It!",
+            review:
+              "The service was excellent, and the food quality was top-notch. Highly recommended!",
+          },
+          {
+            id: 2,
+            rating: 4.8,
+            title: "Fantastic Experience",
+            review:
+              "Everything was perfect from start to finish. The staff was friendly and attentive.",
+          },
+          {
+            id: 3,
+            rating: 4.6,
+            title: "Great Ambience",
+            review:
+              "The atmosphere was warm and inviting. A great place for both families and couples.",
+          },
+        ],
+        buttons: [],
+    };      
     
     const { data, loading } = useWebsiteData();
 
@@ -30,9 +56,7 @@ export default function Reviews() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const reviewsSection = homepage?.data?.reviews;
 
-    if (!reviewsSection) return null;
-
-    const { layout, headline, reviewsData = [], buttons } = reviewsSection;
+    const { layout, headline, reviewsData = [], buttons } = { ...fallbackReviewsData, ...reviewsSection };
 
     return (
         <div className="relative container mx-auto px-4 ">
@@ -49,7 +73,7 @@ export default function Reviews() {
             {layout == 1 && (
                 <div className="px-5">
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {reviewsData.map((t) => (
+                        {reviewsData.map((t: Review) => (
                             <div key={t.id} className="px-2 pb-2">
                                 <div className="bg-[var(--card)] text-[var(--card-text)] shadow-md rounded-lg p-4 flex flex-col items-start hover:shadow-lg transition gap-3 h-full">
                                     <div className="flex items-center gap-1">
@@ -97,7 +121,7 @@ export default function Reviews() {
             {layout == 2 && (
                 <div className="px-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {reviewsData.map((t) => (
+                        {reviewsData.map((t: Review) => (
                             <div
                                 key={t.id}
                                 className="relative bg-[var(--card)] text-[var(--card-text)] rounded-3xl p-6 shadow-lg hover:scale-105 transition transform"
@@ -136,7 +160,7 @@ export default function Reviews() {
 
                         <div className="absolute left-1/2 transform -translate-x-1/2 h-full border-l-2 border-orange-300"></div>
 
-                        {reviewsData.map((t, idx) => {
+                        {reviewsData.map((t: Review, idx: number) => {
                             const isLeft = idx % 2 === 0;
 
                             return (
@@ -182,7 +206,7 @@ export default function Reviews() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons?.map((button) => (
+                {buttons?.map((button: CustomButton) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

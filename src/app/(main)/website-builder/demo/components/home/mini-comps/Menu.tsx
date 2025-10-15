@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -8,7 +8,6 @@ import {
   FilePlus2,
   Plus,
   RotateCw,
-  Save,
   SquarePen,
   Trash,
   Upload,
@@ -41,7 +40,7 @@ export default function Homemenu({
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
   type EditingField =
@@ -244,6 +243,7 @@ export default function Homemenu({
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
       <div className="container mx-auto">
+        
         <div className="relative container mx-auto">
           <div className="absolute top-0 right-0 flex bg-orange-500 rounded z-30">
             {[
@@ -565,6 +565,28 @@ export default function Homemenu({
               <AddItemButton />
             </button>
           </>
+        )}
+
+        {layout === 4 && (
+          <div className="flex items-center justify-center">
+            <div className="relative mb-8 col-span-2 w-full max-w-md h-[550px] group">
+              <Image
+                fill
+                alt="Menu Banner"
+                src={menuImg}
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 group-hover:bg-black/20 transition-all duration-300 w-full h-full"></div>
+              <div className="hidden group-hover:flex items-center justify-center absolute inset-0 transition-all duration-300">
+                <div
+                  className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <Upload size={28} className="text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">

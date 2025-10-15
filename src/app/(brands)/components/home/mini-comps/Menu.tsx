@@ -11,12 +11,52 @@ type CustomButton = {
   url: string;
 };
 
+type Menu = {
+  id: number;
+  title: string;
+  description: string;
+  price: string;
+};
+
 export default function Homemenu() {
-  type Menu = {
-    id: number;
-    title: string;
-    description: string;
-    price: string;
+
+  const fallbackHomemenuData = {
+    layout: 1,
+    header: "Menu",
+    subHeader: "Exquisite Menu Selection",
+    menuImg:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg",
+    menusData: [
+      {
+        id: 1,
+        title: "Margherita Pizza",
+        description:
+          "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+        price: "$9.99",
+      },
+      {
+        id: 2,
+        title: "Grilled Chicken Salad",
+        description:
+          "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+        price: "$11.50",
+      },
+      {
+        id: 3,
+        title: "Spaghetti Carbonara",
+        description:
+          "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+        price: "$13.75",
+      },
+      {
+        id: 4,
+        title: "Cheeseburger",
+        description:
+          "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+        price: "$10.25",
+      },
+    ],
+    buttons: [],
   };
 
   const { data, loading } = useWebsiteData();
@@ -27,9 +67,7 @@ export default function Homemenu() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const menuData = homepage?.data?.menu;
 
-  if (!menuData) return null;
-
-  const { layout, header, subHeader, menuImg, menusData = [], buttons } = menuData;
+  const { layout, header, subHeader, menuImg, menusData = [], buttons } = { ...fallbackHomemenuData, ...menuData };
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)] px-5">
@@ -64,7 +102,7 @@ export default function Homemenu() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {menusData.map((menu) => (
+              {menusData.map((menu: Menu) => (
                 <div
                   key={menu.id}
                   className="border-b pb-2 flex items-start justify-between gap-3"
@@ -101,7 +139,7 @@ export default function Homemenu() {
         {layout === 2 && (
           <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
             <div className="md:col-span-3">
-              {menusData.map((menu) => (
+              {menusData.map((menu: Menu) => (
                 <div
                   key={menu.id}
                   className="border-b pb-4 flex items-start justify-between mb-5"
@@ -145,7 +183,7 @@ export default function Homemenu() {
 
         {layout === 3 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
-            {menusData.map((item, idx) => (
+            {menusData.map((item: Menu, idx: number) => (
               <div
                 key={idx}
                 className="rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col justify-between bg-[var(--card)] text-[var(--card-text)] "
@@ -175,8 +213,21 @@ export default function Homemenu() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-          {buttons?.map((button) => (
+        {layout === 4 && (
+          <div className="flex items-center justify-center">
+            <div className="relative mb-8 col-span-2 w-full max-w-md h-[550px] group">
+              <Image
+                fill
+                alt="Menu Banner"
+                src={menuImg}
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+          {buttons?.map((button: CustomButton) => (
             <div key={button.id} className="relative">
               <a
                 style={{

@@ -19,7 +19,6 @@ import {
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
 import axios from "axios";
-import { debounce } from "lodash";
 import { useTheme } from "../../theme/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";

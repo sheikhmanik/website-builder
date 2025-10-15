@@ -1,7 +1,4 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Component {
@@ -20,6 +17,30 @@ type CustomButton = {
 
 export default function Services() {
 
+    const fallbackServicesData = {
+        layout: 1,
+        header: "Our Services",
+        component1: {
+          header: "Fine Dining Experience",
+          subHeader:
+            "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
+        },
+        component2: {
+          header: "Event & Catering Services",
+          subHeader:
+            "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
+        },
+        component3: {
+          header: "Dedicated Customer Care",
+          subHeader:
+            "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
+        },
+        buttons: [],
+    };      
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
@@ -28,9 +49,7 @@ export default function Services() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const servicesSection = homepage?.data?.services;
 
-    if (!servicesSection) return null;
-
-    const { layout, header, component1, component2, component3, buttons } = servicesSection;
+    const { layout, header, component1, component2, component3, buttons } = { ...fallbackServicesData, ...servicesSection };
     
     return (
         <div className="relative container mx-auto px-5 text-[var(--text)]">
@@ -130,7 +149,7 @@ export default function Services() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons?.map((button) => (
+                {buttons?.map((button: CustomButton) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

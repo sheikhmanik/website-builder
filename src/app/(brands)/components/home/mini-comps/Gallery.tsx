@@ -1,9 +1,6 @@
 "use client";
 
-import axios from "axios";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 type CustomButton = {
@@ -16,6 +13,20 @@ type CustomButton = {
 
 export default function HomepageGallery() {
 
+    const fallbackHomepageGalleryData = {
+        layout: 1,
+        header: "Our Gallery",
+        photos: [
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c99f825fddb544b0b97bcc6714b39e84.jpg",
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b3f8cb17b6774082bd72f777bf8ee9c5.jpg",
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+        ],
+        buttons: [],
+    };      
+
     const { data, loading } = useWebsiteData();
 
     if (loading) return null;
@@ -24,9 +35,7 @@ export default function HomepageGallery() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const galleryData = homepage?.data?.gallery;
 
-    if (!galleryData) return null;
-
-    const { layout, header, photos, buttons } = galleryData;
+    const { layout, header, photos, buttons } = { ...fallbackHomepageGalleryData, ...galleryData };
     
     return (
         <div className="container mx-auto text-[var(--text)] px-3">
@@ -120,7 +129,7 @@ export default function HomepageGallery() {
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                {buttons?.map((button) => (
+                {buttons?.map((button: CustomButton) => (
                     <div key={button.id} className="relative">
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}

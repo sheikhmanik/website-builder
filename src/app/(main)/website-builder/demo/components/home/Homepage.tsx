@@ -8,7 +8,7 @@ import FAQ from "./mini-comps/FAQ";
 import HomepageGallery from "./mini-comps/Gallery";
 import Hero from "./mini-comps/Hero";
 import Homemenu from "./mini-comps/Menu";
-import MiniContactDetails from "./mini-comps/MiniContact";
+import MiniContactDetails from "./mini-comps/Contact";
 import HomeAbout from "./mini-comps/About";
 import AddButtonModal from "../ui/AddButtonModal";
 import Commitment from "./mini-comps/Commitment";
@@ -26,24 +26,10 @@ import LayoutFour from "./mini-comps/layouts/4";
 import LayoutFive from "./mini-comps/layouts/5";
 import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
-import CardOne from "./mini-comps/layouts/card1";
+import CardOne from "./mini-comps/layouts/Card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
-import { sendAboutUsData } from "../async_functions/about";
-import { sendBlogsData } from "../async_functions/blogs";
-import { sendContactUsData } from "../async_functions/contact";
-import {
-  sendGalleryData,
-  sendGalleryHeroData,
-} from "../async_functions/gallery";
-import { sendMapData } from "../async_functions/map";
-import { sendMenuData } from "../async_functions/menu";
-import {
-  sendTestimonialsData,
-  sendTestimonialsHeroData,
-  sendTestimonialsReviewsData,
-} from "../async_functions/testimonials";
 
 export type Comp =
   | "aboutus"
@@ -235,7 +221,6 @@ export default function Homepage() {
   }
 
   const [dataFetched, setDataFetched] = useState(false);
-  const [visited, setVisited] = useState<boolean>();
 
   async function fetchHomepageSections() {
     try {
@@ -249,16 +234,6 @@ export default function Homepage() {
           headers: { "Content-Type": "application/json" },
         }
       );
-
-      // ========== Just for the visitor check
-      const websiteContent = res.data;
-      console.log("Website content fetched:", websiteContent);
-      if (websiteContent.length > 0) {
-        setVisited(true);
-      } else {
-        setVisited(false);
-      }
-      // ========== Just for the visitor check
 
       const homepageSections = res.data.find(
         (section: any) => section.sectionName === "homepageSectionsOrder"
@@ -294,32 +269,6 @@ export default function Homepage() {
       sections,
     });
   }, [sections]);
-
-  useEffect(() => {
-    const sendInitialData = async () => {
-      try {
-        await Promise.all([
-          sendAboutUsData(updateSection),
-          sendBlogsData(updateSection),
-          sendContactUsData(updateSection),
-          sendGalleryHeroData(updateSection),
-          sendGalleryData(updateSection),
-          sendMapData(updateSection),
-          sendMenuData(updateSection),
-          sendTestimonialsHeroData(updateSection),
-          sendTestimonialsData(updateSection),
-          sendTestimonialsReviewsData(updateSection),
-        ]);
-        console.log("Dummy data sent and marked as visited");
-      } catch (error) {
-        console.error("Error sending initial data:", error);
-      }
-    };
-    if (dataFetched && visited === false) {
-      sendInitialData();
-      console.log("Sent initial data");
-    }
-  }, []);
 
   async function sendThemeToDB() {
     try {

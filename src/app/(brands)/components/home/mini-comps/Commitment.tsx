@@ -1,10 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useSectionData } from "../../store/useSectionData";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 export default function Commitment() {
+
+    const fallbackCommitmentData = {
+        layout: 1,
+        header: "Our Commitment to Excellence",
+        subHeader:
+          "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+        buttons: [],
+    };      
 
     const { data, loading } = useWebsiteData();
 
@@ -14,9 +23,7 @@ export default function Commitment() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const commitmentData = homepage?.data?.commitment;
 
-    if (!commitmentData) return null;
-
-    const { layout, header, subHeader, image } = commitmentData;
+    const { layout, header, subHeader, image } = { ...fallbackCommitmentData, ...commitmentData };
 
     return (
         <div className="px-3">
