@@ -1,4 +1,4 @@
-export default function Page6() {
+export default function GBPAgent() {
   return (
     <div className="container mx-auto flex flex-col gap-16 mt-16 px-5">
       

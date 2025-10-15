@@ -1,4 +1,4 @@
-export default function Page2() {
+export default function ReviewBoostAgent() {
   return (
     <div className="container mx-auto flex flex-col gap-15 mt-15 px-5">
       
