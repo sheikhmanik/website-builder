@@ -30,7 +30,9 @@ export default function BrandOrderPage({
     const { data } = await axios.post(
       "https://api.fuvii.com/brand/slug/restaurants",
       {
-        slug: payload.brandslug,
+        slug: payload.brandslug.includes("demo-")
+          ? "zwarma-brand"
+          : payload.brandslug,
       }
     );
     setRestaurants(data);
@@ -55,7 +57,7 @@ export default function BrandOrderPage({
         </div>
         <div className="grid grid-cols-3 gap-5 w-full mt-8">
           {restaurants
-            ?.filter((r) => r.name.toLowerCase().includes("haven"))
+            //?.filter((r) => r.name.toLowerCase().includes("haven"))
             ?.filter(
               (r) =>
                 !query ||

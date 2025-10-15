@@ -19,6 +19,7 @@ interface Props {
   restaurant: Restaurant | null;
   setRestaurant: Dispatch<SetStateAction<Restaurant | null>>;
   restaurants: Restaurant[];
+  setRestaurants: Dispatch<SetStateAction<Restaurant[]>>;
   loadRestaurants: () => void;
   businessId: string;
   setBusinessId: Dispatch<SetStateAction<string>>;
@@ -111,6 +112,7 @@ const RestaurantContextProvider: FC<{ children: ReactNode }> = ({
       value={{
         restaurant,
         restaurants,
+        setRestaurants,
         setRestaurant,
         loadRestaurants,
         businessId,

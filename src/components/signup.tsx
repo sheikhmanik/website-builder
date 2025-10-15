@@ -1,7 +1,7 @@
 import { IoClose } from "react-icons/io5";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineMail } from "react-icons/md";
-import { MdOutlineKey } from "react-icons/md";
+//import { MdOutlineKey } from "react-icons/md";
 import { FaCaretDown, FaCheck, FaRegUser } from "react-icons/fa";
 import { FaPhoneAlt } from "react-icons/fa";
 import Link from "next/link";
@@ -27,9 +27,9 @@ import examples from "libphonenumber-js/examples.mobile.json";
 import { signIn, signOut, useSession } from "next-auth/react";
 import { toast } from "react-toastify";
 import CountryCodeSearchPopup from "./country_code_search";
-import { Sign } from "crypto";
+//import { Sign } from "crypto";
 import { useUser } from "@/context/user_context";
-import { Info } from "lucide-react";
+//import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 type Props = {

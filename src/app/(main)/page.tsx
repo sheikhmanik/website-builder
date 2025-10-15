@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaStar } from "react-icons/fa";
 
 export default function Home() {
+  const [active, setActive] = useState("Website Builder");
   const [showSignup, setShowSignup] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<
@@ -53,7 +54,47 @@ export default function Home() {
     >;
   } | null>(null);
   const { push } = useRouter();
-  const sessionToken = useRef(crypto.randomUUID());
+  const sessionToken = useRef(
+    [...Array(24)].map(() => Math.random().toString(36)[2]).join("")
+  );
+
+  const features = [
+    {
+      title: "Website Builder",
+      desc: "Launch a restaurant site built to convert visitors.",
+      img: "/images/platform-1.png", // Replace with actual path or image import
+    },
+    {
+      title: "SEO Agent",
+      desc: "Rank higher on Google & Maps with smart, local optimization.",
+      img: "/images/platform-2.png",
+    },
+    {
+      title: "Online Ordering",
+      desc: "Drive direct orders without commissions.",
+      img: "/images/platform-3.png",
+    },
+    {
+      title: "Table Reservations",
+      desc: "Fill more seats with effortless booking.",
+      img: "/images/platform-4.png",
+    },
+    {
+      title: "Interactive Dining",
+      desc: "Enhance the in-restaurant experience with digital tools.",
+      img: "/images/platform-5.png",
+    },
+  ];
+
+  const tabs = [
+    "Website Builder",
+    "Online Ordering",
+    "Table Booking",
+    "Interactive Dine-In",
+    "Loyalty Program",
+    "Review Management",
+    "Feedback",
+  ];
 
   useEffect(() => {
     // Search via API with debounce
@@ -241,1056 +282,1596 @@ export default function Home() {
         </div>
       </div>
 
-      {place && result?.title && (
+      {/* {place && result?.title && (
         <div className="w-[92%] mx-auto my-16">
           <AiAgent2 result={result} place={place} />
         </div>
-      )}
+      )} */}
 
-      <div className="w-[92%] mx-auto my-16">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Meet the AI Agents Behind Fuvii
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-6 gap-5 mt-6">
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/review_ai.png"}
-                alt="Review Agent"
-                className="w-[50%] max-w-[100px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Reviews Agent
-            </p>
-          </Link>
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/visibility_ai.png"}
-                alt="Review Agent"
-                className="w-[60%] max-w-[80px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Visibility Agent
-            </p>
-          </Link>
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/retention_ai.png"}
-                alt="Retention Agent"
-                className="w-[60%] max-w-[100px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Retention Agent
-            </p>
-          </Link>
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/upsell_ai.png"}
-                alt="Upsell Agent"
-                className="w-[50%]  max-w-[100px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Upsell Agent
-            </p>
-          </Link>
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/seo_ai.png"}
-                alt="Content/SEO Agent"
-                className="w-[50%] max-w-[50px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Content/SEO Agent
-            </p>
-          </Link>
-          <Link href={"#"}>
-            <div className="w-full h-[110px] flex items-center justify-center">
-              <img
-                src={"/images/social_ai.png"}
-                alt="Social Agent"
-                className="w-[50%] max-w-[60px] h-auto"
-              />
-            </div>
-            <p className="text-fuviiblue text-base font-semibold text-center">
-              Social Agent
-            </p>
-          </Link>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <h2 className="text-3xl font-bold text-center text-black">
-          How Fuvii AI Agents Will Help Your Restaurant
-        </h2>
-        <p className="text-base mt-4 text-center w-[90%] sm:w-[65%] mx-auto">
-          Fuvii&apos;s AI Agents work 24/7 to grow your restaurant&apos;s
-          visibility, boost orders, and keep customers coming back for more.
-          Each AI Agent is designed to handle a specific part of your business
-          so you can focus on serving great food while AI takes care of growth.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center gap-10 mt-6">
-          <div className="flex-1">
-            <img src="/images/ai_group1.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Reviews Agent</h2>
-            <p className="text-base text-[#999999]">
-              Turn every happy customer into a powerful marketing tool.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Collects customer feedback automatically via Email, SMS, and WhatsApp.",
-                "Filters out negative reviews and pushes 5-star reviews directly to your Google Business Profile to improve your rankings.",
-                "Generates smart auto-replies to reviews, saving you time while building trust.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <div className="flex flex-col sm:flex-row-reverse items-center gap-10">
-          <div className="flex-1">
-            <img src="/images/ai_group2.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Visibility Agent</h2>
-            <p className="text-base text-[#999999]">
-              Dominate local search and attract more hungry customers.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Optimizes your Google Business Profile with localized keywords.",
-                "Posts updates, engages with customers, and replies automatically.",
-                "Helps your restaurant rank higher in local search results.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <div className="flex flex-col sm:flex-row items-center gap-10">
-          <div className="flex-1">
-            <img src="/images/ai_group3.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Retention Agent</h2>
-            <p className="text-base text-[#999999]">
-              Turn first-time diners into loyal regulars.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Sends personalized offers and rebooking reminders.",
-                "Rewards customers with loyalty points, gifts, and special occasion discounts.",
-                "Reaches them via Email, Message and WhatsApp to maximize conversions.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <div className="flex flex-col sm:flex-row-reverse items-center gap-10">
-          <div className="flex-1">
-            <img src="/images/ai_group4.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Upsell Order Agent</h2>
-            <p className="text-base text-[#999999]">
-              Boost your average order value instantly.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Suggests relevant add-ons, drinks, and desserts during checkout.",
-                "Uses customer’s recent order history to recommend what they’re most likely to buy.",
-                "Increases revenue per customer without feeling pushy.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <div className="flex flex-col sm:flex-row items-center gap-10">
-          <div className="flex-1">
-            <img src="/images/ai_group5.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Content/SEO Agent</h2>
-            <p className="text-base text-[#999999]">
-              Never worry about “what to post” again.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Creates blog posts, website content, and promotional updates automatically",
-                "Keeps your audience engaged with AI-powered content ideas.",
-                "Auto-schedules posts to keep your brand active and fresh.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto mt-20">
-        <div className="flex flex-col sm:flex-row-reverse items-center gap-10">
-          <div className="flex-1">
-            <img src="/images/ai_group6.png" alt="Reviews Agent" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">Social Agent</h2>
-            <p className="text-base text-[#999999]">
-              Keep your restaurant always visible on social media.
-            </p>
-            <div className="flex flex-col gap-3 mt-4">
-              {[
-                "Creates engaging, keyword-rich posts tailored to your local audience.",
-                "Schedules content automatically to keep your profiles active.",
-                "Increases visibility, followers, and engagement while you focus on food.",
-              ].map((t, idx) => (
-                <div key={idx} className="flex flex-row gap-2 items-start">
-                  <img
-                    src="/images/simple-tick.png"
-                    alt="Tick"
-                    className="w-auto h-[12px] relative top-2"
-                  />
-                  <p className="text-base">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* <div className="w-[92%] mx-auto bg-fuviiblue rounded-3xl px-5 py-10 my-10">
-        <h2 className="text-3xl text-white font-bold text-center">
-          &ldquo;Be Everywhere Your Customers Are.&rdquo;
-        </h2>
-        <p className="text-center text-base sm:text-lg text-white mt-1.5">
-          A hungry customer searches for restaurants near me
-          <br />
-          Do they find you first - or your competitor?
-        </p>
-        <div className="w-full sm:w-[65%] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
-          <div className="bg-white rounded-lg px-6 pt-6">
-            <p className="text-black text-base font-semibold text-center">
-              If your restaurant isn't visible online, you're
-              <strong className="font-bold">invisible to customers</strong>
-            </p>
-            <img
-              src="/images/section1_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-5"
-            />
-          </div>
-          <div className="bg-white rounded-lg px-6 pt-6">
-            <p className="text-black text-base font-semibold text-center">
-              80% of new users read{" "}
-              <strong className="font-bold">Google reviews</strong> before
-              ordering
-            </p>
-            <img
-              src="/images/section1_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-5"
-            />
-          </div>
-          <div className="bg-white rounded-lg px-6 pt-6">
-            <p className="text-black text-base font-semibold text-center">
-              <strong className="font-bold">
-                &ldquo;Restaurant near me&rdquo;
-              </strong>{" "}
-              searches are up 754%
-            </p>
-            <img
-              src="/images/section1_image3.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-5"
-            />
-          </div>
-          <div className="bg-white rounded-lg px-6 pt-6">
-            <p className="text-black text-base font-semibold text-center">
-              76% of local searches{" "}
-              <strong className="font-bold">convert</strong> within 24 hours
-            </p>
-            <img
-              src="/images/section1_image4.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-5"
-            />
-          </div>
-        </div>
-      </div> */}
-
-      <div
-        className="w-[92%] mx-auto px-5 py-10 border-solid border-b-[1px] border-b-black/20 mt-16"
-        id="demo"
-        style={{ scrollMarginTop: "100px" }}
-      >
-        <h2 className="text-3xl font-bold text-center text-black">
-          &ldquo;One platform to power all customer touchpoints&rdquo;
-        </h2>
-        <p className="w-full sm:w-[80%] mx-auto text-sm font-medium text-center mt-7">
-          Stop juggling multiple tools. With Fuvii, your restaurant gets
-          everything in one place-from SEO optimized websites, online ordering,
-          table reservations, apps and QR-based dine-in menus to review
-          management, loyalty programs, and real-time feedback.
-        </p>
-        <div className="w-full sm:w-[90%] mx-auto flex flex-row flex-wrap gap-5 items-center justify-center mt-10">
-          <Link
-            href={"/website-builder"}
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Website Builder
-          </Link>
-          <Link
-            href="/online-ordering"
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Online Ordering
-          </Link>
-          <Link
-            href={"/table-reservation"}
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Table Booking
-          </Link>
-          <Link
-            href={"/interactive-dining"}
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Interactive Dine-In
-          </Link>
-          <Link
-            href={"/loyalty-program"}
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Loyalty Program
-          </Link>
-          <Link
-            href={"/reviews-feedback-management"}
-            className="text-base font-medium text-[#7261f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Review Management
-          </Link>
-          <Link
-            href={"/referral"}
-            className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
-          >
-            Referral
-          </Link>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto px-5 py-14">
-        <button className="text-base font-bold text-black block mx-auto px-7 py-3 bg-gradient-to-r from-[#1cfe8b] to-[#1cb88b] rounded-full">
-          &ldquo;Fuvii Offers Results Not Just Tools&rdquo;
-        </button>
-      </div>
-
-      <div className="w-[92%] mx-auto px-5 py-10 border-solid border-[2px] border-black/10 rounded-2xl">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Local SEO Optimized Website builder
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Get visible on Google Maps, GMB, directories, and AI platforms, with
-          dynamic menus, photos, and real-time updates.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 mt-7">
-          <div className="bg-[#e1f9f5] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Dominate Local Search</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Ensures your restaurant ranks in the top 3 for local searches like
-              "best pizza nearby".
-            </p>
-            <img
-              src="/images/section2_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#d5f6e4] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Optimized Everywhere</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Optimizes across Google Maps, Google My Business, directories, and
-              AI platforms.
-            </p>
-            <img
-              src="/images/section2_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#e6fbdd] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Everything Built-In</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Built-in menu, photos, reviews, online ordering and table
-              reservations.
-            </p>
-            <img
-              src="/images/section2_image3.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#fff6d6] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Stay Fresh and Relevant</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Real-time content updates and menu tweaks to stay relevant and
-              rank higher.
-            </p>
-            <img
-              src="/images/section2_image4.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-        </div>
-        <div className="flex flex-col mt-10">
-          <p className="text-base font-medium text-black text-center">
-            Checkout Fuvii Website Builder Demo
+      <div className="w-[92%] mx-auto">
+        <div className="container mx-auto w-full flex flex-col items-center justify-center gap-6 sm:gap-8 md:gap-10 px-4 sm:px-8 md:px-12 lg:px-20 mt-20">
+          <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-[90%] sm:max-w-[80%] md:max-w-[70%]">
+            Meet the AI Agents Behind Fuvii
           </p>
-          <div className="flex flex-row items-center justify-center gap-4 mt-3">
-            <button className="text-base font-bold text-white px-7 py-2.5 bg-gradient-to-r from-[#17b387] to-[#46de24] rounded-md">
-              View Live Demo
+          <div className="grid grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-14">
+            {[
+              { img: "/images/star.png", label: "Reviews Agent", stars: true },
+              {
+                img: "/images/visibility-agent.png",
+                label: "Visibility Agent",
+                w: "w-12 sm:w-14 md:w-16",
+              },
+              {
+                img: "/images/retention-agent.png",
+                label: "Retention Agent",
+                w: "w-14 sm:w-16 md:w-20",
+              },
+              {
+                img: "/images/upsell-agent.png",
+                label: "Upsell Agent",
+                w: "w-12 sm:w-14 md:w-16",
+              },
+              {
+                img: "/images/seo-agent.png",
+                label: "Content/SEO Agent",
+                w: "w-8 sm:w-10 md:w-12",
+              },
+              {
+                img: "/images/social-agent.png",
+                label: "Social Agent",
+                w: "w-8 sm:w-10 md:w-12",
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center justify-center gap-2 sm:gap-3 text-center"
+              >
+                {/* Icon Container */}
+                <div className="bg-white shadow-md sm:shadow-lg rounded-full w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center">
+                  {item.stars ? (
+                    <div className="flex gap-[1.5px] sm:gap-[2px]">
+                      {[...Array(5)].map((_, i) => (
+                        <img
+                          key={i}
+                          src={item.img}
+                          alt=""
+                          className="w-[8px] sm:w-[10px] md:w-[12px]"
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <img
+                      src={item.img}
+                      alt={item.label}
+                      className={`${
+                        item.w || "w-10 sm:w-12 md:w-14"
+                      } object-contain`}
+                    />
+                  )}
+                </div>
+                <p className="text-xs sm:text-sm md:text-base lg:text-lg text-[#7061F0] font-semibold leading-tight">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* How fuvii ai would help */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              {" "}
+              How Fuvii AI Agents Will Help Your Restaurant
+            </p>
+            <p className="text-[#999999] max-w-4xl">
+              Fuvii’s AI Agents work 24/7 to grow your restaurant’s visibility,
+              boost orders, and keep customers coming back for more. Each AI
+              Agent is designed to handle a specific part of your business so
+              you can focus on serving great food while AI takes care of growth.
+            </p>
+          </div>
+          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7">
+            <img
+              src="/images/how-fuvii-agents.png"
+              alt=""
+              className="w-full md:w-1/2"
+            />
+            <div className="w-full md:w-1/2 md:pt-5">
+              <div className="flex flex-col items-start justify-start">
+                {/* Reviews Agent Section */}
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                  <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                    Reviews Agent
+                  </p>
+                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                    Turn every happy customer into a powerful marketing tool.
+                  </p>
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1">
+                        <svg width="20" height="20" fill="none">
+                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                          <path
+                            d="M6 10.5L9 13.5L14 8.5"
+                            stroke="#fff"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        Collects customer feedback automatically via Email, SMS,
+                        and WhatsApp.
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1">
+                        <svg width="20" height="20" fill="none">
+                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                          <path
+                            d="M6 10.5L9 13.5L14 8.5"
+                            stroke="#fff"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        Filters out negative reviews and pushes 5-star reviews
+                        directly to your Google Business Profile to improve your
+                        rankings.
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1">
+                        <svg width="20" height="20" fill="none">
+                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                          <path
+                            d="M6 10.5L9 13.5L14 8.5"
+                            stroke="#fff"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        Generates smart auto-replies to reviews, saving you time
+                        while building trust.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Visibility agent */}
+        <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+          <img
+            src="/images/visibility-agent-big.png"
+            alt=""
+            className="w-full md:w-1/2"
+          />
+          <div className="w-full md:w-1/2 md:pt-5">
+            <div className="flex flex-col items-start justify-start">
+              {/* Reviews Agent Section */}
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                  Visibility Agent
+                </p>
+                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                  Dominate local search and attract more hungry customers.
+                </p>
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Optimizes your Google Business Profile with localized
+                      keywords.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Posts updates, engages with customers, and replies
+                      automatically.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Helps your restaurant rank higher in local
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Retention agent */}
+        <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7 gap-5">
+          <img
+            src="/images/retention-agent-big.png"
+            alt=""
+            className="w-full md:w-1/2"
+          />
+          <div className="w-full md:w-1/2 md:pt-5">
+            <div className="flex flex-col items-start justify-start">
+              {/* Reviews Agent Section */}
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                  Retention Agent
+                </p>
+                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                  Turn first-time diners into loyal regulars.
+                </p>
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Sends personalized offers and rebooking reminders.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Rewards customers with loyalty points, gifts, and special
+                      occasion discounts.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Reaches them via Email, Message and WhatsApp to maximize
+                      conversions.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Upsell Order agent */}
+        <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+          <img
+            src="/images/upsell-agent-big.png"
+            alt=""
+            className="w-full md:w-1/2"
+          />
+          <div className="w-full md:w-1/2 md:pt-5">
+            <div className="flex flex-col items-start justify-start">
+              {/* Reviews Agent Section */}
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                  Upsell Order Agent
+                </p>
+                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                  Boost your average order value instantly.
+                </p>
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Suggests relevant add-ons, drinks, and desserts during
+                      checkout.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Uses customer’s recent order history to recommend what
+                      they’re most likely to buy.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Increases revenue per customer without feeling pushy.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Content/SEO Agent */}
+        <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7 gap-5">
+          <img
+            src="/images/seo-agent-big.png"
+            alt=""
+            className="w-full md:w-1/2"
+          />
+          <div className="w-full md:w-1/2 md:pt-5">
+            <div className="flex flex-col items-start justify-start">
+              {/* Reviews Agent Section */}
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                  Content/SEO Agent
+                </p>
+                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                  Never worry about “what to post” again.
+                </p>
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Creates blog posts, website content, and promotional
+                      updates automatically
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Keeps your audience engaged with AI-powered content ideas.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Auto-schedules posts to keep your brand active and fresh.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Social Agent */}
+        <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+          <img
+            src="/images/social-agent-big.png"
+            alt=""
+            className="w-full md:w-1/2"
+          />
+          <div className="w-full md:w-1/2 md:pt-5">
+            <div className="flex flex-col items-start justify-start">
+              {/* Reviews Agent Section */}
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                  Social Agent
+                </p>
+                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
+                  Keep your restaurant always visible on social media.
+                </p>
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Creates engaging, keyword-rich posts tailored to your
+                      local audience.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Schedules content automatically to keep your profiles
+                      active.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1">
+                      <svg width="20" height="20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
+                        <path
+                          d="M6 10.5L9 13.5L14 8.5"
+                          stroke="#fff"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Increases visibility, followers, and engagement while you
+                      focus on food.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* One Platform to power */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              {" "}
+              One platform to power all customer touchpoints
+            </p>
+            <p className="text-black max-w-4xl">
+              with fuvii you don’t only get ai agent you also get the best tools
+              to run your restaurant successfully
+            </p>
+          </div>
+          <div className="w-full flex flex-col items-center justify-center py-10 bg-white">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-8">
+              {/* Top row cards */}
+              {features.map((item, i) => (
+                <div
+                  key={i}
+                  className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7"
+                >
+                  <div className="flex items-center w-full gap-2 mb-2">
+                    {/* Icon */}
+                    <span className="inline-flex items-center mr-2">
+                      <svg width="24" height="24" fill="none">
+                        <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                        <path
+                          d="M8 13L11 16L16 11"
+                          stroke="#fff"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="font-bold text-lg md:text-xl text-[#191919]">
+                      {item.title}
+                    </span>
+                  </div>
+                  <p className="text-base text-[#979797] mb-5 w-full">
+                    {item.desc}
+                  </p>
+                  <img
+                    src={item.img}
+                    alt=""
+                    className="w-full h-40 object-contain rounded-lg"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* <div className="flex flex-wrap gap-5 justify-center items-center py-6">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActive(tab)}
+                className={`px-7 py-3 rounded-xl font-semibold text-lg
+                ${
+                  active === tab
+                    ? "bg-[#8163e5] text-white shadow-md"
+                    : "bg-white border-2 border-[#8163e5] text-[#8163e5] hover:bg-[#f6f2fe]"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div> */}
+          <div className="w-full sm:w-[90%] mx-auto flex flex-row flex-wrap gap-5 items-center justify-center mt-10">
+            <Link
+              href={"/website-builder"}
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Website Builder
+            </Link>
+            <Link
+              href="/online-ordering"
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Online Ordering
+            </Link>
+            <Link
+              href={"/table-reservation"}
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Table Booking
+            </Link>
+            <Link
+              href={"/interactive-dining"}
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Interactive Dining
+            </Link>
+            <Link
+              href={"/loyalty-program"}
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Loyalty Program
+            </Link>
+            <Link
+              href={"/reviews-feedback-management"}
+              className="text-base font-medium text-[#7261f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Review Management
+            </Link>
+            <Link
+              href={"/referral"}
+              className="text-base font-medium text-[#7061f0] border-solid border-[1px] border-[#7061f0] rounded-lg px-5 py-2"
+            >
+              Referral & Rewards
+            </Link>
+          </div>
+          <div className="w-full border-b border-[#999999] pt-10"></div>
+        </div>
+
+        {/* Fuvii offers */}
+        <div className="flex flex-col w-full gap-10">
+          <div className="flex items-center justify-center">
+            <button className="bg-gradient-to-r from-[#1CFF8B] to-[#1CB78B] text-black font-semibold text-base sm:text-lg md:text-xl lg:text-2xl px-6 sm:px-8 md:px-10 py-3 sm:py-4 rounded-full shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300 mt-20">
+              “Fuvii Offers Results Not Just Tools”
             </button>
-            <div className="p-[2px] rounded-md bg-gradient-to-r from-[#17b387] to-[#46de24]">
-              <div className="bg-white rounded-md text-base font-bold text-black px-7 py-2">
-                Learn More
-              </div>
-            </div>
           </div>
-        </div>
-      </div>
 
-      <div className="w-[92%] mx-auto px-5 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Mobile First (All in one ordering) website
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Fast, elegant mobile sites handle dine-in via QR, takeout, delivery,
-          and reservations fully integrated with staff alerts and kitchen
-          systems.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 mt-7">
-          <div className="bg-[#fffbe9] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Fast and Optimized</h3>
+          <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10">
+            <div className="flex flex-col items-center justify-center text-center gap-3">
+              <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+                AI Powered Website Builder
+              </p>
+              <p className="text-black max-w-4xl">
+                Launch a stunning restaurant website within 5minutes - powered
+                by AI. Our Website Builder automatically creates, optimizes, and
+                updates your site to rank higher, load faster, and convert more
+                visitors into paying customers.
+              </p>
             </div>
-            <p className="text-sm font-medium mt-2">
-              A fast, elegantly designed site that&apos;s optimized for both
-              diners and search engines.
-            </p>
-            <img
-              src="/images/section3_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#eeffeb] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">All in One Ordering</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Takeout, delivery, reservations, all in one place - plus QR
-              dine-in ordering.
-            </p>
-            <img
-              src="/images/section3_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#f3ffff] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">
-                Seamless Staff Integration
-              </h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Fully integrated with staff alerts and kitchen displays.
-            </p>
-            <img
-              src="/images/section3_image3.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#ffe9e9] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">No Tech Hassles</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              No tech headaches - instant bookings, responsive design and fast
-              ordering.
-            </p>
-            <img
-              src="/images/section3_image4.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto px-5 sm:px-10 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Interactive Dine-In Ordering
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Guests scan, order, pay, or call staff - all from their table. Reduce
-          staff load by up to 70%.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-7">
-          <div className="bg-[#eeffeb] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Smart QR Ordering</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Guests scan a QR code or tap a button to order, pay, or call staff
-              right from their table.
-            </p>
-            <img
-              src="/images/section4_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#fffbe9] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Serve Smarter</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Reduce staff load by up to 70% without sacrificing service
-              quality.
-            </p>
-            <img
-              src="/images/section4_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto px-5 sm:px-10 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Accurate Listings Everywhere
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Sync menus, hours, and details across platforms including Google, Bing
-          and more. Eliminate duplicates.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-7">
-          <div className="bg-[#ffe9e9] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Restaurant Info Sync</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Syncs your restaurant&apos;s info across Google, Yelp, local
-              directories and where ever applicable
-            </p>
-            <img
-              src="/images/section5_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#f3ffff] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Always Accurate</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Ensures accurate menus, hours, and links.
-            </p>
-            <img
-              src="/images/section5_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[92%] mx-auto px-5 sm:px-10 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Win Hyperlocal Intelligence
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Tailor visibility with neighborhood-level dish popularity (e.g.,
-          &ldquo;Pepperoni pizza near me&rdquo;). 3x more effective than
-          city-wide SEO.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-7">
-          <div className="bg-[#ffe9e9] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">
-                Neighborhood-Level Dish Trends
-              </h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Detects local dish popularity (e.g. &ldquo;Pepperoni pizza near
-              me&rdquo;) by neighborhood.
-            </p>
-            <img
-              src="/images/section6_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="w-full flex flex-col gap-5">
-            <div className="bg-[#dff7e5] rounded-md p-3.5">
-              <div className="flex flex-row items-start gap-1.5">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 pt-7 px-5">
+              <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+                <div className="flex items-center w-full gap-2 mb-2">
+                  <span className="inline-flex items-center mr-2">
+                    <svg width="24" height="24" fill="none">
+                      <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                      <path
+                        d="M8 13L11 16L16 11"
+                        stroke="#fff"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="font-bold text-lg md:text-xl text-[#191919]">
+                    Dominate Local Search
+                  </span>
+                </div>
+                <p className="text-base text-[#979797] mb-5 w-full">
+                  Ensures your restaurant ranks in the top 3 for local searches
+                  like "best pizza nearby".
+                </p>
                 <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="w-[15px] h-auto relative top-1"
+                  src="/images/ai-powered-1.png"
+                  alt=""
+                  className="w-full h-40 object-contain rounded-lg"
                 />
-                <h3 className="text-base font-bold">
-                  Visibility Tuned to Local Demand
-                </h3>
               </div>
-              <p className="text-sm font-medium mt-2">
+              <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+                <div className="flex items-center w-full gap-2 mb-2">
+                  <span className="inline-flex items-center mr-2">
+                    <svg width="24" height="24" fill="none">
+                      <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                      <path
+                        d="M8 13L11 16L16 11"
+                        stroke="#fff"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="font-bold text-lg md:text-xl text-[#191919]">
+                    Optimized Everywhere
+                  </span>
+                </div>
+                <p className="text-base text-[#979797] mb-5 w-full">
+                  Optimizes across Google Maps, Google My Business, directories,
+                  and AI platforms.
+                </p>
+                <img
+                  src="/images/ai-powered-2.png"
+                  alt=""
+                  className="w-full h-40 object-contain rounded-lg"
+                />
+              </div>
+              <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+                <div className="flex items-center w-full gap-2 mb-2">
+                  <span className="inline-flex items-center mr-2">
+                    <svg width="24" height="24" fill="none">
+                      <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                      <path
+                        d="M8 13L11 16L16 11"
+                        stroke="#fff"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="font-bold text-lg md:text-xl text-[#191919]">
+                    Everything Built-In
+                  </span>
+                </div>
+                <p className="text-base text-[#979797] mb-5 w-full">
+                  Built-in menu, photos, reviews, online ordering and table
+                  reservations.
+                </p>
+                <img
+                  src="/images/ai-powered-3.png"
+                  alt=""
+                  className="w-full h-40 object-contain rounded-lg"
+                />
+              </div>
+              <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+                <div className="flex items-center w-full gap-2 mb-2">
+                  <span className="inline-flex items-center mr-2">
+                    <svg width="24" height="24" fill="none">
+                      <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                      <path
+                        d="M8 13L11 16L16 11"
+                        stroke="#fff"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="font-bold text-lg md:text-xl text-[#191919]">
+                    Stay Fresh and Relevant
+                  </span>
+                </div>
+                <p className="text-base text-[#979797] mb-5 w-full">
+                  Real-time content updates and menu tweaks to stay relevant and
+                  rank higher.
+                </p>
+                <img
+                  src="/images/ai-powered-4.png"
+                  alt=""
+                  className="w-full h-40 object-contain rounded-lg"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-3 md:gap-5 mt-5 md:mt-10">
+              <p className="font-semibold text-lg">
+                Checkout Fuvii Loyalty Program Demo
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2">
+                <Link
+                  href="/loyalty-program/demo"
+                  className="font-semibold py-3 px-6 text-lg sm:text-xl transition duration-300 rounded-lg text-white bg-gradient-to-r from-[#17B387] to-[#46DE23] hover:opacity-90"
+                >
+                  View Live Demo
+                </Link>
+                <button className="border border-[#46DE23] text-black px-6 py-3 rounded-lg text-base sm:text-lg font-semibold transition hover:bg-gray-100 cursor-pointer">
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile First all in one */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              Mobile First (All in one ordering) website
+            </p>
+            <p className="text-black max-w-4xl">
+              Fast, elegant mobile sites handle dine-in via QR, takeout,
+              delivery, and reservations fully integrated with staff alerts and
+              kitchen systems.
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 pt-7 px-5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Fast and Optimized
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                A fast, elegantly designed site that’s optimized for both diners
+                and search engines.
+              </p>
+              <img
+                src="/images/mobile-first-1.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  All in one Ordering
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Takeout, delivery, reservations, all in one place - plus QR
+                dine-in ordering.
+              </p>
+              <img
+                src="/images/mobile-first-2.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Seamless Staff Integration
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Fully integrated with staff alerts and kitchen displays.
+              </p>
+              <img
+                src="/images/mobile-first-3.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  No Tech Hassles
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                No tech headaches - instant bookings, responsive design and fast
+                ordering.
+              </p>
+              <img
+                src="/images/mobile-first-4.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Dine-In Ordering */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              Interactive Dine-In Ordering
+            </p>
+            <p className="text-black max-w-4xl">
+              Guests scan, order, pay, or call staff - all from their table.
+              Reduce staff load by up to 70%.{" "}
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 pt-7 px-5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Smart QR Ordering
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Guests scan a QR code or tap a button to order, pay, or call
+                staff right from their table.
+              </p>
+              <img
+                src="/images/dine-in-1.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Serve Smarter
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Reduce staff load by up to 70% without sacrificing service
+                quality.
+              </p>
+              <img
+                src="/images/dine-in-2.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Accurate Listings Everywhere */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              Accurate Listings Everywhere
+            </p>
+            <p className="text-black max-w-4xl">
+              Sync menus, hours, and details across platforms including Google,
+              Bing and more. Eliminate duplicates.
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 pt-7 px-5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Restaurant Info Sync
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Sync your restaurants info accross Google, Yelp, local
+                directories and whereever applicable.
+              </p>
+              <img
+                src="/images/listings-1.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Always Accurate
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Ensures accurate menus, hours, and links.
+              </p>
+              <img
+                src="/images/listings-2.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Win Hyperlocal Intelligence */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              Win Hyperlocal Intelligence
+            </p>
+            <p className="text-black max-w-4xl">
+              Tailor visibility with neighborhood-level dish popularity (e.g.,
+              “Pepperoni pizza near me”) 3× more effective than city-wide SEO.{" "}
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-8 pt-7 px-5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Neighborhood-Level Dish Trends
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Dedects local dish popularity(e.g. "Pepperoni pizza")
+              </p>
+              <img
+                src="/images/win-1.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Visibility tunes to local demand
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
                 Tailors your visibility and keywords to local demand waves.
               </p>
               <img
-                src="/images/section6_image2.jpg"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-full h-auto mt-3"
+                src="/images/win-2.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
               />
             </div>
-
-            <div className="bg-[#fff7d7] rounded-md p-3.5">
-              <div className="flex flex-row items-start gap-1.5">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="w-[15px] h-auto relative top-1"
-                />
-                <h3 className="text-base font-bold">3× More Impactful SEO</h3>
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  3x more impactful SEO
+                </span>
               </div>
-              <p className="text-sm font-medium mt-2">
-                3× more effective than city-wide generic SEO.
+              <p className="text-base text-[#979797] mb-5 w-full">
+                3x more effective than city-wide generic SEO.
               </p>
               <img
-                src="/images/section6_image3.jpg"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-full h-auto mt-3"
+                src="/images/win-3.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
               />
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="w-[92%] mx-auto px-5 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14">
-        <h2 className="text-3xl font-bold text-center text-black">
-          Growth & Retention
-        </h2>
-        <p className="w-full sm:w-[55%] mx-auto text-sm font-medium text-center mt-7">
-          Turn Every Guest Into a Repeat Customer.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 mt-7">
-          <div className="bg-[#e1f9f5] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
-              <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
-              />
-              <h3 className="text-base font-bold">Loyalty and Referrals</h3>
-            </div>
-            <p className="text-sm font-medium mt-2">
-              Built-in loyalty and referral rewards.
+        {/* Growth & Retention */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              Growth & Retention
             </p>
-            <img
-              src="/images/section7_image1.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
+            <p className="text-black max-w-4xl">
+              Turn Every Guest Into a Repeat Customer.
+            </p>
           </div>
-          <div className="bg-[#d5f6e4] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-8 pt-7 px-5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Loyalty and Referrals
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Built-in loyalty and referral rewards.
+              </p>
               <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
+                src="/images/growth-1.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
               />
-              <h3 className="text-base font-bold">Boost Every Bill</h3>
             </div>
-            <p className="text-sm font-medium mt-2">
-              Smart upsell features to increase AOV.
-            </p>
-            <img
-              src="/images/section7_image2.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#e6fbdd] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Boost Every Bill
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Smart upsell features to increase AOV.
+              </p>
               <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
+                src="/images/growth-2.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
               />
-              <h3 className="text-base font-bold">Smart Re-Engagement</h3>
             </div>
-            <p className="text-sm font-medium mt-2">
-              Automated re-engagement via WhatsApp, SMS, and email.
-            </p>
-            <img
-              src="/images/section7_image3.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
-          </div>
-          <div className="bg-[#fff6d6] rounded-md p-3.5">
-            <div className="flex flex-row items-start gap-1.5">
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  Smart Re-Engagement
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Automated re-engagement via WhatsApp, SMS, and email.
+              </p>
               <img
-                src="/images/tick_mark.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="w-[15px] h-auto relative top-1"
+                src="/images/growth-3.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
               />
-              <h3 className="text-base font-bold">From Diners to Regulars</h3>
             </div>
-            <p className="text-sm font-medium mt-2">
-              Turn one-time diners into regulars with minimal effort.
-            </p>
-            <img
-              src="/images/section7_image4.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto mt-3"
-            />
+            <div className="bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-center p-7">
+              <div className="flex items-center w-full gap-2 mb-2">
+                <span className="inline-flex items-center mr-2">
+                  <svg width="24" height="24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#41D77A" />
+                    <path
+                      d="M8 13L11 16L16 11"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="font-bold text-lg md:text-xl text-[#191919]">
+                  From Diners to Regulars
+                </span>
+              </div>
+              <p className="text-base text-[#979797] mb-5 w-full">
+                Turn one-time diners into regulars with minimal effort.
+              </p>
+              <img
+                src="/images/growth-4.png"
+                alt=""
+                className="w-full h-40 object-contain rounded-lg"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* <div className="w-full py-10 relative mx-auto">
-        <div className="w-[92%] mx-auto bg-fuviiblue rounded-2xl px-5 py-10">
-          <h2 className="text-xl font-semibold text-white text-center">
-            “If your business isn&apos;t visible,
+        {/* “Stop Juggling Tools */}
+        <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10 px-5">
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
+              “Stop Juggling Tools. Start Growing.”
+            </p>
+            <p className="text-black max-w-4xl">
+              Forget the tech chaos. Fuvii consolidates everything into one
+              smooth, easy-to-use platform saving you time, cost, and
+              complexity.
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 pt-7">
+            <div className="flex flex-col gap-5">
+              <p className="text-lg sm:text-xl font-semibold">
+                Fuvii supports every stage of the guest journey:
+              </p>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  Discover through SEO-optimized web presence.
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  Book via reservation or order food via mobile.
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  Enjoy dine-in with smart QR ordering
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  Give feedback and become part of the loyalty loop
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-center">
+              <img src="/images/juggling.png" alt="" className="max-h-72" />
+            </div>
+          </div>
+        </div>
+
+        {/* Real Results */}
+        <div className="bg-[#7061F0] w-full text-white py-15 rounded-4xl flex flex-col items-center justify-center">
+          <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold leading-snug max-w-2xl">
+            Real Results. Fast.
+          </p>
+          <div className="max-w-6xl mx-auto flex flex-col items-center justify-center w-full gap-x-8 gap-y-8 pt-7 px-10">
+            <div className="flex flex-col gap-5">
+              <p className="text-lg sm:text-xl font-semibold">
+                Restaurants using Fuvii see:
+              </p>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  2 - 3X increase in Google visibility
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  30 - 50% more orders within the first month
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  4.5+ average ratings from satisfied customers
+                </p>
+              </div>
+              <div className="flex gap-3 items-start justify-start">
+                <img
+                  src="/images/green-white-tick.png"
+                  alt=""
+                  className="w-6 h-auto pt-1"
+                />
+                <p className="text-lg sm:text-xl font-semibold">
+                  25% growth in repeat diners via loyalty and referral tools
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Everything Your Restaurant Needs */}
+        <div className="w-full mt-14">
+          <h3 className="text-2xl text-fuviiblue text-center font-bold">
+            Everything Your Restaurant Needs
             <br />
-            your customers will go elsewhere.”
-          </h2>
-          <div className="flex flex-col sm:flex-row items-center gap-5 mt-7">
-            <div className="flex-1 bg-white p-5 rounded-xl">
-              <p className="text-base font-semibold text-black text-center">
-                80% of new users read google reviews before ordering
-              </p>
-            </div>
-            <div className="flex-1 bg-white p-5 rounded-xl">
-              <p className="text-base font-semibold text-black text-center">
-                “Restaurant near me” searches are up 754%
-              </p>
-            </div>
-            <div className="flex-1 bg-white p-5 rounded-xl">
-              <p className="text-base font-semibold text-black text-center">
-                76% of local searches convert within 24 hours
-              </p>
-            </div>
-          </div>
-          <div className="mt-7 flex justify-center items-center">
-            <Link href={'https://fuvii.com/merchant/signup'} target="_blank">
-              <button className="bg-[#EA7C24] text-base font-semibold text-white px-7 py-3 rounded-md cursor-pointer hover:bg-black">
-                Sign Up Now at Fuvii.com
-              </button>
-            </Link>
-          </div>
-        </div>
-        <div
-          className="absolute top-0 left-0 w-full h-1/2 -z-10"
-          style={{ backgroundColor: '#D5C0FF' }}
-        />
-      </div> */}
-      {/* <div className="w-[92%] mx-auto mt-6" id="features">
-        <h2 className="text-3xl text-black font-bold text-center">What Fuvii Does</h2>
-        <div className="mt-8">
-          <h3 className="text-2xl text-black font-bold">
-            1. Local SEO Optimized website for Restaurants
+            Without Paying for 10 Different Tools
           </h3>
-          <div className="mt-5 flex flex-col gap-2">
-            {[
-              'Ensures your restaurant ranks in the top 3 for local searches like "best pizza nearby"',
-              'Optimizes across Google Maps, Google My Business, directories, and AI platforms',
-              'Built-in menu, photos, reviews, online ordering and table reservations',
-              'Real-time content updates and menu tweaks to stay relevant and rank higher',
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="h-[18px] w-auto relative top-1"
-                />
-                <p className="text-base font-semibold">{text}</p>
-              </div>
-            ))}
+          <div className="mt-7">
+            <table
+              cellPadding={0}
+              cellSpacing={0}
+              className="w-full data-table"
+            >
+              <thead>
+                <tr>
+                  <th className="text-left w-[50%]">
+                    <p className="font-medium text-base">Features</p>
+                  </th>
+                  <th className="w-[25%]">
+                    <p className="font-medium text-base">Replaces</p>
+                  </th>
+                  <th className="w-[25%] text-fuviiblue">
+                    <p className="font-medium text-base">Fuvii Plan</p>
+                  </th>
+                </tr>
+              </thead>
+              {[
+                {
+                  text: "6 AI Agents",
+                  image1: "/images/replaces-13.png",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Branded Website",
+                  image1: "/images/replace1.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Hosting & Security",
+                  image1: "/images/replace2.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Built-in SEO & Ranking Boost",
+                  image1: "/images/replace3.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Smart Online Ordering",
+                  image1: "/images/replace4.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Interactive Dine-in",
+                  image1: "/images/replace5.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Table Booking & Reservations",
+                  image1: "/images/replace6.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Customer Loyalty & Rewards",
+                  image1: "/images/replace7.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Referral Rewards",
+                  image1: "/images/replace8.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "SMS & Whatsapp Campaigns",
+                  image1: "/images/replace9.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "AI Upselling + Bill Boosting",
+                  image1: "/images/replace10.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Private Feedback + Reviews",
+                  image1: "/images/replace11.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+                {
+                  text: "Tech Team / Maintenance",
+                  image1: "/images/replace12.jpg",
+                  image2: "/images/tick_mark.png",
+                },
+              ].map((item, idx) => (
+                <tbody key={idx}>
+                  <tr>
+                    <td>
+                      <p className="font-medium text-base">{item.text}</p>
+                    </td>
+                    <td>
+                      <img
+                        src={item.image1}
+                        alt="Fuvii"
+                        width={100}
+                        height={100}
+                        className={`${
+                          item.image1 === "/images/replaces-13.png"
+                            ? "h-[70px]"
+                            : "h-[50px]"
+                        } w-auto mx-auto`}
+                      />
+                    </td>
+                    <td>
+                      <img
+                        src={item.image2}
+                        alt="Fuvii"
+                        width={100}
+                        height={100}
+                        className="h-[20px] w-auto mx-auto"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              ))}
+              <tbody>
+                <tr>
+                  <td>
+                    <p className="text-base font-medium">Overall Cost</p>
+                  </td>
+                  <td>
+                    <p className="text-center text-base font-semibold">
+                      $1,868/month
+                    </p>
+                  </td>
+                  <td>
+                    <p className="text-center text-base font-semibold text-fuviiblue">
+                      ₹2,900/month
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <img
-            src={HomeImage2}
-            alt="Fuvii"
-            width={100}
-            height={100}
-            className="w-full h-auto mt-8 max-w-[100%] mx-auto"
-          />
         </div>
 
-        <div className="mt-12">
-          <h3 className="text-2xl text-black font-bold">
-            2. Mobile-First (All-in-one Ordering) Website
-          </h3>
-          <div className="mt-5 flex flex-col gap-2">
-            {[
-              'A fast, elegantly designed site that’s optimized for both diners and search engines',
-              'Dine-in QR code menu and ordering. Takeout, delivery, and table reservations all from one place',
-              'Fully integrated with staff alerts and kitchen displays',
-              'No tech headaches - instant bookings, responsive design and fast ordering',
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="h-[18px] w-auto relative top-1"
-                />
-                <p className="text-base font-semibold">{text}</p>
-              </div>
-            ))}
-          </div>
-          <img
-            src={HomeImage3}
-            alt="Fuvii"
-            width={100}
-            height={100}
-            className="w-full h-auto mt-8 max-w-[65%] mx-auto"
-          />
-        </div>
-
-        <div className="mt-12">
-          <h3 className="text-2xl text-black font-bold">3. Interactive Dine-In Ordering</h3>
-          <div className="flex flex-col sm:flex-row items-start mt-5">
-            <div className="flex flex-col gap-2 flex-1">
-              <div className="flex flex-col gap-2">
-                {[
-                  'Guests scan a QR code or tap a button to order, pay, or call staff - right from their table.',
-                  'Reduce staff load by up to 70% without sacrificing service quality.',
-                ].map((text, idx) => (
+        {/* Transparency */}
+        <div className="w-full max-w-4xl mx-auto mt-14" id="pricing">
+          <div className="w-fit mx-auto flex flex-col">
+            <h3 className="text-3xl text-black text-center font-bold">
+              Transparent Pricing
+            </h3>
+            <p className="text-base font-semibold text-black mt-2 text-center">
+              All the tools you need to grow - in one
+              <br />
+              powerful platform.
+            </p>
+            <button className="bg-[#24A07E] px-5 py-2.5 rounded-md text-white text-xs font-semibold mt-4">
+              SIMPLE PRICING. ZERO COMMISSION.
+            </button>
+            <h3 className="text-3xl text-black text-center font-bold mt-7">
+              Just ₹2,900/month
+            </h3>
+            <div className="flex flex-col gap-1 mt-5">
+              {["No hidden fees", "Go live in hours - not days"].map(
+                (text, idx) => (
                   <div key={idx} className="flex flex-row items-start gap-3">
                     <img
-                      src="/images/tick_mark.png"
+                      src="/images/tick_mark1.png"
                       alt="Fuvii"
                       width={100}
                       height={100}
@@ -1298,138 +1879,36 @@ export default function Home() {
                     />
                     <p className="text-base font-semibold">{text}</p>
                   </div>
-                ))}
-              </div>
-              <Link
-                href="https://youtube.com/shorts/mMwSwJ-b5Kc?feature=share"
-                target="_blank"
-                className="text-base font-semibold text-white bg-[#285241] border-solid border-[1px] border-black rounded-md px-5 py-2.5 cursor-pointer hover:bg-black w-fit mt-2"
+                )
+              )}
+            </div>
+            <div
+              //href={"https://fuvii.com/merchant/signup"}
+              //target="_blank"
+              className="w-full block"
+            >
+              <button
+                onClick={() => setShowSignup(true)}
+                className="bg-[#EA7C24] text-base font-semibold text-white px-7 py-2.5 rounded-md cursor-pointer hover:bg-black mt-7 w-full"
               >
-                See Demo Video
-              </Link>
-            </div>
-            <div className="flex-1 flex justify-end mt-7 sm:mt-0">
-              <img
-                src={HomeImage9}
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="h-auto w-full sm:w-[85%]"
-              />
+                Sign Up Now
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-12">
-          <h3 className="text-2xl text-black font-bold">4. Accurate Listings on 50+ Platforms</h3>
-          <div className="mt-5 flex flex-col gap-2">
-            {[
-              'Syncs your restaurant’s info across Google, Yelp, Zomato/Swiggy, local directories and where ever applicable',
-              'Ensures accurate menus, hours, and links',
-              'Eliminates confusion and duplicate listings',
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="h-[18px] w-auto relative top-1"
-                />
-                <p className="text-base font-semibold">{text}</p>
-              </div>
-            ))}
-          </div>
-          <img
-            src={HomeImage4}
-            alt="Fuvii"
-            width={100}
-            height={100}
-            className="w-full h-auto mt-8 max-w-[70%] mx-auto"
-          />
-        </div>
-
-        <div className="mt-12">
-          <h3 className="text-2xl text-black font-bold">5. Hyperlocal Intelligence</h3>
-          <div className="mt-5 flex flex-col gap-2">
-            {[
-              'Detects local dish popularity (e.g. “Kerala fish fry near me”) by neighborhood',
-              'Tailors your visibility and keywords to local demand waves',
-              '3× more effective than city‑wide generic SEO ',
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="h-[18px] w-auto relative top-1"
-                />
-                <p className="text-base font-semibold">{text}</p>
-              </div>
-            ))}
-          </div>
-          <img
-            src={HomeImage5}
-            alt="Fuvii"
-            width={100}
-            height={100}
-            className="w-full h-auto mt-8 max-w-[70%] mx-auto"
-          />
-        </div>
-
-        <div className="mt-12">
-          <h3 className="text-2xl text-black font-bold">6. Customer Marketing that Works</h3>
-          <div className="mt-5 flex flex-col gap-2">
-            {[
-              'Built-in loyalty program and referral rewards',
-              'Smart upsells to increase average order value',
-              'Automated re-engagement via WhatsApp, SMS, and email ',
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
-                <img
-                  src="/images/tick_mark.png"
-                  alt="Fuvii"
-                  width={100}
-                  height={100}
-                  className="h-[18px] w-auto relative top-1"
-                />
-                <p className="text-base font-semibold">{text}</p>
-              </div>
-            ))}
-          </div>
-          <img
-            src={HomeImage6}
-            alt="Fuvii"
-            width={100}
-            height={100}
-            className="w-full h-auto mt-8"
-          />
-        </div>
-      </div> */}
-      <div
-        className="w-[92%] mx-auto px-6 py-10 border-solid border-[2px] border-black/10 rounded-2xl mt-14"
-        id="whyfuvii"
-        style={{ scrollMarginTop: "100px" }}
-      >
-        <h2 className="text-3xl text-black font-bold text-center">
-          &ldquo;Stop Juggling Tools. Start Growing.&rdquo;
-        </h2>
-        <p className="text-sm text-center w-full sm:w-[60%] mx-auto mt-2.5">
-          Forget the tech chaos. Fuvii consolidates everything into one smooth,
-          easy-to-use platform saving you time, cost, and complexity.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center gap-8 mt-7">
-          <div className="flex-[2.5]">
-            <p className="text-base font-semibold">
-              Fuvii supports every stage of the guest journey:
-            </p>
-            <div className="flex flex-col gap-5 mt-7">
+        {/* Go Live */}
+        <div className="w-full bg-fuviiblue rounded-xl py-8 px-10 mt-14">
+          <h3 className="text-2xl text-white text-center font-bold">
+            Go Live in Just Hours
+          </h3>
+          <div className="flex flex-col sm:flex-row items-end mt-4 gap-5">
+            <div className="flex flex-col gap-3 flex-1">
               {[
-                "Discover through SEO-optimized web presence.",
-                "Book via reservation or order food via mobile.",
-                "Enjoy dine-in with smart QR ordering",
-                "Give feedback and become part of the loyalty loop",
+                "No hardware required, We'll use your existing hardware.",
+                "Get up and running fast.",
+                "We'll help you set up your site, menu, and ordering system with minimal input.",
+                "You're live in hours - not days.",
               ].map((text, idx) => (
                 <div key={idx} className="flex flex-row items-start gap-3">
                   <img
@@ -1439,391 +1918,91 @@ export default function Home() {
                     height={100}
                     className="h-[18px] w-auto relative top-1"
                   />
-                  <p className="text-base font-semibold">{text}</p>
+                  <p className="text-base font-semibold text-white">{text}</p>
                 </div>
               ))}
             </div>
-          </div>
-          <div className="flex-1">
-            <img
-              src="/images/home_image8.jpg"
-              alt="Fuvii"
-              width={100}
-              height={100}
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
-      </div>
-      <div className="w-[95%] bg-fuviiblue rounded-xl py-8 px-10 mt-14 mx-auto">
-        <h3 className="text-2xl text-white text-center font-bold">
-          Real Results. Fast.
-        </h3>
-        <p className="text-base font-semibold text-white mt-7">
-          Restaurants using Fuvii see:
-        </p>
-        <div className="flex flex-col gap-3 mt-4">
-          {[
-            "2 - 3X increase in Google visibility",
-            "30 - 50% more orders within the first month",
-            "4.5+ average ratings from satisfied customers",
-            "25% growth in repeat diners via loyalty and referral tools",
-          ].map((text, idx) => (
-            <div key={idx} className="flex flex-row items-start gap-3">
-              <img
-                src="/images/tick_mark1.png"
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="h-[18px] w-auto relative top-1"
-              />
-              <p className="text-base font-semibold text-white">{text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="w-[95%] mx-auto mt-14">
-        <h3 className="text-2xl text-fuviiblue text-center font-bold">
-          Everything Your Restaurant Needs
-          <br />
-          Without Paying for 10 Different Tools
-        </h3>
-        <div className="mt-7">
-          <table cellPadding={0} cellSpacing={0} className="w-full data-table">
-            <thead>
-              <tr>
-                <th className="text-left w-[50%]">Features</th>
-                <th className="w-[25%]">Replaces</th>
-                <th className="w-[25%] text-fuviiblue">Fuvii Plan</th>
-              </tr>
-            </thead>
-            {[
-              {
-                text: "Branded Website",
-                image1: "/images/replace1.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Hosting & Security",
-                image1: "/images/replace2.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Built-in SEO & Ranking Boost",
-                image1: "/images/replace3.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Smart Online Ordering",
-                image1: "/images/replace4.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Interactive Dine-in",
-                image1: "/images/replace5.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Table Booking & Reservations",
-                image1: "/images/replace6.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Customer Loyalty & Rewards",
-                image1: "/images/replace7.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Referral Rewards",
-                image1: "/images/replace8.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "SMS & Whatsapp Campaigns",
-                image1: "/images/replace9.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "AI Upselling + Bill Boosting",
-                image1: "/images/replace10.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Private Feedback + Reviews",
-                image1: "/images/replace11.jpg",
-                image2: "/images/tick_mark.png",
-              },
-              {
-                text: "Tech Team / Maintenance",
-                image1: "/images/replace12.jpg",
-                image2: "/images/tick_mark.png",
-              },
-            ].map((item, idx) => (
-              <tbody key={idx}>
-                <tr>
-                  <td>{item.text}</td>
-                  <td>
-                    <img
-                      src={item.image1}
-                      alt="Fuvii"
-                      width={100}
-                      height={100}
-                      className="h-[50px] w-auto mx-auto"
-                    />
-                  </td>
-                  <td>
-                    <img
-                      src={item.image2}
-                      alt="Fuvii"
-                      width={100}
-                      height={100}
-                      className="h-[20px] w-auto mx-auto"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            ))}
-            <tbody>
-              <tr>
-                <td>Overall Cost</td>
-                <td className="text-center font-semibold">$1,868/month</td>
-                <td className="text-center font-semibold text-fuviiblue">
-                  $99/month
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div className="w-full max-w-4xl mx-auto mt-14" id="pricing">
-        <div className="w-fit mx-auto flex flex-col">
-          <h3 className="text-3xl text-black text-center font-bold">
-            Transparent Pricing
-          </h3>
-          <p className="text-base font-semibold text-black mt-2 text-center">
-            All the tools you need to grow - in one
-            <br />
-            powerful platform.
-          </p>
-          <button className="bg-[#24A07E] px-5 py-2.5 rounded-md text-white text-xs font-semibold mt-4">
-            SIMPLE PRICING. ZERO COMMISSION.
-          </button>
-          <h3 className="text-3xl text-black text-center font-bold mt-7">
-            Just $99/month
-          </h3>
-          <div className="flex flex-col gap-1 mt-5">
-            {["No hidden fees", "Go live in hours - not days"].map(
-              (text, idx) => (
-                <div key={idx} className="flex flex-row items-start gap-3">
-                  <img
-                    src="/images/tick_mark1.png"
-                    alt="Fuvii"
-                    width={100}
-                    height={100}
-                    className="h-[18px] w-auto relative top-1"
-                  />
-                  <p className="text-base font-semibold">{text}</p>
-                </div>
-              )
-            )}
-          </div>
-          <div
+            <div
+            //className="block w-full sm:w-fit"
             //href={"https://fuvii.com/merchant/signup"}
             //target="_blank"
-            className="w-full block"
-          >
-            <button
-              onClick={() => setShowSignup(true)}
-              className="bg-[#EA7C24] text-base font-semibold text-white px-7 py-2.5 rounded-md cursor-pointer hover:bg-black mt-7 w-full"
             >
-              Sign Up Now
-            </button>
+              <button
+                onClick={() => setShowSignup(true)}
+                className="w-full bg-white text-base font-semibold text-fuviiblue px-7 py-3 rounded-md cursor-pointer hover:bg-black hover:text-white"
+              >
+                Sign Up Now
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-      {/* <div className="w-[95%] mx-auto mt-14">
-        <h3 className="text-2xl text-fuviiblue text-center font-bold">Why Fuvii Is Different</h3>
-        <div className="mt-7">
-          <table cellPadding={0} cellSpacing={0} className="w-full data-table">
-            <thead>
-              <tr>
-                <th className="text-left w-[50%]">Feature</th>
-                <th className="w-[25%]">Marketing Agency</th>
-                <th className="w-[25%] text-fuviiblue">Fuvii</th>
-              </tr>
-            </thead>
+
+        {/* Made for */}
+        <div className="w-full p-10 shadow-[0_0_15px_rgba(0,0,0,0.3)] mt-14 rounded-lg">
+          <h2 className="text-3xl text-black font-bold text-center">
+            Made For
+          </h2>
+          <div className="flex flex-row flex-wrap gap-7 mt-8">
             {[
               {
-                text: 'Smart Ordering',
-                image1: TickX,
-                image2: TickMark,
+                text: "Single outlet restaurants",
+                image: "/images/madefor1.png",
               },
               {
-                text: 'Table reservation & Booking',
-                image1: TickX,
-                image2: TickMark,
+                text: "Cloud kitchens",
+                image: "/images/madefor2.png",
               },
               {
-                text: 'SEO & Discovery',
-                image1: TickMark,
-                image2: TickMark,
+                text: "Cafes and bakeries",
+                image: "/images/madefor3.png",
               },
               {
-                text: 'Feedback Management',
-                image1: TickX,
-                image2: TickMark,
+                text: "Casual dining chains",
+                image: "/images/madefor4.png",
               },
               {
-                text: 'Loyalty & Referrals',
-                image1: TickX,
-                image2: TickMark,
+                text: "Fine dining",
+                image: "/images/madefor5.png",
               },
               {
-                text: 'Website & Apps',
-                image1: TickX,
-                image2: TickMark,
-              },
-              {
-                text: 'Smart Upsell',
-                image1: TickX,
-                image2: TickMark,
-              },
-              {
-                text: 'Review Management',
-                image1: TickX,
-                image2: TickMark,
+                text: "Food trucks",
+                image: "/images/madefor6.png",
               },
             ].map((item, idx) => (
-              <tbody key={idx}>
-                <tr>
-                  <td>{item.text}</td>
-                  <td>
-                    <img
-                      src={item.image1}
-                      alt="Fuvii"
-                      width={100}
-                      height={100}
-                      className="h-[20px] w-auto mx-auto"
-                    />
-                  </td>
-                  <td>
-                    <img
-                      src={item.image2}
-                      alt="Fuvii"
-                      width={100}
-                      height={100}
-                      className="h-[20px] w-auto mx-auto"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            ))}
-            <tbody>
-              <tr>
-                <td>Cost</td>
-                <td className="text-center font-semibold">$250-500/month</td>
-                <td className="text-center font-semibold text-fuviiblue">$99/month</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div> */}
-      <div className="w-[95%] mx-auto bg-fuviiblue rounded-xl py-8 px-10 mt-14">
-        <h3 className="text-2xl text-white text-center font-bold">
-          Go Live in Just Hours
-        </h3>
-        <div className="flex flex-col sm:flex-row items-end mt-4 gap-5">
-          <div className="flex flex-col gap-3 flex-1">
-            {[
-              "No hardware required, We'll use your existing hardware.",
-              "Get up and running fast.",
-              "We'll help you set up your site, menu, and ordering system with minimal input.",
-              "You're live in hours - not days.",
-            ].map((text, idx) => (
-              <div key={idx} className="flex flex-row items-start gap-3">
+              <div
+                className="w-full sm:w-[30%] flex flex-row items-center gap-3"
+                key={idx}
+              >
                 <img
-                  src="/images/tick_mark1.png"
+                  src={item.image}
                   alt="Fuvii"
                   width={100}
                   height={100}
-                  className="h-[18px] w-auto relative top-1"
+                  className="h-[35px] w-auto"
                 />
-                <p className="text-base font-semibold text-white">{text}</p>
+                <p className="text-base font-semibold text-black">
+                  {item.text}
+                </p>
               </div>
             ))}
           </div>
-          <div
-          //className="block w-full sm:w-fit"
-          //href={"https://fuvii.com/merchant/signup"}
-          //target="_blank"
-          >
+        </div>
+
+        <div className="w-full bg-fuviiblue rounded-xl p-10 mt-14">
+          <h3 className="text-3xl text-white text-center font-bold">
+            What are you waiting for?
+          </h3>
+          <div className="mt-5 flex justify-center items-center">
             <button
               onClick={() => setShowSignup(true)}
-              className="w-full bg-white text-base font-semibold text-fuviiblue px-7 py-3 rounded-md cursor-pointer hover:bg-black hover:text-white"
+              className="bg-[#EA7C24] text-base font-semibold text-white px-7 py-3 rounded-md cursor-pointer hover:bg-black"
             >
               Sign Up Now
             </button>
           </div>
         </div>
       </div>
-      <div className="w-[92%] mx-auto p-10 shadow-[0_0_15px_rgba(0,0,0,0.3)] mt-14 rounded-lg">
-        <h2 className="text-3xl text-black font-bold text-center">Made For</h2>
-        <div className="flex flex-row flex-wrap gap-7 mt-8">
-          {[
-            {
-              text: "Single outlet restaurants",
-              image: "/images/madefor1.png",
-            },
-            {
-              text: "Cloud kitchens",
-              image: "/images/madefor2.png",
-            },
-            {
-              text: "Cafes and bakeries",
-              image: "/images/madefor3.png",
-            },
-            {
-              text: "Casual dining chains",
-              image: "/images/madefor4.png",
-            },
-            {
-              text: "Fine dining",
-              image: "/images/madefor5.png",
-            },
-            {
-              text: "Food trucks",
-              image: "/images/madefor6.png",
-            },
-          ].map((item, idx) => (
-            <div
-              className="w-full sm:w-[30%] flex flex-row items-center gap-3"
-              key={idx}
-            >
-              <img
-                src={item.image}
-                alt="Fuvii"
-                width={100}
-                height={100}
-                className="h-[35px] w-auto"
-              />
-              <p className="text-base font-semibold text-black">{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="w-[95%] mx-auto bg-fuviiblue rounded-xl p-10 mt-14">
-        <h3 className="text-3xl text-white text-center font-bold">
-          What are you waiting for?
-        </h3>
-        <div className="mt-5 flex justify-center items-center">
-          <button
-            onClick={() => setShowSignup(true)}
-            className="bg-[#EA7C24] text-base font-semibold text-white px-7 py-3 rounded-md cursor-pointer hover:bg-black"
-          >
-            Sign Up Now
-          </button>
-        </div>
-      </div>
+
       {loading && (
         <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">

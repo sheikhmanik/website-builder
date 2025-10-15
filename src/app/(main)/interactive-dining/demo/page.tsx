@@ -39,7 +39,7 @@ export default function InteractiveOrderDemo() {
   }
 
   return (
-    <>
+    <div className="w-full sm:max-w-4xl mx-auto">
       {userId ? (
         <>
           <div className="flex flex-col sm:flex-row items-center bg-black rounded-md px-5 py-3.5 mb-5">
@@ -82,7 +82,8 @@ export default function InteractiveOrderDemo() {
         restaurant={restaurant}
         onClose={() => {}}
         onBookTable={() => {
-          setShowBookDemo(true);
+          //setShowBookDemo(true);
+          push(`/table-reservation/demo`);
           //setShowScan(false);
           // router.push(
           //   `/${restaurant.city?.toLowerCase() ?? "chennai"}/restaurant/${
@@ -201,13 +202,13 @@ export default function InteractiveOrderDemo() {
         }}
       />
 
-      {showBookDemo && (
+      {/* {showBookDemo && (
         <div className="w-full h-dvh fixed left-0 top-0 z-50 bg-black/50">
           <div className="bg-white w-[95%] sm:w-[60%] mx-auto">
             <BookaTable onClose={() => setShowBookDemo(false)} />
           </div>
         </div>
-      )}
-    </>
+      )} */}
+    </div>
   );
 }

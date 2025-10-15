@@ -170,7 +170,17 @@ export default function ManageBusiness() {
       toast("Please select a brand from the list", { type: "error" });
       return;
     }
-    push("/dashboard/business/restaurant");
+    push(
+      `/dashboard/business/restaurant?businessId=${
+        data?.filter((b) => b.id == businessId)?.[0].id
+      }&businessName=${
+        data?.filter((b) => b.id == businessId)?.[0].name
+      }&brandId=${brandId}&brandName=${
+        data
+          ?.filter((b) => b.id == businessId)?.[0]
+          ?.brands.filter((item: any) => item.id === brandId)[0].name
+      }`
+    );
   };
 
   const uploadImageToS3 = async (photoUrl: string) => {

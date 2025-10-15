@@ -18,7 +18,9 @@ const LocationSearchPopup: FC<Props> = ({ onClose, onSelectItem }) => {
   >([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const sessionToken = useRef(window.crypto.randomUUID());
+  const sessionToken = useRef(
+    [...Array(24)].map(() => Math.random().toString(36)[2]).join("")
+  );
 
   useEffect(() => {
     if (!query.trim() || query.trim().length < 2) {

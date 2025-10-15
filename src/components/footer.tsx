@@ -95,6 +95,12 @@ export default function WebsiteFooter() {
               >
                 About Us
               </Link>
+              <Link
+                href={"/our-mission"}
+                className="text-sm text-white font-normal"
+              >
+                Our Misson
+              </Link>
               <Link href={"/terms"} className="text-sm text-white font-normal">
                 Terms & Conditions
               </Link>
