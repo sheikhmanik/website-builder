@@ -87,7 +87,9 @@ export default function LayoutFive({
   }
 
   function removeItem(id: number) {
-    setObjects((prev) => prev.filter((obj) => obj.id !== id));
+    if (objects.length > 3) {
+      setObjects((prev) => prev.filter((obj) => obj.id !== id));
+    }
   }
 
   function handleSave(newValue: string) {
