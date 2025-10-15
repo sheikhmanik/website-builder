@@ -8,28 +8,14 @@ import OrderHistory from "./comps/Order";
 import Bookings from "./comps/Bookings";
 
 export default function ProfilePage() {
-
-  const tabs = [
-    "Profile",
-    "LoyaltyPoints",
-    "OrderHistory",
-    "Bookings",
-  ];
+  const tabs = ["Profile", "LoyaltyPoints", "OrderHistory", "Bookings"];
   const [activeTab, setActiveTab] = useState("Profile");
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-5">
+    <div className="w-full max-w-7xl mx-auto px-5 bg-white rounded-md border-solid border-[1px] border-[#ccc] py-5">
       <div className="grid grid-cols-1 md:grid-cols-7 gap-5 w-full">
-        
         <div className="w-full md:col-span-2 h-full md:border-r-3 border-[#F1EFFF] pr-2 flex flex-col items-start justify-start">
-          <Image
-            alt="" 
-            width={500} 
-            height={500} 
-            src="/images/fuvii.png" 
-            className="w-16"
-          />
-          <div className="w-full flex flex-col items-start mt-7">
+          <div className="w-full flex flex-col items-start">
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -40,9 +26,11 @@ export default function ProfilePage() {
                     : "text-[#24242D]"
                 }`}
               >
-                {tab === "LoyaltyPoints" ? "Loyalty Points" :
-                tab === "OrderHistory" ? "Order History" :
-                tab}
+                {tab === "LoyaltyPoints"
+                  ? "Loyalty Points"
+                  : tab === "OrderHistory"
+                  ? "Order History"
+                  : tab}
               </button>
             ))}
             <button className="w-full py-4 rounded-lg text-start px-5 font-medium cursor-pointer text-[#24242D]">
@@ -52,21 +40,12 @@ export default function ProfilePage() {
         </div>
 
         <div className="md:col-span-5 mt-5">
-          {activeTab === "Profile" && (
-            <Profile/>
-          )}
-          {activeTab === "LoyaltyPoints" && (
-            <LoyaltyPoints/>
-          )}
-          {activeTab === "OrderHistory" && (
-            <OrderHistory/>
-          )}
-          {activeTab === "Bookings" && (
-            <Bookings/>
-          )}
+          {activeTab === "Profile" && <Profile />}
+          {activeTab === "LoyaltyPoints" && <LoyaltyPoints />}
+          {activeTab === "OrderHistory" && <OrderHistory />}
+          {activeTab === "Bookings" && <Bookings />}
         </div>
-        
       </div>
     </div>
-  )
+  );
 }

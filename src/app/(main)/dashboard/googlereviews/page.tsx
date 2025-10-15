@@ -6,19 +6,11 @@ import { format } from "date-fns";
 import StarRating from "../components/star_rating";
 import GoogleReviewCard from "./review_card";
 import Link from "next/link";
+import { getGbpReviews, getSavedGbpLocations } from "@/api";
+import { useRestaurant } from "@/context/restaurant_context";
 
 export default function ManageGoogleReviews() {
   const [loading, setLoading] = useState(false);
-  const [gbpToken, setGbpToken] = useState<string | null>(null);
-  const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [accounts, setAccounts] = useState<
-    {
-      name: string;
-      accountName: string;
-      type: string;
-      verificationState: string;
-    }[]
-  >([]);
   const [accountId, setAccountId] = useState<string | null>(null);
   const [locations, setLocations] = useState<
     {
@@ -45,27 +37,12 @@ export default function ManageGoogleReviews() {
       name: string;
     }[]
   >([]);
+  const { restaurant } = useRestaurant();
 
   useEffect(() => {
-    setGbpToken(window.localStorage.getItem("gbpToken"));
-  }, []);
-
-  useEffect(() => {
-    if (gbpToken) {
-      doGetAccessToken();
-    }
-  }, [gbpToken]);
-
-  useEffect(() => {
-    if (accessToken) {
-      doGetAccounts();
-    }
-  }, [accessToken]);
-
-  useEffect(() => {
-    if (!accountId) return;
-    doGetLocations();
-  }, [accountId]);
+    if (!restaurant) return;
+    loadSavedGbpInfo();
+  }, [restaurant]);
 
   useEffect(() => {
     if (accountId && locationId) {
@@ -73,72 +50,59 @@ export default function ManageGoogleReviews() {
     }
   }, [accountId, locationId]);
 
-  const doGetAccessToken = async () => {
-    if (!gbpToken) return;
-
+  const loadSavedGbpInfo = async () => {
+    if (!restaurant) return;
     setLoading(true);
-    const { data } = await axios.post("https://api.fuvii.com/gbp/post/token", {
-      token: gbpToken,
-    });
-    if (data) {
-      setAccessToken(data);
+    const resp = await getSavedGbpLocations(restaurant.brand.businessId);
+    if (resp) {
+      setAccountId(resp?.[0]?.accountId);
+      setLocations(
+        resp.map((r: any) => ({
+          name: r.locationId,
+          title: r.locationName,
+        }))
+      );
     }
     setLoading(false);
+  };
+
+  const connectGbpAccount = () => {
+    const windowRef = window.open(
+      "https://possier.com/oauth2",
+      "_blank",
+      "width=700,height=600"
+    );
+
+    const checkChildClosed = setInterval(() => {
+      if (windowRef?.closed) {
+        clearInterval(checkChildClosed);
+        console.log("Child window was closed");
+        // Do any cleanup or state update here
+      }
+    }, 500);
   };
 
   const selectedLocation: any = useMemo(() => {
     return locations.find((l) => l.name == locationId);
   }, [locationId]);
 
-  const doGetAccounts = async () => {
-    setLoading(true);
-    const { data } = await axios.get(
-      "https://mybusinessaccountmanagement.googleapis.com/v1/accounts",
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
-
-    if (data?.accounts) {
-      setAccounts(data.accounts);
-      if (data.accounts.length == 1) {
-        setAccountId(data.accounts[0].name);
-      }
-    }
-    setLoading(false);
-  };
-
-  const doGetLocations = async () => {
-    setLoading(true);
-    const { data } = await axios.get(
-      `https://mybusinessbusinessinformation.googleapis.com/v1/${accountId}/locations?readMask=name,title,storeCode,metadata,storefrontAddress,websiteUri`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
-
-    if (data?.locations) {
-      setLocations(data.locations);
-    }
-    setLoading(false);
-  };
-
   const doGetReviews = async () => {
-    if (!accountId || !locationId) return;
+    if (!accountId || !locationId || !restaurant) return;
 
     setLoading(true);
-    const { data } = await axios.get(
-      `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/reviews`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+    // const { data } = await axios.get(
+    //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/reviews`,
+    //   {
+    //     headers: {
+    //       Authorization: `Bearer ${accessToken}`,
+    //     },
+    //   }
+    // );
+    const data = await getGbpReviews({
+      businessId: restaurant?.brand.businessId,
+      locationId,
+      accountId,
+    });
     setReviews(data?.reviews ?? []);
     setLoading(false);
   };
@@ -151,55 +115,25 @@ export default function ManageGoogleReviews() {
         </h2>
       </div>
       <div className="mt-5">
-        {accounts.length == 0 && (
+        {locations.length == 0 && (
           <div className="mt-5">
             <p className="text-base font-medium">
               Connect Your Google Business Profile
             </p>
-            <Link
+            <button
+              onClick={() => connectGbpAccount()}
               className="inline-block bg-fuviiblue px-5 py-3 text-base font-medium text-white rounded-md mt-3"
-              href="https://possier.com/oauth2"
+              //href="https://possier.com/oauth2"
             >
               Connect Now
-            </Link>
-          </div>
-        )}
-        {accounts.length > 1 && (
-          <div className="mt-5">
-            <p className="text-base font-medium">Choose an Account to Manage</p>
-            <div className="mt-5 flex flex-row flex-wrap gap-5">
-              {accounts.map((ac) => (
-                <div
-                  key={ac.accountName}
-                  className="w-[30%] max-w-[400px] p-5 border-solid border-[1px] border-[#aaa] rounded-md"
-                >
-                  <p className="text-sm">Account Name:</p>
-                  <h2 className="text-lg font-medium">{ac.accountName}</h2>
-                  <p className="text-xs font-medium mt-1">
-                    {ac.verificationState}
-                  </p>
-                  {accountId == ac.name ? (
-                    <button className="w-full py-2 bg-black text-white font-medium text-base rounded-md mt-3">
-                      Selected Account
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setAccountId(ac.name)}
-                      className="w-full py-2 bg-fuviiblue text-white font-medium text-base rounded-md mt-3"
-                    >
-                      Select this Account
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+            </button>
           </div>
         )}
 
         {locations.length > 0 && (
           <div className="mt-5">
             <p className="text-base font-medium">
-              Choose a Location / GBP Account to Create GBP Post
+              Choose a Location / GBP Account to view Reviews
             </p>
             <div className="mt-5 flex flex-row flex-wrap gap-5">
               {locations.map((ac) => (
@@ -227,15 +161,17 @@ export default function ManageGoogleReviews() {
           </div>
         )}
 
-        {reviews.length > 0 && (
+        {accountId && locationId && restaurant && reviews.length > 0 && (
           <>
             <h2 className="text-lg font-medium mt-5">Latest Reviews</h2>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {reviews.map((r) => (
                 <GoogleReviewCard
                   key={r.reviewId}
+                  accountId={accountId}
+                  locationId={locationId}
+                  businessId={restaurant.brand.businessId!}
                   item={r}
-                  accessToken={accessToken}
                   location={selectedLocation}
                 />
               ))}

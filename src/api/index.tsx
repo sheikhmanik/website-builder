@@ -550,3 +550,67 @@ export const searchItems = async (query: string) => {
   const { data } = await API.post("/hashtag/search", { query });
   return data;
 };
+
+export const getGbpAccounts = async (code: string, businessId: string) => {
+  const { data } = await API.post("/gbp/accounts/get", { code, businessId });
+  return data;
+};
+
+export const getGbpLocations = async (
+  businessId: string,
+  accountId: string
+) => {
+  const { data } = await API.post("/gbp/locations/get", {
+    businessId,
+    accountId,
+  });
+  return data;
+};
+
+export const saveGbpLocations = async (payload: {
+  businessId: string;
+  accountId: string;
+  accountName?: string;
+  locationIds: {
+    name: string;
+    title: string;
+  }[];
+}) => {
+  const { data } = await API.post("/gbp/locations/save", payload);
+  return data;
+};
+
+export const getSavedGbpLocations = async (businessId: string) => {
+  const { data } = await API.post("/gbp/locations/list/all", businessId);
+  return data;
+};
+
+export const getGbpReviews = async (payload: {
+  businessId: string;
+  accountId: string;
+  locationId: string;
+}) => {
+  const { data } = await API.post("/gbp/reviews/get", payload);
+  return data;
+};
+
+export const removeGbpReviewReply = async (payload: {
+  businessId: string;
+  accountId: string;
+  locationId: string;
+  reviewId: string;
+}) => {
+  const { data } = await API.post("/gbp/reviews/reply/remove", payload);
+  return data;
+};
+
+export const postGbpReviewReply = async (payload: {
+  businessId: string;
+  accountId: string;
+  locationId: string;
+  reviewId: string;
+  comment: string;
+}) => {
+  const { data } = await API.post("/gbp/reviews/reply/post", payload);
+  return data;
+};

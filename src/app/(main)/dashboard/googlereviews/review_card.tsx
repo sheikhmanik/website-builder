@@ -4,9 +4,13 @@ import StarRating from "../components/star_rating";
 import Loading from "../components/loading";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { postGbpReviewReply, removeGbpReviewReply } from "@/api";
 
 type Props = {
-  accessToken: string | null;
+  //accessToken: string | null;
+  accountId: string;
+  locationId: string;
+  businessId: string;
   location: any;
   item: {
     reviewId: string;
@@ -26,7 +30,13 @@ type Props = {
   };
 };
 
-const GoogleReviewCard: FC<Props> = ({ item, accessToken, location }) => {
+const GoogleReviewCard: FC<Props> = ({
+  item,
+  location,
+  accountId,
+  locationId,
+  businessId,
+}) => {
   const [loading, setLoading] = useState(false);
   const [review, setReview] = useState(item);
   const [replyContent, setReplyContent] = useState("");
@@ -65,28 +75,36 @@ const GoogleReviewCard: FC<Props> = ({ item, accessToken, location }) => {
   };
 
   const doPostReply = async () => {
-    if (!replyContent || !accessToken) return;
+    if (!replyContent) return;
 
     const resp = confirm("Do you want to post this reply?");
     if (resp) {
       setLoading(true);
-      const url = `https://mybusiness.googleapis.com/v4/${review.name}/reply`;
+      // const url = `https://mybusiness.googleapis.com/v4/${review.name}/reply`;
 
-      const response = await axios.put(
-        url,
-        {
-          comment: replyContent, // your reply
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      // const response = await axios.put(
+      //   url,
+      //   {
+      //     comment: replyContent, // your reply
+      //   },
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${accessToken}`,
+      //       "Content-Type": "application/json",
+      //     },
+      //   }
+      // );
+
+      const response = await postGbpReviewReply({
+        businessId,
+        accountId,
+        locationId,
+        reviewId: review.name,
+        comment: replyContent,
+      });
 
       //console.log("Reply posted:", response.data);
-      if (response?.data?.comment) {
+      if (response?.comment) {
         setReplyContent("");
         setReview({ ...review, reviewReply: response.data });
         toast.success("Reply successfully posted");
@@ -99,12 +117,19 @@ const GoogleReviewCard: FC<Props> = ({ item, accessToken, location }) => {
     const resp = confirm("Do you want to remove this reply?");
     if (resp) {
       setLoading(true);
-      const url = `https://mybusiness.googleapis.com/v4/${review.name}/reply`;
+      // const url = `https://mybusiness.googleapis.com/v4/${review.name}/reply`;
 
-      const response = await axios.delete(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
+      // const response = await axios.delete(url, {
+      //   headers: {
+      //     Authorization: `Bearer ${accessToken}`,
+      //   },
+      // });
+
+      await removeGbpReviewReply({
+        businessId,
+        accountId,
+        locationId,
+        reviewId: review.name,
       });
 
       setReview({ ...review, reviewReply: undefined });

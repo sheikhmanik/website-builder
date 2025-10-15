@@ -827,3 +827,19 @@ export const updateMarketingSettings = async (payload: {
   const { data } = await API.post("/marketing/settings/update", payload);
   return data;
 };
+
+export const getGoogleReviewSettings = async (businessId: string) => {
+  const { data } = await API.post("/googlereviews/settings/get", {
+    businessId,
+  });
+  return data;
+};
+
+export const updateGoogleReviewSSettings = async (payload: {
+  businessId: string;
+  isOn: boolean;
+  pastReplyCount: number;
+}) => {
+  const { data } = await API.post("/googlereviews/settings/update", payload);
+  return data;
+};

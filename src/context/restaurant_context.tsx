@@ -14,6 +14,7 @@ import { Business, Restaurant } from "../types";
 //import { useAuth } from "../context/auth_context";
 import { getRestaurantByOwnerId, getRestaurants } from "../api";
 import { useUser } from "./user_context";
+import Loading from "@/components/shimmer_loading";
 //import ChooseRestaurant from "../components/choose_restaurant";
 
 interface Props {
@@ -102,6 +103,10 @@ const RestaurantContextProvider: FC<{ children: ReactNode }> = ({
       }
     }
   }, [restaurants]);
+
+  if (token && restaurants.length === 0) {
+    return <Loading />;
+  }
 
   return (
     <LocalStateProvider

@@ -273,19 +273,19 @@ export default function AdminNavigation() {
               Latest Reviews
             </Link>
             <Link
-              href={"#"}
+              href={"/dashboard/googlereviews/autoreply"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-black hover:font-semibold hover:underline"
             >
               Auto Reply Settings
             </Link>
-            <Link
+            {/* <Link
               href={"#"}
               onClick={() => setShowMenu(false)}
               className="text-sm text-black hover:font-semibold hover:underline"
             >
               Settings
-            </Link>
+            </Link> */}
           </div>
         </div>
         <button

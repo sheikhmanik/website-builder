@@ -18,9 +18,10 @@ import LoginTerms from "./login_terms";
 type Props = {
   onCancel: () => void;
   onComplete: (userId: string) => void;
+  showAsPage?: boolean;
 };
 
-const Login: FC<Props> = ({ onCancel, onComplete }) => {
+const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
   const [code, setCode] = useState("91");
   const [username, setUsername] = useState("");
   const [showTerms, setShowTerms] = useState(false);
@@ -378,13 +379,27 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
   };
 
   return (
-    <div className="fixed w-full h-full bg-black/30 left-0 top-0 z-50">
+    <div
+      className={`${
+        showAsPage
+          ? "w-full"
+          : "fixed w-full h-full bg-black/30 left-0 top-0 z-50"
+      }`}
+    >
       <div className="w-full sm:w-[60%] h-full mx-auto relative">
         {profileId ? (
-          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+          <div
+            className={`${
+              showAsPage
+                ? "bg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
+            }`}
+          >
             <div className="flex flex-row items-center">
               <h2 className="text-base font-bold flex-1">Update Profile</h2>
-              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              {!showAsPage && (
+                <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              )}
             </div>
             <form
               method="post"
@@ -422,10 +437,18 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
             </form>
           </div>
         ) : isOtpSent ? (
-          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+          <div
+            className={`${
+              showAsPage
+                ? "bbg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
+            }`}
+          >
             <div className="flex flex-row items-center">
               <h2 className="text-base font-bold flex-1">Verify OTP</h2>
-              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              {!showAsPage && (
+                <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              )}
             </div>
             <form
               method="post"
@@ -467,10 +490,18 @@ const Login: FC<Props> = ({ onCancel, onComplete }) => {
             </form>
           </div>
         ) : (
-          <div className="h-[80%] bg-white w-full absolute left-0 bottom-0 p-5">
+          <div
+            className={`${
+              showAsPage
+                ? "bg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
+            }`}
+          >
             <div className="flex flex-row items-center">
               <h2 className="text-base font-bold flex-1">Login / Signup</h2>
-              <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              {!showAsPage && (
+                <IoIosClose size={35} color="#000" onClick={() => onCancel()} />
+              )}
             </div>
             <form
               method="post"
