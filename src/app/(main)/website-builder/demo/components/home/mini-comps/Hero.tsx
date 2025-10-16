@@ -145,7 +145,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   }, [layout, header, subHeader, image, buttons, dataFetched]);
 
   return (
-    <>
+    <div className="">
       <div className="relative container mx-auto">
         <div className="absolute top-13 right-3 flex bg-orange-500 rounded z-30">
           {[
@@ -419,6 +419,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
-    </>
+    </div>
   );
 }
