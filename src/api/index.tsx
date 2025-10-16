@@ -623,6 +623,6 @@ export const createGbpPost = async (payload: {
   topicType: string;
   callToAction: any;
 }) => {
-  const { data } = await API.post("/gbp/reviews/reply/post", payload);
+  const { data } = await API.post("/gbp/post/send", payload);
   return data;
 };

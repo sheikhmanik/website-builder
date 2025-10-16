@@ -1,17 +1,32 @@
 export default function ReviewBoostAgent() {
   return (
-    <div className="container mx-auto flex flex-col gap-15 mt-15 px-5">
-      
+    <div className="container mx-auto flex flex-col gap-15 mt-5 sm:mt-15 px-5">
       {/* Hero */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
         <div className="flex flex-col items-start justify-start gap-5">
-          <p className="text-3xl sm:text-4xl md:text-5xl font-bold">Review Boost Agent</p>
-          <p className="text-lg sm:text-xl font-medium">Your 24/7 AI Manager for Reviews, Reputation, and Insights.</p>
-          <p className="">Your restaurant gets reviews every day - but replying to each one and understanding what customers truly feel takes time. The Fuvii Review Reply Agent does both. It automatically reads, understands, and responds to every review while analyzing feedback to uncover your strengths and weaknesses.
-          With AI-powered sentiment intelligence and performance insights, you can now build trust, improve SEO, and make smarter business decisions - all from your reviews.</p>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold">
+            Review Boost Agent
+          </p>
+          <p className="text-lg sm:text-xl font-medium">
+            Your 24/7 AI Manager for Reviews, Reputation, and Insights.
+          </p>
+          <p className="">
+            Your restaurant gets reviews every day - but replying to each one
+            and understanding what customers truly feel takes time. The Fuvii
+            Review Reply Agent does both. It automatically reads, understands,
+            and responds to every review while analyzing feedback to uncover
+            your strengths and weaknesses. With AI-powered sentiment
+            intelligence and performance insights, you can now build trust,
+            improve SEO, and make smarter business decisions - all from your
+            reviews.
+          </p>
         </div>
         <div className="flex items-center justify-end w-full">
-          <img src="/images/review-hero.png" alt="" className="object-contain md:max-h-[400px]" />
+          <img
+            src="/images/review-hero.png"
+            alt=""
+            className="object-contain md:max-h-[400px]"
+          />
         </div>
       </div>
 
@@ -19,7 +34,10 @@ export default function ReviewBoostAgent() {
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="flex flex-col items-start justify-start gap-3">
           <p className="text-2xl sm:text-3xl font-bold">Why It Matters</p>
-          <p className="font-semibold">Every review tells a story - not just about a single visit, but about your restaurant’s performance overall.</p>
+          <p className="font-semibold">
+            Every review tells a story - not just about a single visit, but
+            about your restaurant’s performance overall.
+          </p>
         </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
@@ -46,7 +64,11 @@ export default function ReviewBoostAgent() {
             </div>
           </div>
           <div className="flex items-center justify-center">
-            <img src="/images/review-1.png" alt="" className="w-full object-contain md:max-h-[400px]" />
+            <img
+              src="/images/review-1.png"
+              alt=""
+              className="w-full object-contain md:max-h-[400px]"
+            />
           </div>
         </div>
       </div>
@@ -55,7 +77,10 @@ export default function ReviewBoostAgent() {
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="space-y-2">
           <p className="text-2xl sm:text-3xl font-bold">How It Works</p>
-          <p className="font-semibold">Every review tells a story - not just about a single visit, but about your restaurant’s performance overall.</p>
+          <p className="font-semibold">
+            Every review tells a story - not just about a single visit, but
+            about your restaurant’s performance overall.
+          </p>
         </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
@@ -66,28 +91,46 @@ export default function ReviewBoostAgent() {
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
                 <span className="font-semibold">2.</span>
-                <p>Understands Context - tone, sentiment, keywords, and intent.</p>
+                <p>
+                  Understands Context - tone, sentiment, keywords, and intent.
+                </p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
                 <span className="font-semibold">3.</span>
-                <p>Generates Smart Replies - SEO-friendly, brand-aligned, and natural.</p>
+                <p>
+                  Generates Smart Replies - SEO-friendly, brand-aligned, and
+                  natural.
+                </p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
                 <span className="font-semibold">4.</span>
-                <p>Analyzes Feedback Trends - summarizes common compliments and complaints.</p>
+                <p>
+                  Analyzes Feedback Trends - summarizes common compliments and
+                  complaints.
+                </p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
                 <span className="font-semibold">5.</span>
-                <p>Delivers Insights - actionable data on what’s working and what needs attention.</p>
+                <p>
+                  Delivers Insights - actionable data on what’s working and what
+                  needs attention.
+                </p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
                 <span className="font-semibold">6.</span>
-                <p>It’s not just replying - it’s learning continuously from your customers.</p>
+                <p>
+                  It’s not just replying - it’s learning continuously from your
+                  customers.
+                </p>
               </li>
             </ol>
           </div>
           <div className="flex items-center justify-center">
-            <img src="/images/review-2.png" alt="" className="w-full object-contain md:max-h-[400px]" />
+            <img
+              src="/images/review-2.png"
+              alt=""
+              className="w-full object-contain md:max-h-[400px]"
+            />
           </div>
         </div>
       </div>
@@ -95,8 +138,14 @@ export default function ReviewBoostAgent() {
       {/* Component 3 */}
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="flex flex-col items-start justify-start gap-3">
-          <p className="text-2xl sm:text-3xl font-bold">Insights & Analytics - Turn Reviews into Growth Data</p>
-          <p className="">The Review Reply Agent doesn’t stop at replies. It learns from every piece of feedback and gives you a clear snapshot of your restaurant’s performance over time.</p>
+          <p className="text-2xl sm:text-3xl font-bold">
+            Insights & Analytics - Turn Reviews into Growth Data
+          </p>
+          <p className="">
+            The Review Reply Agent doesn’t stop at replies. It learns from every
+            piece of feedback and gives you a clear snapshot of your
+            restaurant’s performance over time.
+          </p>
         </div>
         <div className="flex flex-col gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-5">
@@ -105,7 +154,10 @@ export default function ReviewBoostAgent() {
               <li>Most praised dishes and service highlights</li>
               <li>Common complaints or recurring issues</li>
               <li>Changes in customer satisfaction and rating trends</li>
-              <li>Emerging topics (e.g., “delivery speed”, “staff behavior”, “ambience”)</li>
+              <li>
+                Emerging topics (e.g., “delivery speed”, “staff behavior”,
+                “ambience”)
+              </li>
               <li>Keyword-based sentiment scores by category</li>
             </ul>
           </div>
@@ -120,7 +172,6 @@ export default function ReviewBoostAgent() {
           </div>
         </div>
       </div>
-
     </div>
   );
 }
