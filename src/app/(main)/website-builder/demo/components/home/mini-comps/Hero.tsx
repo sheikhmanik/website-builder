@@ -7,9 +7,7 @@ import {
   FilePlus2,
   Plus,
   RotateCw,
-  Save,
   SquarePen,
-  Trash,
   Upload,
   WandSparkles,
 } from "lucide-react";
@@ -28,12 +26,11 @@ type CustomButton = {
 };
 
 import { homepageMetadata } from "../../metadata/homepage";
+import { useFont } from "../../store/FontContext";
 
-export default function Hero({
-  openModalButton,
-}: {
-  openModalButton: () => void;
-}) {
+export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
+  
+  const { primary, secondary, availableFonts } = useFont();
   const [layout, setLayout] = useState<number>(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
@@ -209,7 +206,7 @@ export default function Hero({
           <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
               <h1
-                className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center"
+                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -221,7 +218,7 @@ export default function Hero({
             </div>
             <div className="relative group px-8">
               <h2
-                className="text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black text-center"
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black text-center`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />

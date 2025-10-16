@@ -193,8 +193,8 @@ export default function LayoutOne({
       style={{ color: theme["--text"] }}
     >
 
-      <div className="container relative mx-auto">
-        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+      <div className="container relative">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30 mr-5">
           {[
             {
               icon: <FilePlus2 size={15} />,

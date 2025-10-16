@@ -6,10 +6,8 @@ import React, {
   useState,
   useEffect,
   ReactNode,
-  useCallback,
 } from "react";
 import axios from "axios";
-import { debounce } from "lodash";
 
 type HomepageSections = {
   blogs?: any[];

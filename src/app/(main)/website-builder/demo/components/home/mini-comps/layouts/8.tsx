@@ -141,9 +141,9 @@ export default function LayoutEight({
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>
       
-      <div className="container relative mx-auto">
+      <div className="container relative">
         {/* Control Buttons */}
-        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30 mr-5">
           {[
             {
               icon: <FilePlus2 size={15} />,

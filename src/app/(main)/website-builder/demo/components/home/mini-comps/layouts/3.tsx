@@ -192,8 +192,8 @@ export default function LayoutThree({
       className="relative container mx-auto px-5 pt-15"
       style={{ color: theme["--text"] }}
     >
-      <div className="relative mx-auto">
-        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+      <div className="container relative">
+        <div className="absolute right-0 flex bg-orange-500 rounded z-30 mr-5">
           {[
             {
               icon: <FilePlus2 size={15} />,
