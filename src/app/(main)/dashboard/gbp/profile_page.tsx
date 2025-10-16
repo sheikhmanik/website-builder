@@ -427,33 +427,6 @@ export default function GoogleProfilePage() {
     if (!resp || !gbpContent) return;
 
     setLoading(true);
-    // const { data } = await axios.post(
-    //   `https://mybusiness.googleapis.com/v4/${accountId}/${locationId}/localPosts`,
-    //   {
-    //     summary: gbpContent.summary,
-    //     topicType:
-    //       postType == "update"
-    //         ? "STANDARD"
-    //         : postType == "events"
-    //         ? "EVENT"
-    //         : "OFFER",
-    //     /*STANDARD → general announcement / news
-    //     EVENT → event post
-    //     OFFER → promotion or discount
-    //     PRODUCT → product-specific post*/
-    //     callToAction: {
-    //       actionType: "LEARN_MORE",
-    //       url: "https://fuvii.com",
-    //     },
-    //     languageCode: "en-US",
-    //   },
-    //   {
-    //     headers: {
-    //       Authorization: `Bearer ${accessToken}`,
-    //     },
-    //   }
-    // );
-
     const data = await createGbpPost({
       businessId: restaurant?.brand.businessId,
       accountId,

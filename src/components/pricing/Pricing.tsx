@@ -987,8 +987,8 @@ export default function Pricing() {
                     </div>
                     <div className="flex flex-col text-sm">
                       <p>• Unlimited text post</p>
-                      <p>• 10 Free Image post</p>
-                      <p>• 3 Free 10 sec video post</p>
+                      <p>• 50 Free Image post</p>
+                      <p>• 10 Free 10 sec video post</p>
                     </div>
                     <p className="text-sm mt-2">Post that overage:</p>
                     <div className="flex flex-col text-sm">
