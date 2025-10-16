@@ -209,7 +209,7 @@ export default function Hero({
           <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
               <h1
-                className="text-emerald-900 text-3xl sm:text-4xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center"
+                className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center"
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -252,7 +252,7 @@ export default function Hero({
               ))}
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-10 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}

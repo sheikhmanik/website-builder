@@ -117,7 +117,7 @@ export default function AddButtonModal({
         )}
 
         {addSection === "layout" && (
-          <div className="w-full space-y-5 max-h-[60vh] overflow-y-auto p-2">
+          <div className="w-full space-y-5 max-h-[60vh] overflow-y-auto p-2 text-black">
 
             {/* Basic */}
             <div>
@@ -313,10 +313,10 @@ export default function AddButtonModal({
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 h-full w-full">
                   <p className="text-xs">Timeline</p>
                   <div
-                    className={`${selectedLayout === "layout7" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                    className={`${selectedLayout === "layout7" ? "ring-2 ring-blue-500" : ""} w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer h-full`}
                     onClick={() => {
                       if (selectedLayout === "layout7") {
                         setSelectedLayout(null);
@@ -341,6 +341,64 @@ export default function AddButtonModal({
                         <div className="bg-gray-300 h-3 w-3 border border-gray-400 rounded-full"></div>
                         <div className="border border-gray-400 rounded-lg h-3 w-full"></div>
                       </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <p className="text-xs">Showcase</p>
+                  <div
+                    className={`${
+                      selectedLayout === "layout8" ? "ring-2 ring-blue-500" : ""
+                    } w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                    onClick={() => {
+                      if (selectedLayout === "layout8") {
+                        setSelectedLayout(null);
+                        onSelectItem(null as any);
+                      } else {
+                        setSelectedLayout("layout8");
+                        onSelectItem("layout8");
+                      }
+                    }}
+                  >
+                    {/* Text section */}
+                    <div className="w-full flex flex-col items-start gap-1">
+                      <div className="w-1/2 mx-auto h-3 border border-gray-400 rounded-full bg-gray-100"></div>
+                      <div className="w-full h-3 border border-gray-400 rounded-full bg-gray-100"></div>
+                    </div>
+
+                    {/* Image section */}
+                    <div className="w-full py-3 border border-gray-400 rounded-lg bg-gray-100 flex items-center justify-center">
+                      <img src="/images/img-icon.png" alt="" className="w-6 p-[1px]" />
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex flex-col gap-1">
+                  <p className="text-xs">Spotlight</p>
+                  <div
+                    className={`${
+                      selectedLayout === "layout9" ? "ring-2 ring-blue-500" : ""
+                    } w-full border border-gray-400 flex flex-col items-center justify-center p-2 rounded-lg gap-2 cursor-pointer`}
+                    onClick={() => {
+                      if (selectedLayout === "layout9") {
+                        setSelectedLayout(null);
+                        onSelectItem(null as any);
+                      } else {
+                        setSelectedLayout("layout9");
+                        onSelectItem("layout9");
+                      }
+                    }}
+                  >
+                    {/* Text section */}
+                    <div className="w-full flex flex-col items-start gap-1">
+                      <div className="w-full h-3 border border-gray-400 rounded-full bg-gray-100"></div>
+                      <div className="w-1/2 mx-auto h-3 border border-gray-400 rounded-full bg-gray-100"></div>
+                    </div>
+
+                    {/* Image section */}
+                    <div className="w-full py-3 border border-gray-400 rounded-lg bg-gray-100 flex items-center justify-center">
+                      <img src="/images/img-icon.png" alt="" className="w-6 p-[1px]" />
                     </div>
                   </div>
                 </div>

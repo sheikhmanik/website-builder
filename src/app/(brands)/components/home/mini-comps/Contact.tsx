@@ -141,17 +141,17 @@ export default function MiniContactDetails() {
                     </div>
                     <div className="relative group">
                         <p
-                            className="text-lg sm:text-xl text-center max-w-md"
+                            className="text-lg sm:text-xl text-center"
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
                     </div>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-5 mt-6">
+                    <div className="flex flex-wrap items-center justify-center w-full gap-5 md:gap-10 mt-6">
                         <div className="flex flex-col items-center justify-center gap-1">
                             <Mail className="w-6 h-6 text-orange-500" />
                             <div className="relative group">
                                 <p
-                                    className="text-lg sm:text-xl text-center max-w-md"
+                                    className="text-lg sm:text-xl"
                                     dangerouslySetInnerHTML={{ __html: email }}
                                 />
                             </div>
@@ -160,7 +160,7 @@ export default function MiniContactDetails() {
                             <MapPin className="w-6 h-6 text-orange-500" />
                             <div className="relative group">
                                 <p
-                                    className="text-lg sm:text-xl text-center max-w-md"
+                                    className="text-lg sm:text-xl"
                                     dangerouslySetInnerHTML={{ __html: address }}
                                 />
                             </div>
@@ -169,7 +169,7 @@ export default function MiniContactDetails() {
                             <Phone className="w-6 h-6 text-orange-500" />
                             <div className="relative group">
                                 <p
-                                    className="text-lg sm:text-xl text-center max-w-md"
+                                    className="text-lg sm:text-xl"
                                     dangerouslySetInnerHTML={{ __html: number }}
                                 />
                             </div>

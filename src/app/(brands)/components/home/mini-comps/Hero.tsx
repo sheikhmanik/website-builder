@@ -44,10 +44,10 @@ export default function Hero() {
                         className="w-full h-full object-cover"
                     />
                     
-                    <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
+                    <div className="absolute top-18 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
                         <div className="relative group">
                             <h1
-                                className="text-emerald-900 text-3xl sm:text-4xl font-semibold text-center"
+                                className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
@@ -57,7 +57,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
                             />
                         </div>
-                        <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                        <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                             {buttons.map((button: CustomButton) => (
                                 <div key={button.id} className="relative">
                                     <a

@@ -26,6 +26,8 @@ import LayoutFour from "./mini-comps/layouts/4";
 import LayoutFive from "./mini-comps/layouts/5";
 import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
+import LayoutEight from "./mini-comps/layouts/8";
+import LayoutNine from "./mini-comps/layouts/9";
 import CardOne from "./mini-comps/layouts/Card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
@@ -51,6 +53,8 @@ export type Comp =
   | "layout5"
   | "layout6"
   | "layout7"
+  | "layout8"
+  | "layout9"
   | "card1"
   | "card2"
   | "card3"
@@ -84,6 +88,8 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
   layout5: LayoutFive,
   layout6: LayoutSix,
   layout7: LayoutSeven,
+  layout8: LayoutEight,
+  layout9: LayoutNine,
   card1: CardOne,
   card2: CardTwo,
   card3: CardThree,
@@ -135,6 +141,8 @@ export default function Homepage() {
     { id: randomString(10), type: "layout5" },
     { id: randomString(10), type: "layout6" },
     { id: randomString(10), type: "layout7" },
+    { id: randomString(10), type: "layout8" },
+    { id: randomString(10), type: "layout9" },
     { id: randomString(10), type: "card1" },
     { id: randomString(10), type: "card2" },
     { id: randomString(10), type: "card3" },
