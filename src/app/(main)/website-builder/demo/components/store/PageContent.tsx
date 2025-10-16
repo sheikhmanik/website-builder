@@ -76,24 +76,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  // const debouncedSendContent = useCallback(
-  //   debounce(sendContentToAPI, 1000),
-  //   []
-  // );
-
-  // // Whenever content changes, trigger API call
-  // useEffect(() => {
-  //   if (Object.keys(content).length > 0) {
-  //     debouncedSendContent(content);
-  //   }
-  // }, [content, debouncedSendContent]);
-
   useEffect(() => {
     sendContentToAPI(content);
-    console.log(content);
   }, [content]);
 
-  // Function for child components to update
   const updateSection = (
     page: keyof PageContentType,
     section: string,

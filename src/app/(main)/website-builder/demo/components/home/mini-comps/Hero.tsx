@@ -26,11 +26,11 @@ type CustomButton = {
 };
 
 import { homepageMetadata } from "../../metadata/homepage";
-import { useFont } from "../../store/FontContext";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
   
-  const { primary, secondary, availableFonts } = useFont();
+  const { primary, secondary } = useFont();
   const [layout, setLayout] = useState<number>(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
@@ -231,7 +231,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
               {buttons.map((button) => (
-                <div key={button.id} className="relative">
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                   <a
                     style={{
                       backgroundColor: button.bgColor,
@@ -274,7 +274,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
           <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3">
             <div className="relative group">
               <p
-                className="text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -287,7 +287,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="relative group">
               <p
-                className="text-2xl sm:text-3xl font-bold max-w-md border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -344,7 +344,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
           <div className="absolute z-10 bg-black/50 backdrop-blur-md rounded-2xl p-6 text-center max-w-lg mx-auto">
             <div className="relative group">
               <h1
-                className="text-orange-400 text-lg font-semibold border border-transparent hover:border-dashed hover:border-gray-300"
+                className={`${availableFonts[primary].className} text-orange-400 text-lg font-semibold border border-transparent hover:border-dashed hover:border-gray-300`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -356,7 +356,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group">
               <h2
-                className="text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300"
+                className={`${availableFonts[secondary].className} text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -375,7 +375,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                       backgroundColor: button.bgColor,
                       color: button.textColor,
                     }}
-                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    className={`${availableFonts[secondary].className} px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer`}
                     onClick={() => {
                       setIsButtonModification(true);
                       setEditingButtonId(button.id);

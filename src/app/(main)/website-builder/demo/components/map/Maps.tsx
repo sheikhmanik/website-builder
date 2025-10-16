@@ -17,11 +17,13 @@ import Maps from "./address.json";
 import { useTheme } from "../theme/ThemeContext";
 import { usePageContent } from "../store/PageContent";
 import { mapMetadata } from "../metadata/map";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function Map() {
   const [metadata, setMetadata] = useState(mapMetadata);
 
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -247,7 +249,7 @@ export default function Map() {
               </div>
               <div className="relative group">
                 <h2
-                  className="text-lg sm:text-xl mt-2 border border-transparent hover:border-dashed group-hover:border-[var(--foreground)] p-1"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mt-2 border border-transparent hover:border-dashed group-hover:border-[var(--foreground)] p-1`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -261,7 +263,7 @@ export default function Map() {
           </div>
 
           {layout === 1 && (
-            <div className="flex flex-col-reverse md:flex-row gap-6">
+            <div className={`${availableFonts[secondary].className} flex flex-col-reverse md:flex-row gap-6`}>
               <div
                 className="w-full md:w-96 max-h-64 md:max-h-96 overflow-y-auto space-y-4 border border-[var(--border)] p-3 shadow-2xl"
                 style={{

@@ -18,11 +18,13 @@ import { useTheme } from "../theme/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { aboutUsMetadata } from "../metadata/about";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function AboutUs() {
   const [metadata, setMetadata] = useState(aboutUsMetadata);
 
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
   const { updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
@@ -210,7 +212,7 @@ export default function AboutUs() {
 
                   <div className="relative group">
                     <p
-                      className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
+                      className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl`}
                       onClick={() => handleEditClick("subHeader")}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
@@ -251,7 +253,7 @@ export default function AboutUs() {
                     onClick={() => handleEditClick("foundingHeader")}
                   />
                 </div>
-                <div className="border-l-4 border-orange-500 pl-8 space-y-12">
+                <div className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}>
                   <div className="p-4 bg-black/5 rounded-xl">
                     <div className="relative group">
                       <p
@@ -305,7 +307,7 @@ export default function AboutUs() {
 
                     <div className="relative group">
                       <p
-                        className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+                        className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start`}
                         onClick={() => handleEditClick("subHeader")}
                         dangerouslySetInnerHTML={{ __html: subHeader }}
                       />
@@ -359,8 +361,7 @@ export default function AboutUs() {
                 </div>
 
                 <div
-                  className="bg-black/5 mb-8 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow"
-                  // style={{ backgroundColor: theme["--button-bg"], color: theme["--button-text"] }}
+                  className={`${availableFonts[secondary].className} bg-black/5 mb-8 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}
                 >
                   <div className="relative group">
                     <p
@@ -376,10 +377,7 @@ export default function AboutUs() {
                   </div>
                 </div>
 
-                <div
-                  className="bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow"
-                  // style={{ backgroundColor: theme["--button-bg"], color: theme["--button-text"] }}
-                >
+                <div className={`${availableFonts[secondary].className} bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}>
                   <div className="relative group">
                     <p
                       className="leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1"
@@ -435,7 +433,7 @@ export default function AboutUs() {
 
                     <div className="relative group">
                       <p
-                        className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+                        className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start`}
                         onClick={() => handleEditClick("subHeader")}
                         dangerouslySetInnerHTML={{ __html: subHeader }}
                       />
@@ -467,7 +465,7 @@ export default function AboutUs() {
                     onClick={() => handleEditClick("foundingHeader")}
                   />
                 </div>
-                <div className="border-l-4 border-orange-500 pl-8 space-y-12">
+                <div className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}>
                   <div className="p-4 bg-black/5 rounded-xl">
                     <div className="relative group">
                       <p

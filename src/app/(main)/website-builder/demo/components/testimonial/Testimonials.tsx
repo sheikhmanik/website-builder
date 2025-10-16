@@ -14,9 +14,12 @@ import { usePageContent } from "../store/PageContent";
 import ImageBoard from "../ui/ImageBoard";
 import { useTheme } from "../theme/ThemeContext";
 import axios from "axios";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function Testimonials() {
+  
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -199,7 +202,7 @@ export default function Testimonials() {
       </div>
 
       {layout == 1 && (
-        <div className="px-5 ">
+        <div className={`${availableFonts[secondary].className} px-5`}>
           <Slider {...settings} className="w-slide">
             {testimonialsData.map((t) => (
               <div key={t.id} className="px-2 pb-2">
@@ -253,7 +256,7 @@ export default function Testimonials() {
       )}
 
       {layout == 2 && (
-        <div className="px-5">
+        <div className={`${availableFonts[secondary].className} px-5`}>
           <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
             {testimonialsData.map((t) => (
               <div key={t.id} className="w-full">
@@ -295,7 +298,7 @@ export default function Testimonials() {
       )}
 
       {layout == 3 && (
-        <div className="px-5">
+        <div className={`${availableFonts[secondary].className} px-5`}>
           <Slider className="w-slide">
             {testimonialsData.map((t, i) => (
               <div
@@ -345,7 +348,7 @@ export default function Testimonials() {
       )}
 
       {layout == 4 && (
-        <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className={`${availableFonts[secondary].className} px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
           {testimonialsData.map((t) => (
             <div key={t.id} className="px-2 pb-2">
               <div

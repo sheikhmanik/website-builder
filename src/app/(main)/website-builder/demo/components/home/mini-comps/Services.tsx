@@ -20,6 +20,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 interface Component {
   header: string;
@@ -41,6 +42,7 @@ export default function Services({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -272,7 +274,7 @@ export default function Services({
       </div>
 
       {layout === 1 && (
-        <div className="grid md:grid-cols-3 gap-8 mt-10">
+        <div className={`${availableFonts[secondary].className} grid md:grid-cols-3 gap-8 mt-10`}>
           {[component1, component2, component3].map((comp, idx) => (
             <div
               key={idx}
@@ -342,7 +344,7 @@ export default function Services({
       )}
 
       {layout === 2 && (
-        <div className="relative mt-10 space-y-12">
+        <div className={`${availableFonts[secondary].className} relative mt-10 space-y-12`}>
           {[component1, component2, component3].map((comp, idx) => (
             <div
               key={idx}
@@ -446,7 +448,7 @@ export default function Services({
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

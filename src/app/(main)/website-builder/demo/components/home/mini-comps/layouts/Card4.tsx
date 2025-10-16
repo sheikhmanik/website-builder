@@ -19,6 +19,7 @@ import EditButtonModal from "../../../ui/EditButtonModal";
 import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
+import { useFont, availableFonts } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -34,6 +35,7 @@ export default function CardFour({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -191,7 +193,7 @@ export default function CardFour({
             className="object-cover w-full h-full brightness-70 cursor-pointer rounded-2xl"
           />
           <div className="relative z-10 flex flex-col items-center text-center px-6 text-white">
-            <div className="relative group">
+            <div className={`${availableFonts[secondary].className} relative group`}>
               <p
                 className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
                 onClick={() => handleEditClick()}
@@ -219,7 +221,7 @@ export default function CardFour({
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-5">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

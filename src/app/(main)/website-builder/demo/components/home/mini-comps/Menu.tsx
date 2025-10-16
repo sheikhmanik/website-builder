@@ -21,6 +21,7 @@ import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -36,6 +37,7 @@ export default function Homemenu({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -311,7 +313,7 @@ export default function Homemenu({
                 onClick={() => handleEditClick("header")}
               />
             </div>
-            <div className="relative group">
+            <div className={`${availableFonts[secondary].className} relative group`}>
               <h2
                 className="text-3xl sm:text-5xl font-bold border border-transparent hover:border-dashed group-hover:border-[var(--text)]"
                 onClick={() => handleEditClick("subHeader")}
@@ -327,7 +329,7 @@ export default function Homemenu({
         </div>
 
         {layout === 1 && (
-          <div className="container mx-auto px-4">
+          <div className={`${availableFonts[secondary].className} container mx-auto px-4`}>
             <div className="relative mb-8">
               <Image
                 alt="Menu Banner"
@@ -417,7 +419,7 @@ export default function Homemenu({
         )}
 
         {layout === 2 && (
-          <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
+          <div className={`${availableFonts[secondary].className} grid md:grid-cols-5 w-full mt-10 md:gap-10`}>
             <div className="md:col-span-3">
               {menusData.map((menu) => (
                 <div
@@ -502,7 +504,7 @@ export default function Homemenu({
 
         {layout === 3 && (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
+            <div className={`${availableFonts[secondary].className} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10`}>
               {menusData.map((item, idx) => (
                 <div
                   key={idx}
@@ -568,7 +570,7 @@ export default function Homemenu({
         )}
 
         {layout === 4 && (
-          <div className="flex items-center justify-center">
+          <div className={`${availableFonts[secondary].className} flex items-center justify-center`}>
             <div className="relative mb-8 col-span-2 w-full max-w-md h-[550px] group">
               <Image
                 fill
@@ -591,7 +593,7 @@ export default function Homemenu({
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
           {buttons.map((button) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

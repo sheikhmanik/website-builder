@@ -7,8 +7,11 @@ import { RotateCw } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
 import { testimonialMetadata } from "../metadata/testimonial";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function Hero() {
+
+  const { primary, secondary } = useFont();
   const [metadata, setMetadata] = useState(testimonialMetadata);
 
   const [layout, setLayout] = useState<number>(1);
@@ -118,12 +121,12 @@ export default function Hero() {
 
           <div className="absolute container mx-auto inset-0 flex flex-col items-start justify-center text-white gap-2 sm:gap-3 px-5">
             <h1
-              className="text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+              className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("header")}
               dangerouslySetInnerHTML={{ __html: header }}
             />
             <h2
-              className="text-2xl sm:text-3xl font-bold max-w-sm border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+              className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-sm border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("subHeader")}
               dangerouslySetInnerHTML={{ __html: subHeader }}
             />
@@ -149,13 +152,13 @@ export default function Hero() {
             <div className="bg-black/50 backdrop-blur-sm text-white max-w-md px-5 py-4">
               <div className="flex">
                 <h1
-                  className="text-sm uppercase tracking-widest text-orange-300 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                  className={`${availableFonts[primary].className} text-sm uppercase tracking-widest text-orange-300 border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
               </div>
               <h2
-                className="text-2xl sm:text-3xl font-bold mb-4 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold mb-4 border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -180,12 +183,12 @@ export default function Hero() {
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
             <h1
-              className="text-orange-300 text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+              className={`${availableFonts[primary].className} text-orange-300 text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("header")}
               dangerouslySetInnerHTML={{ __html: header }}
             />
             <h2
-              className="text-2xl sm:text-3xl font-bold max-w-sm text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+              className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-sm text-center border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("subHeader")}
               dangerouslySetInnerHTML={{ __html: subHeader }}
             />

@@ -21,6 +21,7 @@ import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 interface Component {
   header: string;
@@ -42,6 +43,7 @@ export default function Highlights({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -411,7 +413,7 @@ export default function Highlights({
             {/* Subheader */}
             <div className="relative group">
               <p
-                className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
+                className={`${availableFonts[secondary].className} text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors`}
                 onClick={() => handleEditClick("c1subHeader")}
                 dangerouslySetInnerHTML={{ __html: component1.subHeader }}
               />
@@ -460,7 +462,7 @@ export default function Highlights({
               />
             </div>
 
-            <div className="relative group">
+            <div className={`${availableFonts[secondary].className} relative group`}>
               <p
                 className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
                 onClick={() => handleEditClick("c2subHeader")}
@@ -545,7 +547,7 @@ export default function Highlights({
               />
             </div>
 
-            <div className="relative group">
+            <div className={`${availableFonts[secondary].className} relative group`}>
               <p
                 className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1 transition-colors"
                 onClick={() => handleEditClick("c3subHeader")}
@@ -562,7 +564,7 @@ export default function Highlights({
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
           {buttons.map((button) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

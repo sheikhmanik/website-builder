@@ -20,6 +20,7 @@ import EditModal from "../../../ui/EditModal";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
+import { useFont, availableFonts } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -35,6 +36,7 @@ export default function LayoutNine({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/fe9541c6fded4169834af805bb873713.jpg"
@@ -192,7 +194,7 @@ export default function LayoutNine({
       {/* Text Section */}
       <div className="container mx-auto px-5 flex flex-col mt-12 text-center gap-1">
         {texts.map((t) => (
-          <div key={t.id} className="relative group">
+          <div key={t.id} className={`${availableFonts[secondary].className} relative group`}>
             <p
               className={`${t.id === 2 ? "text-md sm:text-lg font-light border border-transparent hover:border-dashed group-hover:border-[var(--text)] uppercase" : "text-2xl sm:text-3xl font-bold border border-transparent hover:border-dashed group-hover:border-[var(--text)]"}`}
               onClick={() => handleEditClick(t.id)}
@@ -238,7 +240,7 @@ export default function LayoutNine({
       {/* Buttons */}
       <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

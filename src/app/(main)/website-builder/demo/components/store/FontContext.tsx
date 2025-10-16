@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, ReactNode, useState } from "react";
+import { createContext, useContext, ReactNode, useState, useEffect } from "react";
 import {
   Noto_Sans,
   Lobster,
@@ -13,6 +13,8 @@ import {
   Oswald,
   Raleway,
 } from "next/font/google";
+import { usePageContent } from "./PageContent";
+import axios from "axios";
 
 const notoSans = Noto_Sans({ subsets: ["latin"], weight: ["400","500","700"], variable: "--font-noto-sans" });
 const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font-lobster" });
@@ -43,7 +45,6 @@ type FontContextType = {
   secondary: keyof typeof availableFonts;
   setPrimary: (font: keyof typeof availableFonts) => void;
   setSecondary: (font: keyof typeof availableFonts) => void;
-  availableFonts: typeof availableFonts
 };
 
 const FontContext = createContext<FontContextType>({
@@ -51,15 +52,41 @@ const FontContext = createContext<FontContextType>({
   secondary: "Lobster",
   setPrimary: () => {},
   setSecondary: () => {},
-  availableFonts
 });
 
 export function FontProvider({ children }: { children: ReactNode }) {
+  
   const [primary, setPrimary] = useState<keyof typeof availableFonts>("NotoSans");
   const [secondary, setSecondary] = useState<keyof typeof availableFonts>("Lobster");
+  const [dataFetched, setDataFetched] = useState(false);
+  const { updateSection } = usePageContent();
+
+  useEffect(() => {
+    async function fetchFontsData() {
+      try {
+        const slug = window.localStorage.getItem("website_slug");
+        const res = await axios.post("https://api.fuvii.com/website/draft/get", { slug });
+        const fonts = res.data.find((section: any) => section.sectionName === "fonts");
+        const fontsData = fonts?.data?.fontsData;
+        if (fontsData) {
+          setPrimary(fontsData.primary);
+          setSecondary(fontsData.secondary);
+        }
+        setDataFetched(true);
+      } catch (err) {
+        console.error("Error fetching fonts:", err);
+      }
+    }
+    fetchFontsData();
+  }, []);
+
+  useEffect(() => {
+    if (!dataFetched) return;
+    updateSection("fonts", "fontsData", { primary, secondary });
+  }, [primary, secondary, dataFetched]);
 
   return (
-    <FontContext.Provider value={{ primary, secondary, setPrimary, setSecondary, availableFonts }}>
+    <FontContext.Provider value={{ primary, secondary, setPrimary, setSecondary }}>
       <div className={availableFonts[primary].className}>{children}</div>
     </FontContext.Provider>
   );

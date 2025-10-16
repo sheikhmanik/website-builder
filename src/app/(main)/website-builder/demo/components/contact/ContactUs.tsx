@@ -5,16 +5,11 @@ import EditModal from "../ui/EditModal";
 import Form from "./Form";
 
 import {
-  ArrowDown,
-  ArrowUp,
   Mail,
   MapPin,
   Phone,
-  Plus,
   RotateCw,
-  Save,
   SquarePen,
-  Trash,
   Upload,
 } from "lucide-react";
 import Image from "next/image";
@@ -23,11 +18,13 @@ import { useTheme } from "../theme/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { contactMetadata } from "../metadata/contact";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function ContactUs() {
   const [metadata, setMetadata] = useState(contactMetadata);
 
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
   const { updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
@@ -182,7 +179,7 @@ export default function ContactUs() {
               </div>
               <div className="relative group">
                 <p
-                  className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -195,7 +192,7 @@ export default function ContactUs() {
               <div className="max-w-3xl">
                 <Form />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
+              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-6`}>
                 <div className="flex items-center justify-center gap-1">
                   <Mail className="w-6 h-6 text-orange-500" />
                   <div className="relative group">
@@ -263,7 +260,7 @@ export default function ContactUs() {
                   </div>
                   <div className="relative group">
                     <p
-                      className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 max-w-md"
+                      className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 max-w-md`}
                       onClick={() => handleEditClick("subHeader")}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
@@ -273,7 +270,7 @@ export default function ContactUs() {
                       onClick={() => handleEditClick("subHeader")}
                     />
                   </div>
-                  <div className="flex flex-col items-start justify-center mt-6">
+                  <div className={`${availableFonts[secondary].className} flex flex-col items-start justify-center mt-6`}>
                     <div className="flex items-center justify-center gap-1">
                       <Mail className="w-6 h-6 text-orange-500" />
                       <div className="relative group">
@@ -346,7 +343,7 @@ export default function ContactUs() {
                   </div>
                   <div className="relative group">
                     <p
-                      className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start max-w-md"
+                      className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start max-w-md`}
                       onClick={() => handleEditClick("subHeader")}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
@@ -396,7 +393,7 @@ export default function ContactUs() {
               </div>
               <div className="relative group">
                 <p
-                  className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -406,7 +403,7 @@ export default function ContactUs() {
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-5 mt-6">
+              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-5 mt-6`}>
                 <div className="flex flex-col items-center justify-center gap-1">
                   <Mail className="w-6 h-6" />
                   <div className="relative group">

@@ -23,6 +23,7 @@ import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -39,6 +40,7 @@ export default function AboutUs({
 }: SectionProps) {
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);
@@ -253,7 +255,7 @@ export default function AboutUs({
 
               <div className="relative group">
                 <p
-                  className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -263,7 +265,7 @@ export default function AboutUs({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
                 {buttons.map((button) => (
                   <div key={button.id} className="relative">
                     <a
@@ -332,7 +334,7 @@ export default function AboutUs({
 
               <div className="relative group">
                 <p
-                  className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -344,7 +346,7 @@ export default function AboutUs({
               </div>
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className="relative">
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                     <a
                       style={{
                         backgroundColor: button.bgColor,
@@ -398,7 +400,7 @@ export default function AboutUs({
 
               <div className="relative group">
                 <p
-                  className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -410,7 +412,7 @@ export default function AboutUs({
               </div>
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className="relative">
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                     <a
                       style={{
                         backgroundColor: button.bgColor,

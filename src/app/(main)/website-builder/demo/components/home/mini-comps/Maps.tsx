@@ -20,6 +20,7 @@ import { SectionProps } from "../Homepage";
 import EditModal from "../../ui/EditModal";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -35,6 +36,7 @@ export default function HomeMap({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -279,7 +281,7 @@ export default function HomeMap({
           </div>
         </div>
 
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center pt-15">
           <div className="text-center mb-8 pt-15 max-w-2xl">
             <div className="relative group">
               <h1
@@ -298,7 +300,7 @@ export default function HomeMap({
         </div>
 
         {layout === 1 && (
-          <div className="flex flex-col-reverse md:flex-row gap-6">
+          <div className={`${availableFonts[secondary].className} flex flex-col-reverse md:flex-row gap-6`}>
             <div
               className="w-full md:w-96 max-h-64 md:max-h-96 overflow-y-auto space-y-4 border border-[var(--border)] p-3 shadow-2xl"
               style={{
@@ -399,7 +401,7 @@ export default function HomeMap({
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
           {buttons.map((button) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

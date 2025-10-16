@@ -18,6 +18,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 export default function Commitment({
   openModalButton,
@@ -25,6 +26,7 @@ export default function Commitment({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -188,7 +190,7 @@ export default function Commitment({
                 />
               </div>
 
-              <div className="relative group">
+              <div className={`${availableFonts[secondary].className} relative group`}>
                 <p
                   className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
                   onClick={() => handleEditClick("subHeader")}
@@ -228,7 +230,7 @@ export default function Commitment({
                 />
               </div>
 
-              <div className="relative group">
+              <div className={`${availableFonts[secondary].className} relative group`}>
                 <p
                   className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-xl"
                   onClick={() => handleEditClick("subHeader")}
@@ -274,7 +276,7 @@ export default function Commitment({
                   />
                 </div>
 
-                <div className="relative group">
+                <div className={`${availableFonts[secondary].className} relative group`}>
                   <p
                     className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
                     onClick={() => handleEditClick("subHeader")}

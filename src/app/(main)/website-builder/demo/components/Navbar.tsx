@@ -23,12 +23,11 @@ import Link from "next/link";
 import { usePageContent } from "./store/PageContent";
 
 export default function Navbar() {
-  // ===== Hooks & Theme =====
+
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
   const { theme } = useTheme();
 
-  // ===== States =====
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [logo, setLogo] = useState("/images/demo_logo.png");
@@ -123,14 +122,6 @@ export default function Navbar() {
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 2) + 1);
   }
-
-  const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onloadend = () => reader.result && setLogo(reader.result.toString());
-    reader.readAsDataURL(file);
-  };
 
   const moveItem = (index: number, direction: "up" | "down") => {
     setNavbarItems((prev) => {

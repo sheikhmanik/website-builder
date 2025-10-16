@@ -1,13 +1,9 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
-  ArrowDown,
-  ArrowUp,
-  Plus,
   RotateCw,
-  Save,
   SquarePen,
   Trash,
   Upload,
@@ -20,11 +16,13 @@ import { useTheme } from "../theme/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { menuMetadata } from "../metadata/menu";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function Menus() {
   const [metadata, setMetadata] = useState(menuMetadata);
 
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -54,51 +52,6 @@ export default function Menus() {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchMenuData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const menu = res.data.find(
-        (section: any) => section.sectionName === "menu"
-      );
-
-      const menuData = menu.data.menuData;
-
-      if (menuData) {
-        setLayout(menuData.layout);
-        setHeader(menuData.header);
-        setSubHeader(menuData.subHeader);
-        setMenuImg(menuData.menuImg);
-        setMenusData(menuData.menusData);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchMenuData();
-  }, []);
 
   function handleEditClick(field: EditingField, id?: number) {
     if (id !== undefined) {
@@ -159,6 +112,51 @@ export default function Menus() {
     setMenusData([...menusData, newMenu]);
   }
 
+  async function fetchMenuData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const menu = res.data.find(
+        (section: any) => section.sectionName === "menu"
+      );
+
+      const menuData = menu.data.menuData;
+
+      if (menuData) {
+        setLayout(menuData.layout);
+        setHeader(menuData.header);
+        setSubHeader(menuData.subHeader);
+        setMenuImg(menuData.menuImg);
+        setMenusData(menuData.menusData);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchMenuData();
+  }, []);
+
   const { updateSection } = usePageContent();
 
   useEffect(() => {
@@ -217,7 +215,7 @@ export default function Menus() {
               </div>
               <div className="relative group">
                 <h2
-                  className="text-lg sm:text-xl font-bold  mt-2 border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                  className={`${availableFonts[secondary].className} text-lg sm:text-xl font-bold  mt-2 border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -252,7 +250,7 @@ export default function Menus() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className={`${availableFonts[secondary].className} grid grid-cols-1 md:grid-cols-2 gap-8`}>
                 {menusData.map((menu) => (
                   <div
                     key={menu.id}
@@ -319,7 +317,7 @@ export default function Menus() {
           )}
 
           {layout === 2 && (
-            <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
+            <div className={`${availableFonts[secondary].className} grid md:grid-cols-5 w-full mt-10 md:gap-10`}>
               <div className="md:col-span-3">
                 {menusData.map((menu) => (
                   <div
@@ -408,7 +406,7 @@ export default function Menus() {
 
           {layout === 3 && (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
+              <div className={`${availableFonts[secondary].className} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10`}>
                 {menusData.map((item, idx) => (
                   <div
                     key={idx}

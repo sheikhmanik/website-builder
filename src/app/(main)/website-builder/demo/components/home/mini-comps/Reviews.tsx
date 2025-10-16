@@ -23,6 +23,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -38,6 +39,7 @@ export default function Reviews({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -269,7 +271,7 @@ export default function Reviews({
         </div>
 
         {layout == 1 && (
-          <div className="px-5">
+          <div className={`${availableFonts[secondary].className} px-5`}>
             <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {reviewsData.map((t) => (
                 <div key={t.id} className="px-2 pb-2">
@@ -349,7 +351,7 @@ export default function Reviews({
         )}
 
         {layout == 2 && (
-          <div className="px-5">
+          <div className={`${availableFonts[secondary].className} px-5`}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {reviewsData.map((t) => (
                 <div
@@ -420,7 +422,7 @@ export default function Reviews({
         )}
 
         {layout == 3 && (
-          <div className="px-5 py-10 relative">
+          <div className={`${availableFonts[secondary].className} px-5 py-10 relative`}>
             <div className="relative max-w-4xl mx-auto">
               <div className="absolute left-1/2 transform -translate-x-1/2 h-full border-l-2 border-orange-300"></div>
 
@@ -529,7 +531,7 @@ export default function Reviews({
           Collect Review
         </a>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+        <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
           {buttons.map((button) => (
             <div key={button.id} className="relative">
               <a

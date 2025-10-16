@@ -20,6 +20,7 @@ import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
+import { useFont, availableFonts } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -35,6 +36,7 @@ export default function LayoutFour({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -262,7 +264,7 @@ export default function LayoutFour({
 
         <div className="container mx-auto px-5 w-full flex flex-col text-start gap-1">
           {texts.map((t) => (
-            <div key={t.id} className="relative group">
+            <div key={t.id} className={`${availableFonts[secondary].className} relative group`}>
               <p
                 className="mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-start"
                 onClick={() => handleEditClick(t.id)}
@@ -280,7 +282,7 @@ export default function LayoutFour({
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

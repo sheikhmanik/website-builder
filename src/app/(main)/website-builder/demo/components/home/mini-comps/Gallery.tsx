@@ -21,6 +21,7 @@ import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -36,6 +37,7 @@ export default function HomepageGallery({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [photos, setPhotos] = useState<string[]>([
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
@@ -414,7 +416,7 @@ export default function HomepageGallery({
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
           {buttons.map((button) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

@@ -23,6 +23,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 interface Blog {
   title: string;
@@ -44,6 +45,7 @@ export default function Blogs({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
   const [header, setHeader] = useState("Latest Blogs");
@@ -336,7 +338,7 @@ export default function Blogs({
                     }
                   />
                 </div>
-                <div className="relative group inline-block mt-2">
+                <div className={`${availableFonts[secondary].className} relative group inline-block mt-2`}>
                   <p
                     className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
                     onClick={() =>
@@ -392,29 +394,6 @@ export default function Blogs({
                   </div>
                 </div>
               </div>
-              <input
-                id={`blogImg${idx}`}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                      setBlogs((prev) =>
-                        prev.map((b, i) =>
-                          i === idx
-                            ? { ...b, image: reader.result as string }
-                            : b
-                        )
-                      );
-                      e.target.value = "";
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                }}
-              />
 
               {/* Blog Content */}
               <div className="p-5 flex flex-col items-center">
@@ -435,7 +414,7 @@ export default function Blogs({
                   />
                 </div>
 
-                <div className="relative group inline-block">
+                <div className={`${availableFonts[secondary].className} relative group inline-block`}>
                   <p
                     className="text-sm text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
                     onClick={() =>
@@ -471,7 +450,7 @@ export default function Blogs({
 
       <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

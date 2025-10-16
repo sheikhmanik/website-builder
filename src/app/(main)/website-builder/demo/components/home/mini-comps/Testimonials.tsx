@@ -27,6 +27,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 interface Testimonials {
   id: number;
@@ -50,6 +51,7 @@ export default function Testimonials({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -325,7 +327,7 @@ export default function Testimonials({
         </div>
 
         {layout == 1 && (
-          <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={`${availableFonts[secondary].className} px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
             {testimonialsData.map((t, idx) => (
               <div key={t.id} className="px-2 pb-2">
                 <div
@@ -396,7 +398,7 @@ export default function Testimonials({
         )}
 
         {layout == 2 && (
-          <div className="px-5 ">
+          <div className={`${availableFonts[secondary].className} px-5`}>
             <Slider {...settings} className="w-slide">
               {testimonialsData.map((t, idx) => (
                 <div key={t.id} className="px-2 pb-2">
@@ -461,7 +463,7 @@ export default function Testimonials({
         )}
 
         {layout == 3 && (
-          <div className="px-5">
+          <div className={`${availableFonts[secondary].className} px-5`}>
             <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
               {testimonialsData.map((t) => (
                 <div key={t.id} className="px-2 pb-2 w-full">
@@ -525,7 +527,7 @@ export default function Testimonials({
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
           {buttons.map((button) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

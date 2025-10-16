@@ -20,6 +20,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
 import { usePageContent } from "../../store/PageContent";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 export default function MiniContactDetails({
   openModalButton,
@@ -27,6 +28,7 @@ export default function MiniContactDetails({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -199,7 +201,7 @@ export default function MiniContactDetails({
                   onClick={() => handleEditClick("header")}
                 />
               </div>
-              <div className="relative group">
+              <div className={`${availableFonts[secondary].className} relative group`}>
                 <p
                   className="text-lg sm:text-xl border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md px-5"
                   onClick={() => handleEditClick("subHeader")}
@@ -212,7 +214,7 @@ export default function MiniContactDetails({
                 />
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
+            <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-6`}>
               <div className="flex items-center justify-center gap-1">
                 <Mail className="w-6 h-6 text-orange-500" />
                 <div className="relative group">
@@ -284,7 +286,7 @@ export default function MiniContactDetails({
                     onClick={() => handleEditClick("header")}
                   />
                 </div>
-                <div className="relative group">
+                <div className={`${availableFonts[secondary].className} relative group`}>
                   <p
                     className="text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 max-w-md"
                     onClick={() => handleEditClick("subHeader")}
@@ -297,7 +299,7 @@ export default function MiniContactDetails({
                   />
                 </div>
               </div>
-              <div className="flex flex-col items-start justify-center mt-6">
+              <div className={`${availableFonts[secondary].className} flex flex-col items-start justify-center mt-6`}>
                 <div className="flex items-center justify-center gap-1">
                   <Mail className="w-6 h-6 text-orange-500" />
                   <div className="relative group">
@@ -369,7 +371,7 @@ export default function MiniContactDetails({
                   onClick={() => handleEditClick("header")}
                 />
               </div>
-              <div className="relative group">
+              <div className={`${availableFonts[secondary].className} relative group`}>
                 <p
                   className="text-lg sm:text-xl border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md"
                   onClick={() => handleEditClick("subHeader")}
@@ -382,7 +384,7 @@ export default function MiniContactDetails({
                 />
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center w-full gap-5 md:gap-10 mt-6">
+            <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center w-full gap-5 md:gap-10 mt-6`}>
               <div className="flex flex-col items-center justify-start gap-1">
                 <Mail className="w-6 h-6 text-orange-500" />
                 <div className="relative group">

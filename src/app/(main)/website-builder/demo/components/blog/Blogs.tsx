@@ -19,6 +19,8 @@ import EditModal from "../ui/EditModal";
 import AddItemButton from "../ui/AddItemButton";
 import { usePageContent } from "../store/PageContent";
 import { blogsMetadata } from "../metadata/blog";
+import { useFont, availableFonts } from "../store/FontContext";
+import ImageBoard from "../ui/ImageBoard";
 
 interface Blog {
   title: string;
@@ -30,6 +32,7 @@ export default function Blogs() {
   const [metadata, setMetadata] = useState(blogsMetadata);
 
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
   const { updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
@@ -61,6 +64,9 @@ export default function Blogs() {
         "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/acc1d8c2f2184df4ba787fbfdc6a93c5.jpg", // gallery-6.jpg
     },
   ]);
+
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [selectedBlogIndex, setSelectedBlogIndex] = useState<number | null>(null);
 
   type EditingField =
     | "header"
@@ -214,7 +220,7 @@ export default function Blogs() {
           </div>
           <div className="relative group">
             <p
-              className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+              className={`${availableFonts[secondary].className} text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start`}
               onClick={() => handleEditClick("subHeader")}
               dangerouslySetInnerHTML={{ __html: subHeader }}
             />
@@ -247,40 +253,19 @@ export default function Blogs() {
                     fill
                     className="object-cover md:rounded-l-xl"
                   />
-                  <div
-                    className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer"
-                    onClick={() =>
-                      document.getElementById(`blogImg${idx}`)?.click()
-                    }
-                  >
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer">
                     <div className="bg-orange-500 p-3 rounded-full shadow-lg">
-                      <Upload size={28} className="text-white" />
+                      <Upload
+                        size={28}
+                        className="text-white" 
+                        onClick={() => {
+                          setSelectedBlogIndex(idx);
+                          setIsImageModalOpen(true);
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
-                <input
-                  id={`blogImg${idx}`}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onloadend = () => {
-                        setBlogs((prev) =>
-                          prev.map((b, i) =>
-                            i === idx
-                              ? { ...b, image: reader.result as string }
-                              : b
-                          )
-                        );
-                        e.target.value = "";
-                      };
-                      reader.readAsDataURL(file);
-                    }
-                  }}
-                />
 
                 {/* Blog Content */}
                 <div className="p-6 flex-1 flex flex-col justify-center">
@@ -303,7 +288,7 @@ export default function Blogs() {
 
                   <div className="relative group inline-block mt-2">
                     <p
-                      className="text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                      className={`${availableFonts[secondary].className} text-sm text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]`}
                       onClick={() =>
                         handleEditClick(`blog${idx + 1}excerpt` as EditingField)
                       }
@@ -349,33 +334,17 @@ export default function Blogs() {
                     }
                   >
                     <div className="bg-orange-500 p-3 rounded-full shadow-lg">
-                      <Upload size={28} className="text-white" />
+                      <Upload
+                        size={28}
+                        className="text-white" 
+                        onClick={() => {
+                          setSelectedBlogIndex(idx);
+                          setIsImageModalOpen(true);
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
-                <input
-                  id={`blogImg${idx}`}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onloadend = () => {
-                        setBlogs((prev) =>
-                          prev.map((b, i) =>
-                            i === idx
-                              ? { ...b, image: reader.result as string }
-                              : b
-                          )
-                        );
-                        e.target.value = "";
-                      };
-                      reader.readAsDataURL(file);
-                    }
-                  }}
-                />
 
                 {/* Blog Content */}
                 <div className="p-5 flex flex-col items-center">
@@ -398,7 +367,7 @@ export default function Blogs() {
 
                   <div className="relative group inline-block">
                     <p
-                      className="text-sm text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]"
+                      className={`${availableFonts[secondary].className} text-sm text-[var(--text-muted)] border border-transparent group-hover:border-dashed group-hover:border-[var(--footer-text)]`}
                       onClick={() =>
                         handleEditClick(`blog${idx + 1}excerpt` as EditingField)
                       }
@@ -443,6 +412,22 @@ export default function Blogs() {
               : ""
           }
         />
+
+        <ImageBoard
+          isOpen={isImageModalOpen}
+          onClose={() => setIsImageModalOpen(false)}
+          onSelectImage={(imgUrl: string) => {
+            if (selectedBlogIndex === null) return;
+            setBlogs((prev) =>
+              prev.map((blog, i) =>
+                i === selectedBlogIndex ? { ...blog, image: imgUrl } : blog
+              )
+            );
+            setIsImageModalOpen(false);
+            setSelectedBlogIndex(null);
+          }}
+        />
+
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ import {
 import axios from "axios";
 import { useTheme } from "./theme/ThemeContext";
 import { usePageContent } from "./store/PageContent";
+import { useFont, availableFonts } from "./store/FontContext";
 
 type fields =
   | "header"
@@ -50,6 +51,7 @@ export default function Footer() {
   
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);
@@ -335,7 +337,7 @@ export default function Footer() {
                 </div>
                 <div className="relative group">
                   <p
-                    className="text-md font-light border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]"
+                    className={`${availableFonts[secondary].className} text-md font-light border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]`}
                     onClick={() => handleEditClick("subHeader")}
                     dangerouslySetInnerHTML={{ __html: subHeader }}
                   />
@@ -477,7 +479,7 @@ export default function Footer() {
               </div>
               <div className="relative group">
                 <p
-                  className="text-sm border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]"
+                  className={`${availableFonts[secondary].className} text-sm border border-transparent hover:border-dashed group-hover:border-[var(--footer-text)]`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />

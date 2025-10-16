@@ -17,9 +17,11 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
 import { galleryMetadata } from "../metadata/gallery";
+import { useFont, availableFonts } from "../store/FontContext";
 
 export default function Hero() {
   const [metadata, setMetadata] = useState(galleryMetadata);
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -161,7 +163,7 @@ export default function Hero() {
             </div>
             <div className="relative group">
               <h2
-                className="text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300"
+                className={`${availableFonts[secondary].className} text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -210,7 +212,7 @@ export default function Hero() {
 
             <div className="relative group">
               <p
-                className="text-2xl sm:text-3xl font-bold max-w-md border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -258,7 +260,7 @@ export default function Hero() {
             </div>
             <div className="relative group">
               <h2
-                className="text-2xl sm:text-4xl font-bold text-white mt-2 border border-transparent hover:border-dashed hover:border-gray-300 p-1"
+                className={`${availableFonts[secondary].className} text-2xl sm:text-4xl font-bold text-white mt-2 border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />

@@ -23,6 +23,7 @@ import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
+import { useFont, availableFonts } from "../../store/FontContext";
 
 interface FAQItem {
   question: string;
@@ -43,6 +44,7 @@ export default function FAQ({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -239,7 +241,7 @@ export default function FAQ({
 
   return (
     <div
-      className="relative container mx-auto px-5"
+      className="relative container mx-auto px-5 pt-15"
       style={{ color: theme["--text"] }}
     >
       <div className="relative container mx-auto">
@@ -312,100 +314,102 @@ export default function FAQ({
       </div>
 
       {/* FAQ List */}
-      <div
-        className={`mt-10 ${
-          layout === 2
-            ? "grid md:grid-cols-2 gap-6"
-            : layout === 3
-            ? "space-y-6 border-l-2 border-orange-500 pl-6"
-            : "space-y-4"
-        }`}
-      >
-        {faqs.map((faq, idx) => (
-          <div
-            key={idx}
-            className={`rounded-xl shadow-md p-5 transition hover:shadow-lg ${
-              layout === 3 ? "relative" : ""
-            }`}
-            style={{
-              backgroundColor: theme["--card"],
-              color: theme["--card-text"],
-            }}
-          >
-            {layout === 3 && (
-              <span className="absolute -left-6 top-5 w-10 h-10 flex items-center justify-center rounded-full bg-orange-500 text-white font-bold shadow-md">
-                {idx + 1}
-              </span>
-            )}
-
-            {/* Question Row */}
-            <div className="flex justify-between items-center cursor-pointer gap-5">
-              <div className="relative group flex-1">
-                <p
-                  className="text-xl font-semibold border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleEditClick(`faq${idx}question` as EditingField);
-                  }}
-                  dangerouslySetInnerHTML={{ __html: faq.question }}
-                />
-                <SquarePen
-                  size={20}
-                  className="absolute -top-5 right-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleEditClick(`faq${idx}question` as EditingField);
-                  }}
-                />
-              </div>
-              <div onClick={() => setOpenIndex(openIndex === idx ? null : idx)}>
-                {openIndex === idx ? (
-                  <ChevronUp size={20} />
-                ) : (
-                  <ChevronDown size={20} />
-                )}
-              </div>
-              <div
-                className="bg-orange-500 text-white p-2 rounded-md relative group"
-                onClick={() => {
-                  setSubId(idx);
-                  //setShowEditWithAI(true);
-                }}
-              >
-                <WandSparkles size={15} />
-                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                  Generate with AI
+      <div className={`${availableFonts[secondary].className}`}>
+        <div
+          className={`mt-10 ${
+            layout === 2
+              ? "grid md:grid-cols-2 gap-6"
+              : layout === 3
+              ? "space-y-6 border-l-2 border-orange-500 pl-6"
+              : "space-y-4"
+          }`}
+        >
+          {faqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className={`rounded-xl shadow-md p-5 transition hover:shadow-lg ${
+                layout === 3 ? "relative" : ""
+              }`}
+              style={{
+                backgroundColor: theme["--card"],
+                color: theme["--card-text"],
+              }}
+            >
+              {layout === 3 && (
+                <span className="absolute -left-6 top-5 w-10 h-10 flex items-center justify-center rounded-full bg-orange-500 text-white font-bold shadow-md">
+                  {idx + 1}
                 </span>
-              </div>
-              <div
-                className="bg-red-500 text-white p-2 rounded-md"
-                onClick={() => deleteFAQ(idx)}
-              >
-                <Trash2 size={16} />
-              </div>
-            </div>
+              )}
 
-            {/* Answer + Delete */}
-            {openIndex === idx && (
-              <div className="mt-3 relative group">
-                <p
-                  className="text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1"
-                  onClick={() =>
-                    handleEditClick(`faq${idx}answer` as EditingField)
-                  }
-                  dangerouslySetInnerHTML={{ __html: faq.answer }}
-                />
-                <SquarePen
-                  size={18}
-                  className="absolute -top-5 right-6 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
-                  onClick={() =>
-                    handleEditClick(`faq${idx}answer` as EditingField)
-                  }
-                />
+              {/* Question Row */}
+              <div className="flex justify-between items-center cursor-pointer gap-5">
+                <div className="relative group flex-1">
+                  <p
+                    className="text-xl font-semibold border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleEditClick(`faq${idx}question` as EditingField);
+                    }}
+                    dangerouslySetInnerHTML={{ __html: faq.question }}
+                  />
+                  <SquarePen
+                    size={20}
+                    className="absolute -top-5 right-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleEditClick(`faq${idx}question` as EditingField);
+                    }}
+                  />
+                </div>
+                <div onClick={() => setOpenIndex(openIndex === idx ? null : idx)}>
+                  {openIndex === idx ? (
+                    <ChevronUp size={20} />
+                  ) : (
+                    <ChevronDown size={20} />
+                  )}
+                </div>
+                <div
+                  className="bg-orange-500 text-white p-2 rounded-md relative group"
+                  onClick={() => {
+                    setSubId(idx);
+                    //setShowEditWithAI(true);
+                  }}
+                >
+                  <WandSparkles size={15} />
+                  <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                    Generate with AI
+                  </span>
+                </div>
+                <div
+                  className="bg-red-500 text-white p-2 rounded-md"
+                  onClick={() => deleteFAQ(idx)}
+                >
+                  <Trash2 size={16} />
+                </div>
               </div>
-            )}
-          </div>
-        ))}
+
+              {/* Answer + Delete */}
+              {openIndex === idx && (
+                <div className="mt-3 relative group">
+                  <p
+                    className="text-[var(--text-muted)] leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] px-1"
+                    onClick={() =>
+                      handleEditClick(`faq${idx}answer` as EditingField)
+                    }
+                    dangerouslySetInnerHTML={{ __html: faq.answer }}
+                  />
+                  <SquarePen
+                    size={18}
+                    className="absolute -top-5 right-6 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                    onClick={() =>
+                      handleEditClick(`faq${idx}answer` as EditingField)
+                    }
+                  />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="mt-5">
@@ -414,7 +418,7 @@ export default function FAQ({
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+      <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-5`}>
         {buttons.map((button) => (
           <div key={button.id} className="relative">
             <a

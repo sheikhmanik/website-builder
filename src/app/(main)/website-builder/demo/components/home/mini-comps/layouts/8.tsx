@@ -20,6 +20,7 @@ import EditModal from "../../../ui/EditModal";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
+import { useFont, availableFonts } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -35,6 +36,7 @@ export default function LayoutEight({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg"
@@ -190,7 +192,7 @@ export default function LayoutEight({
       </div>
 
       {/* Text Section */}
-      <div className="container mx-auto px-5 flex flex-col mt-12 text-center max-w-3xl">
+      <div className={`${availableFonts[secondary].className} container mx-auto px-5 flex flex-col mt-12 text-center max-w-3xl`}>
         {texts.map((t) => (
           <div key={t.id} className="relative group">
             <p
@@ -238,7 +240,7 @@ export default function LayoutEight({
       {/* Buttons */}
       <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,

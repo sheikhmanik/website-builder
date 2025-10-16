@@ -18,6 +18,7 @@ import EditModal from "../../../ui/EditModal";
 import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
+import { useFont, availableFonts } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -33,6 +34,7 @@ export default function LayoutSeven({
   deleteComponent,
 }: SectionProps) {
   const { theme } = useTheme();
+  const { primary, secondary } = useFont();
 
   const [header, setHeader] = useState<string>("Delicious Indian Cuisine!");
   const [objects, setObjects] = useState([
@@ -257,7 +259,7 @@ export default function LayoutSeven({
           </div>
         </div>
 
-        <div className="flex items-center justify-center">
+        <div className={`${availableFonts[secondary].className} flex items-center justify-center`}>
           <div className="w-full flex flex-col items-start justify-start max-w-xl text-start gap-5 sm:gap-10">
             {objects.map((object: any, index: number) => (
               <div key={object.id} className="flex flex-col gap-3">
@@ -312,7 +314,7 @@ export default function LayoutSeven({
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-7">
         {buttons.map((button) => (
-          <div key={button.id} className="relative">
+          <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
             <a
               style={{
                 backgroundColor: button.bgColor,
