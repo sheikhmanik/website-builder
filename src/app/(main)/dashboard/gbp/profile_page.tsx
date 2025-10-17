@@ -446,6 +446,7 @@ export default function GoogleProfilePage() {
 
     if (data?.name) {
       await axios.post("https://api.fuvii.com/gbp/post/create", {
+        businessId: restaurant?.brand.businessId,
         postType:
           postType == "update"
             ? "update"
@@ -545,6 +546,7 @@ export default function GoogleProfilePage() {
     }
 
     await axios.post("https://api.fuvii.com/gbp/post/create", {
+      businessId: restaurant?.brand.businessId,
       postType:
         postType == "update"
           ? "update"

@@ -1283,3 +1283,19 @@ export type StaffData = {
     permissions: string[];
   };
 };
+
+export type KeywordAnalysis = {
+  id: string;
+  placeId: string;
+  placeTitle: string;
+  allKeywords: string;
+  placesInfo: any;
+  TargetKeywords: {
+    id: string;
+    keyword: string;
+    startRank: number;
+    analysedOn: string;
+    currentRank: number;
+    currentUpdatedOn?: string;
+  }[];
+};
