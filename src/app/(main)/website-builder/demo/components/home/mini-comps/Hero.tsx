@@ -27,10 +27,13 @@ type CustomButton = {
 
 import { homepageMetadata } from "../../metadata/homepage";
 import { useFont, availableFonts } from "../../store/FontContext";
+import { useTheme } from "../../theme/ThemeContext";
 
 export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
   
+  const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { updateSection } = usePageContent();
   const [layout, setLayout] = useState<number>(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
@@ -38,7 +41,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   const [metadata, setMetadata] = useState(homepageMetadata);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 8) + 1);
   }
 
   const [header, setHeader] = useState("Welcome to your restaurant!");
@@ -46,6 +49,22 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg"
   );
+  const [images, setImages] = useState([
+    {
+      id: 1,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6369fce945434448a23f013a979dc6a9.jpg",
+    },
+    {
+      id: 2,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/528e508d467d49b5bfc8c63fa8e4a3be.jpg",
+    },
+    {
+      id: 3,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/4b77ad6dde634993a4f41f2deb5414eb.jpg",
+    },
+  ]);
+  const [editingImageId, setEditingImageId] = useState<number | null>(null);
+
   const [editingField, setEditingField] = useState<
     "header" | "subHeader" | null
   >(null);
@@ -55,50 +74,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchHomepageHeroData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homepageHeroData = homepage.data.hero;
-
-      if (homepageHeroData) {
-        setLayout(homepageHeroData.layout);
-        setHeader(homepageHeroData.header);
-        setSubHeader(homepageHeroData.subHeader);
-        setImage(homepageHeroData.image);
-        setButtons(homepageHeroData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchHomepageHeroData();
-  }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -131,7 +106,55 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     }
   }
 
-  const { updateSection } = usePageContent();
+  function imageClicked(id: number) {
+    setIsImageModalOpen(true);
+    setEditingImageId(id);
+  }
+
+  async function fetchHomepageHeroData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const homepageHeroData = homepage.data.hero;
+
+      if (homepageHeroData) {
+        setLayout(homepageHeroData.layout);
+        setHeader(homepageHeroData.header);
+        setSubHeader(homepageHeroData.subHeader);
+        setImage(homepageHeroData.image);
+        setImages(homepageHeroData.images ?? []);
+        setButtons(homepageHeroData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchHomepageHeroData();
+  }, []);
 
   useEffect(() => {
     if (!dataFetched) return;
@@ -140,9 +163,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       header,
       subHeader,
       image,
+      images,
       buttons,
     });
-  }, [layout, header, subHeader, image, buttons, dataFetched]);
+  }, [layout, header, subHeader, image, images, buttons, dataFetched]);
 
   return (
     <div className="">
@@ -399,6 +423,377 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
         </div>
       )}
 
+      {layout === 4 && (
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+          <div
+            style={{
+              backgroundColor: theme["--card"],
+              color: theme["--card-text"],
+            }}
+            className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5"
+          >
+            <div className="relative group">
+              <h1
+                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 5 && (
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div
+            style={{ color: theme["--card-text"] }}
+            className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs"
+          >
+            <div className="relative group">
+              <h1
+                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 6 && (
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
+            <div className="relative group px-8">
+              <div className="border-b-2 pb-3">
+                <h1
+                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+              </div>
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group px-8">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
+      {layout === 7 && (
+        <div className="relative w-full h-screen">
+          
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
+            <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
+              <div className="relative group px-8">
+                <div className="border-b-2 pb-3">
+                  <h1
+                    className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
+                    onClick={() => handleEditClick("header")}
+                    dangerouslySetInnerHTML={{ __html: header }}
+                  />
+                </div>
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group px-8">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5">
+              {images.map((img, index) => {
+                // Slightly tilt first and last image
+                const rotation =
+                  index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
+
+                return (
+                  <div
+                    key={img.id}
+                    className={`relative aspect-square w-[100px] h-[100px] sm:w-[150px] sm:h-[150px] md:w-[200px] md:h-[200px] lg:w-[250px] lg:h-[250px] transform ${rotation} transition-transform duration-500`}
+                  >
+                    <Image
+                      alt=""
+                      src={img.src}
+                      width={300}
+                      height={500}
+                      className="absolute inset-0 w-full h-full object-cover rounded-lg sm:rounded-xl lg:rounded-2xl shadow-xl"
+                    />
+                    <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center scale-75 md:scale-100">
+                      <div
+                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                        onClick={() => imageClicked(img.id)}
+                      >
+                        <Upload size={28} className="text-white" />
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 8 && (
+        <div className="relative w-full h-screen">
+
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+            <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+              <div className="relative group">
+                <h1
+                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
+              <Image
+                src={image}
+                alt="Testimonial Image"
+                width={500}
+                height={500}
+                className="absolute object-cover w-full h-full"
+              />
+              <div className="z-10 absolute inset-0 flex items-center justify-center">
+                <div
+                  className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <Upload size={28} className="text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
       <EditModal
         isOpen={isModalOpen}
         value={editingField === "header" ? header : subHeader}
@@ -408,8 +803,23 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       <ImageBoard
         isOpen={isImageModalOpen}
-        onClose={() => setIsImageModalOpen(false)}
-        onSelectImage={(img) => setImage(img)}
+        onClose={() => {
+          setIsImageModalOpen(false);
+          setEditingImageId(null);
+        }}
+        onSelectImage={(img) => {
+          if (editingImageId) {
+            setImages((prevImages) =>
+              prevImages.map((image) =>
+                image.id === editingImageId ? { ...image, src: img } : image
+              )
+            );
+            setEditingImageId(null);
+          } else {
+            setImage(img);
+          }
+          setIsImageModalOpen(false);
+        }}
       />
 
       <EditButtonModal
