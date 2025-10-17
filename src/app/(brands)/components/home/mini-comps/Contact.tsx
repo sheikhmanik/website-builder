@@ -2,8 +2,11 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 export default function MiniContactDetails() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackMiniContactData = {
         layout: 1,
@@ -39,14 +42,14 @@ export default function MiniContactDetails() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                     </div>
-                    <div className="relative group">
+                    <div className={`${secondaryFont.className} relative group`}>
                         <p
                             className="text-lg sm:text-xl text-center max-w-md px-5"
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
                     </div>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
+                    <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center gap-4 mt-6`}>
                         <div className="flex items-center justify-center gap-1">
                             <Mail className="w-6 h-6 text-orange-500" />
                             <div className="relative group">
@@ -89,14 +92,14 @@ export default function MiniContactDetails() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <p
                                 className="text-lg sm:text-xl mb-2 md:mb-4 max-w-md"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
                             />
                         </div>
                         </div>
-                        <div className="flex flex-col items-start justify-center mt-6">
+                        <div className={`${secondaryFont.className} flex flex-col items-start justify-center mt-6`}>
                             <div className="flex items-center justify-center gap-1">
                                 <Mail className="w-6 h-6 text-orange-500" />
                                 <div className="relative group">
@@ -139,14 +142,14 @@ export default function MiniContactDetails() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                     </div>
-                    <div className="relative group">
+                    <div className={`${secondaryFont.className} relative group`}>
                         <p
                             className="text-lg sm:text-xl text-center"
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
                     </div>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center w-full gap-5 md:gap-10 mt-6">
+                    <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center w-full gap-5 md:gap-10 mt-6`}>
                         <div className="flex flex-col items-center justify-center gap-1">
                             <Mail className="w-6 h-6 text-orange-500" />
                             <div className="relative group">

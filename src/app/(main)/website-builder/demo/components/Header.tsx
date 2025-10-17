@@ -59,14 +59,6 @@ export default function Header() {
     setShowPublishModal(true);
   };
 
-  // const confirmPublish = () => {
-  //   setShowPublishModal(false);
-  //   // Open new tab
-  //   window.open("https://demo.fuvii.com/", "_blank", "noopener,noreferrer");
-  //   // Close current tab
-  //   window.close();
-  // };
-
   const doCheckAvailability = async () => {
     if (!siteUrl || siteUrl.length < 5) {
       toast.error("Url must contain at lest 5 characters");

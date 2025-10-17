@@ -7,6 +7,7 @@ import Image from "next/image";
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 interface Testimonial {
     id: number;
@@ -25,6 +26,8 @@ type CustomButton = {
 };
 
 export default function Testimonials() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackTestimonials = {
         layout: 1,
@@ -132,7 +135,7 @@ export default function Testimonials() {
             </div>
 
             { layout == 1 && (
-                <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className={`${secondaryFont.className} px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
                     {testimonialsData.map((t: Testimonial, idx: number) => (
                         <div key={idx} className="px-2 pb-2">
                             <div className="relative pl-3 sm:pl-5 lg:pl-10 border-l-4 border-orange-400 flex h-full p-3 rounded-2xl bg-[var(--card)] text-[var(--card-text)]">
@@ -172,7 +175,7 @@ export default function Testimonials() {
             )}
 
             { layout == 2 && (
-                <div className="px-5 ">
+                <div className={`${secondaryFont.className} px-5`}>
                     <Slider {...settings} className="w-slide">
                         {testimonialsData.map((t: Testimonial) => (
                             <div key={t.id} className="px-2 pb-2">
@@ -211,8 +214,8 @@ export default function Testimonials() {
                 </div>
             )}
 
-            { layout == 3 && (
-                <div className="px-5">
+            {layout == 3 && (
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
                         {testimonialsData.map((t: Testimonial) => (
                             <div key={t.id} className="px-2 pb-2 w-full">
@@ -246,7 +249,7 @@ export default function Testimonials() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons?.map((button: CustomButton) => (
-                    <div key={button.id} className="relative">
+                    <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
                             className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"

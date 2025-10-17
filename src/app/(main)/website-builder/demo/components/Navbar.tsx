@@ -33,6 +33,7 @@ export default function Navbar() {
   const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
+  const [companyName, setCompanyName] = useState("Your Company Name");
   const [layout, setLayout] = useState<number>(1);
   const [callUs, setCallUs] = useState({
     title: "Call Us",
@@ -120,7 +121,7 @@ export default function Navbar() {
 
   // ===== Handlers =====
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 2) + 1);
+    setLayout((prevLayout) => (prevLayout % 3) + 1);
   }
 
   const moveItem = (index: number, direction: "up" | "down") => {
@@ -156,6 +157,8 @@ export default function Navbar() {
     if (editingField === "phone") {
       const rawText = newValue.replace(/<[^>]+>/g, ""); // strip HTML
       setPhone(rawText);
+    } else if (editingField === "companyName") {
+      setCompanyName(newValue);
     }
     setIsModalOpen(false);
   }
@@ -181,11 +184,11 @@ export default function Navbar() {
       );
 
       const navbarData = navbar.data.navbarData;
-      //console.log(navbarData);
 
       if (navbarData) {
         setLayout(navbarData.layout);
         setLogo(navbarData.logo);
+        setCompanyName(navbarData.companyName ?? "Your Company Name");
         setNavbarItems(navbarData.navbarItems ?? []);
         setDeletedItems(navbarData.deletedItems ?? []);
         setCallUs(navbarData.callUs);
@@ -214,11 +217,12 @@ export default function Navbar() {
     updateSection("navbar", "navbarData", {
       layout,
       logo,
+      companyName,
       navbarItems,
       deletedItems,
       callUs,
     });
-  }, [layout, logo, navbarItems, deletedItems, callUs]);
+  }, [layout, logo, companyName, navbarItems, deletedItems, callUs]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -421,12 +425,12 @@ export default function Navbar() {
             backgroundColor: "transparent",
             borderColor: theme["--border"],
           }}
-          className="px-4 py-4 sticky top-14 z-40"
+          className="sticky top-14 z-40"
         >
-          <nav className="container mx-auto">
+          <nav className="w-[95%] mx-auto">
             {/* ================= Mobile Navbar ================= */}
             <div
-              className="relative flex lg:hidden items-center justify-between py-3 rounded-xl"
+              className="relative flex lg:hidden items-center justify-between py-3"
               style={{
                 backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
@@ -435,7 +439,7 @@ export default function Navbar() {
               {/* Floating menu toggle (left) */}
               <div className="flex items-center justify-between w-full px-5">
                 <button
-                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-lg shadow-lg"
+                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 shadow-lg"
                   onClick={() => setMobileOpen((prev) => !prev)}
                   style={{ color: theme["--navbar-text"] }}
                 >
@@ -456,7 +460,7 @@ export default function Navbar() {
 
                 {/* Call button on right */}
                 <button
-                  className="p-2 rounded-full shadow-lg transition"
+                  className="p-2 shadow-lg transition"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -467,7 +471,7 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-xl shadow-lg"
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg"
                   style={{
                     backgroundColor: theme["--card"],
                     color: theme["--card-text"],
@@ -516,7 +520,7 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div
-              className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-2xl shadow-lg px-6 py-3"
+              className="hidden lg:flex items-center justify-between backdrop-blur-md shadow-lg px-6 py-3"
               style={{
                 backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
@@ -577,7 +581,233 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call button */}
                 <button
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl shadow-md transition font-semibold"
+                  className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                  <span>{callUs.title}</span>
+                </button>
+
+                {/* Controls */}
+                <div className="bg-orange-500">
+                  {[
+                    {
+                      icon: <RotateCw size={16} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={16} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+      )}
+
+      {layout === 3 && (
+        <header
+          style={{
+            backgroundColor: "transparent",
+            // borderColor: theme["--border"],
+          }}
+          className="sticky top-14 z-40"
+        >
+          <nav className="w-[95%] mx-auto">
+            {/* ================= Mobile Navbar ================= */}
+            <div
+              className="relative flex lg:hidden items-center justify-between py-3 rounded-full"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Floating menu toggle (left) */}
+              <div className="flex items-center justify-between w-full px-5">
+                <button
+                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  style={{ color: theme["--navbar-text"] }}
+                >
+                  {mobileOpen ? <X /> : <Menu />}
+                </button>
+
+                {/* Logo in center */}
+                <button className="focus:outline-none">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={140}
+                    height={55}
+                    className="h-10 object-contain cursor-pointer"
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                </button>
+
+                {/* Call button on right */}
+                <button
+                  className="p-2 rounded-full shadow-lg transition"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                </button>
+              </div>
+              {mobileOpen && (
+                <div
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg"
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                  }}
+                >
+                  <div className="relative group pt-5">
+                    <p
+                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("companyName")}
+                      dangerouslySetInnerHTML={{ __html: companyName }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("companyName")}
+                    />
+                  </div>
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                  {/* Controls */}
+                  <div className="bg-orange-500 mt-5">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* ================= Desktop Navbar ================= */}
+            <div
+              className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-full shadow-lg px-6 py-3"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Logo left */}
+              <div className="flex items-center justify-center">
+                <div className="relative group cursor-pointer ">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={150}
+                    height={60}
+                    className="h-12 object-contain"
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                    onClick={() => handleEditClick("companyName")}
+                    dangerouslySetInnerHTML={{ __html: companyName }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("companyName")}
+                  />
+                </div>
+              </div>
+
+              {/* Centered nav links */}
+              <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
+                {navbarItems.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={baseUrlPath + item.href}
+                      className={`px-2 py-1 rounded-md transition ${
+                        pathname === baseUrlPath + item.href
+                          ? "bg-orange-500 text-white shadow-md font-bold"
+                          : "hover:text-orange-600 font-semibold"
+                      }`}
+                      style={{
+                        color:
+                          pathname === baseUrlPath + item.href
+                            ? theme["--navbar-active-text"]
+                            : theme["--navbar-text"],
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Right controls */}
+              <div className="flex items-center gap-3">
+                {/* Call button */}
+                <button
+                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -766,7 +996,7 @@ export default function Navbar() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSave}
-        value={editingField === "phone" ? phone : ""}
+        value={editingField === "phone" ? phone : editingField === "companyName" ? companyName : ""}
       />
 
       <ImageBoard

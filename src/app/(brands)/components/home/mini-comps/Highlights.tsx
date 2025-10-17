@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 interface Component {
     header: string;
@@ -16,6 +17,8 @@ type CustomButton = {
 };
 
 export default function Highlights() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackHighlightsData = {
         layout: 1,
@@ -77,7 +80,7 @@ export default function Highlights() {
                     )}
                 </div>
 
-                <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+                <div className={`${secondaryFont.className} w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center`}>
                     <div className="relative group">
                         <p
                             className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug] px-1 transition-colors"
@@ -97,7 +100,7 @@ export default function Highlights() {
 
             {/* Component 2 */}
             <div className={`bg-[var(--card)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
-                <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+                <div className={`${secondaryFont.className} w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center`}>
                     <div className="relative group">
                         <p
                             className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug px-1 transition-colors"
@@ -137,7 +140,7 @@ export default function Highlights() {
                     )}
                 </div>
 
-                <div className="w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center">
+                <div className={`${secondaryFont.className} w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center`}>
                     <div className="relative group">
                         <p
                             className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug px-1 transition-colors"
@@ -156,7 +159,7 @@ export default function Highlights() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons?.map((button: CustomButton) => (
-                    <div key={button.id} className="relative">
+                    <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
                             className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"

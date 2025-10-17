@@ -146,6 +146,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
   return (
     <div className="">
+      
       <div className="relative container mx-auto">
         <div className="absolute top-13 right-3 flex bg-orange-500 rounded z-30">
           {[
@@ -335,7 +336,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
           <Image
             fill
             src={image}
-            alt="Testimonial Image"
+            alt="Image"
             className="w-full h-full object-cover"
           />
 

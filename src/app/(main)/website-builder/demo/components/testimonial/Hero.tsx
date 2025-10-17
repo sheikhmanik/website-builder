@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
-import { RotateCw } from "lucide-react";
+import { RotateCw, Upload } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
 import { testimonialMetadata } from "../metadata/testimonial";
 import { useFont, availableFonts } from "../store/FontContext";
+import Image from "next/image";
+import ImageBoard from "../ui/ImageBoard";
 
 export default function Hero() {
 
@@ -22,6 +24,11 @@ export default function Hero() {
 
   const [header, setHeader] = useState("Customer testimonials");
   const [subHeader, setSubHeader] = useState("Happy Customer Speak");
+  const [heroImg, setHeroImg] = useState<string>(
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg"
+  );
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+
   const [editingField, setEditingField] = useState<
     "header" | "subHeader" | null
   >(null);
@@ -67,6 +74,7 @@ export default function Hero() {
         setLayout(heroSection.layout);
         setHeader(heroSection.header);
         setSubHeader(heroSection.subHeader);
+        setHeroImg(heroSection.heroImg);
       }
     } catch (error: any) {
       if (error.response) {
@@ -93,8 +101,9 @@ export default function Hero() {
       layout,
       header,
       subHeader,
+      heroImg,
     });
-  }, [layout, header, subHeader]);
+  }, [layout, header, subHeader, heroImg]);
 
   return (
     <div className="relative">
@@ -111,11 +120,25 @@ export default function Hero() {
 
       {layout === 1 && (
         <div className="relative w-full h-[300px]">
-          <img
-            src={"/images/foods.png"}
-            alt="Testimonial Image"
-            className="w-full h-full object-cover blur-xs border-b-2 border-orange-300"
-          />
+          <div className="relative w-full">
+            <div className="relative w-full h-[300px] overflow-hidden">
+              <Image
+                width={1000}
+                height={1000}
+                alt="Testimonial Banner"
+                src={heroImg}
+                className="w-full object-cover"
+              />
+            </div>
+            <div className="absolute top-10 inset-0 flex items-center justify-center">
+              <div
+                className="z-10 bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                onClick={() => setIsImageModalOpen(true)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
+            </div>
+          </div>
 
           <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
 
@@ -141,12 +164,25 @@ export default function Hero() {
 
       {layout === 2 && (
         <div className="relative w-full h-[300px]">
-          <img
-            src={"/images/foods.png"}
-            alt="Testimonial Image"
-            className="w-full h-full object-cover border-b-2 border-orange-300"
-          />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="relative w-full">
+            <div className="w-full h-[300px] overflow-hidden">
+              <Image
+                width={1000}
+                height={1000}
+                alt="Testimonial Banner"
+                src={heroImg}
+                className="w-full object-cover object-center"
+              />
+            </div>
+            <div className="z-10 absolute top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
+              <div
+                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                onClick={() => setIsImageModalOpen(true)}
+              >
+                <Upload size={28} className="text-white" />
+              </div>
+            </div>
+          </div>
 
           <div className="absolute container mx-auto inset-0 flex items-center justify-center">
             <div className="bg-black/50 backdrop-blur-sm text-white max-w-md px-5 py-4">
@@ -175,10 +211,19 @@ export default function Hero() {
       {layout === 3 && (
         <div className="relative w-full h-screen">
           <img
-            src={"/images/foods.png"}
+            src={heroImg}
             alt="Testimonial Image"
             className="w-full h-full object-cover border-b-2 border-orange-300"
           />
+          <div className="z-10 absolute top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+
           <div className="absolute inset-0 bg-black/50"></div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
@@ -207,6 +252,13 @@ export default function Hero() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSave}
       />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(imgUrl: string) => setHeroImg(imgUrl)}
+      />
+
     </div>
   );
 }

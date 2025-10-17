@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function CardOne() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackCardOne = {
     imageSrc: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
@@ -30,7 +33,7 @@ export default function CardOne() {
   const { imageSrc, text, buttons } = { ...fallbackCardOne, ...sectionData };
 
   return (
-    <div className="relative container mx-auto">
+    <div className={`${secondaryFont.className} relative container mx-auto`}>
 
       <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center">
         <div className="h-full relative group overflow-hidden flex items-center justify-center rounded-tl-4xl">

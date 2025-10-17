@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 export default function Hero() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackHeroData = {
         layout: 1,
@@ -43,7 +46,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <h2
                                 className="text-xl font-bold text-white mt-1 "
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -71,7 +74,7 @@ export default function Hero() {
                         />
                     </div>
 
-                    <div className="relative group">
+                    <div className={`${secondaryFont.className} relative group`}>
                         <p
                             className="text-2xl sm:text-3xl font-bold max-w-md  p-1"
                             dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -98,7 +101,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <h2
                                 className="text-2xl sm:text-4xl font-bold text-white mt-2  p-1"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}

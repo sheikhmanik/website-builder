@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 interface FAQItem {
     question: string;
@@ -16,6 +17,8 @@ type CustomButton = {
 };
 
 export default function FAQ() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackFAQData = {
         layout: 1,
@@ -93,7 +96,7 @@ export default function FAQ() {
 
                         {/* Answer */}
                         {openIndex === idx && (
-                            <div className="mt-3 text-[var(--text-muted)] leading-relaxed">
+                            <div className={`${secondaryFont.className} mt-3 text-[var(--text-muted)] leading-relaxed`}>
                                 {faq.answer}
                             </div>
                         )}
@@ -103,7 +106,7 @@ export default function FAQ() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons?.map((button) => (
-                    <div key={button.id} className="relative">
+                    <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
                             className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"

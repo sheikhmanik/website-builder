@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function LayoutThree() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackLayoutThreeData = {
     imageSrc:
@@ -46,7 +49,7 @@ export default function LayoutThree() {
   const { imageSrc, texts, buttons } = { ...fallbackLayoutThreeData, ...sectionData };
 
   return (
-    <div className="relative container mx-auto px-5 text-var(--text)">
+    <div className={`${secondaryFont.className} relative container mx-auto px-5 text-var(--text)`}>
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
 
         <div className="md:col-span-3 w-full flex flex-col items-center justify-center gap-1">

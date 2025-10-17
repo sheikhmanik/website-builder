@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 interface Component {
     header: string;
@@ -16,6 +17,8 @@ type CustomButton = {
 };
 
 export default function Services() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackServicesData = {
         layout: 1,
@@ -64,7 +67,7 @@ export default function Services() {
             </div>
 
             {layout === 1 && (
-            <div className="grid md:grid-cols-3 gap-8 mt-10">
+            <div className={`${secondaryFont.className} grid md:grid-cols-3 gap-8 mt-10`}>
             {[component1, component2, component3]
                 .filter((comp): comp is Component => comp !== null)
                 .map((comp, idx) => (
@@ -106,7 +109,7 @@ export default function Services() {
             )}
 
             {layout === 2 && (
-            <div className="relative mt-10 space-y-12">
+            <div className={`${secondaryFont.className} relative mt-10 space-y-12`}>
             {[component1, component2, component3]
                 .filter((comp): comp is Component => comp !== null)
                 .map((comp, idx) => (
@@ -150,7 +153,7 @@ export default function Services() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons?.map((button: CustomButton) => (
-                    <div key={button.id} className="relative">
+                    <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
                             className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"

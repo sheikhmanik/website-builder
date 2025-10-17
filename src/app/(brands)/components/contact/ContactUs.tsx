@@ -4,8 +4,11 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Form from "./Form";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 export default function ContactUs() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackContactData = {
         layout: 1,
@@ -49,7 +52,7 @@ export default function ContactUs() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                     </div>
-                    <div className="relative group">
+                    <div className={`${secondaryFont.className} relative group`}>
                         <p
                             className="text-lg sm:text-xl mb-2 md:mb-4 text-center max-w-md"
                             dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -58,7 +61,7 @@ export default function ContactUs() {
                     <div className="max-w-3xl">
                         <Form/>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
+                    <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center gap-4 mt-6`}>
                         <div className="flex items-center justify-center gap-1">
                             <Mail className="w-6 h-6 text-orange-500" />
                             <div className="relative group">
@@ -99,10 +102,10 @@ export default function ContactUs() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                         <p
-                            className="text-lg sm:text-xl text-start mb-2 md:mb-4 max-w-md "
+                            className={`${secondaryFont.className} text-lg sm:text-xl text-start mb-2 md:mb-4 max-w-md`}
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
-                        <div className="flex flex-col items-start justify-center mt-6">
+                        <div className={`${secondaryFont.className} flex flex-col items-start justify-center mt-6`}>
                             <div className="flex items-center justify-center gap-1">
                                 <Mail className="w-6 h-6 text-orange-500" />
                                 <p
@@ -142,7 +145,7 @@ export default function ContactUs() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                             <p
-                                className="text-lg sm:text-xl mb-2 md:mb-4 max-w-md  text-center lg:text-start"
+                                className={`${secondaryFont.className} text-lg sm:text-xl mb-2 md:mb-4 max-w-md  text-center lg:text-start`}
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
                             />
                             <Form/>
@@ -168,10 +171,10 @@ export default function ContactUs() {
                         dangerouslySetInnerHTML={{ __html: header }}
                     />
                     <p
-                        className="text-lg sm:text-xl text-center mb-2 md:mb-4 max-w-md"
+                        className={`${secondaryFont.className} text-lg sm:text-xl text-center mb-2 md:mb-4 max-w-md`}
                         dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
-                    <div className="flex flex-wrap items-center justify-center gap-5 mt-6">
+                    <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center gap-5 mt-6`}>
                         <div className="flex flex-col items-center justify-center gap-1">
                             <Mail className="w-6 h-6 text-black" />
                             <p className="font-bold">Email</p>

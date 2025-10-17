@@ -3,8 +3,11 @@
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 export default function Reviews() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackReviewsSection = {
         layout: 1,
@@ -106,7 +109,7 @@ export default function Reviews() {
             </div>
             
             {layout == 1 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         {reviewsData.map((t: any) => (
                             <div key={t.id} className="px-2 pb-2">
@@ -148,7 +151,7 @@ export default function Reviews() {
             )}
 
             {layout == 2 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="flex flex-col gap-6">
                     {reviewsData.map((t: any) => (
                         <div
@@ -195,7 +198,7 @@ export default function Reviews() {
             )}
 
             {layout == 3 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {reviewsData.map((t: any) => (
                         <div
@@ -222,7 +225,7 @@ export default function Reviews() {
             )}
 
             {layout == 4 && (
-                <div className="px-5 py-10 relative">
+                <div className={`${secondaryFont.className} px-5 py-10 relative`}>
                     <div className="relative max-w-4xl mx-auto">
 
                         <div className="absolute left-1/2 transform -translate-x-1/2 h-full border-l-2 border-orange-300"></div>

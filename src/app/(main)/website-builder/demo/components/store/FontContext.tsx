@@ -48,16 +48,16 @@ type FontContextType = {
 };
 
 const FontContext = createContext<FontContextType>({
-  primary: "NotoSans",
-  secondary: "Lobster",
+  primary: "Oswald",
+  secondary: "Montserrat",
   setPrimary: () => {},
   setSecondary: () => {},
 });
 
 export function FontProvider({ children }: { children: ReactNode }) {
   
-  const [primary, setPrimary] = useState<keyof typeof availableFonts>("NotoSans");
-  const [secondary, setSecondary] = useState<keyof typeof availableFonts>("Lobster");
+  const [primary, setPrimary] = useState<keyof typeof availableFonts>("Oswald");
+  const [secondary, setSecondary] = useState<keyof typeof availableFonts>("Montserrat");
   const [dataFetched, setDataFetched] = useState(false);
   const { updateSection } = usePageContent();
 

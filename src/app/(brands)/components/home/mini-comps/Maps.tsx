@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function Map() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackMapData = {
     layout: 1,
@@ -92,7 +95,7 @@ export default function Map() {
         </div>
 
         {layout === 1 && (
-          <div className="flex flex-col-reverse md:flex-row gap-6">
+          <div className={`${secondaryFont.className} flex flex-col-reverse md:flex-row gap-6`}>
             <div className="w-full md:w-96 max-h-64 md:max-h-96 overflow-y-auto space-y-4 border border-[var(--border)] p-3 shadow-2xl bg-[var(--card)] text-[var(--card-text)]">
               {addressData.map((addr: any) => (
                 <div
@@ -131,7 +134,7 @@ export default function Map() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+        <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center gap-4 mt-5`}>
           {buttons?.map((button: CustomButton) => (
             <div key={button.id} className="relative">
               <a
