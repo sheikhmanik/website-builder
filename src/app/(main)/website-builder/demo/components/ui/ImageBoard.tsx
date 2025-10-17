@@ -129,7 +129,7 @@ export default function ImageBoard({
           {upload && (
             <div className="flex-1 flex flex-col items-center justify-center border rounded-lg p-2 shrink-0">
               <h3 className="text-sm font-medium mb-2">
-                Upload image less than 1 mb
+                Upload image less than 1 mb (Recommended)
               </h3>
               <label className="cursor-pointer text-blue-600 underline">
                 <input

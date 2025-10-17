@@ -373,6 +373,56 @@ export default function Hero() {
             </div>
           )}
 
+          {layout === 8 && (
+            <div className="relative w-full h-screen">
+
+              <div className="absolute bg-[var(--card)]  inset-0 group"></div>
+
+              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+                <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+                  <div className="relative group">
+                    <h1
+                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                      dangerouslySetInnerHTML={{ __html: header }}
+                    />
+                  </div>
+                  <div className="relative group">
+                    <h2
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                      dangerouslySetInnerHTML={{ __html: subHeader }}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                    {buttons.map((button: CustomButton) => (
+                      <div key={button.id} className={`${secondaryFont.className} relative`}>
+                        <a
+                          style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                          className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                          href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {button.text}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
+                  <Image
+                    src={image}
+                    alt="Testimonial Image"
+                    width={500}
+                    height={500}
+                    className="absolute object-cover w-full h-full"
+                  />
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-black/40"></div>
+            </div>
+          )}
+
         </>
     )
 }

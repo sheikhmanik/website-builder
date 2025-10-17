@@ -228,10 +228,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full">
+          <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full max-w-4xl">
             <div className="relative group px-8">
               <h1
-                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1 text-center`}
+                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -243,7 +243,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group px-8">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black text-center`}
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -286,7 +286,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 2 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[350px]">
           <Image
             fill
             src={image}
@@ -296,10 +296,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
 
-          <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3">
+          <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3 pb-5">
             <div className="relative group">
               <p
-                className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
+                className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-white p-1`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -312,7 +312,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="relative group">
               <p
-                className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
+                className={`${availableFonts[secondary].className} text-xl sm:text-2xl font-bold max-w-4xl border border-transparent hover:border-dashed hover:border-white p-1`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -574,7 +574,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
           <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
-              <div className="border-b-2 pb-3">
+              <div className="border-b pb-3">
                 <h1
                   className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                   onClick={() => handleEditClick("header")}
@@ -589,7 +589,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group px-8">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -655,7 +655,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group px-8">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
