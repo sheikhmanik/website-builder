@@ -69,7 +69,7 @@ export default function Hero() {
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-semibold text-green-900 text-center"
+                              className="text-md sm:text-lg font-semibold text-green-900 text-center max-w-4xl"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -94,7 +94,7 @@ export default function Hero() {
           )}
 
           {layout === 2 && (
-              <div className="relative w-full h-[300px]">
+              <div className="relative w-full h-[350px] pb-5">
                   
                   <Image
                       fill
@@ -114,7 +114,7 @@ export default function Hero() {
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <p
-                              className="text-2xl sm:text-3xl font-bold max-w-md"
+                              className="text-xl sm:text-2xl font-bold max-w-4xl"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -284,7 +284,7 @@ export default function Hero() {
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-medium text-green-900 text-center"
+                              className="text-md sm:text-lg font-medium text-green-900 text-center max-w-4xl"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -317,7 +317,7 @@ export default function Hero() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
                 <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
                   <div className="relative group px-8">
-                    <div className="border-b-2 pb-3">
+                    <div className="border-b pb-3">
                       <h1
                         className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold text-center`}
                         dangerouslySetInnerHTML={{ __html: header }}
@@ -326,7 +326,7 @@ export default function Hero() {
                   </div>
                   <div className="relative group px-8">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900 text-center`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900 text-center max-w-4xl`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>
@@ -382,13 +382,13 @@ export default function Hero() {
                 <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
-                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
                       dangerouslySetInnerHTML={{ __html: header }}
                     />
                   </div>
                   <div className="relative group">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>

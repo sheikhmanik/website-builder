@@ -55,12 +55,12 @@ export default function Highlights() {
     const { layout, header, component1, component2, component3, buttons } = { ...fallbackHighlightsData, ...highlightsData };
     
     return (
-        <div className="relative container mx-auto px-5 text-[var(--text)]">
+        <div className="relative container mx-auto px-5">
 
             <div className="mt-10 flex items-center justify-center">
                 <div className="relative group">
                     <p
-                        className="text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start"
+                        className="text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start text-[var(--text)]"
                         dangerouslySetInnerHTML={{ __html: header }}
                     />
                 </div>
@@ -68,7 +68,7 @@ export default function Highlights() {
 
 
             {/* Component 1 */}
-            <div className={`bg-[var(--card)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
+            <div className={`bg-[var(--card)] text-[var(--card-text)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
                 <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px]">
                     {component1 && (
                         <Image
@@ -99,7 +99,7 @@ export default function Highlights() {
             </div>
 
             {/* Component 2 */}
-            <div className={`bg-[var(--card)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
+            <div className={`bg-[var(--card)] text-[var(--card-text)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
                 <div className={`${secondaryFont.className} w-full md:w-1/2 flex flex-col gap-4 p-6 md:p-10 text-center md:text-left justify-center`}>
                     <div className="relative group">
                         <p
@@ -128,7 +128,7 @@ export default function Highlights() {
             </div>
 
             {/* Component 3 */}
-            <div className={`bg-[var(--card)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
+            <div className={`bg-[var(--card)] text-[var(--card-text)] mt-10 flex flex-col ${layout === 2 ? "md:flex-row-reverse" : "md:flex-row "} w-full rounded-2xl shadow-lg overflow-hidden`}>
                 <div className="relative w-full md:w-1/2 min-h-[250px] md:min-h-[400px]">
                     {component3 && (
                         <Image
