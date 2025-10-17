@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 export default function Commitment() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackCommitmentData = {
         layout: 1,
@@ -38,7 +41,7 @@ export default function Commitment() {
                             />
                         </div>
                         
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <p
                                 className="text-lg sm:text-xl mb-2 md:mb-4 text-center max-w-xl"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -50,7 +53,7 @@ export default function Commitment() {
             )}
 
             {layout === 2 && (
-                <div className="relative container mx-auto w-full min-h-[400px] flex items-center justify-center py-10">
+                <div className={`${secondaryFont.className} relative container mx-auto w-full min-h-[400px] flex items-center justify-center py-10`}>
                     <Image
                         fill
                         src={image}
@@ -78,7 +81,7 @@ export default function Commitment() {
             )}
 
             {layout === 3 && (
-                <div className="container mx-auto flex flex-col lg:flex-row items-center gap-5 lg:gap-10 px-3">
+                <div className={`${secondaryFont.className} container mx-auto flex flex-col lg:flex-row items-center gap-5 lg:gap-10 px-3`}>
                     <div className="flex-1 h-full">
                         <div className="flex flex-col items-center lg:items-start justify-center">
                             

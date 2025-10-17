@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 export default function AboutUsFetch() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackAboutUsData = {
         layout: 1,
@@ -58,7 +61,7 @@ export default function AboutUsFetch() {
                         dangerouslySetInnerHTML={{ __html: header }}
                     />
                     <p
-                        className="text-lg text-white sm:text-xl mb-2 md:mb-4  text-center max-w-2xl"
+                        className={`${secondaryFont.className} text-lg text-white sm:text-xl mb-2 md:mb-4  text-center max-w-2xl`}
                         dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                 </div>
@@ -71,7 +74,7 @@ export default function AboutUsFetch() {
                         dangerouslySetInnerHTML={{ __html: foundingHeader }}
                     />
                 </div>
-                <div className="border-l-4 border-orange-500 pl-8 space-y-12">
+                <div className={`${secondaryFont.className} border-l-4 border-orange-500 pl-8 space-y-12`}>
                     <div className="p-4 bg-black/5 rounded-xl">
                         <div className="relative group">
                             <p
@@ -103,7 +106,7 @@ export default function AboutUsFetch() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                         <p
-                            className="text-lg sm:text-xl mb-2 md:mb-4  text-center lg:text-start"
+                            className={`${secondaryFont.className} text-lg sm:text-xl mb-2 md:mb-4  text-center lg:text-start`}
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
                     </div>
@@ -128,7 +131,7 @@ export default function AboutUsFetch() {
                     />
                 </div>
 
-                <div className="bg-black/5 mb-8 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow"
+                <div className={`${secondaryFont.className} bg-black/5 mb-8 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}
                 >
                     <div className="relative group">
                         <p
@@ -138,7 +141,7 @@ export default function AboutUsFetch() {
                     </div>
                 </div>
 
-                <div className="bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow"
+                <div className={`${secondaryFont.className} bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}
                 >
                     <div className="relative group">
                         <p
@@ -171,7 +174,7 @@ export default function AboutUsFetch() {
                             dangerouslySetInnerHTML={{ __html: header }}
                         />
                         <p
-                            className="text-lg sm:text-xl mb-2 md:mb-4  text-center lg:text-start"
+                            className={`${secondaryFont.className} text-lg sm:text-xl mb-2 md:mb-4  text-center lg:text-start`}
                             dangerouslySetInnerHTML={{ __html: subHeader }}
                         />
                     </div>
@@ -184,7 +187,7 @@ export default function AboutUsFetch() {
                         dangerouslySetInnerHTML={{ __html: foundingHeader }}
                     />
                 </div>
-                <div className="border-l-4 border-orange-500 pl-8 space-y-12">
+                <div className={`${secondaryFont.className} border-l-4 border-orange-500 pl-8 space-y-12`}>
                     <div className="p-4 bg-black/5 rounded-xl">
                         <div className="relative group">
                             <p

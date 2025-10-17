@@ -2,8 +2,11 @@
 
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { useWebsiteData } from "./store/WebsiteDataContext";
+import { useFont } from "./store/FontContext";
 
 export default function Footer(payload: { slug: string }) {
+
+  const { secondaryFont } = useFont();
 
   const footerFallbackData = {
     layout: 1,
@@ -70,7 +73,7 @@ export default function Footer(payload: { slug: string }) {
                 dangerouslySetInnerHTML={{ __html: header }}
               />
               <p
-                className="text-sm "
+                className={`${secondaryFont.className} text-sm`}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
             </div>
@@ -146,7 +149,7 @@ export default function Footer(payload: { slug: string }) {
             />
 
             <p
-              className="text-sm max-w-2xl mx-auto "
+              className={`${secondaryFont.className} text-sm max-w-2xl mx-auto`}
               dangerouslySetInnerHTML={{ __html: subHeader }}
             />
 

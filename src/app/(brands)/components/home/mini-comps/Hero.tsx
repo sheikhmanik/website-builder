@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 type CustomButton = {
     id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function Hero() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackHeroData = {
         layout: 1,
@@ -51,7 +54,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <h2
                                 className="text-md sm:text-lg font-semibold text-green-900 text-center"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -96,7 +99,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <p
                                 className="text-2xl sm:text-3xl font-bold max-w-md"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -140,7 +143,7 @@ export default function Hero() {
                                 dangerouslySetInnerHTML={{ __html: header }}
                             />
                         </div>
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <h2
                                 className="text-xl font-bold text-white mt-1"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}

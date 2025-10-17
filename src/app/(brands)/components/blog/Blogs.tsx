@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 interface Blog {
   title: string;
@@ -10,6 +11,8 @@ interface Blog {
 }
 
 export default function Blogs() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackBlogsData = {
     layout: 1,
@@ -70,7 +73,7 @@ export default function Blogs() {
         </div>
         <div className="relative group">
           <p
-            className="text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start"
+            className={`${secondaryFont.className} text-3xl sm:text-4xl mb-2 md:mb-4 text-center lg:text-start`}
             dangerouslySetInnerHTML={{ __html: subHeader }}
           />
         </div>
@@ -79,7 +82,7 @@ export default function Blogs() {
       {/* Blog Layouts */}
 
         {layout === 1 && (
-        <div className="space-y-8 mt-10">
+        <div className={`${secondaryFont.className} space-y-8 mt-10`}>
             {blogs.map((blog: Blog, idx: number) => (
             <div
                 key={idx}
@@ -112,7 +115,7 @@ export default function Blogs() {
         )}
 
         {layout === 2 && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
+        <div className={`${secondaryFont.className} grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10`}>
             {blogs.map((blog: Blog, idx: number) => (
             <div
                 key={idx}

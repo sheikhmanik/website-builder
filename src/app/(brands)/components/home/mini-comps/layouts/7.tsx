@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function LayouSeven() {
+
+  const { secondaryFont } = useFont();
   
   const fallbackData = {
     header: "Delicious Indian Cuisine!",
@@ -49,7 +52,7 @@ export default function LayouSeven() {
   const { header, objects, buttons } = { ...fallbackData, ...sectionData };
 
   return (
-    <div className="relative container mx-auto px-5 text-[var(--text)]">
+    <div className={`${secondaryFont.className} relative container mx-auto px-5 text-[var(--text)]`}>
 
     <div className="flex flex-col w-full gap-8">
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -19,6 +20,8 @@ type Menu = {
 };
 
 export default function Homemenu() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackHomemenuData = {
     layout: 1,
@@ -80,7 +83,7 @@ export default function Homemenu() {
                 dangerouslySetInnerHTML={{ __html: header }}
               />
             </div>
-            <div className="relative group">
+            <div className={`${secondaryFont.className} relative group`}> 
               <h2
                 className="text-3xl sm:text-5xl font-bold"
                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -90,7 +93,7 @@ export default function Homemenu() {
         </div>
 
         {layout === 1 && (
-          <div className="container mx-auto px-4 py-8">
+          <div className={`${secondaryFont.className} container mx-auto px-4 py-8`}>
             <div className="relative mb-8">
               <Image
                 alt="Menu Banner"
@@ -137,7 +140,7 @@ export default function Homemenu() {
         )}
 
         {layout === 2 && (
-          <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
+          <div className={`${secondaryFont.className} grid md:grid-cols-5 w-full mt-10 md:gap-10`}>
             <div className="md:col-span-3">
               {menusData.map((menu: Menu) => (
                 <div
@@ -182,7 +185,7 @@ export default function Homemenu() {
         )}
 
         {layout === 3 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
+          <div className={`${secondaryFont.className} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10`}>
             {menusData.map((item: Menu, idx: number) => (
               <div
                 key={idx}
@@ -228,7 +231,7 @@ export default function Homemenu() {
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
           {buttons?.map((button: CustomButton) => (
-            <div key={button.id} className="relative">
+            <div key={button.id} className={`${secondaryFont.className} relative`}>
               <a
                 style={{
                   backgroundColor: button.bgColor,

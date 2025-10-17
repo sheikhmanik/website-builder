@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function CardThree() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackCardThree = {
     imageSrc:
@@ -31,7 +34,7 @@ export default function CardThree() {
   const { imageSrc, text, buttons } = { ...fallbackCardThree, ...sectionData };
 
   return (
-    <div className="relative container mx-auto">
+    <div className={`${secondaryFont.className} relative container mx-auto`}>
 
       <div className="flex flex-col items-center justify-center">
 

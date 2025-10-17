@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function CardFour() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackCardFour = {
     imageSrc:
@@ -31,7 +34,7 @@ export default function CardFour() {
   const { imageSrc, text, buttons } = { ...fallbackCardFour, ...sectionData };
 
   return (
-    <div className="relative container mx-auto px-5">
+    <div className={`${secondaryFont.className} relative container mx-auto px-5`}>
 
       <div className="relative container mx-auto w-full min-h-[250px] flex items-center justify-center py-10">
         <Image

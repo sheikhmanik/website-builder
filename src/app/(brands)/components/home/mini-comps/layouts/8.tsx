@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function LayoutEight() {
+
+  const { secondaryFont } = useFont();
   
   const fallbackLayoutEightData = {
     imageSrc:
@@ -42,7 +45,7 @@ export default function LayoutEight() {
   const { imageSrc, texts, buttons } = { ...fallbackLayoutEightData, ...sectionData };
 
   return (
-    <div className="relative text-[var(--text)]">
+    <div className={`${secondaryFont.className} relative text-[var(--text)]`}>
       {/* Text Section */}
       <div className="container mx-auto px-5 flex flex-col text-center max-w-3xl">
         {texts.map((t) => (

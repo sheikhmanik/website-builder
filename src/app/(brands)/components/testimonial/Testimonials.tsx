@@ -6,8 +6,11 @@ import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
 import Slider from "react-slick";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 export default function Testimonials() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackTestimonialsSection = {
         layout: 1,
@@ -111,24 +114,6 @@ export default function Testimonials() {
 
     return (
         <div className="relative container mx-auto my-10 px-4">
-
-            {/* <style jsx>{`
-                :global(.slick-prev:before),
-                :global(.slick-next:before) {
-                    color: #f97316 !important;
-                    font-size: 24px !important;
-                }
-
-                :global(.slick-dots li button:before) {
-                    color: #f97316 !important;
-                    font-size: 10px !important;
-                    opacity: 0.5 !important;
-                }
-
-                :global(.slick-dots li.slick-active button:before) {
-                    opacity: 1 !important;
-                }
-            `}</style> */}
             
             <div className="flex items-center justify-center">
                 <p
@@ -138,7 +123,7 @@ export default function Testimonials() {
             </div>
 
             { layout == 1 && (
-                <div className="px-5 ">
+                <div className={`${secondaryFont.className} px-5`}>
                     <Slider {...settings} className="w-slide">
                         {testimonialsData.map((t: any) => (
                             <div key={t.id} className="px-2 pb-2 bg-[var(--card)] text-[--card-text] rounded-2xl">
@@ -172,7 +157,7 @@ export default function Testimonials() {
             )}
             
             { layout == 2 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
                         {testimonialsData.map((t: any) => (
                             <div key={t.id} className="px-2 pb-2 w-full bg-[var(--card)] text-[--card-text]">
@@ -199,7 +184,7 @@ export default function Testimonials() {
             )}
             
             { layout == 3 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <Slider className="w-slide">
                         {testimonialsData.map((t: any, i: any) => (
                             <div key={t.id} className="px-2 pb-2 text-[--card-text]">
@@ -235,7 +220,7 @@ export default function Testimonials() {
             )}
 
             { layout == 4 && (
-                <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className={`${secondaryFont.className} px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
                     {testimonialsData.map((t: any) => (
                         <div key={t.id} className="px-2 pb-2">
                             <div className="relative p-5 border-l-4 border-orange-400 flex h-full bg-[var(--card)] text-[--card-text]">

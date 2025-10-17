@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../../store/WebsiteDataContext";
+import { useFont } from "../../../store/FontContext";
 
 type CustomButton = {
   id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function LayouFour() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackLayoutFourData = {
     imageSrc:
@@ -44,7 +47,7 @@ export default function LayouFour() {
   const { imageSrc, texts, buttons } = { ...fallbackLayoutFourData, ...sectionData };
 
   return (
-    <div className="relative text-var(--text)">
+    <div className={`${secondaryFont.className} relative text-var(--text)`}>
 
       <div className="relative w-full h-40 md:h-60 overflow-hidden">
         <Image

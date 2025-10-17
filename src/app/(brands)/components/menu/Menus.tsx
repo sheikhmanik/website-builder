@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../store/WebsiteDataContext";
+import { useFont } from "../store/FontContext";
 
 interface Menu {
   id: number;
@@ -11,6 +12,8 @@ interface Menu {
 }
 
 export default function Menus() {
+
+  const { secondaryFont } = useFont();
 
   const fallbackMenuData = {
     layout: 1,
@@ -96,7 +99,7 @@ export default function Menus() {
                 dangerouslySetInnerHTML={{ __html: header }}
               />
             </div>
-            <div className="relative group">
+            <div className={`${secondaryFont.className} relative group`}>
               <h2
                 className="text-lg sm:text-xl mt-2"
                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -106,7 +109,7 @@ export default function Menus() {
         </div>
 
         {layout === 1 && (
-          <div className="container mx-auto px-4 py-8">
+          <div className={`${secondaryFont.className} container mx-auto px-4 py-8`}>
             <div className="relative mb-8">
               {image && (
                 <Image
@@ -153,7 +156,7 @@ export default function Menus() {
         )}
 
         {layout === 2 && (
-          <div className="grid md:grid-cols-5 w-full mt-10 md:gap-10">
+          <div className={`${secondaryFont.className} grid md:grid-cols-5 w-full mt-10 md:gap-10`}>
             <div className="md:col-span-3">
               {menusData.map((menu: Menu) => (
                 <div
@@ -200,7 +203,7 @@ export default function Menus() {
         )}
 
         {layout === 3 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
+          <div className={`${secondaryFont.className} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10`}>
             {menusData.map((item: Menu, idx: number) => (
               <div
                 key={idx}

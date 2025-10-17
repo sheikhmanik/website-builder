@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 interface Blog {
   title: string;
@@ -16,6 +17,8 @@ type CustomButton = {
 };
 
 export default function Blogs({ slug }: { slug : string }) {
+
+  const { secondaryFont } = useFont();
 
   const fallbackBlogsData = {
     layout: 1,
@@ -74,7 +77,7 @@ export default function Blogs({ slug }: { slug : string }) {
       {/* Blogs Layout */}
 
       {layout === 1 && (
-        <div className="space-y-8 mt-10">
+        <div className={`${secondaryFont.className} space-y-8 mt-10`}>
           {blogs.map((blog: Blog, idx: number) => (
             <div
               key={idx}
@@ -112,7 +115,7 @@ export default function Blogs({ slug }: { slug : string }) {
       )}
 
       {layout === 2 && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
+        <div className={`${secondaryFont.className} grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10`}>
           {blogs.map((blog: Blog, idx: number) => (
             <div
               key={idx}
@@ -144,7 +147,7 @@ export default function Blogs({ slug }: { slug : string }) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+      <div className={`${secondaryFont.className} flex flex-wrap items-center justify-center gap-4 mt-5`}>
           {buttons?.map((button: CustomButton) => (
               <div key={button.id} className="relative">
                   <a

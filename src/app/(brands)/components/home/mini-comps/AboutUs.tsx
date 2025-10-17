@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
+import { useFont } from "../../store/FontContext";
 
 type CustomButton = {
     id: number;
@@ -12,6 +13,8 @@ type CustomButton = {
 };
 
 export default function HomeAbout() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackData = {
         layout: 1,
@@ -48,7 +51,7 @@ export default function HomeAbout() {
                                 />
                             </div>
                             
-                            <div className="relative group">
+                            <div className={`${secondaryFont.className} relative group`}>
                                 <p
                                     className="text-lg sm:text-xl mb-2 md:mb-4 text-center lg:text-start"
                                     dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -105,7 +108,7 @@ export default function HomeAbout() {
                             />
                         </div>
                         
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <p
                                 className="text-lg sm:text-xl mb-2 md:mb-4 text-center max-w-xl"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}
@@ -141,7 +144,7 @@ export default function HomeAbout() {
                             />
                         </div>
                         
-                        <div className="relative group">
+                        <div className={`${secondaryFont.className} relative group`}>
                             <p
                                 className="text-lg sm:text-xl mb-2 md:mb-4 text-center max-w-xl"
                                 dangerouslySetInnerHTML={{ __html: subHeader }}

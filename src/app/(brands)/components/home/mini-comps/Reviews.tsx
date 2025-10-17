@@ -1,5 +1,6 @@
 "use client";
 
+import { useFont } from "../../store/FontContext";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Review {
@@ -18,6 +19,8 @@ type CustomButton = {
 };
 
 export default function Reviews() {
+
+    const { secondaryFont } = useFont();
 
     const fallbackReviewsData = {
         layout: 1,
@@ -71,7 +74,7 @@ export default function Reviews() {
             </div>
             
             {layout == 1 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         {reviewsData.map((t: Review) => (
                             <div key={t.id} className="px-2 pb-2">
@@ -119,7 +122,7 @@ export default function Reviews() {
             )}
 
             {layout == 2 && (
-                <div className="px-5">
+                <div className={`${secondaryFont.className} px-5`}>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {reviewsData.map((t: Review) => (
                             <div
@@ -155,7 +158,7 @@ export default function Reviews() {
             )}
 
             {layout == 3 && (
-                <div className="px-5 py-10 relative">
+                <div className={`${secondaryFont.className} px-5 py-10 relative`}>
                     <div className="relative max-w-4xl mx-auto">
 
                         <div className="absolute left-1/2 transform -translate-x-1/2 h-full border-l-2 border-orange-300"></div>
@@ -207,7 +210,7 @@ export default function Reviews() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons?.map((button: CustomButton) => (
-                    <div key={button.id} className="relative">
+                    <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a
                             style={{ backgroundColor: button.bgColor, color: button.textColor }}
                             className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
