@@ -1943,7 +1943,7 @@ export default function Home() {
                   </td>
                   <td>
                     <p className="text-center text-base font-semibold text-fuviiblue">
-                      ₹8,000/month
+                      ₹5,000/month
                     </p>
                   </td>
                 </tr>
@@ -1967,7 +1967,7 @@ export default function Home() {
               SIMPLE PRICING. ZERO COMMISSION.
             </button>
             <h3 className="text-3xl text-black text-center font-bold mt-7">
-              Just ₹8,000/month
+              Just ₹5,000/month
             </h3>
             <div className="flex flex-col gap-1 mt-5">
               {["No hidden fees", "Go live in hours - not days"].map(

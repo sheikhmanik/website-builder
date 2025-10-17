@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import axios from "axios";
 import { WebsiteDataProvider } from "../components/store/WebsiteDataContext";
 import { Suspense, use } from "react";
+import Chatbot from "../components/chatbot/Chatbot";
 
 export type Theme = Record<string, string>;
 
@@ -368,6 +369,7 @@ export default async function RootLayout({
         <Navbar slug={params.brandslug} />
         {children}
         <Footer slug={params.brandslug} />
+        <Chatbot />
       </WebsiteDataProvider>
     </Suspense>
   );

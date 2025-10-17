@@ -69,6 +69,13 @@ export default function AdminNavigation() {
           Manage Business
         </Link>
         <Link
+          href={"/dashboard/keyword-analysis"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-black font-medium hover:underline"
+        >
+          Keywords & Competition Analysis
+        </Link>
+        <Link
           href={"/dashboard/gbp"}
           onClick={() => setShowMenu(false)}
           className="text-base text-black font-medium hover:underline"

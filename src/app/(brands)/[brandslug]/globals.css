@@ -75,3 +75,22 @@
   flex-wrap: nowrap;
   align-items: stretch;
 }
+
+@keyframes typing {
+  0% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+}

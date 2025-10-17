@@ -521,14 +521,14 @@ export default function Pricing() {
                         {/* <span className="line-through text-black/50 inline-block mr-2">
                           ₹4,900
                         </span> */}
-                        ₹8,000
+                        ₹5,000
                       </p>
                       <p className="text-gray-500 font-semibold text-sm sm:text-base">
                         {" "}
                         per month/location
                       </p>
                     </div>
-                    <p className="text-gray-600">Billed annually (₹96,000)</p>
+                    <p className="text-gray-600">Billed annually (₹60,000)</p>
                     <p className="text-xs">including GST</p>
                   </div>
                 </div>
@@ -1177,7 +1177,7 @@ export default function Pricing() {
                   {/* <span className="line-through text-black/50 inline-block mr-2">
                     ₹4,900
                   </span> */}
-                  ₹8,000
+                  ₹5,000
                 </p>
                 <span className="font-semibold text-sm sm:text-base md:text-lg">
                   per month / location

@@ -843,3 +843,40 @@ export const updateGoogleReviewSSettings = async (payload: {
   const { data } = await API.post("/googlereviews/settings/update", payload);
   return data;
 };
+
+export const getKeywordAnalysis = async (businessId: string) => {
+  const { data } = await API.post("/keyword/analysis/list", {
+    businessId,
+  });
+  return data;
+};
+
+export const saveKeywordAnalysis = async (payload: {
+  businessId: string;
+  placeId: string;
+  placeTitle: string;
+  allKeywords: string[];
+  placesInfo: any;
+}) => {
+  const { data } = await API.post("/keyword/analysis/save", payload);
+  return data;
+};
+
+export const saveTargetKeyword = async (payload: {
+  businessId: string;
+  id: string;
+  keyword: string;
+  myRank: number;
+}) => {
+  const { data } = await API.post("/keyword/analysis/target/save", payload);
+  return data;
+};
+
+export const removeTargetKeyword = async (payload: {
+  businessId: string;
+  id: string;
+  keyword: string;
+}) => {
+  const { data } = await API.post("/keyword/analysis/target/remove", payload);
+  return data;
+};
