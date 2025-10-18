@@ -11,7 +11,7 @@ import {
   Dispatch,
   SetStateAction,
 } from "react";
-import { useUser } from "./user_context";
+import { useUser } from "./customer_auth_context";
 import {
   addToGroupOrdering,
   addToInteractiveOrdering,

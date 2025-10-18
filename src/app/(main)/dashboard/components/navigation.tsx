@@ -83,6 +83,13 @@ export default function AdminNavigation() {
           Google Business Profile
         </Link>
         <Link
+          href={"/dashboard/growth-measurement"}
+          onClick={() => setShowMenu(false)}
+          className="text-base text-black font-medium hover:underline"
+        >
+          Growth Measurement
+        </Link>
+        <Link
           href={"/dashboard/website-builder"}
           onClick={() => setShowMenu(false)}
           className="text-base text-black font-medium hover:underline"

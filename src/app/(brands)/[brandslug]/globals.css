@@ -76,6 +76,18 @@
   align-items: stretch;
 }
 
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: #2a514e !important; /* your background */
+  color: white !important; /* your text color */
+}
+
+/* Hover color for selected day */
+.react-datepicker__day--selected:hover {
+  background-color: #2a514e !important;
+  color: white !important; /* your text color */
+}
+
 @keyframes typing {
   0% {
     transform: translateY(0);
