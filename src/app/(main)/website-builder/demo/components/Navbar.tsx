@@ -592,7 +592,7 @@ export default function Navbar() {
                 </button>
 
                 {/* Controls */}
-                <div className="bg-orange-500">
+                <div className="bg-orange-500 flex">
                   {[
                     {
                       icon: <RotateCw size={16} />,
@@ -818,7 +818,7 @@ export default function Navbar() {
                 </button>
 
                 {/* Controls */}
-                <div className="bg-orange-500">
+                <div className="bg-orange-500 flex">
                   {[
                     {
                       icon: <RotateCw size={16} />,
