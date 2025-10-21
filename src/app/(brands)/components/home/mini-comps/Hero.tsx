@@ -347,16 +347,16 @@ export default function Hero() {
                     ))}
                   </div>
                 </div>
-                <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5">
+                <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
                   {images.map((img: any, index: number) => {
+                    
                     // Slightly tilt first and last image
-                    const rotation =
-                      index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
+                    const rotation = index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
 
                     return (
                       <div
                         key={img.id}
-                        className={`relative aspect-square w-[100px] h-[100px] sm:w-[150px] sm:h-[150px] md:w-[200px] md:h-[200px] lg:w-[250px] lg:h-[250px] transform ${rotation} transition-transform duration-500`}
+                        className={`relative w-[110px] h-[150px] sm:w-[180px] sm:h-[250px] md:w-[220px] md:h-[300px] lg:w-[290px] lg:h-[350px] transform ${rotation} transition-transform duration-500`}
                       >
                         <Image
                           alt=""
@@ -417,6 +417,167 @@ export default function Hero() {
                     height={500}
                     className="absolute object-cover w-full h-full"
                   />
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-black/40"></div>
+            </div>
+          )}
+
+          {layout === 9 && (
+            <div className="relative w-full h-screen">
+
+              <div className="absolute bg-[var(--card)]  inset-0 group"></div>
+
+              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+                <div className="bg-[var(--button-bg)] text-[var(--button-text)] flex flex-col items-center justify-center text-center px-10 py-15 rounded-2xl gap-3 md:w-1/2">
+                  <div className="relative group">
+                    <h1
+                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      dangerouslySetInnerHTML={{ __html: header }}
+                    />
+                  </div>
+                  <div className="relative group">
+                    <h2
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      dangerouslySetInnerHTML={{ __html: subHeader }}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                    {buttons.map((button: CustomButton) => (
+                      <div key={button.id} className={`${secondaryFont.className} relative`}>
+                        <a
+                          style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                          className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                          href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {button.text}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-black/40"></div>
+            </div>
+          )}
+
+          {layout === 10 && (
+            <div className="relative w-full h-screen">
+
+              <div className="absolute bg-[var(--card)]  inset-0 group"></div>
+
+              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+                <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
+                  <Image
+                    src={image}
+                    alt="Testimonial Image"
+                    width={500}
+                    height={500}
+                    className="absolute object-cover w-full h-full"
+                  />
+                </div>
+                <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+                  <div className="relative group">
+                    <h1
+                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      dangerouslySetInnerHTML={{ __html: header }}
+                    />
+                  </div>
+                  <div className="relative group">
+                    <h2
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      dangerouslySetInnerHTML={{ __html: subHeader }}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                    {buttons.map((button: CustomButton) => (
+                      <div key={button.id} className={`${secondaryFont.className} relative`}>
+                        <a
+                          style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                          className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                          href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {button.text}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-black/40"></div>
+            </div>
+          )}
+
+          {layout === 11 && (
+            <div className="relative w-full h-screen">
+
+              <div className="absolute bg-[var(--card)]  inset-0 group"></div>
+
+              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+                <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+                  <div className="relative group">
+                    <h1
+                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      dangerouslySetInnerHTML={{ __html: header }}
+                    />
+                  </div>
+                  <div className="relative group">
+                    <h2
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      dangerouslySetInnerHTML={{ __html: subHeader }}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                    {buttons.map((button: CustomButton) => (
+                      <div key={button.id} className={`${secondaryFont.className} relative`}>
+                        <a
+                          style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                          className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                          href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {button.text}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto pt-5 sm:pt-0">
+                  <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
+                    {images.slice(0, 2).map((img: any) => (
+                      <div
+                        key={img.id}
+                        className="relative aspect-square w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] transform transition-transform duration-500"
+                      >
+                        <Image
+                          alt=""
+                          src={img.src}
+                          width={300}
+                          height={300}
+                          className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="relative row-span-2 w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] h-full transform transition-transform duration-500">
+                    {images[2] && (
+                      <Image
+                        alt=""
+                        src={images[2].src}
+                        width={300}
+                        height={600}
+                        className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
               <div className="absolute inset-0 bg-black/40"></div>

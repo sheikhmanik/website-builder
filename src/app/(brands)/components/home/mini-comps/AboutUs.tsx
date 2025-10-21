@@ -19,10 +19,22 @@ export default function HomeAbout() {
     const fallbackData = {
         layout: 1,
         header: "What We Stand For?",
-        subHeader:
-          "At Fuvii, we value quality, creativity, and excellence. Our mission is to deliver exceptional experiences to every visitor.",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+        subHeader: "At Fuvii, we value quality, creativity, and excellence. Our mission is to deliver exceptional experiences to every visitor.",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+        images: [
+            {
+              id: 1,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
+            },
+            {
+              id: 2,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
+            },
+            {
+              id: 3,
+              src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
+            },
+        ],
         buttons: [] as CustomButton[],
     };
 
@@ -34,7 +46,7 @@ export default function HomeAbout() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const aboutData = homepage?.data?.about;
     
-    const { layout, header, subHeader, image, buttons } = { ...fallbackData, ...aboutData };
+    const { layout, header, subHeader, image, images, buttons } = { ...fallbackData, ...aboutData };
 
     return (
         <div className="text-[var(--text)] bg-[var(--background)] px-5">
@@ -167,6 +179,75 @@ export default function HomeAbout() {
                         </div>
                     </div>
                     <div className="absolute inset-0 bg-[var(--card)] rounded-2xl"/>
+                </div>
+            )}
+
+            {layout === 4 && (
+                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 px-3">
+                    <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
+                        <div className="flex flex-col items-center lg:items-start justify-center">
+                            
+                            <div className="relative group">
+                                <p
+                                    className="text-3xl sm:text-4xl font-bold mb-2 md:mb-4 text-center lg:text-start"
+                                    dangerouslySetInnerHTML={{ __html: header }}
+                                />
+                            </div>
+                            
+                            <div className={`${secondaryFont.className} relative group`}>
+                                <p
+                                    className="text-lg sm:text-xl mb-2 md:mb-4 text-center lg:text-start"
+                                    dangerouslySetInnerHTML={{ __html: subHeader }}
+                                />
+                            </div>
+                            <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                                {buttons.map((button: CustomButton) => (
+                                    <div key={button.id} className="relative">
+                                        <a
+                                            style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                                            className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                                            href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {button.text}
+                                        </a>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="w-full lg:col-span-3 relative overflow-hidden">
+                        <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
+                            <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
+                                {images.slice(0, 2).map((img: any) => (
+                                <div
+                                    key={img.id}
+                                    className="relative aspect-square w-full transform transition-transform duration-500"
+                                >
+                                    <Image
+                                        alt=""
+                                        src={img.src}
+                                        width={300}
+                                        height={300}
+                                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                                    />
+                                </div>
+                                ))}
+                            </div>
+                            <div className="relative row-span-2 w-full h-full transform transition-transform duration-500">
+                                {images[2] && (
+                                    <Image
+                                        alt=""
+                                        src={images[2].src}
+                                        width={300}
+                                        height={600}
+                                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             )}
 
