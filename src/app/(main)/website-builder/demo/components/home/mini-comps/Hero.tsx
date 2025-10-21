@@ -637,7 +637,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
           <div
             style={{
-              background: `linear-gradient(to bottom, ${theme["--card"]}cc 0%, ${theme["--card"]}00 100%)`,
+              background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
             }}
             className="absolute inset-0 group"
           ></div>

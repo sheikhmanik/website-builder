@@ -59,6 +59,68 @@ export default function Homemenu() {
         price: "$10.25",
       },
     ],
+    completeMenu: [
+      {
+        id: 1,
+        category: "Starter Menu Items",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+        items: [
+          {
+            id: 1,
+            title: "Garlic Bread",
+            description: "Toasted bread topped with garlic butter and herbs.",
+            price: "$4.50",
+          },
+          {
+            id: 2,
+            title: "Bruschetta",
+            description: "Grilled bread with diced tomatoes, basil, and olive oil.",
+            price: "$5.75",
+          },
+          {
+            id: 3,
+            title: "Caesar Salad",
+            description: "Crisp romaine lettuce with Caesar dressing and croutons.",
+            price: "$6.25",
+          },
+        ],
+      },
+      {
+        id: 2,
+        category: "Main Menu Items",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+        items: [
+          {
+            id: 4,
+            title: "Margherita Pizza",
+            description:
+              "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+            price: "$9.99",
+          },
+          {
+            id: 5,
+            title: "Grilled Chicken Salad",
+            description:
+              "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+            price: "$11.50",
+          },
+          {
+            id: 6,
+            title: "Spaghetti Carbonara",
+            description:
+              "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+            price: "$13.75",
+          },
+          {
+            id: 7,
+            title: "Cheeseburger",
+            description:
+              "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+            price: "$10.25",
+          },
+        ],
+      },
+    ],
     buttons: [],
   };
 
@@ -70,7 +132,7 @@ export default function Homemenu() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const menuData = homepage?.data?.menu;
 
-  const { layout, header, subHeader, menuImg, menusData = [], buttons } = { ...fallbackHomemenuData, ...menuData };
+  const { layout, header, subHeader, menuImg, menusData = [], completeMenu = [], buttons } = { ...fallbackHomemenuData, ...menuData };
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)] px-5">
@@ -226,6 +288,71 @@ export default function Homemenu() {
                 className="object-cover object-center"
               />
             </div>
+          </div>
+        )}
+
+        {layout === 5 && (
+          <div className="container mx-auto px-4 py-10">
+            {completeMenu.map((menu: any, index: number) => (
+              <div
+                key={menu.id}
+                className={`grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-16`}
+              >
+                <div className={`${index % 2 === 0 ? "order-1" : "md:order-2 order-1"}`}>
+                  <div className="relative group">
+                    <h3
+                      className="text-2xl font-semibold mb-6"
+                      dangerouslySetInnerHTML={{ __html: menu.category }}
+                    />
+                  </div>
+      
+                  <div className="flex flex-col gap-6">
+                    {menu.items.map((item: any) => (
+                      <div
+                        key={item.id}
+                        className="flex justify-between border-b pb-3"
+                      >
+                        <div className="max-w-[80%]">
+                          <div className="relative group">
+                            <p
+                              className="font-medium text-lg"
+                              dangerouslySetInnerHTML={{ __html: item.title }}
+                            />
+                          </div>
+                          <div className="relative group">
+                            <p 
+                              className="text-gray-600 text-sm"
+                              dangerouslySetInnerHTML={{ __html: item.description }}
+                            />
+                          </div>
+                        </div>
+                        <div className="relative group">
+                          <p
+                            className="font-semibold text-lg whitespace-nowrap"
+                            dangerouslySetInnerHTML={{ __html: item.price }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div
+                  className={`flex justify-center ${
+                    index % 2 === 0 ? "order-2" : "md:order-1 order-2"
+                  }`}
+                >
+                  <div className="relative group">
+                    <Image
+                      src={menu.image}
+                      alt={menu.category}
+                      width={400}
+                      height={400}
+                      className="rounded-xl shadow-lg object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
 

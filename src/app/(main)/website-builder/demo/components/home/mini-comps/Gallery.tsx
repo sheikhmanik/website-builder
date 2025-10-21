@@ -1,7 +1,6 @@
 "use client";
 
 import axios from "axios";
-import { debounce } from "lodash";
 import {
   ArrowDown,
   ArrowUp,
@@ -46,46 +45,24 @@ export default function HomepageGallery({
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/bd24cc8ab9e7457a92b2069a27ff4e25.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/0a6a0037b7f64084b33b2f2571ab00bd.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/073d34c16d4341c287432ad859c2434e.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/65cdf9c1ec334a88a166bf2466b6bd5b.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/59414d5d1b5b4b27be64fb5781e4b79a.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b94d93d095be4a5b9acb076eac919378.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/04cda7c16b5b41839ab5d62dc6f8757b.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9c07ffa3e81b475395d133c69d6dc114.jpg",
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/322c0c1a46ea48dfabb8c6db0cae00cc.jpg",
   ]);
 
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchContactUsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homeGallery = homepage.data.gallery;
-
-      if (homeGallery) {
-        setLayout(homeGallery.layout);
-        setHeader(homeGallery.header);
-        setPhotos(homeGallery.photos);
-        setButtons(homeGallery.buttons);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchContactUsData();
-  }, []);
+  const { updateSection } = usePageContent();
 
   function imageClicked(comp: number) {
     setIsImageModalOpen(true);
@@ -95,12 +72,13 @@ export default function HomepageGallery({
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
-  type EditingField = "header" | null;
+  type EditingField = "header" | "subHeader" | null;
 
   const [header, setHeader] = useState("Our Gallery");
+  const [subHeader, setSubHeader] = useState("Discover the visual feast at Haven Gallery with a curated selection of stunning images showcasing our Spanish oriented restaurant and delightful Continental and Fusion dishes.");
   const [editingField, setEditingField] = useState<EditingField | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -136,6 +114,8 @@ export default function HomepageGallery({
     switch (editingField) {
       case "header":
         setHeader(newValue);
+      case "subHeader":
+        setSubHeader(newValue);
     }
     setIsModalOpen(false);
   }
@@ -171,23 +151,59 @@ export default function HomepageGallery({
     setIsImageModalOpen(true);
   }
 
-  const { updateSection } = usePageContent();
+  async function fetchGalleryData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const homeGallery = homepage.data.gallery;
+
+      if (homeGallery) {
+        setLayout(homeGallery.layout);
+        setHeader(homeGallery.header);
+        setSubHeader(homeGallery.subHeader);
+        setPhotos(homeGallery.photos);
+        setButtons(homeGallery.buttons);
+      }
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchGalleryData();
+  }, []);
 
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "gallery", {
       layout,
       header,
+      subHeader,
       photos,
       buttons,
     });
-  }, [layout, header, photos, buttons, dataFetched]);
+  }, [layout, header, subHeader, photos, buttons, dataFetched]);
 
   return (
     <div
       className="container mx-auto pt-15 px-3"
       style={{ color: theme["--text"] }}
     >
+      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -242,7 +258,8 @@ export default function HomepageGallery({
       </div>
 
       <div className="pt-10">
-        <div className="flex items-center justify-center">
+        
+        <div className="flex flex-col items-center justify-center py-5">
           <div className="relative group">
             <p
               className="text-3xl sm:text-4xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
@@ -253,6 +270,18 @@ export default function HomepageGallery({
               size={24}
               className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
               onClick={() => handleEditClick("header")}
+            />
+          </div>
+          <div className="relative group">
+            <h1
+              className={`${availableFonts[secondary].className} text-md sm:text-lg font-light border border-transparent hover:border-dashed group-hover:border-[var(--text)] max-w-4xl text-center`}
+              onClick={() => handleEditClick("subHeader")}
+              dangerouslySetInnerHTML={{ __html: subHeader }}
+            />
+            <SquarePen
+              size={24}
+              className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+              onClick={() => handleEditClick("subHeader")}
             />
           </div>
         </div>
@@ -413,6 +442,52 @@ export default function HomepageGallery({
             </div>
           </div>
         )}
+        
+        {layout === 4 && (
+          <div className="max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
+            <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4">
+              {photos.map((p, idx) => (
+                <div
+                  key={idx}
+                  className="relative mb-3 break-inside-avoid group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                >
+                  <Image
+                    src={p}
+                    alt={`Gallery ${idx + 1}`}
+                    width={500}
+                    height={500}
+                    className="w-full h-auto rounded-lg object-cover hover:scale-105 transition-transform duration-500"
+                  />
+
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity duration-300 rounded-xl">
+                    <div
+                      className="bg-orange-500 p-2 sm:p-3 rounded-full cursor-pointer shadow-md hover:scale-110 transition-transform"
+                      onClick={() => imageClicked(idx)}
+                    >
+                      <Upload size={22} className="text-white" />
+                    </div>
+                    <div
+                      className="bg-orange-500 p-2 sm:p-3 rounded-full cursor-pointer shadow-md hover:scale-110 transition-transform"
+                      onClick={() => handleDeletePhoto(idx)}
+                    >
+                      <Trash size={22} className="text-white" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              {/* Add Photo Tile */}
+              <div
+                className="mb-3 break-inside-avoid bg-[var(--card)] text-[var(--card-text)] rounded-xl flex items-center justify-center gap-2 sm:gap-3 cursor-pointer hover:opacity-90 hover:shadow-lg transition-all duration-300 h-[180px] sm:h-[220px] md:h-[250px]"
+                onClick={handleAddImage}
+              >
+                <Plus size={22} />
+                <span className="text-sm sm:text-base font-medium">Add photo</span>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
           {buttons.map((button) => (
@@ -439,7 +514,7 @@ export default function HomepageGallery({
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSave}
-        value={editingField === "header" ? header : ""}
+        value={editingField === "header" ? header : editingField === "subHeader" ? subHeader : ""}
       />
 
       <ImageBoard

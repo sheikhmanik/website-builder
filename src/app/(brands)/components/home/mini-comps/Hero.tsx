@@ -314,11 +314,7 @@ export default function Hero() {
 
               <div
                 style={{
-                  background: `linear-gradient(
-                    to bottom,
-                    color-mix(in srgb, var(--card) 80%, transparent) 0%,
-                    color-mix(in srgb, var(--card) 0%, transparent) 100%
-                  )`,
+                  background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
                 }}
                 className="absolute inset-0 group"
               ></div>

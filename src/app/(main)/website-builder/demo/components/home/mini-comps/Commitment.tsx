@@ -80,7 +80,41 @@ export default function Commitment({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  
+  const { updateSection } = usePageContent();
   const [dataFetched, setDataFetched] = useState(false);
+
+  function handleEditClick(field: "header" | "subHeader") {
+    setEditingField(field);
+    setIsModalOpen(true);
+  }
+
+  function handleSave(newValue: string) {
+    if (editingField === "header") {
+      setHeader(newValue);
+    } else if (editingField === "subHeader") {
+      setSubHeader(newValue);
+    }
+    setIsModalOpen(false);
+  }
+
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
 
   async function fetchHomepageCommitmentData() {
     try {
@@ -127,8 +161,6 @@ export default function Commitment({
     fetchHomepageCommitmentData();
   }, []);
 
-  const { updateSection } = usePageContent();
-
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "commitment", {
@@ -139,39 +171,7 @@ export default function Commitment({
       images,
       buttons,
     });
-  }, [layout, header, subHeader, image, images, buttons, dataFetched]);
-
-  function handleEditClick(field: "header" | "subHeader") {
-    setEditingField(field);
-    setIsModalOpen(true);
-  }
-
-  function handleSave(newValue: string) {
-    if (editingField === "header") {
-      setHeader(newValue);
-    } else if (editingField === "subHeader") {
-      setSubHeader(newValue);
-    }
-    setIsModalOpen(false);
-  }
-
-  function handleAddButton() {
-    const newButton: CustomButton = {
-      id: Date.now(),
-      text: "New Button",
-      bgColor: "#3B82F6", // default blue background
-      textColor: "#FFFFFF", // default white text
-      url: "#",
-    };
-    setButtons((prevButtons) => [...prevButtons, newButton]);
-  }
-
-  function handleDeleteButton(id: number | null) {
-    if (id === null) return;
-    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
-    setIsButtonModification(false);
-    setEditingButtonId(null);
-  }
+  }, [layout, header, subHeader, image, images, buttons]);
 
   return (
     <div className="text-[var(--text)] px-3 pt-15">

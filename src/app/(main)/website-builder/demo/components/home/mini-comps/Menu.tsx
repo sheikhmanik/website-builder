@@ -42,7 +42,7 @@ export default function Homemenu({
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 4) + 1);
+    setLayout((prevLayout) => (prevLayout % 5) + 1);
   }
 
   type EditingField =
@@ -52,7 +52,9 @@ export default function Homemenu({
     | "description"
     | "price"
     | "button"
-    | null;
+    | "category"
+    | null
+  ;
 
   const menu = [
     {
@@ -85,6 +87,69 @@ export default function Homemenu({
     },
   ];
 
+  const [completeMenu, setCompleteMenu] = useState([
+    {
+      id: 1,
+      category: "Starter Menu Items",
+      image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+      items: [
+        {
+          id: 1,
+          title: "Garlic Bread",
+          description: "Toasted bread topped with garlic butter and herbs.",
+          price: "$4.50",
+        },
+        {
+          id: 2,
+          title: "Bruschetta",
+          description: "Grilled bread with diced tomatoes, basil, and olive oil.",
+          price: "$5.75",
+        },
+        {
+          id: 3,
+          title: "Caesar Salad",
+          description: "Crisp romaine lettuce with Caesar dressing and croutons.",
+          price: "$6.25",
+        },
+      ],
+    },
+    {
+      id: 2,
+      category: "Main Menu Items",
+      image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+      items: [
+        {
+          id: 4,
+          title: "Margherita Pizza",
+          description:
+            "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+          price: "$9.99",
+        },
+        {
+          id: 5,
+          title: "Grilled Chicken Salad",
+          description:
+            "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+          price: "$11.50",
+        },
+        {
+          id: 6,
+          title: "Spaghetti Carbonara",
+          description:
+            "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+          price: "$13.75",
+        },
+        {
+          id: 7,
+          title: "Cheeseburger",
+          description:
+            "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+          price: "$10.25",
+        },
+      ],
+    },
+  ]);
+
   const [header, setHeader] = useState("Menu");
   const [subHeader, setSubHeader] = useState("Exquisite Menu Selection");
   const [menusData, setMenusData] = useState(menu);
@@ -102,7 +167,269 @@ export default function Homemenu({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+  const [editingCategoryId, setEditingCategoryId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
+  const { updateSection } = usePageContent();
+
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
+  // function handleEditClick(field: EditingField, id?: number) {
+  //   if (id !== undefined && field !== "category") {
+  //     const menuData = menusData.find((t) => t.id === id);
+  //     if (menuData) {
+  //       setTitle(menuData.title);
+  //       setDescription(menuData.description);
+  //       setPrice(menuData.price);
+  //       setEditingId(id);
+  //     }
+  //   } else if (id !== undefined && field == "category") {
+  //     const categoryData = completeMenu.find((cat) => cat.id === id);
+  //     if (categoryData) {
+  //       setTitle(categoryData.category);
+  //       setEditingId(id);
+  //     }
+  //   }
+  //   setEditingField(field);
+  //   setIsModalOpen(true);
+  // }
+  function handleEditClick(field: EditingField, id?: number, categoryId?: number) {
+    if (categoryId !== undefined && id !== undefined && field !== "category") {
+      // editing an item inside a category (layout 5)
+      const category = completeMenu.find((cat) => cat.id === categoryId);
+      const menuItem = category?.items.find((i) => i.id === id);
+      if (menuItem) {
+        setTitle(menuItem.title);
+        setDescription(menuItem.description);
+        setPrice(menuItem.price);
+        setEditingId(id);            // item id
+        setEditingCategoryId(categoryId); // category id
+      }
+    } else if (id !== undefined && field !== "category") {
+      const menuData = menusData.find((t) => t.id === id);
+      if (menuData) {
+        setTitle(menuData.title);
+        setDescription(menuData.description);
+        setPrice(menuData.price);
+        setEditingId(id);
+        setEditingCategoryId(null);
+      }
+    } else if (id !== undefined && field == "category") {
+      const categoryData = completeMenu.find((cat) => cat.id === id);
+      if (categoryData) {
+        setTitle(categoryData.category);
+        setEditingId(id);
+        setEditingCategoryId(null);
+      }
+    }
+    setEditingField(field);
+    setIsModalOpen(true);
+  };
+
+  // function handleSave(newValue: string) {
+  //   if (editingField === "header") {
+  //     setHeader(newValue);
+  //   } else if (editingField === "subHeader") {
+  //     setSubHeader(newValue);
+  //   } else if (editingField === "title") {
+  //     const updatedMenus = menusData.map((menu) =>
+  //       menu.id === editingId ? { ...menu, title: newValue } : menu
+  //     );
+  //     setMenusData(updatedMenus);
+  //     setEditingId(null);
+  //   } else if (editingField === "description") {
+  //     const updatedMenus = menusData.map((menu) =>
+  //       menu.id === editingId ? { ...menu, description: newValue } : menu
+  //     );
+  //     setMenusData(updatedMenus);
+  //     setEditingId(null);
+  //   } else if (editingField === "price") {
+  //     const updatedMenus = menusData.map((menu) =>
+  //       menu.id === editingId ? { ...menu, price: newValue } : menu
+  //     );
+  //     setMenusData(updatedMenus);
+  //     setEditingId(null);
+  //   } else if (editingField === "category") {
+  //     const updatedCategories = completeMenu.map((cat) =>
+  //       cat.id === editingId ? { ...cat, category: newValue } : cat
+  //     );
+  //     setCompleteMenu(updatedCategories);
+  //     setEditingId(null);
+  //   }
+  // }
+  function handleSave(newValue: string) {
+    if (editingField === "header") {
+      setHeader(newValue);
+    } else if (editingField === "subHeader") {
+      setSubHeader(newValue);
+    } else if (editingField === "title") {
+      if (editingCategoryId !== null) {
+        // layout 5 item
+        const updatedCategories = completeMenu.map((cat) =>
+          cat.id === editingCategoryId
+            ? {
+                ...cat,
+                items: cat.items.map((item) =>
+                  item.id === editingId ? { ...item, title: newValue } : item
+                ),
+              }
+            : cat
+        );
+        setCompleteMenu(updatedCategories);
+      } else {
+        // layouts 1-3
+        const updatedMenus = menusData.map((menu) =>
+          menu.id === editingId ? { ...menu, title: newValue } : menu
+        );
+        setMenusData(updatedMenus);
+      }
+      setEditingId(null);
+      setEditingCategoryId(null);
+    } else if (editingField === "description") {
+      if (editingCategoryId !== null) {
+        const updatedCategories = completeMenu.map((cat) =>
+          cat.id === editingCategoryId
+            ? {
+                ...cat,
+                items: cat.items.map((item) =>
+                  item.id === editingId ? { ...item, description: newValue } : item
+                ),
+              }
+            : cat
+        );
+        setCompleteMenu(updatedCategories);
+      } else {
+        const updatedMenus = menusData.map((menu) =>
+          menu.id === editingId ? { ...menu, description: newValue } : menu
+        );
+        setMenusData(updatedMenus);
+      }
+      setEditingId(null);
+      setEditingCategoryId(null);
+    } else if (editingField === "price") {
+      if (editingCategoryId !== null) {
+        const updatedCategories = completeMenu.map((cat) =>
+          cat.id === editingCategoryId
+            ? {
+                ...cat,
+                items: cat.items.map((item) =>
+                  item.id === editingId ? { ...item, price: newValue } : item
+                ),
+              }
+            : cat
+        );
+        setCompleteMenu(updatedCategories);
+      } else {
+        const updatedMenus = menusData.map((menu) =>
+          menu.id === editingId ? { ...menu, price: newValue } : menu
+        );
+        setMenusData(updatedMenus);
+      }
+      setEditingId(null);
+      setEditingCategoryId(null);
+    } else if (editingField === "category") {
+      const updatedCategories = completeMenu.map((cat) =>
+        cat.id === editingId ? { ...cat, category: newValue } : cat
+      );
+      setCompleteMenu(updatedCategories);
+      setEditingId(null);
+    }
+  }
+
+  // Add new item inside a specific category
+  function handleAddItem(categoryId: number) {
+    setCompleteMenu((prevMenu) =>
+      prevMenu.map((category) =>
+        category.id === categoryId
+          ? {
+              ...category,
+              items: [
+                ...category.items,
+                {
+                  id:
+                    category.items.length > 0
+                      ? Math.max(...category.items.map((i) => i.id)) + 1
+                      : 1,
+                  title: "New Dish",
+                  description: "Delicious new item description...",
+                  price: "$0.00",
+                },
+              ],
+            }
+          : category
+      )
+    );
+  }
+
+  // Delete a specific item from a category
+  function handleDeleteItem(categoryId: number, itemId: number) {
+    setCompleteMenu((prevMenu) =>
+      prevMenu.map((category) =>
+        category.id === categoryId
+          ? {
+              ...category,
+              items: category.items.filter((item) => item.id !== itemId),
+            }
+          : category
+      )
+    );
+  }
+
+  function imageClicked(categoryId: number) {
+    setEditingCategoryId(categoryId);
+    setIsImageModalOpen(true);
+  }
+
+  function handleImageChange(newImageUrl: string) {
+    if (editingCategoryId !== null) {
+      // Change image for that specific category
+      setCompleteMenu((prevMenu) =>
+        prevMenu.map((cat) =>
+          cat.id === editingCategoryId ? { ...cat, image: newImageUrl } : cat
+        )
+      );
+    } else {
+      // Change main menu image
+      setMenuImg(newImageUrl);
+    }
+  
+    setIsImageModalOpen(false);
+    setEditingCategoryId(null);
+  }
+
+  function handleDeleteMenu(id: number) {
+    if (menusData.length > 1) {
+      const updatedMenus = menusData.filter((m) => m.id !== id);
+      setMenusData(updatedMenus);
+    }
+  }
+
+  function handleAddMenu() {
+    const newId =
+      menusData.length > 1 ? Math.max(...menusData.map((m) => m.id)) + 1 : 1;
+    const newMenu = {
+      id: newId,
+      title: "Lorem",
+      description: "lorem ipsum and bla bla bla..",
+      price: "$0.00",
+    };
+    setMenusData([...menusData, newMenu]);
+  }
 
   async function fetchHomemenuData() {
     try {
@@ -128,6 +455,7 @@ export default function Homemenu({
         setSubHeader(homemenuSection.subHeader);
         setMenuImg(homemenuSection.menuImg);
         setMenusData(homemenuSection.menusData ?? []);
+        setCompleteMenu(homemenuSection.completeMenu ?? []);
         setButtons(homemenuSection.buttons);
       }
     } catch (error: any) {
@@ -148,85 +476,6 @@ export default function Homemenu({
     fetchHomemenuData();
   }, []);
 
-  function handleAddButton() {
-    const newButton: CustomButton = {
-      id: Date.now(),
-      text: "New Button",
-      bgColor: "#3B82F6", // default blue background
-      textColor: "#FFFFFF", // default white text
-      url: "#",
-    };
-    setButtons((prevButtons) => [...prevButtons, newButton]);
-  }
-
-  function handleDeleteButton(id: number | null) {
-    if (id === null) return;
-    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
-    setIsButtonModification(false);
-    setEditingButtonId(null);
-  }
-
-  function handleEditClick(field: EditingField, id?: number) {
-    if (id !== undefined) {
-      const menuData = menusData.find((t) => t.id === id);
-      if (menuData) {
-        setTitle(menuData.title);
-        setDescription(menuData.description);
-        setPrice(menuData.price);
-        setEditingId(id);
-      }
-    }
-    setEditingField(field);
-    setIsModalOpen(true);
-  }
-
-  function handleSave(newValue: string) {
-    if (editingField === "header") {
-      setHeader(newValue);
-    } else if (editingField === "subHeader") {
-      setSubHeader(newValue);
-    } else if (editingField === "title") {
-      const updatedMenus = menusData.map((menu) =>
-        menu.id === editingId ? { ...menu, title: newValue } : menu
-      );
-      setMenusData(updatedMenus);
-      setEditingId(null);
-    } else if (editingField === "description") {
-      const updatedMenus = menusData.map((menu) =>
-        menu.id === editingId ? { ...menu, description: newValue } : menu
-      );
-      setMenusData(updatedMenus);
-      setEditingId(null);
-    } else if (editingField === "price") {
-      const updatedMenus = menusData.map((menu) =>
-        menu.id === editingId ? { ...menu, price: newValue } : menu
-      );
-      setMenusData(updatedMenus);
-      setEditingId(null);
-    }
-  }
-
-  function handleDeleteMenu(id: number) {
-    if (menusData.length > 1) {
-      const updatedMenus = menusData.filter((m) => m.id !== id);
-      setMenusData(updatedMenus);
-    }
-  }
-
-  function handleAddMenu() {
-    const newId =
-      menusData.length > 1 ? Math.max(...menusData.map((m) => m.id)) + 1 : 1;
-    const newMenu = {
-      id: newId,
-      title: "Lorem",
-      description: "lorem ipsum and bla bla bla..",
-      price: "$0.00",
-    };
-    setMenusData([...menusData, newMenu]);
-  }
-
-  const { updateSection } = usePageContent();
-
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "menu", {
@@ -235,9 +484,10 @@ export default function Homemenu({
       subHeader,
       menuImg,
       menusData,
+      completeMenu,
       buttons,
     });
-  }, [layout, header, subHeader, menuImg, menusData, buttons, dataFetched]);
+  }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons, dataFetched]);
 
   return (
     <div
@@ -591,6 +841,113 @@ export default function Homemenu({
           </div>
         )}
 
+        {layout === 5 && (
+          <div className="container mx-auto px-4">
+            {completeMenu.map((menu, index) => (
+              <div
+                key={menu.id}
+                className={`grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-16`}
+              >
+                <div className={`${index % 2 === 0 ? "order-1" : "md:order-2 order-1"}`}>
+                  <div className="relative group">
+                    <h3
+                      className="text-2xl font-semibold mb-6 border border-transparent hover:border-dashed group-hover:border-white"
+                      dangerouslySetInnerHTML={{ __html: menu.category }}
+                      onClick={() => handleEditClick("category", menu.id)}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("category", menu.id)}
+                    />
+                  </div>
+      
+                  <div className="flex flex-col gap-6">
+                    {menu.items.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex justify-between border-b pb-3"
+                      >
+                        <div className="max-w-[80%]">
+                          <div className="relative group">
+                            <p
+                              className="font-medium text-lg border border-transparent hover:border-dashed group-hover:border-white"
+                              dangerouslySetInnerHTML={{ __html: item.title }}
+                              onClick={() => handleEditClick("title", item.id, menu.id)}
+                            />
+                            <SquarePen
+                              size={24}
+                              className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                              onClick={() => handleEditClick("title", item.id, menu.id)}
+                            />
+                          </div>
+                          <div className="relative group">
+                            <p 
+                              className="text-gray-600 text-sm border border-transparent hover:border-dashed group-hover:border-white"
+                              dangerouslySetInnerHTML={{ __html: item.description }}
+                              onClick={() => handleEditClick("description", item.id, menu.id)}
+                            />
+                            <SquarePen
+                              size={24}
+                              className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                              onClick={() => handleEditClick("description", item.id, menu.id)}
+                            />
+                          </div>
+                          <div className="pt-1" onClick={() => handleDeleteItem(menu.id, item.id)}>
+                            <button className="cursor-pointer">
+                              <Trash size={16} />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="relative group">
+                          <p
+                            className="font-semibold text-lg whitespace-nowrap border border-transparent hover:border-dashed group-hover:border-white"
+                            dangerouslySetInnerHTML={{ __html: item.price }}
+                            onClick={() => handleEditClick("price", item.id, menu.id)}
+                          />
+                          <SquarePen
+                            size={24}
+                            className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                            onClick={() => handleEditClick("price", item.id, menu.id)}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                    <div>
+                      <button onClick={() => handleAddItem(menu.id)}>
+                        <AddItemButton />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className={`flex justify-center ${
+                    index % 2 === 0 ? "order-2" : "md:order-1 order-2"
+                  }`}
+                >
+                  <div className="relative group">
+                    <Image
+                      src={menu.image}
+                      alt={menu.category}
+                      width={400}
+                      height={400}
+                      className="rounded-xl shadow-lg object-cover"
+                    />
+                    <div className="flex items-center justify-center absolute inset-0 transition-all duration-300">
+                      <div
+                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                        onClick={() => imageClicked(menu.id)}
+                      >
+                        <Upload size={28} className="text-white" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
           {buttons.map((button) => (
             <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
@@ -633,7 +990,7 @@ export default function Homemenu({
         <ImageBoard
           isOpen={isImageModalOpen}
           onClose={() => setIsImageModalOpen(false)}
-          onSelectImage={(url) => setMenuImg(url)}
+          onSelectImage={(url) => handleImageChange(url)}
         />
 
         <EditButtonModal
@@ -644,6 +1001,7 @@ export default function Homemenu({
           setIsOpen={setIsButtonModification}
           handleDeleteButton={handleDeleteButton}
         />
+
       </div>
     </div>
   );
