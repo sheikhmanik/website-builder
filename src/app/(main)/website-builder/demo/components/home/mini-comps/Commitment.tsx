@@ -11,6 +11,7 @@ import {
   Trash,
   WandSparkles,
   FilePlus2,
+  Plus,
 } from "lucide-react";
 import axios from "axios";
 import EditModal from "../../ui/EditModal";
@@ -19,6 +20,15 @@ import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
+import EditButtonModal from "../../ui/EditButtonModal";
+
+type CustomButton = {
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
+};
 
 export default function Commitment({
   openModalButton,
@@ -31,7 +41,7 @@ export default function Commitment({
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
   const [header, setHeader] = useState("Our Commitment to Excellence");
@@ -41,11 +51,35 @@ export default function Commitment({
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg"
   );
+  const [images, setImages] = useState([
+    {
+      id: 1,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
+    },
+    {
+      id: 2,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
+    },
+    {
+      id: 3,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1298593a19c14f72a6eaa64b95947459.jpg",
+    },
+  ]);
+  const [editingImageId, setEditingImageId] = useState<number | null>(null);
+  function imageClicked(id: number) {
+    setIsImageModalOpen(true);
+    setEditingImageId(id);
+  }
+
   const [editingField, setEditingField] = useState<
     "header" | "subHeader" | "email" | "address" | "number" | null
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+
+  const [isButtonModification, setIsButtonModification] = useState(false);
+  const [buttons, setButtons] = useState<CustomButton[]>([]);
+  const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
 
   async function fetchHomepageCommitmentData() {
@@ -71,6 +105,8 @@ export default function Commitment({
         setHeader(commitmentData.header);
         setSubHeader(commitmentData.subHeader);
         setImage(commitmentData.image);
+        setImages(commitmentData.images ?? []);
+        setButtons(commitmentData.buttons);
       }
     } catch (error: any) {
       if (error.response) {
@@ -100,8 +136,10 @@ export default function Commitment({
       header,
       subHeader,
       image,
+      images,
+      buttons,
     });
-  }, [layout, header, subHeader, image, dataFetched]);
+  }, [layout, header, subHeader, image, images, buttons, dataFetched]);
 
   function handleEditClick(field: "header" | "subHeader") {
     setEditingField(field);
@@ -117,8 +155,27 @@ export default function Commitment({
     setIsModalOpen(false);
   }
 
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6", // default blue background
+      textColor: "#FFFFFF", // default white text
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
   return (
     <div className="text-[var(--text)] px-3 pt-15">
+      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -152,6 +209,11 @@ export default function Commitment({
               tooltip: "Edit With Ai",
               onClick: () => console.log("This button is for Ai"),
             },
+            {
+              icon: <Plus size={15} />,
+              tooltip: "Add Button",
+              onClick: () => handleAddButton(),
+            },
           ].map(({ icon, tooltip, onClick }, idx) => (
             <button
               key={idx}
@@ -168,6 +230,7 @@ export default function Commitment({
       </div>
 
       <div className="pt-15">
+        
         {layout === 1 && (
           <div
             style={{
@@ -312,6 +375,109 @@ export default function Commitment({
             </div>
           </div>
         )}
+
+        {layout === 4 && (
+          <div className="container mx-auto pt-15 grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10">
+            <div className="w-full lg:col-span-3 relative overflow-hidden">
+              <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
+                <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
+                  {images.slice(0, 2).map((img) => (
+                    <div
+                      key={img.id}
+                      className="relative aspect-square w-full transform transition-transform duration-500"
+                    >
+                      <Image
+                        alt=""
+                        src={img.src}
+                        width={300}
+                        height={300}
+                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                      />
+                      <div className="z-10 absolute inset-0 flex items-center justify-center">
+                        <div
+                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                          onClick={() => imageClicked(img.id)}
+                        >
+                          <Upload size={28} className="text-white" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="relative row-span-2 w-full h-full transform transition-transform duration-500">
+                  {images[2] && (
+                    <>
+                      <Image
+                        alt=""
+                        src={images[2].src}
+                        width={300}
+                        height={600}
+                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                      />
+                      <div className="z-10 absolute inset-0 flex items-center justify-center">
+                        <div
+                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                          onClick={() => imageClicked(images[2].id)}
+                        >
+                          <Upload size={28} className="text-white" />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
+              <div className="flex flex-col items-center lg:items-start justify-center">
+                <div className="relative group">
+                  <p
+                    className="text-3xl sm:text-4xl font-bold mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start"
+                    onClick={() => handleEditClick("header")}
+                    dangerouslySetInnerHTML={{ __html: header }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("header")}
+                  />
+                </div>
+  
+                <div className="relative group">
+                  <p
+                    className={`${availableFonts[secondary].className} text-lg sm:text-xl mb-2 md:mb-4 border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center lg:text-start`}
+                    onClick={() => handleEditClick("subHeader")}
+                    dangerouslySetInnerHTML={{ __html: subHeader }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("subHeader")}
+                  />
+                </div>
+                <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+                  {buttons.map((button) => (
+                    <div key={button.id} className="relative">
+                      <a
+                        style={{
+                          backgroundColor: button.bgColor,
+                          color: button.textColor,
+                        }}
+                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                        onClick={() => {
+                          setIsButtonModification(true);
+                          setEditingButtonId(button.id);
+                        }}
+                      >
+                        {button.text}
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
 
       <EditModal
@@ -330,8 +496,30 @@ export default function Commitment({
       <ImageBoard
         isOpen={isImageModalOpen}
         onClose={() => setIsImageModalOpen(false)}
-        onSelectImage={(img) => setImage(img)}
+        onSelectImage={(img) => {
+          if (editingImageId) {
+            setImages((prevImages) =>
+              prevImages.map((image) =>
+                image.id === editingImageId ? { ...image, src: img } : image
+              )
+            );
+            setEditingImageId(null);
+          } else {
+            setImage(img);
+          }
+          setIsImageModalOpen(false);
+        }}
       />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
+      />
+
     </div>
   );
 }

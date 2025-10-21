@@ -634,8 +634,13 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 7 && (
         <div className="relative w-full h-screen">
-          
-          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div
+            style={{
+              background: `linear-gradient(to bottom, ${theme["--card"]}cc 0%, ${theme["--card"]}00 100%)`,
+            }}
+            className="absolute inset-0 group"
+          ></div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
             <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">

@@ -311,8 +311,17 @@ export default function Hero() {
 
           {layout === 7 && (
             <div className="relative w-full h-screen">
-              
-              <div className="bg-[var(--card)] absolute inset-0 group"></div>
+
+              <div
+                style={{
+                  background: `linear-gradient(
+                    to bottom,
+                    color-mix(in srgb, var(--card) 80%, transparent) 0%,
+                    color-mix(in srgb, var(--card) 0%, transparent) 100%
+                  )`,
+                }}
+                className="absolute inset-0 group"
+              ></div>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
                 <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">

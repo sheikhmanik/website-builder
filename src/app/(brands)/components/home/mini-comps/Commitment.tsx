@@ -4,6 +4,14 @@ import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 import { useFont } from "../../store/FontContext";
 
+type CustomButton = {
+    id: number;
+    text: string;
+    bgColor: string;
+    textColor: string;
+    url: string;
+};
+
 export default function Commitment() {
 
     const { secondaryFont } = useFont();
@@ -11,12 +19,24 @@ export default function Commitment() {
     const fallbackCommitmentData = {
         layout: 1,
         header: "Our Commitment to Excellence",
-        subHeader:
-          "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart.",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
-        buttons: [],
-    };      
+        subHeader: "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart.",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+        images: [
+            {
+                id: 1,
+                src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
+            },
+            {
+                id: 2,
+                src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
+            },
+            {
+                id: 3,
+                src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1298593a19c14f72a6eaa64b95947459.jpg",
+            },
+        ],
+        buttons: [] as CustomButton[],
+    };
 
     const { data, loading } = useWebsiteData();
 
@@ -26,7 +46,7 @@ export default function Commitment() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const commitmentData = homepage?.data?.commitment;
 
-    const { layout, header, subHeader, image } = { ...fallbackCommitmentData, ...commitmentData };
+    const { layout, header, subHeader, image, images, buttons } = { ...fallbackCommitmentData, ...commitmentData };
 
     return (
         <div className="px-3">
@@ -108,6 +128,75 @@ export default function Commitment() {
                                 alt="Commitment"
                                 className="object-cover w-full h-full rounded-xl"
                             />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {layout === 4 && (
+                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 px-3">
+                    <div className="w-full lg:col-span-3 relative overflow-hidden">
+                        <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
+                            <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
+                                {images.slice(0, 2).map((img: any) => (
+                                <div
+                                    key={img.id}
+                                    className="relative aspect-square w-full transform transition-transform duration-500"
+                                >
+                                    <Image
+                                        alt=""
+                                        src={img.src}
+                                        width={300}
+                                        height={300}
+                                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                                    />
+                                </div>
+                                ))}
+                            </div>
+                            <div className="relative row-span-2 w-full h-full transform transition-transform duration-500">
+                                {images[2] && (
+                                    <Image
+                                        alt=""
+                                        src={images[2].src}
+                                        width={300}
+                                        height={600}
+                                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
+                        <div className="flex flex-col items-center lg:items-start justify-center">
+                            
+                            <div className="relative group">
+                                <p
+                                    className="text-3xl sm:text-4xl font-bold mb-2 md:mb-4 text-center lg:text-start"
+                                    dangerouslySetInnerHTML={{ __html: header }}
+                                />
+                            </div>
+                            
+                            <div className={`${secondaryFont.className} relative group`}>
+                                <p
+                                    className="text-lg sm:text-xl mb-2 md:mb-4 text-center lg:text-start"
+                                    dangerouslySetInnerHTML={{ __html: subHeader }}
+                                />
+                            </div>
+                            <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                                {buttons.map((button: CustomButton) => (
+                                    <div key={button.id} className="relative">
+                                        <a
+                                            style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                                            className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                                            href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {button.text}
+                                        </a>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
