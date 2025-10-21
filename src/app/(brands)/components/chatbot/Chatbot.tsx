@@ -1,10 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useWebsiteData } from "../store/WebsiteDataContext";
 import axios from "axios";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { format } from "date-fns";
+import {
+  BookingSetting,
+  createOrderInput,
+  OrderTypeSetting,
+  RestaurantItem,
+  RestaurantMenu,
+  TablestatusData,
+} from "@/types";
+import {
+  createPaymentOrder,
+  getAddressFromLatLng,
+  getDeliverySettings,
+  getDineInSettings,
+  getPaymentCredentials,
+  getRestaurantMenu,
+  getTodayTableStatus,
+  saveOrder,
+  sendOrderToMerchant,
+} from "@/api";
+import moment from "moment-timezone";
+import { IoCloseSharp } from "react-icons/io5";
+import Link from "next/link";
+import MenuItemCard from "./menu_item_card";
+import useStateProvider from "@/store/state_provider";
+import { useRazorpay, RazorpayOrderOptions } from "react-razorpay";
+import { useFirebase } from "@/context/firebase_context";
+import { useUser } from "@/context/customer_auth_context";
+import SetDeliveryLocation from "@/components/orderonline/delivery_location";
+import { getDistanceFromLatLonInKm } from "@/utils";
 
 export default function Chatbot() {
+  const [isClosed, setIsClosed] = useState(false);
   const [message, setMessage] = useState("");
   const [history, setHistory] = useState<
     {
@@ -12,163 +45,769 @@ export default function Chatbot() {
       message: string;
       time: Date;
       buttons?: {
+        id: string;
         label: string;
-        url: string;
+        url?: string;
       }[];
+      menuItems?: RestaurantMenu;
+      type?: string;
+      ui_type?: string;
     }[]
-  >([]);
+  >([
+    {
+      from: "bot",
+      message: "Welcome to Demo Restaurant! What would you like to do today?",
+      time: new Date(),
+    },
+    {
+      from: "bot",
+      message: "Choose an option below",
+      time: new Date(),
+      ui_type: "show_actions",
+      buttons: [
+        {
+          id: "takeout",
+          label: "Takeout",
+        },
+        {
+          id: "delivery",
+          label: "Delivery",
+        },
+        {
+          id: "booking",
+          label: "Book a Table",
+        },
+        {
+          id: "review",
+          label: "Write a Review",
+        },
+      ],
+    },
+  ]);
   const [proceeding, setProceeding] = useState(false);
+  const [config, setConfig] = useState<BookingSetting[]>([]);
+  const [tableStatus, setTableStatus] = useState<TablestatusData | null>(null);
+  const [chooseDeliveryLocation, setChooseDeliveryLocation] = useState(false);
+
+  const [activeComponent, setActiveComponent] = useState<string | null>(null);
+  const [guestCount, setGuestCount] = useState(2);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [selectedTime, setSelectedTime] = useState<number | null>(null);
+  const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
+  const [items, setItems] = useState<RestaurantMenu[]>([]);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { data, loading } = useWebsiteData();
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const chatWindow = useRef<HTMLDivElement | null>(null);
+  const groupId = useStateProvider((state) => state.groupId);
+  const orderType = useStateProvider((state) => state.orderType);
+  const setOrderType = useStateProvider((state) => state.setOrderType);
+  const cartTotal = useStateProvider((state) => state.total);
+  const cartItemCount = useStateProvider((state) => state.itemCount);
+  const cartItems = useStateProvider((state) => state.items);
+  const kotQueue = useStateProvider((state) => state.kotQueue);
+  const reserCart = useStateProvider((state) => state.reset);
+  const { updatePayment, requestCheckout } = useFirebase();
+  const { userId } = useUser();
+  const { Razorpay } = useRazorpay();
+  const bookingState = useRef<any>({ stage: "idle", data: {} });
+  const finaltotal = useStateProvider(
+    (state) =>
+      state.total +
+      (state.kotQueue?.reduce((acc, kot) => {
+        if (kot.status == "approved" || kot.status == "pendingcheckout") {
+          acc += kot.total;
+        }
+        return acc;
+      }, 0) || 0)
+  );
+  const finalSubtotal = useStateProvider(
+    (state) =>
+      state.subTotal +
+      (state.kotQueue?.reduce((acc, kot) => {
+        if (kot.status == "approved" || kot.status == "pendingcheckout") {
+          acc += kot.subTotal;
+        }
+        return acc;
+      }, 0) || 0)
+  );
+  const finalDiscounts = useStateProvider(
+    (state) =>
+      state.discount +
+      (state.kotQueue?.reduce((acc, kot) => {
+        if (kot.status == "approved" || kot.status == "pendingcheckout") {
+          acc += kot.discount;
+        }
+        return acc;
+      }, 0) || 0)
+  );
+  const finalTaxes = useStateProvider(
+    (state) =>
+      state.taxes +
+      (state.kotQueue?.reduce((acc, kot) => {
+        if (kot.status == "approved" || kot.status == "pendingcheckout") {
+          acc += kot.taxes;
+        }
+        return acc;
+      }, 0) || 0)
+  );
+
+  const restaurantId = "cm2yr7k0b05lzu078hao7ngxv";
+  const brandId = "cm1wdlft100a5u0j8w7dke35y";
+  const restaurantName = "Demo Restaurant";
+  const intervalSlots: Record<number, string> = {
+    0: "12:00 am",
+    30: "12:30 am",
+    60: "01:00 am",
+    90: "01:30 am",
+    120: "02:00 am",
+    150: "02:30 am",
+    180: "03:00 am",
+    210: "03:30 am",
+    240: "04:00 am",
+    270: "04:30 am",
+    300: "05:00 am",
+    330: "05:30 am",
+    360: "06:00 am",
+    390: "06:30 am",
+    420: "07:00 am",
+    450: "07:30 am",
+    480: "08:00 am",
+    510: "08:30 am",
+    540: "09:00 am",
+    570: "09:30 am",
+    600: "10:00 am",
+    630: "10:30 am",
+    660: "11:00 am",
+    690: "11:30 am",
+    720: "12:00 pm",
+    750: "12:30 pm",
+    780: "01:00 pm",
+    810: "01:30 pm",
+    840: "02:00 pm",
+    870: "02:30 pm",
+    900: "03:00 pm",
+    930: "03:30 pm",
+    960: "04:00 pm",
+    990: "04:30 pm",
+    1020: "05:00 pm",
+    1050: "05:30 pm",
+    1080: "06:00 pm",
+    1110: "06:30 pm",
+    1140: "07:00 pm",
+    1170: "07:30 pm",
+    1200: "08:00 pm",
+    1230: "08:30 pm",
+    1260: "09:00 pm",
+    1290: "09:30 pm",
+    1320: "10:00 pm",
+    1350: "10:30 pm",
+    1380: "11:00 pm",
+    1410: "11:30 pm",
+  };
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
+    const lastItem = history[history.length - 1];
+    if (lastItem && lastItem.menuItems) {
+      chatWindow?.current?.scrollBy(0, 300);
+      return;
+    }
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
+
+  const isToday = useMemo(() => {
+    return (
+      moment(new Date()).format("DD-MM-YYYY") ==
+      moment(selectedDate).format("DD-MM-YYYY")
+    );
+  }, [selectedDate]);
+
+  const covers = useMemo(() => {
+    if (selectedDate && config) {
+      const dayOfWeek = selectedDate.getDay();
+      const settings = config.find((c) => c.weekDay == dayOfWeek);
+      if (settings && settings.isOn) {
+        return settings.maxCovers;
+      }
+    }
+    return 0;
+  }, [selectedDate, config]);
+
+  const diningBufferTime = useMemo(() => {
+    if (selectedDate && config) {
+      const dayOfWeek = selectedDate.getDay();
+      const settings = config.find((c) => c.weekDay == dayOfWeek);
+      if (settings && settings.isOn) {
+        return settings.avgDiningDuration;
+      }
+    }
+    return 0;
+  }, [selectedDate, config]);
+
+  // const onlineTables = useMemo(() => {
+  //   if (selectedDate) {
+  //     const dayOfWeek = selectedDate.getDay();
+  //     const settings = config.find((c) => c.weekDay == dayOfWeek);
+  //     if (settings && settings.isOn) {
+  //       return settings.tables;
+  //     }
+  //   }
+  //   return [];
+  // }, [selectedDate]);
+
+  // Get available timeslots
+  // 1. Get max capacity of online tables
+  // 2. Check current bookings (currentTime - diningBufferTime)
+  // 3. Get remaining tables
+  // 4. add waiting list into covers count
+  const timeSlots = useMemo(() => {
+    const timeSlots: {
+      title: string;
+      slots: {
+        value: number;
+        label: string;
+        enabled: boolean;
+      }[];
+    }[] = [];
+
+    if (selectedDate) {
+      const dayOfWeek = selectedDate.getDay();
+      const settings = config.find((c) => c.weekDay == dayOfWeek);
+      if (settings && settings.isOn) {
+        if (settings.slots && settings.slots.length > 0) {
+          const isToday =
+            moment(new Date()).format("DD-MM-YYYY") ==
+            moment(selectedDate).format("DD-MM-YYYY");
+
+          const interval = settings.minTime;
+          settings.slots.forEach((slot) => {
+            let start = slot.start;
+            let end = slot.end;
+
+            if (isToday) {
+              // Apply today logic
+              const curTime =
+                new Date().getHours() * 60 + new Date().getMinutes();
+              const nextSlot = curTime + interval;
+              while (end > start && start < nextSlot) {
+                start += 30;
+              }
+
+              const availSlot: {
+                title: string;
+                slots: {
+                  value: number;
+                  label: string;
+                  enabled: boolean;
+                }[];
+              } = {
+                title: slot.name,
+                slots: [],
+              };
+
+              if (start >= nextSlot && start <= end) {
+                while (start <= end) {
+                  let onTables =
+                    tableStatus?.tables.reduce((acc: string[], t) => {
+                      acc.push(t.id);
+                      return acc;
+                    }, []) || [];
+                  let availTables = tableStatus?.tables.length || 0;
+                  let availCovers =
+                    tableStatus?.tables.reduce(
+                      (acc, t) => acc + t.maxCapacity,
+                      0
+                    ) || 0;
+
+                  tableStatus?.bookings.forEach((b) => {
+                    const btime = moment(b.bookTime)
+                      .tz("asia/calcutta")
+                      .format("HH:mm");
+                    const pts = btime.split(":");
+                    const cnvHour = parseInt(pts[0]) * 60 + parseInt(pts[1]);
+                    if (
+                      start > cnvHour - diningBufferTime &&
+                      start < cnvHour + diningBufferTime
+                    ) {
+                      // This slot has bookings
+                      let pax = b.pax,
+                        tIdx = 0;
+                      while (pax > 0) {
+                        if (tableStatus?.tables[tIdx]) {
+                          if (tableStatus?.tables[tIdx].maxCapacity < pax) {
+                            availTables -= 1;
+                            availCovers -=
+                              tableStatus?.tables[tIdx].maxCapacity;
+                            pax -= tableStatus?.tables[tIdx].maxCapacity;
+                          } else {
+                            // One table enough for this booking
+                            availTables -= 1;
+                            availCovers -=
+                              tableStatus?.tables[tIdx].maxCapacity;
+                            pax = 0;
+                          }
+                        } else {
+                          pax = 0;
+                        }
+                      }
+                    }
+                  });
+
+                  tableStatus?.tableOrders.forEach((b) => {
+                    if (
+                      b.bookDateTime ||
+                      (b.tableId && onTables.includes(b.tableId))
+                    ) {
+                      const btime = moment(b.bookDateTime || b.createdAt)
+                        .tz("asia/calcutta")
+                        .format("HH:mm");
+                      const pts = btime.split(":");
+                      const cnvHour = parseInt(pts[0]) * 60 + parseInt(pts[1]);
+                      if (
+                        start > cnvHour - diningBufferTime &&
+                        start < cnvHour + diningBufferTime
+                      ) {
+                        // This slot has bookings
+                        let pax = b.guest,
+                          tIdx = 0;
+                        while (pax > 0) {
+                          if (tableStatus?.tables[tIdx]) {
+                            if (tableStatus?.tables[tIdx].maxCapacity < pax) {
+                              availTables -= 1;
+                              availCovers -=
+                                tableStatus?.tables[tIdx].maxCapacity;
+                              pax -= tableStatus?.tables[tIdx].maxCapacity;
+                            } else {
+                              // One table enough for this booking
+                              availTables -= 1;
+                              availCovers -=
+                                tableStatus?.tables[tIdx].maxCapacity;
+                              pax = 0;
+                            }
+                          } else {
+                            pax = 0;
+                          }
+                        }
+                      }
+                    }
+                  });
+
+                  availSlot.slots.push({
+                    value: start,
+                    label: intervalSlots[start] ?? "NA",
+                    //enabled: availTables > 0 && availCovers >= guestCount,
+                    enabled: availTables > 0 && availCovers >= 2,
+                  });
+                  start += 30;
+                }
+              }
+
+              if (availSlot.slots.length > 0) {
+                timeSlots.push(availSlot);
+              }
+            } else {
+              if (start <= end) {
+                const availSlot: {
+                  title: string;
+                  slots: {
+                    value: number;
+                    label: string;
+                    enabled: boolean;
+                  }[];
+                } = {
+                  title: slot.name,
+                  slots: [],
+                };
+
+                while (start <= end) {
+                  availSlot.slots.push({
+                    value: start,
+                    label: intervalSlots[start] ?? "NA",
+                    enabled: true,
+                  });
+                  start += interval;
+                }
+
+                if (availSlot.slots.length > 0) {
+                  timeSlots.push(availSlot);
+                }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    return timeSlots;
+  }, [selectedDate, diningBufferTime]);
+
+  useEffect(() => {
+    const cat = items.find((mi) => mi.id == activeCategory);
+    if (cat) {
+      setHistory((h) => [
+        ...h,
+        {
+          from: "bot",
+          message: `Please Select items from ${
+            items.find((mi) => mi.id == activeCategory)?.name
+          }`,
+          ui_type: "show_menu_items",
+          menuItems: cat,
+          time: new Date(),
+        },
+      ]);
+    }
+  }, [activeCategory]);
+
+  const loadTableBookingSettings = async () => {
+    setProceeding(true);
+    try {
+      const [settings, todayStatus] = await Promise.all([
+        getDineInSettings(restaurantId),
+        getTodayTableStatus(restaurantId),
+      ]);
+      setTableStatus(todayStatus);
+      setConfig(settings);
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setProceeding(false);
+    }
+  };
 
   const doSendChat = async () => {
     if (message.trim() === "") return;
     setHistory((h) => [...h, { from: "user", message, time: new Date() }]);
+    sendChatToAI(message);
     setMessage("");
+  };
+
+  const sendChatToAI = async (chatMsg: string) => {
     setProceeding(true);
-    const { data } = await axios.post("http://127.0.0.1:9900/chat", {
+    const { data } = await axios.post("https://aiagent.fuvii.com/chat", {
+      // const { data } = await axios.post("http://127.0.0.1:9900/chat", {
       restaurant: {
-        id: "rest001",
-        name: "Fuvii Bistro",
-        tagline: "Taste the joy of every bite 🍽",
-        address: "5th Block, Koramangala, Bengaluru",
-        opening_hours: "Mon–Sun: 11 AM – 11 PM",
-        phone: "+91 99999 88888",
-        email_public: "info@fuviibistro.com",
-        delivery: true,
-        menu_url: "https://fuvii.com/r/rest001/menu",
-        reservation_url: "https://fuvii.com/r/rest001/reserve",
-
-        menu: [
-          "🔥 Spicy Paneer Butter Masala - ₹250",
-          "🍗 Hot Chicken Biryani - ₹300",
-          "🥗 Veg Burger - ₹180",
-          "🍫 Chocolate Cake - ₹150",
-          "🥭 Mango Shake - ₹120",
-          "🍝 Alfredo Pasta - ₹280",
-          "🍕 Cheese Burst Pizza - ₹320",
-        ],
-
-        chef_specials: [
-          "Chef’s Signature Truffle Risotto",
-          "BBQ Chicken Platter",
-          "Vegan Buddha Bowl",
-        ],
-
-        popular_combos: [
-          "Paneer Butter Masala + Butter Naan + Mango Shake - ₹450",
-          "Chicken Biryani + Coke + Gulab Jamun - ₹420",
-          "Veg Burger + Fries + Chocolate Shake - ₹350",
-        ],
-
-        offers: [
-          "20% off weekends 🍴",
-          "Free dessert on ₹1000+ orders 🍰",
-          "Buy 1 Get 1 on milkshakes every Tuesday 🥤",
-          "Complimentary mocktail for couples on Friday nights 🍸",
-        ],
-
-        events: [
-          "🎶 Live Music Friday - Local bands perform 8–11 PM",
-          "👨‍🍳 Chef's Special Week - Exclusive tasting menu Mon–Thu",
-          "🎂 Birthday Bash Offer - 25% off for groups above 6",
-        ],
-
-        faq: [
-          {
-            question: "Do you offer delivery?",
-            answer: "Yes, we deliver via Swiggy and Zomato!",
-          },
-          {
-            question: "Is parking available?",
-            answer: "Yes, valet parking is available for all guests.",
-          },
-          {
-            question: "Do you host private parties?",
-            answer:
-              "Yes! We take reservations for birthdays, office dinners, and private events.",
-          },
-          {
-            question: "Do you have vegan options?",
-            answer:
-              "Of course! Try our Vegan Buddha Bowl or Grilled Tofu Wrap.",
-          },
-        ],
-
-        social_links: {
-          instagram: "https://instagram.com/fuviibistro",
-          facebook: "https://facebook.com/fuviibistro",
-          google_maps: "https://goo.gl/maps/xyz123",
-        },
-
-        rating: 4.6,
-        total_reviews: 378,
+        id: restaurantId,
+        brandId,
+        name: restaurantName,
       },
-
       customer: {
-        customerId: "cust001",
+        customerId: "cust_1234",
         name: "Azad",
-        totalVisits: 12,
-        lifetimeValue: 5600,
-        favoriteItems: ["Paneer Butter Masala", "Chocolate Cake"],
-        loyalty_points: 240,
-        tier: "Gold",
-        last_offer_used: "Free dessert on Gold Tier",
-        last_visit: "2025-09-22T20:15:00",
-        preferences: ["spicy food", "north indian"],
-        feedback_notes: "Always enjoys spicy dishes and desserts.",
+        phone: "9999999999",
       },
-      message,
+      booking_state: bookingState.current,
+      message: chatMsg,
     });
 
     if (data?.response) {
+      bookingState.current = data.booking_state;
       setHistory((h) => [
         ...h,
         {
           from: "bot",
           message: data.response,
           buttons: data.buttons,
+          ui_type: data.ui_type,
+          type: data.type,
           time: new Date(),
         },
       ]);
+      setActiveComponent(data.ui_type ?? null);
+      if (data.type == "booking_progress" && data.ui_type == "guest_selector") {
+        loadTableBookingSettings();
+      }
     }
     setProceeding(false);
   };
 
+  const doSendBookingDate = async () => {
+    if (!selectedDate) return;
+    setHistory((h) => [
+      ...h,
+      {
+        from: "user",
+        message: format(selectedDate, "dd-MM-yyyy"),
+        time: new Date(),
+      },
+    ]);
+    setActiveComponent(null);
+    sendChatToAI(format(selectedDate, "yyyy-MM-dd"));
+  };
+
+  const doSendBookingTime = async () => {
+    if (!selectedTime) return;
+    setHistory((h) => [
+      ...h,
+      {
+        from: "user",
+        message: intervalSlots[selectedTime],
+        time: new Date(),
+      },
+    ]);
+    setActiveComponent(null);
+    sendChatToAI(intervalSlots[selectedTime]);
+  };
+
+  const doSendBookingGuest = async () => {
+    if (!guestCount) return;
+    setHistory((h) => [
+      ...h,
+      {
+        from: "user",
+        message: `${guestCount} Guest(s)`,
+        time: new Date(),
+      },
+    ]);
+    setActiveComponent(null);
+    sendChatToAI(guestCount.toString());
+  };
+
+  const doSendBookingConfirm = async () => {
+    if (!guestCount) return;
+    setHistory((h) => [
+      ...h,
+      {
+        from: "user",
+        message: `confirm`,
+        time: new Date(),
+      },
+    ]);
+    setActiveComponent(null);
+    sendChatToAI("confirm");
+  };
+
+  const doLoadOnlineMenu = async (selectedType: string) => {
+    setProceeding(true);
+    try {
+      const resp = await getRestaurantMenu(restaurantId, brandId);
+      setItems(resp.items);
+      setRestaurant(resp.restaurant);
+
+      if (selectedType == "delivery") {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message: "Please select your delivery location",
+            time: new Date(),
+            ui_type: "set_delivery_location",
+          },
+        ]);
+      } else {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message: "Please Select a category to order items",
+            time: new Date(),
+            ui_type: "choose_category",
+          },
+        ]);
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setProceeding(false);
+    }
+  };
+
+  const initPayment = async () => {
+    const resp = await getPaymentCredentials();
+    // Create payment
+    const payment = await createPaymentOrder(cartTotal * 100);
+    const options: RazorpayOrderOptions = {
+      key: resp.key,
+      amount: cartTotal * 100, // Amount in paise
+      currency: "INR",
+      name: `Fuvii Order - ${groupId}`,
+      description: "Online Order Payment",
+      order_id: payment.id, // Generate order_id on server
+      handler: async (response) => {
+        if (response.razorpay_payment_id) {
+          // onPaymentSuccess(
+          //   response.razorpay_payment_id,
+          //   deliveryAddress.address,
+          //   selectedDate && selectedTime
+          //     ? new Date(
+          //         selectedDate.getFullYear(),
+          //         selectedDate.getMonth(),
+          //         selectedDate.getDate(),
+          //         Math.floor(selectedTime / 60),
+          //         Math.floor(selectedTime % 60),
+          //         0
+          //       ).toISOString()
+          //     : undefined
+          // );
+          // Update payment
+          updatePayment(response.razorpay_payment_id, "");
+          const orderItems: Record<string, createOrderInput["items"][0]> = {};
+          Object.values(cartItems).forEach((mi) => {
+            if (!orderItems[mi.ref]) {
+              orderItems[mi.ref] = {
+                itemId: mi.item.id,
+                ref: mi.ref,
+                basePrice: mi.price,
+                customizedPrice: mi.price,
+                subQuantity: mi.quantity,
+                discountValue: mi.discountValue ?? 0,
+                subTotal: mi.subTotal,
+                notes: mi.notes,
+                modifierText: mi.modifierText,
+                taxes: mi.item.itemTaxes.map((tx) => ({
+                  taxId: tx.taxId,
+                  taxAmount: tx.taxAmount,
+                })),
+              };
+            } else {
+              orderItems[mi.ref].subQuantity += mi.quantity;
+              orderItems[mi.ref].subTotal += mi.subTotal;
+              mi.item.itemTaxes.forEach((tx) => {
+                const idx = orderItems[mi.ref].taxes.findIndex(
+                  (t) => t.taxId == tx.taxId
+                );
+                if (idx >= 0) {
+                  orderItems[mi.ref].taxes[idx].taxAmount += tx.taxAmount;
+                } else {
+                  orderItems[mi.ref].taxes.push({
+                    taxId: tx.taxId,
+                    taxAmount: tx.taxAmount,
+                  });
+                }
+              });
+            }
+          });
+
+          // Process KOT queue items
+          kotQueue?.forEach((kot) => {
+            Object.values(kot.cart).forEach((mi) => {
+              if (!orderItems[mi.ref]) {
+                orderItems[mi.ref] = {
+                  itemId: mi.item.id,
+                  ref: mi.ref,
+                  basePrice: mi.price,
+                  customizedPrice: mi.price,
+                  subQuantity: mi.quantity,
+                  discountValue: mi.discountValue ?? 0,
+                  subTotal: mi.subTotal,
+                  notes: mi.notes,
+                  modifierText: mi.modifierText,
+                  taxes: mi.item.itemTaxes.map((tx) => ({
+                    taxId: tx.taxId,
+                    taxAmount: tx.taxAmount,
+                  })),
+                };
+              } else {
+                orderItems[mi.ref].subQuantity += mi.quantity;
+                orderItems[mi.ref].subTotal += mi.subTotal;
+                mi.item.itemTaxes.forEach((tx) => {
+                  const idx = orderItems[mi.ref].taxes.findIndex(
+                    (t) => t.taxId == tx.taxId
+                  );
+                  if (idx >= 0) {
+                    orderItems[mi.ref].taxes[idx].taxAmount += tx.taxAmount;
+                  } else {
+                    orderItems[mi.ref].taxes.push({
+                      taxId: tx.taxId,
+                      taxAmount: tx.taxAmount,
+                    });
+                  }
+                });
+              }
+            });
+          });
+
+          // Save order to Fuvii
+          let sale = null;
+          try {
+            sale = await saveOrder({
+              id: null,
+              restaurantId,
+              aggregatorId: `Fuvii-${groupId.toString().substring(0, 6)}`,
+              groupId,
+              orderType,
+              userId: userId!,
+              totalQuantity: cartItemCount,
+              subTotal: finalSubtotal,
+              taxes: finalTaxes,
+              total: finaltotal,
+              isApproved: false,
+              paymode: "online",
+              paymentId: response.razorpay_payment_id,
+              items: Object.values(orderItems),
+            });
+            const resp = await sendOrderToMerchant(groupId, userId!);
+          } catch (e) {}
+          requestCheckout(resp, sale?.id);
+          // Send chat update
+          setHistory((h) => [
+            ...h,
+            {
+              from: "bot",
+              message: `Thank you for ordering with us. Your payment of ₹${finaltotal} has been received.`,
+              time: new Date(),
+            },
+          ]);
+          reserCart();
+        } else {
+          // onPaymentFailed();
+          alert("Payment failed. Please try again later.");
+        }
+      },
+    };
+    const razorpayInstance = new Razorpay(options);
+    razorpayInstance.open();
+  };
+
   if (loading) return null;
-  return (
-    <div className="fixed w-[75%] max-w-[400px] right-2 sm:right-5 bottom-2 sm:bottom-5 z-50">
-      <div className="rounded-lg overflow-hidden border-solid border-[1px] border-black/30">
-        <div className="bg-[var(--navbar-bg)] px-3 py-2.5 flex flex-row items-center">
-          <div className="flex-1">
-            <h3 className="text-base font-semibold text-[var(--navbar-text)]">
-              Ask / Do anything
-            </h3>
-            <p className="text-xs text-[var(--navbar-text)]">
-              Order food, Book table, etc.
-            </p>
-          </div>
+
+  if (isClosed) {
+    return (
+      <div className="fixed right-2 sm:right-5 bottom-2 sm:bottom-5 z-50">
+        <div
+          className="bg-[#2A514E] p-3 rounded-full cursor-pointer"
+          onClick={() => setIsClosed(false)}
+        >
           <img src="/images/chatbot-icon.png" className="w-10 h-10" />
         </div>
-        {history.length > 0 && (
-          <div className="max-h-[400px] overflow-auto bg-white p-3 flex flex-col gap-3">
-            {history.map((h, idx) => (
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed w-[97%] sm:max-w-[400px] right-2 sm:right-5 bottom-2 sm:bottom-5 z-50">
+      <div className="rounded-lg overflow-hidden border-solid border-[1px] border-black/30">
+        <div className="bg-[#2A514E] px-3 py-2.5 flex flex-row items-center gap-3">
+          <img src="/images/chatbot-icon.png" className="w-10 h-10" />
+          <div className="flex-1">
+            <h3 className="text-base font-medium text-white">
+              Demo Restaurant
+            </h3>
+            <p className="text-xs text-white">AI Assistant</p>
+          </div>
+          <IoCloseSharp
+            onClick={() => setIsClosed(true)}
+            size={26}
+            className="text-white"
+          />
+        </div>
+        <div
+          className="h-[420px] sm:h-[380px] overflow-auto bg-white p-3 flex flex-col gap-3"
+          ref={chatWindow}
+        >
+          {history.map((h, idx) => (
+            <div key={idx} className="w-full flex flex-col">
               <div
-                key={idx}
-                className={`max-w-[85%] ${
+                className={`max-w-[85%] p-3 rounded-tl-xl rounded-tr-xl rounded-br-xl rounded-bl-none ${
                   h.from === "bot"
-                    ? "self-end bg-[var(--navbar-bg)]/20 p-2"
-                    : "bg-black/10 p-2"
+                    ? "bg-[#2A514E] text-white"
+                    : "bg-black/10 self-end"
                 }`}
               >
-                <p className="text-xs text-gray-500 flex flex-row">
+                {/* <p className="text-xs text-gray-500 flex flex-row">
                   <span className="flex-1">
-                    {h.from === "user" ? "You" : "Fuvii Bistro"}
+                    {h.from === "user" ? "You" : "Demo"}
                   </span>
                   <span>
                     {h.time.toLocaleTimeString([], {
@@ -176,14 +815,234 @@ export default function Chatbot() {
                       minute: "2-digit",
                     })}
                   </span>
-                </p>
+                </p> */}
                 <p className="text-sm">{h.message}</p>
+                {(h.buttons?.length ?? 0) > 0 &&
+                  h.ui_type == "show_actions" && (
+                    <div className="flex flex-col gap-3 mt-3">
+                      {h.buttons?.map((b) => (
+                        <button
+                          key={b.id}
+                          className="bg-white rounded-md text-sm font-semibold text-black py-1.5 cursor-pointer"
+                          onClick={() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "user",
+                                message: b.label,
+                                time: new Date(),
+                              },
+                            ]);
+                            if (b.id == "booking") {
+                              sendChatToAI(b.label);
+                              setOrderType("");
+                            } else {
+                              setOrderType(b.id != "delivery" ? b.id : "");
+                              doLoadOnlineMenu(b.id);
+                            }
+                          }}
+                        >
+                          {b.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                {h.ui_type == "show_cart" && (
+                  <div className="mt-1.5">
+                    {cartItemCount == 0 && (
+                      <p className="text-sm text-white">
+                        No items found in your cart
+                      </p>
+                    )}
+                    {cartItemCount > 0 && (
+                      <>
+                        <div className="flex flex-col gap-1">
+                          {Object.values(cartItems).map((mi) => (
+                            <p
+                              key={mi.ref}
+                              className="text-sm text-white capitalize"
+                            >
+                              {mi.item.name.toLowerCase()} x {mi.quantity}
+                            </p>
+                          ))}
+                        </div>
+                        <p className="text-base text-white mt-2">
+                          Total Amount: ₹{cartTotal}
+                        </p>
+                        <button
+                          onClick={() => initPayment()}
+                          className="text-sm bg-white rounded-md w-full text-black py-2.5 mt-3"
+                        >
+                          Pay to Confirm Order
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
+                {h.ui_type == "set_delivery_location" && (
+                  <button
+                    className="w-full bg-white text-black
+                     text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                    onClick={() => setChooseDeliveryLocation(true)}
+                  >
+                    Set Your Delivery Location
+                  </button>
+                )}
+                {h.type == "booking_confirmation" && (
+                  <button
+                    className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                    onClick={() => doSendBookingConfirm()}
+                  >
+                    Confirm
+                  </button>
+                )}
               </div>
-            ))}
-            {/* This invisible div acts as an anchor to scroll into view */}
-            <div ref={messagesEndRef} />
-          </div>
-        )}
+              {h.ui_type == "show_menu_items" && (
+                <div className="flex flex-col gap-3 mt-3">
+                  {h.menuItems?.items.map((mi) => (
+                    <MenuItemCard
+                      key={mi.id}
+                      {...{
+                        item: mi,
+                        restaurantId: restaurantId,
+                        restaurantName: restaurantName,
+                        brandId: brandId,
+                        location: "Adyar",
+                        onChooseOrderType: () => {
+                          alert("Please choose an order type");
+                        },
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+              {h.ui_type == "choose_category" && (
+                <div className="mt-5 w-full flex flex-row flex-wrap gap-3">
+                  {items.map((mi) => (
+                    <button
+                      className="text-left border-solid border-[1px] border-[#ccc] capitalize text-sm text-black py-2 px-3 rounded-md cursor-pointer"
+                      key={mi.id}
+                      onClick={() => {
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "user",
+                            message: mi.name,
+                            time: new Date(),
+                          },
+                        ]);
+                        setActiveCategory(mi.id);
+                      }}
+                    >
+                      {mi.name.toLowerCase()}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {h.ui_type == "calendar" && (
+                <div className="mt-5 flex flex-col self-end">
+                  <DatePicker
+                    onChange={(date: Date | null) => {
+                      if (date && activeComponent == "calendar") {
+                        setSelectedDate(date);
+                      }
+                      //setIsDatePickerOpen(false); // closes the calendar after selection
+                    }}
+                    disabled={activeComponent != "calendar"}
+                    inline
+                    minDate={new Date()} // optional: disable past dates
+                  />
+                  {activeComponent == "calendar" && (
+                    <button
+                      className="bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-1 cursor-pointer"
+                      onClick={() => doSendBookingDate()}
+                    >
+                      Confirm
+                    </button>
+                  )}
+                </div>
+              )}
+              {h.ui_type == "timepicker" && (
+                <div>
+                  <div className="flex flex-col gap-2.5 mt-3">
+                    {timeSlots.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="border-solid border-[1px] border-black/20 rounded-md p-3.5"
+                      >
+                        <h4 className="text-sm font-semibold">{item.title}</h4>
+                        <div className="flex flex-row items-center gap-2.5 flex-wrap overflow-auto mt-3">
+                          {item.slots.map((slot) =>
+                            slot.enabled ? (
+                              <button
+                                key={slot.value}
+                                disabled={activeComponent != "timepicker"}
+                                onClick={() => setSelectedTime(slot.value)}
+                                className={`border-solid border-[1px] ${
+                                  slot.value == selectedTime
+                                    ? "bg-[var(--button-bg)] text-[var(--button-text)]"
+                                    : " border-black/50 text-black"
+                                } rounded-md px-4 py-2 text-sm cursor-pointer hover:bg-[var(--button-bg)]/30`}
+                              >
+                                {slot.label}
+                              </button>
+                            ) : (
+                              <button
+                                key={slot.value}
+                                disabled={activeComponent != "timepicker"}
+                                className={`border-solid border-[1px] bg-black/20 border-black/20 text-black/50 rounded-md px-4 py-2 text-sm cursor-pointer hover:bg-[var(--button-bg)]/30`}
+                              >
+                                {slot.label}
+                              </button>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {activeComponent == "timepicker" && (
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-1 cursor-pointer"
+                      onClick={() => doSendBookingTime()}
+                    >
+                      Confirm
+                    </button>
+                  )}
+                </div>
+              )}
+              {h.ui_type == "guest_selector" && (
+                <div className="w-full mt-5 border-solid border-[1px] border-[#ccc] rounded-md p-3">
+                  <div className="flex flex-row flex-wrap items-center gap-2.5">
+                    {Array.from({ length: covers }).map((_, i) => (
+                      <button
+                        key={i + 1}
+                        disabled={activeComponent != "guest_selector"}
+                        onClick={() => setGuestCount(i + 1)}
+                        className={`border-solid border-[1px] ${
+                          guestCount == i + 1
+                            ? "bg-[var(--button-bg)] text-[var(--button-text)]"
+                            : " border-black/50 text-black"
+                        } rounded-xl px-4 py-2 text-base`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                  </div>
+                  {activeComponent == "guest_selector" && (
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => doSendBookingGuest()}
+                    >
+                      Confirm
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+          {/* This invisible div acts as an anchor to scroll into view */}
+          <div ref={messagesEndRef} />
+        </div>
         {proceeding && (
           <div className="w-full bg-white px-3">
             <div className="flex flex-row items-center gap-1">
@@ -192,10 +1051,47 @@ export default function Chatbot() {
             </div>
           </div>
         )}
-        <div className="flex flex-row bg-white p-3 border-solid border-t-[1px] border-t-black/30">
+        {["takeout", "delivery"].includes(orderType) && (
+          <div className="flex flex-row bg-white p-3 gap-2 border-solid border-t-black/50 border-t-[1px]">
+            <button
+              className="flex-1 bg-black text-xs text-white rounded-md py-2.5"
+              onClick={() => {
+                setHistory((h) => [
+                  ...h,
+                  {
+                    from: "bot",
+                    message: "Please Select a category to order items",
+                    time: new Date(),
+                    ui_type: "choose_category",
+                  },
+                ]);
+              }}
+            >
+              Categories
+            </button>
+            <button
+              className="flex-1  bg-fuviigreen text-xs text-white rounded-md py-2.5"
+              onClick={() =>
+                setHistory((h) => [
+                  ...h,
+                  {
+                    from: "bot",
+                    message: "Your cart",
+                    ui_type: "show_cart",
+                    time: new Date(),
+                  },
+                ])
+              }
+            >
+              View Cart (₹{cartTotal})
+            </button>
+          </div>
+        )}
+        <div className="flex flex-row bg-white px-3 py-2 border-solid border-t-[1px] border-t-black/20">
           <input
             type="text"
             placeholder="Type here..."
+            disabled={activeComponent != null}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyUp={(e) => {
@@ -209,7 +1105,109 @@ export default function Chatbot() {
             <img src="/images/chat-send-btn.png" className="w-8 h-8" />
           </button>
         </div>
+        <div className="flex flex-row bg-white items-center justify-center gap-1 py-2 border-solid border-t-[1px] border-t-black/20">
+          <p className="text-xs">Powered by</p>
+          <Link href="https://fuvii.com">
+            <img src="/images/fuvii.png" className="w-auto h-4" />
+          </Link>
+        </div>
       </div>
+
+      {chooseDeliveryLocation && (
+        <SetDeliveryLocation
+          onClose={() => setChooseDeliveryLocation(false)}
+          onSetLocation={async (lat: number, lng: number) => {
+            const resp = await getAddressFromLatLng({
+              lat,
+              lng,
+            });
+
+            if (resp && resp.status == "OK") {
+              let location = "";
+              const completeAddress = resp["results"][0]["formatted_address"];
+              resp["results"][0]["address_components"].forEach(
+                (e: { types: string[]; long_name: string }) => {
+                  if (
+                    e.types.includes("sublocality") &&
+                    e.types.includes("sublocality_level_1")
+                  ) {
+                    location = e.long_name;
+                  }
+                }
+              );
+
+              let validDeliveryLocation = true;
+              const settings: OrderTypeSetting[] = await getDeliverySettings(
+                restaurantId
+              );
+              settings.forEach((s) => {
+                //if (s.orderType.attribute == "delivery") {
+                if (s.deliveryValidation == "distance") {
+                  const distance = getDistanceFromLatLonInKm(
+                    restaurant!.latitude,
+                    restaurant!.longitude,
+                    lat,
+                    lng
+                  );
+
+                  if (distance > (s.deliveryDistance ?? 0)) {
+                    validDeliveryLocation = false;
+                  }
+                } else {
+                  // Pincode based validation
+                  validDeliveryLocation = false;
+                  if (s.deliveryPincodes && s.deliveryPincodes.length > 0) {
+                    s.deliveryPincodes.forEach((pincode) => {
+                      if (completeAddress.includes(pincode)) {
+                        validDeliveryLocation = true;
+                      }
+                    });
+                  }
+                }
+                //}
+              });
+
+              if (validDeliveryLocation) {
+                // Save delivery details in local storage
+                window.localStorage.setItem(
+                  "deliveryAddress",
+                  JSON.stringify({
+                    location: location,
+                    address: completeAddress,
+                    latitude: lat,
+                    longitude: lng,
+                  })
+                );
+
+                // Delivery order
+                setChooseDeliveryLocation(false);
+                setOrderType("delivery");
+                setHistory((h) => [
+                  ...h,
+                  {
+                    from: "bot",
+                    message: `Delivery address: ${completeAddress}`,
+                    time: new Date(),
+                  },
+                ]);
+                setHistory((h) => [
+                  ...h,
+                  {
+                    from: "bot",
+                    message: "Please Select a category to order items",
+                    time: new Date(),
+                    ui_type: "choose_category",
+                  },
+                ]);
+              } else {
+                alert(
+                  "This restaurant does not deliver to your location at this moment."
+                );
+              }
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

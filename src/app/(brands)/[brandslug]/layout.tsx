@@ -18,7 +18,7 @@ import {
   Raleway,
 } from "next/font/google";
 import { FontProvider } from "../components/store/FontContext";
-import Chatbot from "../components/chatbot/Chatbot";
+import ChatbotWindow from "../components/chatbot/chatbot_window";
 
 export const metadata: Metadata = {
   title: "Fuvii Consumer Website",
@@ -479,7 +479,7 @@ export default async function RootLayout({
           <Navbar slug={params.brandslug} />
           {children}
           <Footer slug={params.brandslug} />
-          <Chatbot />
+          <ChatbotWindow />
         </FontProvider>
       </WebsiteDataProvider>
     </Suspense>

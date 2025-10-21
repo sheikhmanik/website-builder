@@ -217,7 +217,7 @@ const MenuItemCard: FC<Props> = ({
           alt=""
           className="w-[12px] h-[12px]"
         />
-        <h3 className="text-base font-semibold capitalize">
+        <h3 className="text-sm font-semibold capitalize">
           {item.name.toLowerCase()}
         </h3>
         <p className="text-base text-[#329552]">₹{item.price}</p>

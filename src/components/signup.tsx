@@ -427,8 +427,11 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     });
 
     if (resp?.restaurantId) {
+      alert(
+        "Thank you for providing your details. One of our technical support person will contact you shortly, to setup your account."
+      );
       onClose();
-      replace("/dashboard/setup");
+      //replace("/dashboard/setup");
     }
   };
 
