@@ -35,6 +35,7 @@ import { useFirebase } from "@/context/firebase_context";
 import { useUser } from "@/context/customer_auth_context";
 import SetDeliveryLocation from "@/components/orderonline/delivery_location";
 import { getDistanceFromLatLonInKm } from "@/utils";
+import CartItemCard from "./cart_item_card";
 
 export default function Chatbot() {
   const [isClosed, setIsClosed] = useState(false);
@@ -478,6 +479,39 @@ export default function Chatbot() {
 
   const doSendChat = async () => {
     if (message.trim() === "") return;
+    if (activeComponent == "delivery_address") {
+      const exAddress = window.localStorage.getItem("deliveryAddress");
+      if (exAddress) {
+        window.localStorage.setItem(
+          "deliveryAddress",
+          JSON.stringify({ ...JSON.parse(exAddress), address: message })
+        );
+      }
+      setHistory((h) => [
+        ...h,
+        {
+          from: "user",
+          message: message,
+          time: new Date(),
+          //ui_type: "choose_category",
+        },
+        {
+          from: "bot",
+          message: "Delivery address confirmed",
+          time: new Date(),
+          //ui_type: "choose_category",
+        },
+        {
+          from: "bot",
+          message: "Please Select a category to order items",
+          time: new Date(),
+          ui_type: "choose_category",
+        },
+      ]);
+      setActiveComponent(null);
+      setMessage("");
+      return;
+    }
     setHistory((h) => [...h, { from: "user", message, time: new Date() }]);
     sendChatToAI(message);
     setMessage("");
@@ -858,12 +892,22 @@ export default function Chatbot() {
                       <>
                         <div className="flex flex-col gap-1">
                           {Object.values(cartItems).map((mi) => (
-                            <p
+                            // <p
+                            //   key={mi.ref}
+                            //   className="text-sm text-white capitalize"
+                            // >
+                            //   {mi.item.name.toLowerCase()} x {mi.quantity}
+                            // </p>
+                            <CartItemCard
                               key={mi.ref}
-                              className="text-sm text-white capitalize"
-                            >
-                              {mi.item.name.toLowerCase()} x {mi.quantity}
-                            </p>
+                              {...{
+                                item: mi,
+                                restaurantId: restaurant?.id ?? "",
+                                restaurantName: restaurant?.name ?? "",
+                                brandId: restaurant?.brandId ?? "",
+                                location: restaurant?.location ?? "",
+                              }}
+                            />
                           ))}
                         </div>
                         <p className="text-base text-white mt-2">
@@ -895,6 +939,52 @@ export default function Chatbot() {
                   >
                     Confirm
                   </button>
+                )}
+                {h.ui_type == "confirm_delivery_address" && (
+                  <div>
+                    <button
+                      className="w-full bg-white text-black
+                     text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        setActiveComponent("delivery_address");
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "bot",
+                            message: "Enter your complete delivery address",
+                            time: new Date(),
+                          },
+                        ]);
+                      }}
+                    >
+                      Edit Delivery Address
+                    </button>
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "bot",
+                            message: "Delivery address confirmed",
+                            time: new Date(),
+                            //ui_type: "choose_category",
+                          },
+                        ]);
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "bot",
+                            message: "Please Select a category to order items",
+                            time: new Date(),
+                            ui_type: "choose_category",
+                          },
+                        ]);
+                      }}
+                    >
+                      Confirm
+                    </button>
+                  </div>
                 )}
               </div>
               {h.ui_type == "show_menu_items" && (
@@ -1051,47 +1141,50 @@ export default function Chatbot() {
             </div>
           </div>
         )}
-        {["takeout", "delivery"].includes(orderType) && (
-          <div className="flex flex-row bg-white p-3 gap-2 border-solid border-t-black/50 border-t-[1px]">
-            <button
-              className="flex-1 bg-black text-xs text-white rounded-md py-2.5"
-              onClick={() => {
-                setHistory((h) => [
-                  ...h,
-                  {
-                    from: "bot",
-                    message: "Please Select a category to order items",
-                    time: new Date(),
-                    ui_type: "choose_category",
-                  },
-                ]);
-              }}
-            >
-              Categories
-            </button>
-            <button
-              className="flex-1  bg-fuviigreen text-xs text-white rounded-md py-2.5"
-              onClick={() =>
-                setHistory((h) => [
-                  ...h,
-                  {
-                    from: "bot",
-                    message: "Your cart",
-                    ui_type: "show_cart",
-                    time: new Date(),
-                  },
-                ])
-              }
-            >
-              View Cart (₹{cartTotal})
-            </button>
-          </div>
-        )}
+        {["takeout", "delivery"].includes(orderType) &&
+          activeComponent != "delivery_address" && (
+            <div className="flex flex-row bg-white p-3 gap-2 border-solid border-t-black/50 border-t-[1px]">
+              <button
+                className="flex-1 bg-black text-xs text-white rounded-md py-2.5"
+                onClick={() => {
+                  setHistory((h) => [
+                    ...h,
+                    {
+                      from: "bot",
+                      message: "Please Select a category to order items",
+                      time: new Date(),
+                      ui_type: "choose_category",
+                    },
+                  ]);
+                }}
+              >
+                Categories
+              </button>
+              <button
+                className="flex-1  bg-fuviigreen text-xs text-white rounded-md py-2.5"
+                onClick={() =>
+                  setHistory((h) => [
+                    ...h,
+                    {
+                      from: "bot",
+                      message: "Your cart",
+                      ui_type: "show_cart",
+                      time: new Date(),
+                    },
+                  ])
+                }
+              >
+                View Cart (₹{cartTotal})
+              </button>
+            </div>
+          )}
         <div className="flex flex-row bg-white px-3 py-2 border-solid border-t-[1px] border-t-black/20">
           <input
             type="text"
             placeholder="Type here..."
-            disabled={activeComponent != null}
+            disabled={
+              activeComponent != null && activeComponent != "delivery_address"
+            }
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyUp={(e) => {
@@ -1188,15 +1281,7 @@ export default function Chatbot() {
                     from: "bot",
                     message: `Delivery address: ${completeAddress}`,
                     time: new Date(),
-                  },
-                ]);
-                setHistory((h) => [
-                  ...h,
-                  {
-                    from: "bot",
-                    message: "Please Select a category to order items",
-                    time: new Date(),
-                    ui_type: "choose_category",
+                    ui_type: "confirm_delivery_address",
                   },
                 ]);
               } else {
