@@ -1,7 +1,7 @@
 import { useTheme, ThemeName } from "./ThemeContext";
 
 const themes: { name: ThemeName; colors: [string, string, string] }[] = [
-  { name: "theme1", colors: ["#FFF7EE", "#D1495B", "#F2A65A"] },
+  { name: "theme1", colors: ["#FFF9EF", "#2A514E", "#FFFFFF"] },
   { name: "theme2", colors: ["#FAF5F0", "#7D5A50", "#D9A066"] },
   { name: "theme3", colors: ["#E6F6F9", "#0288A8", "#FFD166"] },
   { name: "theme4", colors: ["#1B1B1B", "#6B2020", "#FFD966"] },

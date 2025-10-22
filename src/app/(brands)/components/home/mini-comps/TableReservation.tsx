@@ -22,7 +22,7 @@ export default function TableReservation() {
   const fallbackTableReserveData = {
     layout: 1,
     address: "97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5dd934ee398246c8ba789e17844b6872.jpg"
+    image: "/images/haven-map.png"
   }
 
   const { data, loading } = useWebsiteData();

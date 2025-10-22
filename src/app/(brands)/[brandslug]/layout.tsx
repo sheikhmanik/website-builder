@@ -16,6 +16,7 @@ import {
   Poppins,
   Oswald,
   Raleway,
+  Playfair_Display,
 } from "next/font/google";
 import { FontProvider } from "../components/store/FontContext";
 import ChatbotWindow from "../components/chatbot/chatbot_window";
@@ -29,18 +30,18 @@ export type Theme = Record<string, string>;
 
 const themes: Record<string, Theme> = {
   theme1: {
-    "--background": "#FFF7EE",
-    "--text": "#4A4A3F",
-    "--navbar-bg": "#D1495B",
-    "--navbar-text": "#FFF7EE",
-    "--footer-bg": "#A8323C",
-    "--footer-text": "#FFF7EE",
-    "--card": "#FFEFE0",
-    "--card-text": "#4A4A3F",
-    "--border": "#D1495B",
-    "--button-bg": "#D1495B",
-    "--button-text": "#FFF7EE",
-    "--navbar-active-text": "#F2A65A",
+    "--background": "#FFF9EF",
+    "--text": "#2A514E",
+    "--navbar-bg": "#2A514E",
+    "--navbar-text": "#FFFFFF",
+    "--footer-bg": "#2A514E",
+    "--footer-text": "#FFFFFF",
+    "--card": "#FFFFFF",
+    "--card-text": "#2A514E",
+    "--border": "#B2B2B2",
+    "--button-bg": "#2A514E",
+    "--button-text": "#FFFFFF",
+    "--navbar-active-text": "#2A514E",
   },
   theme2: {
     "--background": "#F0F4F8",
@@ -310,6 +311,7 @@ const themes: Record<string, Theme> = {
   },
 };
 
+const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
 const notoSans = Noto_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
@@ -362,6 +364,7 @@ const raleway = Raleway({
 });
 
 const availableFonts: any = {
+  PlayfairDisplay: playfairDisplay,
   NotoSans: notoSans,
   Lobster: lobster,
   Roboto: roboto,
@@ -393,6 +396,10 @@ async function getThemeFromBackend(slug: string) {
     const themeData = res.data.find(
       (section: any) => section.sectionName === "activeTheme"
     );
+
+    if (!themeData) {
+      return themes.theme1;
+    }
 
     if (themeData.activeTheme !== "custom") {
       const themeName = themeData.activeTheme;
@@ -434,13 +441,13 @@ async function getFontsFromBackend(slug: string) {
     );
     return (
       fontsSection?.data?.fontsData || {
-        primary: "Montserrat",
-        secondary: "Lobster",
+        primary: "PlayfairDisplay",
+        secondary: "Lato",
       }
     );
   } catch (error) {
     console.error("Error fetching fonts:", error);
-    return { primary: "Montserrat", secondary: "Lobster" }; // fallback
+    return { primary: "PlayfairDisplay", secondary: "Lato" }; // fallback
   }
 }
 
@@ -464,8 +471,8 @@ export default async function RootLayout({
   const cssVars = Object.entries(theme ?? {})
     ?.map(([key, value]) => `${key}: ${value};`)
     ?.join(" ");
-  const primaryFont = availableFonts?.[fontsData.primary] || "Oswald";
-  const secondaryFont = availableFonts?.[fontsData.secondary] || "Montserrat";
+  const primaryFont = availableFonts?.[fontsData.primary] || "PlayfairDisplay";
+  const secondaryFont = availableFonts?.[fontsData.secondary] || "Lato";
 
   return (
     <Suspense>

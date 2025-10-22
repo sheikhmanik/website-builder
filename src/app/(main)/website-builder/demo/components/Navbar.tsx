@@ -34,7 +34,7 @@ export default function Navbar() {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
   const [companyName, setCompanyName] = useState("Your Company Name");
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(4);
   const [callUs, setCallUs] = useState({
     title: "Call Us",
     number: "+1234567890",
@@ -49,57 +49,10 @@ export default function Navbar() {
   };
   const [navbarItems, setNavbarItems] = useState<NavbarItem[]>([
     { href: "/", label: "Home", title: "", description: "", keywords: "" },
+    { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
+    { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
     { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
-    {
-      href: "/gallery",
-      label: "Gallery",
-      title: "",
-      description: "",
-      keywords: "",
-    },
     { href: "/map", label: "Map", title: "", description: "", keywords: "" },
-    {
-      href: "/blogs",
-      label: "Blogs",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/about",
-      label: "About",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/contact",
-      label: "Contact",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/testimonials",
-      label: "Testimonials",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/order-online",
-      label: "Order Online",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/reserve-table",
-      label: "Book a Table",
-      title: "",
-      description: "",
-      keywords: "",
-    },
   ]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const handleChange = (
@@ -112,7 +65,15 @@ export default function Navbar() {
     setNavbarItems(updatedItems);
   };
 
-  const [deletedItems, setDeletedItems] = useState<NavbarItem[]>([]);
+  const normalize = (path: string) => path.replace(/\/+$/, "");
+
+  const [deletedItems, setDeletedItems] = useState<NavbarItem[]>([
+    { href: "/gallery", label: "Gallery", title: "", description: "", keywords: "" },
+    { href: "/blogs", label: "Blogs", title: "", description: "", keywords: "" },
+    { href: "/about", label: "About", title: "", description: "", keywords: "" },
+    { href: "/contact", label: "Contact", title: "", description: "", keywords: "" },
+    { href: "/testimonials", label: "Testimonials", title: "", description: "", keywords: "" },
+  ]);
   const [editingField, setEditingField] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -121,7 +82,7 @@ export default function Navbar() {
 
   // ===== Handlers =====
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
   const moveItem = (index: number, direction: "up" | "down") => {
@@ -801,6 +762,229 @@ export default function Navbar() {
                     </Link>
                   </li>
                 ))}
+              </ul>
+
+              {/* Right controls */}
+              <div className="flex items-center gap-3">
+                {/* Call button */}
+                <button
+                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                  <span>{callUs.title}</span>
+                </button>
+
+                {/* Controls */}
+                <div className="bg-orange-500 flex">
+                  {[
+                    {
+                      icon: <RotateCw size={16} />,
+                      tooltip: "Regenerate",
+                      onClick: regenerate,
+                    },
+                    {
+                      icon: <SquarePen size={16} />,
+                      tooltip: "Edit",
+                      onClick: () => setNavbarEdit(true),
+                    },
+                  ].map(({ icon, tooltip, onClick }, idx) => (
+                    <button
+                      key={idx}
+                      onClick={onClick}
+                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                    >
+                      {icon}
+                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        {tooltip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+      )}
+
+      {layout === 4 && (
+        <header
+          style={{
+            backgroundColor: "transparent",
+            // borderColor: theme["--border"],
+          }}
+          className="sticky top-14 z-40"
+        >
+          <nav className="w-full mx-auto">
+            {/* ================= Mobile Navbar ================= */}
+            <div
+              className="relative flex lg:hidden items-center justify-between py-3"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Floating menu toggle (left) */}
+              <div className="flex items-center justify-between w-full px-5">
+                <button
+                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  style={{ color: theme["--navbar-text"] }}
+                >
+                  {mobileOpen ? <X /> : <Menu />}
+                </button>
+
+                {/* Logo in center */}
+                <button className="focus:outline-none">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={140}
+                    height={55}
+                    className="h-10 object-contain cursor-pointer"
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                </button>
+
+                {/* Call button on right */}
+                <button
+                  className="p-2 rounded-full shadow-lg transition"
+                  style={{
+                    backgroundColor: theme["--button-bg"],
+                    color: theme["--button-text"],
+                  }}
+                >
+                  <Phone size={18} />
+                </button>
+              </div>
+              {mobileOpen && (
+                <div
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg"
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                  }}
+                >
+                  <div className="relative group pt-5">
+                    <p
+                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("companyName")}
+                      dangerouslySetInnerHTML={{ __html: companyName }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("companyName")}
+                    />
+                  </div>
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="px-3 py-2 rounded-md hover:bg-gray-100 w-full text-center transition font-semibold"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                  {/* Controls */}
+                  <div className="bg-orange-500 mt-5">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* ================= Desktop Navbar ================= */}
+            <div
+              className="hidden lg:flex items-center justify-between backdrop-blur-md p-5"
+              style={{
+                backgroundColor: theme["--navbar-bg"],
+                color: theme["--navbar-text"],
+              }}
+            >
+              {/* Logo left */}
+              <div className="flex items-center justify-center">
+                <div className="relative group cursor-pointer ">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={150}
+                    height={60}
+                    className="h-12 object-contain"
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                    onClick={() => handleEditClick("companyName")}
+                    dangerouslySetInnerHTML={{ __html: companyName }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("companyName")}
+                  />
+                </div>
+              </div>
+
+              {/* Centered nav links */}
+              <ul className="flex text-lg font-medium">
+                {navbarItems.map((item) => {
+                  const fullPath = normalize(baseUrlPath + item.href);
+                  const currentPath = normalize(pathname);
+                  const isActive = currentPath === fullPath || (item.href === "/" && currentPath === "");
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={fullPath || "/"}
+                        className={`px-6 py-2 rounded-full transition flex items-center justify-center ${
+                          isActive ? "bg-white text-black rounded-full" : "hover:text-white/50"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
 
               {/* Right controls */}

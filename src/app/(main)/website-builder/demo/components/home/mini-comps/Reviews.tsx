@@ -560,7 +560,7 @@ export default function Reviews({
         )}
 
         {layout === 4 && (
-          <div className={`${availableFonts[secondary].className} px-5 py-10 relative`}>
+          <div className={`${availableFonts[secondary].className} px-5 relative`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-5 gap-8">
               {reviewsData.map((review, i) => (
                 <div

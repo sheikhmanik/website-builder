@@ -250,6 +250,7 @@ export default function Homepage() {
       const homepageSections = res.data.find(
         (section: any) => section.sectionName === "homepageSectionsOrder"
       );
+      console.log(homepageSections);
       const sectionOrder = homepageSections.data.sections;
 
       if (sectionOrder) {

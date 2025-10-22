@@ -26,7 +26,7 @@ export default function Homemenu() {
   const fallbackHomemenuData = {
     layout: 5,
     header: "Menu",
-    subHeader: "Exquisite Menu Selection",
+    subHeader: "Our Delicious Menu",
     menuImg:
       "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg",
     menusData: [
@@ -292,7 +292,7 @@ export default function Homemenu() {
         )}
 
         {layout === 5 && (
-          <div className="container mx-auto px-4 py-10">
+          <div className={`${secondaryFont.className} container mx-auto px-4 py-10`}>
             {completeMenu.map((menu: any, index: number) => (
               <div
                 key={menu.id}

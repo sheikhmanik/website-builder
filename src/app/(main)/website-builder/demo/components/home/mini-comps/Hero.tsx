@@ -34,7 +34,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
   const { updateSection } = usePageContent();
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(7);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   // Metadata is editable here, hero section will decide metadata for the homepage
@@ -45,7 +45,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   }
 
   const [header, setHeader] = useState("Welcome to your restaurant!");
-  const [subHeader, setSubHeader] = useState("Explore Exquisite Cuisine");
+  const [subHeader, setSubHeader] = useState("Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.");
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg"
   );
@@ -647,7 +647,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               <div className="relative group px-8">
                 <div className="border-b-2 pb-3">
                   <h1
-                    className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
+                    className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                     onClick={() => handleEditClick("header")}
                     dangerouslySetInnerHTML={{ __html: header }}
                   />
@@ -660,7 +660,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group px-8">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />

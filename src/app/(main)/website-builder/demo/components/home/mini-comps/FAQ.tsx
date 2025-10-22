@@ -17,7 +17,6 @@ import {
 
 import AddItemButton from "../../ui/AddItemButton";
 import { useTheme } from "../../theme/ThemeContext";
-import { debounce } from "lodash";
 import { SectionProps } from "../Homepage";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
@@ -56,16 +55,32 @@ export default function FAQ({
 
   const [faqs, setFaqs] = useState<FAQItem[]>([
     {
-      question: "What are your opening hours?",
-      answer: "We are open daily from 9 AM to 10 PM, including weekends.",
+      question: "What is Haven Sampoorna famous for?",
+      answer: "The restaurant is renowned for its authentic blending global flavours in an elegant and comfortable setting.",
     },
     {
-      question: "Do you offer home delivery?",
-      answer: "Yes, we provide home delivery services within 10km radius.",
+      question: "Do you offer vegetarian and vegan options?",
+      answer: "Absolutely! We have an extensive vegetarian menu and can customize select dishes to be vegan-friendly upon request.",
     },
     {
-      question: "Can I book a table online?",
-      answer: "Absolutely! You can book a table directly through our website.",
+      question: "What are your operating hours?",
+      answer: "We are open daily from 12PM - 3:30PM, 7PM - 10:30PM",
+    },
+    {
+      question: "Is there parking available?",
+      answer: "Yes, we have parking facilities for both cars and two-wheelers.",
+    },
+    {
+      question: "Is the restaurant family-friendly?",
+      answer: "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
+    },
+    {
+      question: "Do you have outdoor seating?",
+      answer: "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
+    },
+    {
+      question: "Do you host private parties or events?",
+      answer: "We do! Haven provides customized arrangements for birthday celebrations, corporate events, family gatherings, and private dining.",
     },
   ]);
 
@@ -416,80 +431,85 @@ export default function FAQ({
         </div>
       )}
 
-      <div className="pt-15">
-        {layout === 4 && (
-          <div className={`${availableFonts[secondary].className}`}>
-            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-7">
-              <div className="relative group font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl max-w-full sm:max-w-3xl md:max-w-4xl lg:max-w-5xl leading-tight text-center lg:text-start lg:w-2/5">
-                <p
-                  className="border border-transparent group-hover:border-dashed group-hover:border-white"
-                  onClick={() => handleEditClick("header")}
-                  dangerouslySetInnerHTML={{ __html: header }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
-              </div>
-              <div className="flex flex-col gap-5 lg:gap-7 w-full lg:w-3/5">
-                {faqs.map((item, index) => (
-                  <div
-                    key={index}
-                    className="p-5 border-b border border-[#7061F0] rounded-xl"
-                  >
-                    <div
-                      className="flex items-start justify-between py-2 cursor-pointer gap-2"
-                      onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                    >
-                      <div className="relative group">
-                        <p
-                          className="font-semibold text-lg mb-2 border border-transparent group-hover:border-dashed group-hover:border-white"
-                          dangerouslySetInnerHTML={{ __html: item.question }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleEditClick(`faq${index}question` as EditingField);
-                          }}
-                        />
-                        <SquarePen
-                          size={24}
-                          className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleEditClick(`faq${index}question` as EditingField);
-                          }}
-                        />
-                      </div>
-                      <button className="text-2xl font-bold text-gray-500 focus:outline-none cursor-pointer">
+      {layout === 4 && (
+        <div className="pt-15">
+          <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-7">
+            <div className="relative group font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl max-w-full sm:max-w-3xl md:max-w-4xl lg:max-w-5xl leading-tight text-center lg:text-start lg:w-2/5">
+              <p
+                className="border border-transparent group-hover:border-dashed group-hover:border-black"
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className={`${availableFonts[secondary].className} flex flex-col gap-5 lg:gap-7 w-full lg:w-3/5`}>
+              {faqs.map((item, index) => (
+                <div
+                  key={index}
+                  className="p-5 rounded-xl bg-white"
+                >
+                  <div className="flex items-start justify-between py-2 gap-2">
+                    <div className="relative group">
+                      <p
+                        className="font-semibold text-lg mb-2 border border-transparent group-hover:border-dashed group-hover:border-black"
+                        dangerouslySetInnerHTML={{ __html: item.question }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleEditClick(`faq${index}question` as EditingField);
+                        }}
+                      />
+                      <SquarePen
+                        size={24}
+                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleEditClick(`faq${index}question` as EditingField);
+                        }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-center gap-2">
+                      <button
+                        className="text-2xl font-bold text-gray-500 focus:outline-none cursor-pointer"
+                        onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                      >
                         {openIndex === index ? "-" : "+"}
                       </button>
-                    </div>
-                    {openIndex === index && (
-                      <div className="relative group">
-                        <p
-                          className="text-gray-700 py-2 border-t border border-transparent group-hover:border-dashed group-hover:border-white"
-                          onClick={() =>
-                            handleEditClick(`faq${index}answer` as EditingField)
-                          }
-                          dangerouslySetInnerHTML={{ __html: item.answer }}
-                        />
-                        <SquarePen
-                          size={24}
-                          className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                          onClick={() =>
-                            handleEditClick(`faq${index}answer` as EditingField)
-                          }
-                        />
+                      <div
+                        className="bg-red-500 text-white p-1 rounded-md cursor-pointer"
+                        onClick={() => deleteFAQ(index)}
+                      >
+                        <Trash2 size={12} />
                       </div>
-                    )}
+                    </div>
                   </div>
-                ))}
-              </div>
+                  {openIndex === index && (
+                    <div className="relative group border-t border-[#B2B2B2]">
+                      <p
+                        className="text-gray-700 py-2 border-t border border-transparent group-hover:border-dashed group-hover:border-black"
+                        onClick={() =>
+                          handleEditClick(`faq${index}answer` as EditingField)
+                        }
+                        dangerouslySetInnerHTML={{ __html: item.answer }}
+                      />
+                      <SquarePen
+                        size={24}
+                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                        onClick={() =>
+                          handleEditClick(`faq${index}answer` as EditingField)
+                        }
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
-        )}
-      </div>
-
+        </div>
+      )}
 
       <div className="mt-5">
         <button onClick={() => addFAQ()}>

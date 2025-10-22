@@ -12,8 +12,10 @@ import {
   Poppins,
   Oswald,
   Raleway,
+  Playfair_Display,
 } from "next/font/google";
 
+const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
 const notoSans = Noto_Sans({ subsets: ["latin"], weight: ["400","500","700"], variable: "--font-noto-sans" });
 const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font-lobster" });
 const roboto = Roboto({ subsets: ["latin"], weight: ["400","500","700"], variable: "--font-roboto" });
@@ -26,6 +28,7 @@ const oswald = Oswald({ subsets: ["latin"], weight: ["400","700"], variable: "--
 const raleway = Raleway({ subsets: ["latin"], weight: ["400","700"], variable: "--font-raleway" });
 
 export const availableFonts = {
+  PlayfairDisplay: playfairDisplay,
   NotoSans: notoSans,
   Lobster: lobster,
   Roboto: roboto,
@@ -46,8 +49,8 @@ type FontContextType = {
 };
 
 const FontContext = createContext<FontContextType>({
-  primaryFont: montserrat,
-  secondaryFont: lobster,
+  primaryFont: playfairDisplay,
+  secondaryFont: lato,
 });
 
 export function FontProvider({
@@ -59,8 +62,8 @@ export function FontProvider({
   primary: keyof typeof availableFonts;
   secondary: keyof typeof availableFonts;
 }) {
-  const primaryFont = availableFonts[primary] || montserrat;
-  const secondaryFont = availableFonts[secondary] || lobster;
+  const primaryFont = availableFonts[primary] || playfairDisplay;
+  const secondaryFont = availableFonts[secondary] || lato;
 
   return (
     <FontContext.Provider value={{ primaryFont, secondaryFont }}>

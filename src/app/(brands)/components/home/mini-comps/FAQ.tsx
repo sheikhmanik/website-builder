@@ -24,18 +24,34 @@ export default function FAQ() {
         layout: 4,
         header: "Frequently Asked Questions",
         faqs: [
-          {
-            question: "What are your opening hours?",
-            answer: "We are open daily from 9 AM to 10 PM, including weekends.",
-          },
-          {
-            question: "Do you offer home delivery?",
-            answer: "Yes, we provide home delivery services within 10km radius.",
-          },
-          {
-            question: "Can I book a table online?",
-            answer: "Absolutely! You can book a table directly through our website.",
-          },
+            {
+              question: "What is Haven Sampoorna famous for?",
+              answer: "The restaurant is renowned for its authentic blending global flavours in an elegant and comfortable setting.",
+            },
+            {
+              question: "Do you offer vegetarian and vegan options?",
+              answer: "Absolutely! We have an extensive vegetarian menu and can customize select dishes to be vegan-friendly upon request.",
+            },
+            {
+              question: "What are your operating hours?",
+              answer: "We are open daily from 12PM - 3:30PM, 7PM - 10:30PM",
+            },
+            {
+              question: "Is there parking available?",
+              answer: "Yes, we have parking facilities for both cars and two-wheelers.",
+            },
+            {
+              question: "Is the restaurant family-friendly?",
+              answer: "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
+            },
+            {
+              question: "Do you have outdoor seating?",
+              answer: "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
+            },
+            {
+              question: "Do you host private parties or events?",
+              answer: "We do! Haven provides customized arrangements for birthday celebrations, corporate events, family gatherings, and private dining.",
+            },
         ],
         buttons: [],
     };      
@@ -109,19 +125,19 @@ export default function FAQ() {
             )}
 
             {layout === 4 && (
-            <div className={`${secondaryFont.className}`}>
+            <div className="">
                 <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-7">
                 <div className="relative group font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl max-w-full sm:max-w-3xl md:max-w-4xl lg:max-w-5xl leading-tight text-center lg:text-start lg:w-2/5">
                     <p
-                    className=""
-                    dangerouslySetInnerHTML={{ __html: header }}
+                        className=""
+                        dangerouslySetInnerHTML={{ __html: header }}
                     />
                 </div>
-                <div className="flex flex-col gap-5 lg:gap-7 w-full lg:w-3/5">
+                <div className={`${secondaryFont.className} flex flex-col gap-5 lg:gap-7 w-full lg:w-3/5`}>
                     {faqs.map((item, index) => (
                     <div
                         key={index}
-                        className="p-5 border-b border border-[#7061F0] rounded-xl"
+                        className="p-5 rounded-xl bg-white"
                     >
                         <div
                         className="flex items-start justify-between py-2 cursor-pointer gap-2"
@@ -140,7 +156,7 @@ export default function FAQ() {
                         {openIndex === index && (
                         <div className="relative group">
                             <p
-                                className="text-gray-700 py-2 border-t "
+                                className="text-gray-700 py-2 border-t border-[#B2B2B2]"
                                 dangerouslySetInnerHTML={{ __html: item.answer }}
                             />
                         </div>

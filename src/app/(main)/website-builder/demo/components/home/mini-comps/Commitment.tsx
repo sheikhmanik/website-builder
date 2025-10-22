@@ -44,10 +44,8 @@ export default function Commitment({
     setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
-  const [header, setHeader] = useState("Our Commitment to Excellence");
-  const [subHeader, setSubHeader] = useState(
-    "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart."
-  );
+  const [header, setHeader] = useState("Our Story");
+  const [subHeader, setSubHeader] = useState("Our love for quality food led us to expand to Besant Nagar in 2016, and now, in 2024, we are excited to welcome you to our newest location in Anna Nagar. Thank you to our valued guests for being part of our journey. We deeply appreciate your continued patronage.");
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg"
   );

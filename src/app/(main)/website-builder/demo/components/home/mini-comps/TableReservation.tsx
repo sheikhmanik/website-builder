@@ -29,7 +29,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
 
   const [layout, setLayout] = useState<number>(1);
   const [address, setAddress] = useState("97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040");
-  const [image, setImage] = useState("https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5dd934ee398246c8ba789e17844b6872.jpg");
+  const [image, setImage] = useState("/images/haven-map.png");
 
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [isButtonModification, setIsButtonModification] = useState(false);

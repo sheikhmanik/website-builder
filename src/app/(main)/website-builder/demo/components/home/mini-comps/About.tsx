@@ -46,10 +46,8 @@ export default function AboutUs({
     setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
-  const [header, setHeader] = useState("What we stand for?");
-  const [subHeader, setSubHeader] = useState(
-    "At Abcd, we stand for excellence in cuisine, a passion for quality ingredients, and a commitment to exceptional service. Join us in our culinary journey."
-  );
+  const [header, setHeader] = useState("About Us");
+  const [subHeader, setSubHeader] = useState("Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.");
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg"
   );

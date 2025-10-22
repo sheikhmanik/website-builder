@@ -151,7 +151,7 @@ export default function Homemenu({
   ]);
 
   const [header, setHeader] = useState("Menu");
-  const [subHeader, setSubHeader] = useState("Exquisite Menu Selection");
+  const [subHeader, setSubHeader] = useState("Our Delicious Menu");
   const [menusData, setMenusData] = useState(menu);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -842,7 +842,7 @@ export default function Homemenu({
         )}
 
         {layout === 5 && (
-          <div className="container mx-auto px-4">
+          <div className={`${availableFonts[secondary].className} container mx-auto px-4`}>
             {completeMenu.map((menu, index) => (
               <div
                 key={menu.id}

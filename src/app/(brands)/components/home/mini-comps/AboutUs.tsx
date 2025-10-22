@@ -18,8 +18,8 @@ export default function HomeAbout() {
 
     const fallbackData = {
         layout: 4,
-        header: "What We Stand For?",
-        subHeader: "At Fuvii, we value quality, creativity, and excellence. Our mission is to deliver exceptional experiences to every visitor.",
+        header: "About Us",
+        subHeader: "Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.",
         image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
         images: [
             {

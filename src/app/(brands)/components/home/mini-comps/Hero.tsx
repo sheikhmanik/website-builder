@@ -17,9 +17,9 @@ export default function Hero() {
     const { secondaryFont } = useFont();
 
     const fallbackHeroData = {
-        layout: 1,
+        layout: 7,
         header: "Welcome to your restaurant!",
-        subHeader: "Explore Exquisite Cuisine",
+        subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
         image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg",
         images: [
           {
@@ -324,14 +324,14 @@ export default function Hero() {
                   <div className="relative group px-8">
                     <div className="border-b pb-3">
                       <h1
-                        className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold text-center`}
+                        className="text-3xl sm:text-4xl xl:text-5xl font-bold text-center"
                         dangerouslySetInnerHTML={{ __html: header }}
                       />
                     </div>
                   </div>
                   <div className="relative group px-8">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900 text-center max-w-4xl`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-center max-w-4xl`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>
