@@ -38,7 +38,7 @@ export default function AboutUs({
   movePosition,
   deleteComponent,
 }: SectionProps) {
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(4);
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
 

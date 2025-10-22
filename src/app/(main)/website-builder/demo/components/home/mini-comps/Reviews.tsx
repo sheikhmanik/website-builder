@@ -45,7 +45,7 @@ export default function Reviews({
   const { theme } = useTheme();
   const { secondary } = useFont();
 
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(4);
 
   const [reviewsData, setReviewsData] = useState(reviews);
 

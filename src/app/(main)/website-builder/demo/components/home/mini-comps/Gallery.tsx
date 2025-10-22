@@ -69,7 +69,7 @@ export default function HomepageGallery({
     setSelectedImg(comp);
   }
 
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(4);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 4) + 1);

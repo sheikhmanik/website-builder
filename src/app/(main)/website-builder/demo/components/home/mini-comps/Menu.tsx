@@ -39,7 +39,7 @@ export default function Homemenu({
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
 
-  const [layout, setLayout] = useState<number>(1);
+  const [layout, setLayout] = useState<number>(5);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 5) + 1);

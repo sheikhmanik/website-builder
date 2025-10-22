@@ -17,7 +17,7 @@ export default function Commitment() {
     const { secondaryFont } = useFont();
 
     const fallbackCommitmentData = {
-        layout: 1,
+        layout: 4,
         header: "Our Commitment to Excellence",
         subHeader: "We are dedicated to crafting exceptional culinary experiences that tantalize your taste buds and leave you craving for more. Our passion for quality and innovation sets us apart.",
         image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",

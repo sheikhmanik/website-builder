@@ -26,7 +26,7 @@ export default function Reviews() {
     const { secondaryFont } = useFont();
 
     const fallbackReviewsData = {
-        layout: 1,
+        layout: 4,
         headline: "Customer Reviews",
         reviewsData: [
           {

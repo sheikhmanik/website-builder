@@ -17,7 +17,7 @@ export default function HomepageGallery() {
     const { secondaryFont } = useFont();
 
     const fallbackHomepageGalleryData = {
-        layout: 1,
+        layout: 4,
         header: "Our Gallery",
         subHeader: "Discover the visual feast at Haven Gallery with a curated selection of stunning images showcasing our Spanish oriented restaurant and delightful Continental and Fusion dishes.",
         photos: [

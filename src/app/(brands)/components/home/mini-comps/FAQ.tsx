@@ -21,7 +21,7 @@ export default function FAQ() {
     const { secondaryFont } = useFont();
 
     const fallbackFAQData = {
-        layout: 1,
+        layout: 4,
         header: "Frequently Asked Questions",
         faqs: [
           {

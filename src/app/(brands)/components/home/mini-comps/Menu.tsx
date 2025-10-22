@@ -24,7 +24,7 @@ export default function Homemenu() {
   const { secondaryFont } = useFont();
 
   const fallbackHomemenuData = {
-    layout: 1,
+    layout: 5,
     header: "Menu",
     subHeader: "Exquisite Menu Selection",
     menuImg:

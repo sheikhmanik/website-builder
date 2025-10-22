@@ -17,7 +17,7 @@ export default function HomeAbout() {
     const { secondaryFont } = useFont();
 
     const fallbackData = {
-        layout: 1,
+        layout: 4,
         header: "What We Stand For?",
         subHeader: "At Fuvii, we value quality, creativity, and excellence. Our mission is to deliver exceptional experiences to every visitor.",
         image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
