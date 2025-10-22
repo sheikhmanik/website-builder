@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
@@ -148,7 +148,8 @@ export default function Services({
     | "c3header"
     | "c1subHeader"
     | "c2subHeader"
-    | "c3subHeader";
+    | "c3subHeader"
+  ;
 
   const [editingField, setEditingField] = useState<EditingField | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -204,6 +205,7 @@ export default function Services({
 
   return (
     <div className="relative container mx-auto pt-15 px-5">
+      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[

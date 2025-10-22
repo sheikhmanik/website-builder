@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useFont } from "../../store/FontContext";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 
 interface Review {
     id: string | number;
+    name: string,
+    image: string,
     rating: number;
     title: string;
     review: string;
@@ -59,18 +62,20 @@ export default function Reviews() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const reviewsSection = homepage?.data?.reviews;
 
-    const { layout, headline, reviewsData = [], buttons } = { ...fallbackReviewsData, ...reviewsSection };
+    const { layout, headline, subHeader, reviewsData = [], buttons } = { ...fallbackReviewsData, ...reviewsSection };
 
     return (
         <div className="relative container mx-auto px-4 ">
             
             <div className="flex flex-col items-center justify-center gap-4 mb-10">
-                <div className="relative group">
-                    <p
-                        className="font-bold text-2xl"
-                        dangerouslySetInnerHTML={{ __html: headline }}
-                    />
-                </div>
+                <p
+                    className="font-bold text-2xl"
+                    dangerouslySetInnerHTML={{ __html: headline }}
+                />
+                <p
+                    className={`${secondaryFont.className} text-md sm:text-lg font-light max-w-4xl text-center`}
+                    dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
             </div>
             
             {layout == 1 && (
@@ -206,6 +211,55 @@ export default function Reviews() {
                         })}
                     </div>
                 </div>
+            )}
+
+            {layout === 4 && (
+            <div className={`${secondaryFont.className} px-5 py-10 relative`}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-5 gap-8">
+                {reviewsData.map((review: Review, i: number) => (
+                    <div
+                    key={i}
+                    className="relative flex flex-col items-center justify-center text-white bg-[#2A514E] p-8 pt-20 pb-10 w-full gap-5  shadow-md mt-16"
+                    >
+                    <div className="absolute -top-16 md:-top-18 flex justify-center w-full">
+                        <div className="relative group">
+                        <Image
+                            alt=""
+                            width={700}
+                            height={700}
+                            src={review.image}
+                            className="w-32 md:w-36 aspect-square rounded-full border-4 border-white shadow-md object-cover"
+                        />
+                        </div>
+                    </div>
+                    <div className="relative group">
+                        <p
+                        className="text-sm sm:text-lg md:text-xl text-center"
+                        dangerouslySetInnerHTML={{ __html: review.review }}
+                        />
+                    </div>
+                    <div className="flex items-center justify-center gap-2">
+                        {[...Array(5)].map((_, idx) => (
+                            <Image
+                                key={idx}
+                                alt="star"
+                                width={100}
+                                height={100}
+                                src="/images/star4.png"
+                                className="w-6 sm:w-7"
+                            />
+                        ))}
+                    </div>
+                    <div className="relative group">
+                        <p
+                            className="text-xl sm:text-2xl md:text-3xl font-bold"
+                            dangerouslySetInnerHTML={{ __html: review.name }}
+                        />
+                    </div>
+                    </div>
+                ))}
+                </div>
+            </div>
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-5">

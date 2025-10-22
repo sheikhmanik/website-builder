@@ -13,6 +13,7 @@ import Services from "./mini-comps/Services";
 import Reviews from "./mini-comps/Reviews";
 import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
+import TableReservation from "./mini-comps/TableReservation";
 import LayoutOne from "./mini-comps/layouts/1";
 import LayoutTwo from "./mini-comps/layouts/2";
 import LayoutThree from "./mini-comps/layouts/3";
@@ -40,6 +41,7 @@ const componentMap: Record<string, React.ComponentType> = {
   reviews: Reviews,
   testimonials: Testimonials,
   blogs: Blogs,
+  tableReservation: TableReservation,
   layout1: LayoutOne,
   layout2: LayoutTwo,
   layout3: LayoutThree,
@@ -98,6 +100,7 @@ export default function Homepage({ slug }: { slug: string }) {
           "reviews",
           "testimonials",
           "blogs",
+          "tableReservation",
           "layout1",
           "layout2",
           "layout3",
@@ -128,6 +131,7 @@ export default function Homepage({ slug }: { slug: string }) {
         "reviews",
         "testimonials",
         "blogs",
+        "tableReservation",
         "layout1",
         "layout2",
         "layout3",

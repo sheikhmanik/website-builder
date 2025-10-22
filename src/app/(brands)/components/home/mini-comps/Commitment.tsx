@@ -49,7 +49,7 @@ export default function Commitment() {
     const { layout, header, subHeader, image, images, buttons } = { ...fallbackCommitmentData, ...commitmentData };
 
     return (
-        <div className="px-3">
+        <div className="px-3 py-10">
 
             {layout === 1 && (
                 <div className="relative container bg-[var(--card)] text-[var(--card-text)] mx-auto w-full flex items-center justify-center py-15 rounded-2xl">

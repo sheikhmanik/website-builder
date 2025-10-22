@@ -17,6 +17,7 @@ import Services from "./mini-comps/Services";
 import Reviews from "./mini-comps/Reviews";
 import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
+import TableReservation from "./mini-comps/TableReservation";
 import { useModalContext } from "../store/Modal";
 import { usePageContent } from "../store/PageContent";
 import LayoutOne from "./mini-comps/layouts/1";
@@ -46,6 +47,7 @@ export type Comp =
   | "commitment"
   | "faq"
   | "blogs"
+  | "tableReservation"
   | "layout1"
   | "layout2"
   | "layout3"
@@ -81,6 +83,7 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
   reviews: Reviews,
   testimonials: Testimonials,
   blogs: Blogs,
+  tableReservation: TableReservation,
   layout1: LayoutOne,
   layout2: LayoutTwo,
   layout3: LayoutThree,
@@ -134,6 +137,7 @@ export default function Homepage() {
     { id: randomString(10), type: "reviews" },
     { id: randomString(10), type: "testimonials" },
     { id: randomString(10), type: "blogs" },
+    { id: randomString(10), type: "tableReservation" },
     { id: randomString(10), type: "layout1" },
     { id: randomString(10), type: "layout2" },
     { id: randomString(10), type: "layout3" },

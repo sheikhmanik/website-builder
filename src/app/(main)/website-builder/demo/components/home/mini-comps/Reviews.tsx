@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import reviews from "../../testimonial/data/review.json";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -14,6 +14,7 @@ import {
   SquarePen,
   Trash,
   Trash2,
+  Upload,
   WandSparkles,
 } from "lucide-react";
 import EditModal from "../../ui/EditModal";
@@ -24,6 +25,8 @@ import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
+import Image from "next/image";
+import ImageBoard from "../../ui/ImageBoard";
 
 type CustomButton = {
   id: number;
@@ -38,20 +41,22 @@ export default function Reviews({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
   const [reviewsData, setReviewsData] = useState(reviews);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
-  type EditingField = "headline" | "rating" | "title" | "review" | null;
+  type EditingField = "headline" | "subHeader" | "rating" | "name" | "title" | "review" | null;
 
-  const [headline, setHeadline] = useState("Reviews");
+  const [headline, setHeadline] = useState("What Our Guests Say");
+  const [subHeader, setSubHeader] = useState("Rated 4.8/5 based on 256 reviews");
   const [rating, setRating] = useState<number | null>(null);
   const [title, setTitle] = useState("");
   const [review, setReview] = useState("");
@@ -59,53 +64,14 @@ export default function Reviews({
   const [editingField, setEditingField] = useState<EditingField>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+
+  const { updateSection } = usePageContent();
   const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchReviewsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const reviewsData = homepage.data.reviews;
-
-      if (reviewsData) {
-        setLayout(reviewsData.layout);
-        setHeadline(reviewsData.headline);
-        setReviewsData(reviewsData.reviewsData || []);
-        setButtons(reviewsData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchReviewsData();
-  }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -142,30 +108,54 @@ export default function Reviews({
   }
 
   function handleSave(newValue: string) {
-    if (editingField === "headline") {
-      setHeadline(newValue);
-    } else if (editingField === "review") {
-      const updatedReviews = reviewsData.map((t) =>
-        t.id === editingId ? { ...t, review: newValue } : t
-      );
-      setReviewsData(updatedReviews);
-      setEditingId(null);
-    } else if (editingField === "title") {
-      const updatedReviews = reviewsData.map((t) =>
-        t.id === editingId ? { ...t, title: newValue } : t
-      );
-      setReviewsData(updatedReviews);
-      setEditingId(null);
-    } else if (editingField === "rating") {
-      const numericValue = parseFloat(newValue.replace(/<[^>]*>?/gm, ""));
-      const updatedReviews = reviewsData.map((t) =>
-        t.id === editingId ? { ...t, rating: numericValue } : t
-      );
-      setReviewsData(updatedReviews);
-      setEditingId(null);
+    switch (editingField) {
+      case "headline":
+        setHeadline(newValue);
+        break;
+
+      case "review": {
+        const updatedReviews = reviewsData.map((t) =>
+          t.id === editingId ? { ...t, review: newValue } : t
+        );
+        setReviewsData(updatedReviews);
+        setEditingId(null);
+        break;
+      }
+  
+      case "title": {
+        const updatedReviews = reviewsData.map((t) =>
+          t.id === editingId ? { ...t, title: newValue } : t
+        );
+        setReviewsData(updatedReviews);
+        setEditingId(null);
+        break;
+      }
+  
+      case "rating": {
+        const numericValue = parseFloat(newValue.replace(/<[^>]*>?/gm, ""));
+        const updatedReviews = reviewsData.map((t) =>
+          t.id === editingId ? { ...t, rating: numericValue } : t
+        );
+        setReviewsData(updatedReviews);
+        setEditingId(null);
+        break;
+      }
+  
+      case "name": {
+        const updatedReviews = reviewsData.map((t) =>
+          t.id === editingId ? { ...t, name: newValue } : t
+        );
+        setReviewsData(updatedReviews);
+        setEditingId(null);
+        break;
+      }
+  
+      default:
+        break;
     }
+  
     setIsModalOpen(false);
-  }
+  }  
 
   function deleteReview(id: number) {
     const updatedReviews = reviewsData.filter((t) => t.id !== id);
@@ -181,19 +171,68 @@ export default function Reviews({
           ? Math.max(...reviewsData.map((t) => t.id)) + 1
           : 1,
       rating: 5,
+      name: "New name",
+      image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/147c62d5763341f59c0a3f6cc2dfd7e3.jpg",
       title: "New Review Title",
       review: "New review content goes here.",
     };
     setReviewsData([...reviewsData, newReview]);
   }
 
-  const { updateSection } = usePageContent();
+  function imageClicked(reviewId: number) {
+    setIsImageModalOpen(true);
+    setEditingId(reviewId);
+  }
+
+  async function fetchReviewsData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const homepage = res.data.find(
+        (section: any) => section.sectionName === "homepage"
+      );
+      const reviewsData = homepage.data.reviews;
+
+      if (reviewsData) {
+        setLayout(reviewsData.layout);
+        setHeadline(reviewsData.headline);
+        setSubHeader(reviewsData.subHeader);
+        setReviewsData(reviewsData.reviewsData || []);
+        setButtons(reviewsData.buttons);
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    }
+    setDataFetched(true);
+  }
+
+  useEffect(() => {
+    fetchReviewsData();
+  }, []);
 
   useEffect(() => {
     if (!dataFetched) return;
     updateSection("homepage", "reviews", {
       layout,
       headline,
+      subHeader,
       reviewsData,
       buttons,
     });
@@ -201,6 +240,7 @@ export default function Reviews({
 
   return (
     <div className="relative container mx-auto px-4 py-10">
+      
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
           {[
@@ -266,6 +306,18 @@ export default function Reviews({
               size={20}
               className="absolute -top-5 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
               onClick={() => handleEditClick("headline")}
+            />
+          </div>
+          <div className="relative group">
+            <h1
+              className={`${availableFonts[secondary].className} text-md sm:text-lg font-light border border-transparent hover:border-dashed group-hover:border-[var(--text)] max-w-4xl text-center`}
+              onClick={() => handleEditClick("subHeader")}
+              dangerouslySetInnerHTML={{ __html: subHeader }}
+            />
+            <SquarePen
+              size={24}
+              className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+              onClick={() => handleEditClick("subHeader")}
             />
           </div>
         </div>
@@ -507,6 +559,75 @@ export default function Reviews({
           </div>
         )}
 
+        {layout === 4 && (
+          <div className={`${availableFonts[secondary].className} px-5 py-10 relative`}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-5 gap-8">
+              {reviewsData.map((review, i) => (
+                <div
+                  key={i}
+                  className="relative flex flex-col items-center justify-center text-white bg-[#2A514E] p-8 pt-20 pb-10 w-full gap-5  shadow-md mt-16"
+                >
+                  <div className="absolute -top-16 md:-top-18 flex justify-center w-full">
+                    <div className="relative group">
+                      <Image
+                        alt=""
+                        width={700}
+                        height={700}
+                        src={review.image}
+                        className="w-32 md:w-36 aspect-square rounded-full border-4 border-white shadow-md object-cover"
+                      />
+                      <div
+                        className="absolute bg-black/40 rounded-full inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
+                        onClick={() => imageClicked(review.id)}
+                      >
+                        <div className="bg-orange-500 p-3 rounded-full shadow-lg cursor-pointer">
+                          <Upload size={28} className="text-white" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="relative group">
+                    <p
+                      className="text-sm sm:text-lg md:text-xl text-center border border-transparent hover:border-dashed hover:border-white"
+                      onClick={() => handleEditClick("review", review.id)}
+                      dangerouslySetInnerHTML={{ __html: review.review }}
+                    />
+                    <SquarePen
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("title", review.id)}
+                    />
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    {[...Array(5)].map((_, idx) => (
+                      <Image
+                        key={idx}
+                        alt="star"
+                        width={100}
+                        height={100}
+                        src="/images/star4.png"
+                        className="w-6 sm:w-7"
+                      />
+                    ))}
+                  </div>
+                  <div className="relative group">
+                    <p
+                      className="text-xl sm:text-2xl md:text-3xl font-bold border border-transparent hover:border-dashed hover:border-white"
+                      onClick={() => handleEditClick("name", review.id)}
+                      dangerouslySetInnerHTML={{ __html: review.name }}
+                    />
+                    <SquarePen
+                      size={20}
+                      className="absolute -top-5 left-0 text-orange-500 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("name", review.id)}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="mt-5">
           <button onClick={() => addReview()}>
             <AddItemButton />
@@ -559,6 +680,8 @@ export default function Reviews({
         value={
           editingField === "headline"
             ? headline
+            : editingField === "subHeader"
+            ? subHeader
             : editingField === "rating"
             ? rating?.toString() || ""
             : editingField === "review"
@@ -577,6 +700,21 @@ export default function Reviews({
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        onSelectImage={(url) => {
+          if (!editingId) return;
+          const updatedReviews = reviewsData.map((r) =>
+            r.id === editingId ? { ...r, image: url } : r
+          )
+          setReviewsData(updatedReviews);
+          setIsImageModalOpen(false);
+          setEditingId(null);
+        }}
+      />
+      
     </div>
   );
 }
