@@ -44,6 +44,13 @@ export const validateLogin = async (username: string, password: string) => {
   return data;
 };
 
+export const validateApproval = async (userId: string) => {
+  const { data } = await API.post("/authenticate/merchant/approval", {
+    userId,
+  });
+  return data;
+};
+
 // Get restaurants
 export const getRestaurants = async (userId: string) => {
   const { data } = await API.post("/merchant/business", {

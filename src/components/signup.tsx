@@ -67,6 +67,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
   const [brandId, setBrandId] = useState<string | null>(null);
   const [setupBrand, setSetupBrand] = useState(false);
   const [setupRestaurant, setSetupRestaurant] = useState(false);
+  const [signupCompleted, setSignupCompleted] = useState(false);
   const [formData, setFormData] = useState({
     businessName: "",
     country: "",
@@ -427,10 +428,12 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
     });
 
     if (resp?.restaurantId) {
-      alert(
-        "Thank you for providing your details. One of our technical support person will contact you shortly, to setup your account."
-      );
-      onClose();
+      // alert(
+      //   "Thank you for providing your details. One of our technical support person will contact you shortly, to setup your account."
+      // );
+      // onClose();
+      setSetupRestaurant(false);
+      setSignupCompleted(true);
       //replace("/dashboard/setup");
     }
   };
@@ -649,7 +652,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                   >
                     Resend Email OTP{" "}
                     {emailCounter < 60 &&
-                      `(00:${60 - emailCounter < 10 && "0"}${
+                      `(00:${60 - emailCounter < 10 ? "0" : ""}${
                         60 - emailCounter
                       })`}
                   </button>
@@ -712,7 +715,7 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                   >
                     Resend Mobile OTP{" "}
                     {mobileCounter < 60 &&
-                      `(00:${60 - mobileCounter < 10 && "0"}${
+                      `(00:${60 - mobileCounter < 10 ? "0" : ""}${
                         60 - mobileCounter
                       })`}
                   </button>
@@ -1050,6 +1053,23 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
                   </button>
                 </div>
               </div>
+            </div>
+          )}
+
+          {signupCompleted && (
+            <div className="flex flex-col items-center md:items-start gap-5">
+              <p className="text-[#7061F0] text-2xl md:text-3xl font-medium text-center md:text-start px-4 md:px-0">
+                Almost There!
+              </p>
+              <p>
+                Thanks for signing in. Your account is pending approval — one of
+                our technical support person will contact you shortly, to setup
+                your account.
+              </p>
+              <p>
+                If you have any other queries, please contact Mr.Syed @{" "}
+                <span className="font-medium">+91 91766 55717</span>
+              </p>
             </div>
           )}
         </div>
