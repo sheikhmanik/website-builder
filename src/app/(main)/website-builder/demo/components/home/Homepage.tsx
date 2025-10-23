@@ -323,7 +323,7 @@ export default function Homepage() {
       <Hero openModalButton={() => handleButtonModalClick("aboutus")} />
 
       <div className="flex flex-col items-center justify-center">
-        <div className="pb-15 max-w-[1400px]">
+        <div className="pb-15 max-w-[1280px]">
           {sections.map((section) => {
             const Component = componentMap[section.type];
             return (

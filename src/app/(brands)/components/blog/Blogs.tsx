@@ -61,7 +61,7 @@ export default function Blogs() {
 
   return (
     <div className="pb-20 bg-[var(--background)] text-[var(--text)] ">
-    <div className="relative container mx-auto px-5">
+    <div className="relative container mx-auto px-5 max-w-[1280px]">
 
       {/* Header & Sub Header */}
       <div className="pt-15 flex flex-col items-center justify-center">

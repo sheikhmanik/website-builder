@@ -179,7 +179,7 @@ export default function Blogs() {
       className="pb-20"
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
-      <div className="relative container mx-auto pt-15 px-5">
+      <div className="relative container mx-auto pt-15 px-5 max-w-[1280px]">
         {/* Action buttons */}
         <div className="relative container mx-auto">
           <div className="absolute right-0 flex bg-orange-500 rounded z-30">

@@ -14,8 +14,10 @@ export default function TestimonialComponent() {
             style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
         >
             <Hero/>
-            <Testimonials/>
-            <Reviews/>
+            <div className="container mx-auto max-w-[1280px]">
+                <Testimonials/>
+                <Reviews/>
+            </div>
         </div>
     )
 }

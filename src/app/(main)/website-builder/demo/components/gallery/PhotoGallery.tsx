@@ -159,7 +159,7 @@ export default function PhotoGallery() {
   }, [layout, header, subHeader, photos, dataFetched]);
 
   return (
-    <div className="container mx-auto px-4 pb-8">
+    <div className="container mx-auto px-4 pb-8 max-w-[1280px]">
       <div className="relative container mx-auto">
         <div className="absolute top-15 right-0 flex bg-orange-500 rounded z-30">
           {[

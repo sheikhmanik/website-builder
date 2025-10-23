@@ -90,7 +90,7 @@ export default function Menus() {
 
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
-      <div className="container mx-auto px-4 pb-8">
+      <div className="container mx-auto px-4 pb-8 max-w-[1280px]">
         <div className="flex items-center justify-center ">
           <div className="text-center mb-8 pt-15 max-w-2xl">
             <div className="relative group">

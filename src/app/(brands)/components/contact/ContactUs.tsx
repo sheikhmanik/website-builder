@@ -42,7 +42,7 @@ export default function ContactUs() {
 
     return (
         <div className="bg-[var(--background)] text-[var(--text)]">
-        <div className="relative container mx-auto py-15 px-4">
+        <div className="relative container mx-auto py-15 px-4 max-w-[1280px]">
 
             {layout === 1 && (
                 <div className="flex flex-col items-center justify-center">

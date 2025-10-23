@@ -511,31 +511,33 @@ export default function AboutUs({
           </div>
           <div className="w-full lg:col-span-3 relative overflow-hidden">
             <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
-              <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
-                {images.slice(0, 2).map((img) => (
-                  <div
-                    key={img.id}
-                    className="relative aspect-square w-full transform transition-transform duration-500"
-                  >
-                    <Image
-                      alt=""
-                      src={img.src}
-                      width={300}
-                      height={300}
-                      className="absolute inset-0 w-full h-full object-cover rounded-xl"
-                    />
-                    <div className="z-10 absolute inset-0 flex items-center justify-center">
-                      <div
-                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                        onClick={() => imageClicked(img.id)}
-                      >
-                        <Upload size={28} className="text-white" />
+              <div className="flex items-end justify-end">
+                <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-[80%]">
+                  {images.slice(0, 2).map((img) => (
+                    <div
+                      key={img.id}
+                      className="relative aspect-square w-full transform transition-transform duration-500"
+                    >
+                      <Image
+                        alt=""
+                        src={img.src}
+                        width={300}
+                        height={300}
+                        className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                      />
+                      <div className="z-10 absolute inset-0 flex items-center justify-center">
+                        <div
+                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                          onClick={() => imageClicked(img.id)}
+                        >
+                          <Upload size={28} className="text-white" />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-              <div className="relative row-span-2 w-full h-full transform transition-transform duration-500">
+              <div className="relative row-span-2 sm:w-[80%] h-full transform transition-transform duration-500">
                 {images[2] && (
                   <>
                     <Image
