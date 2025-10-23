@@ -60,7 +60,7 @@ export default function Hero() {
                       className="w-full h-full object-cover"
                   />
                   
-                  <div className="absolute top-18 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
+                  <div className="absolute top-36 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
                       <div className="relative group">
                           <h1
                               className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
@@ -94,7 +94,7 @@ export default function Hero() {
           )}
 
           {layout === 2 && (
-              <div className="relative w-full h-[350px] pb-5">
+              <div className="relative w-full h-[450px] pb-5">
                   
                   <Image
                       fill
@@ -139,7 +139,7 @@ export default function Hero() {
           )}
 
           {layout === 3 && (
-              <div className="relative w-full h-[350px] flex items-center justify-center">
+              <div className="relative w-full h-[450px] flex items-center justify-center">
                   <Image
                       fill
                       src={image}
@@ -310,7 +310,7 @@ export default function Hero() {
           )}
 
           {layout === 7 && (
-            <div className="relative w-full h-screen">
+            <div className="relative w-full h-[calc(100vh+50px)]">
 
               <div
                 style={{
@@ -379,7 +379,7 @@ export default function Hero() {
           )}
 
           {layout === 8 && (
-            <div className="relative w-full h-screen">
+            <div className="relative w-full h-[calc(100vh+50px)]">
 
               <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
@@ -429,7 +429,7 @@ export default function Hero() {
           )}
 
           {layout === 9 && (
-            <div className="relative w-full h-screen">
+            <div className="relative w-full h-[calc(100vh+50px)]">
 
               <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
@@ -470,7 +470,7 @@ export default function Hero() {
           )}
 
           {layout === 10 && (
-            <div className="relative w-full h-screen">
+            <div className="relative w-full h-[calc(100vh+50px)]">
 
               <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
@@ -520,12 +520,12 @@ export default function Hero() {
           )}
 
           {layout === 11 && (
-            <div className="relative w-full h-screen">
+            <div className="relative w-full h-[calc(100vh+50px)]">
 
               <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
-              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
-                <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+              <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
+                <div className="flex flex-col items-center justify-center text-center md:text-start md:items-start md:justify-start text-white gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
                       className="text-3xl sm:text-4xl xl:text-5xl font-bold"
@@ -539,7 +539,7 @@ export default function Hero() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-">
                     {buttons.map((button: CustomButton) => (
                       <div key={button.id} className={`${secondaryFont.className} relative`}>
                         <a

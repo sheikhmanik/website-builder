@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import Image from "next/image";
@@ -43,6 +43,14 @@ export default function Navbar(payload: { slug: string }) {
   const pathname = usePathname();
   const normalize = (path: string) => path.replace(/\/+$/, "");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+    useEffect(() => {
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 10); // change 10 to when you want it to trigger
+      };
+      window.addEventListener("scroll", handleScroll);
+      return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
   const { data, loading } = useWebsiteData();
 
@@ -359,11 +367,11 @@ export default function Navbar(payload: { slug: string }) {
       )}
 
       {layout === 4 && (
-        <header className="sticky top-0 z-40 border-[var(--border)] ">
+        <header className={`${isScrolled ? "bg-[var(--navbar-bg)]" : ""} fixed top-0 w-full z-40 transition-all duration-500`}>
           <nav className="w-full mx-auto">
             
             {/* ================= Mobile Navbar ================= */}
-            <div className="relative flex lg:hidden items-center justify-between py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
+            <div className="relative flex lg:hidden items-center justify-between py-3 text-[var(--navbar-text)]">
               
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
@@ -416,7 +424,7 @@ export default function Navbar(payload: { slug: string }) {
             </div>
 
             {/* ================= Desktop Navbar ================= */}
-            <div className="hidden lg:flex items-center justify-between backdrop-blur-md p-5 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
+            <div className="hidden lg:flex items-center justify-between p-5 text-[var(--navbar-text)]">
               {/* Logo left */}
               <button className="focus:outline-none flex items-center justify-center">
                 <Image

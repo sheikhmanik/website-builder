@@ -172,7 +172,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     <div className="">
       
       <div className="relative container mx-auto">
-        <div className="absolute top-13 right-3 flex bg-orange-500 rounded z-30">
+        <div className="absolute top-24 sm:top-32 right-3 flex bg-orange-500 rounded z-30">
           {[
             {
               icon: <RotateCw size={15} />,
@@ -210,17 +210,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       </div>
 
       {layout === 1 && (
-        <div className="relative w-full h-screen">
-          <div className="absolute inset-0 bg-black/40 rounded-2xl group">
-            <div className="absolute rigth-1/2 left-1/2 top-5 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer shadow-lg"
-                onClick={() => document.getElementById("heroImg")?.click()}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
-            </div>
-          </div>
+        <div className="relative w-full h-[calc(100vh+50px)]">
           <Image
             fill
             src={image}
@@ -228,7 +218,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
+          <div className="absolute top-32 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
             <div className="relative group px-8">
               <h1
                 className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
@@ -274,7 +264,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -286,7 +276,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 2 && (
-        <div className="relative w-full h-[350px]">
+        <div className="relative w-full h-[450px]">
           <Image
             fill
             src={image}
@@ -344,7 +334,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
           </div>
 
-          <div className="absolute right-1/2 left-1/2 top-10 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 top-30 sm:top-36 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -356,7 +346,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 3 && (
-        <div className="relative w-full h-[350px] flex items-center justify-center">
+        <div className="relative w-full h-[450px] flex items-center justify-center">
           <Image
             fill
             src={image}
@@ -412,7 +402,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-5 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-5 sm:bottom-10 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -424,7 +414,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 4 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
           <Image
             fill
             src={image}
@@ -483,7 +473,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -495,7 +485,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 5 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
           <Image
             fill
             src={image}
@@ -549,7 +539,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -561,7 +551,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 6 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
           <Image
             fill
             src={image}
@@ -617,7 +607,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center">
+          <div className="z-10 absolute right-1/2 left-1/2 bottom-30 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -630,7 +620,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 7 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
 
           <div
             style={{
@@ -723,7 +713,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 8 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
 
           <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
 
@@ -797,7 +787,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 9 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
 
           <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
 
@@ -857,7 +847,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 10 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
 
           <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
 
@@ -931,12 +921,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 11 && (
-        <div className="relative w-full h-screen">
+        <div className="relative w-full h-[calc(100vh+50px)]">
 
           <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
 
-          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
-            <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
+            <div className="flex flex-col items-center justify-center text-center md:text-start md:items-start md:justify-start text-white gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
                   className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
@@ -962,7 +952,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              <div className="flex flex-wrap items-center justify-center gap-4">
                 {buttons.map((button) => (
                   <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                     <a

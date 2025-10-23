@@ -83,6 +83,16 @@ export default function Navbar() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // ===== Handlers =====
+  
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10); // change 10 to when you want it to trigger
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
@@ -830,16 +840,18 @@ export default function Navbar() {
 
       {layout === 4 && (
         <header
-          style={{ backgroundColor: "transparent" }}
-          className="sticky top-14 z-40"
+          style={{
+            backgroundColor: isScrolled ? theme["--navbar-bg"] : "transparent",
+          }}
+          className="fixed top-14 w-full z-40 transition-all duration-500"
         >
-          <nav className="w-full mx-auto">
+          <nav className="w-full mx-auto sticky top-0">
             
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3"
               style={{
-                backgroundColor: theme["--navbar-bg"],
+                // backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
               }}
             >
@@ -947,9 +959,9 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div
-              className="hidden lg:flex items-center justify-between backdrop-blur-md p-5"
+              className="hidden lg:flex items-center justify-between p-5"
               style={{
-                backgroundColor: theme["--navbar-bg"],
+                // backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
               }}
             >
