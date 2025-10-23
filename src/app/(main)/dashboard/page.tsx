@@ -452,7 +452,7 @@ export default function Home() {
       <main className="flex flex-col w-full flex-1">
         <div className="flex flex-row">
           <h1 className="text-[25px] text-black font-bold flex-1">Dashboard</h1>
-          <LocationCard />
+          {/* <LocationCard /> */}
           {/* <div>
             <div className="flex flex-row items-center gap-3">
               <p className="text-xs flex-1">Current Location:</p>
@@ -751,7 +751,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 sm:gap-7 lg:gap-10 pt-10 w-full">
+        {/* <div className="flex flex-col gap-5 sm:gap-7 lg:gap-10 pt-10 w-full">
           <div className="w-full h-[250px] sm:h-[350px] lg:h-[400px] flex items-center justify-center">
             {
               //@ts-ignore
@@ -772,18 +772,18 @@ export default function Home() {
               }
             </div>
           </div>
-        </div>
+        </div> */}
 
         <div className="w-full bg-white rounded-md p-3 shadow-sm border border-gray-200 overflow-hidden mt-10">
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 gap-3">
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-semibold text-gray-800">
-                Haven Sampoorna
+                {restaurant?.brand.name}
               </h2>
-              <button className="flex items-center gap-1 text-sm bg-gray-100 px-2.5 py-1.5 rounded-md hover:bg-gray-200">
+              {/* <button className="flex items-center gap-1 text-sm bg-gray-100 px-2.5 py-1.5 rounded-md hover:bg-gray-200">
                 <Calendar className="w-4 h-4" /> Today
-              </button>
+              </button> */}
             </div>
 
             {/* Actions */}
@@ -827,28 +827,18 @@ export default function Home() {
                 </tr>
               </thead>
               <tbody>
-                {data.map((row, i) => (
+                {restaurants.map((row, i) => (
                   <tr
                     key={i}
                     className="border-t hover:bg-gray-50 transition-colors"
                   >
-                    <td className="px-4 py-3 text-gray-700">Haven Sampoorna</td>
-                    <td className="px-4 py-3 text-gray-700">{row.outlet}</td>
-                    <td className="px-4 py-3 text-gray-700">
-                      {row.orders.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-gray-700">
-                      {row.value.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-gray-700">
-                      {row.value.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-gray-700">
-                      {row.value.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-gray-700">
-                      {row.value.toLocaleString()}
-                    </td>
+                    <td className="px-4 py-3 text-gray-700">{row.name}</td>
+                    <td className="px-4 py-3 text-gray-700">{row.location}</td>
+                    <td className="px-4 py-3 text-gray-700">0.00</td>
+                    <td className="px-4 py-3 text-gray-700">0.00</td>
+                    <td className="px-4 py-3 text-gray-700">0.00</td>
+                    <td className="px-4 py-3 text-gray-700">0.00</td>
+                    <td className="px-4 py-3 text-gray-700">0.00</td>
                   </tr>
                 ))}
               </tbody>
