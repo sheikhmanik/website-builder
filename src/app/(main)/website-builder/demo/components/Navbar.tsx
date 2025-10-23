@@ -215,18 +215,30 @@ export default function Navbar() {
           className={`px-4 py-3 shadow-md sticky top-14 z-40`}
         >
           <nav className="container mx-auto mt-2 w-full">
+            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between">
-              <button className="focus:outline-none">
+              <div className="relative group cursor-pointer">
                 <Image
                   src={logo}
                   alt="Logo"
-                  width={120}
-                  height={50}
-                  className="h-10 sm:h-12 lg:h-14 object-contain cursor-pointer"
+                  width={150}
+                  height={60}
+                  className="w-20 object-contain"
                   onClick={() => setIsImageModalOpen(true)}
                 />
-              </button>
+                {/* Hover overlay */}
+                <div
+                  className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <img
+                    src="/images/upload-icon.png"
+                    alt="Upload"
+                    className="w-10"
+                  />
+                </div>
+              </div>
               <div className="flex items-center gap-3">
                 {/* Call Button */}
                 <button
@@ -300,19 +312,15 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                className="relative group cursor-pointer inline-block"
-              >
+              <div className="relative group cursor-pointer">
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain"
+                  className="w-20 object-contain"
                   onClick={() => setIsImageModalOpen(true)}
                 />
-
                 {/* Hover overlay */}
                 <div
                   className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
@@ -403,6 +411,7 @@ export default function Navbar() {
           className="sticky top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
+
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3"
@@ -422,16 +431,27 @@ export default function Navbar() {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <div className="relative group cursor-pointer">
                   <Image
                     src={logo}
                     alt="Logo"
-                    width={140}
-                    height={55}
-                    className="h-10 object-contain cursor-pointer"
+                    width={150}
+                    height={60}
+                    className="w-20 object-contain"
                     onClick={() => setIsImageModalOpen(true)}
                   />
-                </button>
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
+                </div>
 
                 {/* Call button on right */}
                 <button
@@ -502,19 +522,15 @@ export default function Navbar() {
               }}
             >
               {/* Logo left */}
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                className="relative group cursor-pointer inline-block"
-              >
+              <div className="relative group cursor-pointer">
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain"
+                  className="w-20 object-contain"
                   onClick={() => setIsImageModalOpen(true)}
                 />
-
                 {/* Hover overlay */}
                 <div
                   className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
@@ -600,13 +616,11 @@ export default function Navbar() {
 
       {layout === 3 && (
         <header
-          style={{
-            backgroundColor: "transparent",
-            // borderColor: theme["--border"],
-          }}
+          style={{ backgroundColor: "transparent" }}
           className="sticky top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
+
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3 rounded-full"
@@ -626,16 +640,27 @@ export default function Navbar() {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <div className="relative group cursor-pointer">
                   <Image
                     src={logo}
                     alt="Logo"
-                    width={140}
-                    height={55}
-                    className="h-10 object-contain cursor-pointer"
+                    width={150}
+                    height={60}
+                    className="w-20 object-contain"
                     onClick={() => setIsImageModalOpen(true)}
                   />
-                </button>
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
+                </div>
 
                 {/* Call button on right */}
                 <button
@@ -726,14 +751,14 @@ export default function Navbar() {
               }}
             >
               {/* Logo left */}
-              <div className="flex items-center justify-center">
-                <div className="relative group cursor-pointer ">
+              <div className="flex items-center justify-center gap-3">
+                <div className="relative group cursor-pointer">
                   <Image
                     src={logo}
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="h-12 object-contain"
+                    className="w-20 object-contain"
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -750,7 +775,7 @@ export default function Navbar() {
                 </div>
                 <div className="relative group">
                   <p
-                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white pr-5`}
+                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
                     onClick={() => isCompanyName && handleEditClick("companyName")}
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
@@ -774,7 +799,7 @@ export default function Navbar() {
                   <li key={item.href}>
                     <Link
                       href={baseUrlPath + item.href}
-                      className={`px-2 py-1 rounded-md transition ${
+                      className={`py-1 rounded-md transition ${
                         pathname === baseUrlPath + item.href
                           ? "bg-orange-500 text-white shadow-md font-bold"
                           : "hover:text-orange-600 font-semibold"
@@ -796,7 +821,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call button */}
                 <button
-                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold border"
+                  className="flex items-center gap-2 px-3 py-2 rounded-full shadow-md transition font-semibold border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -834,6 +859,7 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
+
           </nav>
         </header>
       )}
@@ -843,13 +869,13 @@ export default function Navbar() {
           style={{
             backgroundColor: isScrolled ? theme["--navbar-bg"] : "transparent",
           }}
-          className="fixed top-14 w-full z-40 transition-all duration-500"
+          className="fixed top-16 sm:top-14 w-full mx-auto z-40 transition-all duration-500"
         >
           <nav className="w-full mx-auto sticky top-0">
             
             {/* ================= Mobile Navbar ================= */}
             <div
-              className="relative flex lg:hidden items-center justify-between py-3"
+              className="relative flex lg:hidden items-center justify-between py-5"
               style={{
                 // backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
@@ -866,16 +892,27 @@ export default function Navbar() {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <div className="relative group cursor-pointer">
                   <Image
                     src={logo}
                     alt="Logo"
-                    width={140}
-                    height={55}
-                    className="h-10 object-contain cursor-pointer"
+                    width={150}
+                    height={60}
+                    className="w-20 object-contain"
                     onClick={() => setIsImageModalOpen(true)}
                   />
-                </button>
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
+                </div>
 
                 {/* Call button on right */}
                 <button
@@ -890,7 +927,7 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg"
+                  className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg px-5"
                   style={{
                     backgroundColor: theme["--card"],
                     color: theme["--card-text"],
@@ -959,21 +996,21 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div
-              className="hidden lg:flex items-center justify-between p-5"
+              className="hidden lg:flex items-center justify-between p-5 w-full"
               style={{
                 // backgroundColor: theme["--navbar-bg"],
                 color: theme["--navbar-text"],
               }}
             >
               {/* Logo left */}
-              <div className="flex items-center justify-center">
+              <div className="flex items-center justify-center gap-3">
                 <div className="relative group cursor-pointer ">
                   <Image
                     src={logo}
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="h-12 object-contain"
+                    className="w-20 object-contain"
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -990,7 +1027,7 @@ export default function Navbar() {
                 </div>
                 <div className="relative group">
                   <p
-                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white pr-5`}
+                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
                     onClick={() => isCompanyName && handleEditClick("companyName")}
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
@@ -1001,7 +1038,7 @@ export default function Navbar() {
                   />
                 </div>
                 <div
-                  className="flex items-center justify-center cursor-pointer"
+                  className="flex items-center justify-center cursor-pointer "
                   onClick={() => setIsCompanyName(!isCompanyName)}
                 >
                   <Trash2 size={16} />
@@ -1009,7 +1046,7 @@ export default function Navbar() {
               </div>
 
               {/* Centered nav links */}
-              <ul className="flex text-lg font-medium">
+              <ul className="flex text-lg font-medium gap-4">
                 {navbarItems.map((item) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);
@@ -1018,8 +1055,8 @@ export default function Navbar() {
                     <li key={item.href}>
                       <Link
                         href={fullPath || "/"}
-                        className={`px-6 py-2 rounded-full transition flex items-center justify-center ${
-                          isActive ? "bg-white text-black rounded-full" : "hover:text-white/50"
+                        className={`py-2 rounded-full transition flex items-center justify-center ${
+                          isActive ? "px-6 bg-white text-black rounded-full" : "hover:text-white/50"
                         }`}
                       >
                         {item.label}
