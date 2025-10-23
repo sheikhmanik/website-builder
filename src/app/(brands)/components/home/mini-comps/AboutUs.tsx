@@ -183,7 +183,7 @@ export default function HomeAbout() {
             )}
 
             {layout === 4 && (
-                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 sm:px-10 xl:px-15">
+                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10">
                     <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
                         <div className="flex flex-col items-center lg:items-start justify-center">
                             
@@ -218,9 +218,9 @@ export default function HomeAbout() {
                         </div>
                     </div>
                     <div className="w-full lg:col-span-3 relative overflow-hidden">
-                        <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
+                        <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto lg:-mr-[12%]">
                             <div className="flex items-end justify-end">
-                                <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-[80%]">
+                                <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-[68%]">
                                     {images.slice(0, 2).map((img: any) => (
                                         <div
                                             key={img.id}
@@ -237,7 +237,7 @@ export default function HomeAbout() {
                                     ))}
                                 </div>
                             </div>
-                            <div className="relative row-span-2 w-full sm:w-[80%] h-full transform transition-transform duration-500">
+                            <div className="relative row-span-2 w-full sm:w-[68%] h-full transform transition-transform duration-500">
                                 {images[2] && (
                                     <Image
                                         alt=""
