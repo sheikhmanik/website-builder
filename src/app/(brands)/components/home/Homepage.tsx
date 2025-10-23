@@ -166,12 +166,14 @@ export default function Homepage({ slug }: { slug: string }) {
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
       <Hero />
-      <div className="flex flex-col gap-20 py-15">
-        {sections.map((key, index) => {
-          const Component = componentMap[key];
-          if (!Component) return null;
-          return <Component key={`${key}-${index}`} slug={slug} />;
-        })}
+      <div className="flex flex-col items-center justify-center">
+        <div className="flex flex-col gap-20 py-15 max-w-[1400px]">
+          {sections.map((key, index) => {
+            const Component = componentMap[key];
+            if (!Component) return null;
+            return <Component key={`${key}-${index}`} slug={slug} />;
+          })}
+        </div>
       </div>
     </div>
   );

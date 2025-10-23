@@ -322,27 +322,29 @@ export default function Homepage() {
     >
       <Hero openModalButton={() => handleButtonModalClick("aboutus")} />
 
-      <div className="pb-15">
-        {sections.map((section) => {
-          const Component = componentMap[section.type];
-          return (
-            <div
-              key={section.id}
-              ref={(el) => {
-                sectionRefs.current[section.id] = el;
-              }}
-              tabIndex={-1}
-              className="scroll-mt-20"
-            >
-              <Component
-                // sectionId={section.id}
-                openModalButton={() => handleButtonModalClick(section.type)}
-                movePosition={(id, dir) => handleMovePosition(section.id, dir)}
-                deleteComponent={() => handleDeleteComponent(section.id)}
-              />
-            </div>
-          );
-        })}
+      <div className="flex flex-col items-center justify-center">
+        <div className="pb-15 max-w-[1400px]">
+          {sections.map((section) => {
+            const Component = componentMap[section.type];
+            return (
+              <div
+                key={section.id}
+                ref={(el) => {
+                  sectionRefs.current[section.id] = el;
+                }}
+                tabIndex={-1}
+                className="scroll-mt-20"
+              >
+                <Component
+                  // sectionId={section.id}
+                  openModalButton={() => handleButtonModalClick(section.type)}
+                  movePosition={(id, dir) => handleMovePosition(section.id, dir)}
+                  deleteComponent={() => handleDeleteComponent(section.id)}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <AddButtonModal
