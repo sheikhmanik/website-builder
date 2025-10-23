@@ -49,7 +49,7 @@ export default function Commitment() {
     const { layout, header, subHeader, image, images, buttons } = { ...fallbackCommitmentData, ...commitmentData };
 
     return (
-        <div className="px-3 py-10">
+        <div className="px-5">
 
             {layout === 1 && (
                 <div className="relative container bg-[var(--card)] text-[var(--card-text)] mx-auto w-full flex items-center justify-center py-15 rounded-2xl">
@@ -134,7 +134,7 @@ export default function Commitment() {
             )}
 
             {layout === 4 && (
-                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 px-3">
+                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 sm:px-10 xl:px-15">
                     <div className="w-full lg:col-span-3 relative overflow-hidden">
                         <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
                             <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">

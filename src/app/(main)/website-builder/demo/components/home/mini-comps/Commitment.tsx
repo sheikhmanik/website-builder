@@ -172,7 +172,7 @@ export default function Commitment({
   }, [layout, header, subHeader, image, images, buttons]);
 
   return (
-    <div className="text-[var(--text)] px-3 pt-15">
+    <div className="text-[var(--text)] px-5 pt-15">
       
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">
@@ -375,7 +375,7 @@ export default function Commitment({
         )}
 
         {layout === 4 && (
-          <div className="container mx-auto pt-15 grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10">
+          <div className="container mx-auto pt-15 grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 sm:px-10 xl:px-15">
             <div className="w-full lg:col-span-3 relative overflow-hidden">
               <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto">
                 <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">

@@ -20,7 +20,7 @@ export default function Hero() {
         layout: 7,
         header: "Welcome to your restaurant!",
         subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
-        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
         images: [
           {
             id: 1,
@@ -63,13 +63,13 @@ export default function Hero() {
                   <div className="absolute top-18 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
                       <div className="relative group">
                           <h1
-                              className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
+                              className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
                               dangerouslySetInnerHTML={{ __html: header }}
                           />
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-semibold text-green-900 text-center max-w-4xl"
+                              className="text-md sm:text-lg font-semibold text-center max-w-4xl"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -194,13 +194,13 @@ export default function Hero() {
                   <div className="bg-[var(--card)] text-[var(--card-text)] absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5">
                       <div className="relative group">
                           <h1
-                              className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-semibold"
+                              className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
                               dangerouslySetInnerHTML={{ __html: header }}
                           />
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-semibold text-green-900"
+                              className="text-md sm:text-lg font-semibold"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -233,16 +233,16 @@ export default function Hero() {
                       className="w-full h-full object-cover"
                   />
                   
-                  <div className="text-[var(--card-text)] absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs">
+                  <div className="text-white absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs">
                       <div className="relative group">
                           <h1
-                              className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-semibold"
+                              className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
                               dangerouslySetInnerHTML={{ __html: header }}
                           />
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-semibold text-green-900"
+                              className="text-md sm:text-lg font-semibold"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -278,13 +278,13 @@ export default function Hero() {
                   <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
                       <div className="relative group border-b-2 pb-3">
                           <h1
-                              className="text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
+                              className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
                               dangerouslySetInnerHTML={{ __html: header }}
                           />
                       </div>
                       <div className={`${secondaryFont.className} relative group`}>
                           <h2
-                              className="text-md sm:text-lg font-medium text-green-900 text-center max-w-4xl"
+                              className="text-md sm:text-lg font-medium text-center max-w-4xl"
                               dangerouslySetInnerHTML={{ __html: subHeader }}
                           />
                       </div>
@@ -387,13 +387,13 @@ export default function Hero() {
                 <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
-                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      className="text-3xl sm:text-4xl xl:text-5xl font-bold"
                       dangerouslySetInnerHTML={{ __html: header }}
                     />
                   </div>
                   <div className="relative group">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>
@@ -437,13 +437,13 @@ export default function Hero() {
                 <div className="bg-[var(--button-bg)] text-[var(--button-text)] flex flex-col items-center justify-center text-center px-10 py-15 rounded-2xl gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
-                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      className="text-3xl sm:text-4xl xl:text-5xl font-bold"
                       dangerouslySetInnerHTML={{ __html: header }}
                     />
                   </div>
                   <div className="relative group">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>
@@ -487,13 +487,13 @@ export default function Hero() {
                 <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
-                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      className="text-3xl sm:text-4xl xl:text-5xl font-bold"
                       dangerouslySetInnerHTML={{ __html: header }}
                     />
                   </div>
                   <div className="relative group">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>
@@ -528,13 +528,13 @@ export default function Hero() {
                 <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
                   <div className="relative group">
                     <h1
-                      className={`${secondaryFont.className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold`}
+                      className="text-3xl sm:text-4xl xl:text-5xl font-bold"
                       dangerouslySetInnerHTML={{ __html: header }}
                     />
                   </div>
                   <div className="relative group">
                     <h2
-                      className={`${secondaryFont.className} text-md sm:text-lg font-medium text-green-900`}
+                      className={`${secondaryFont.className} text-md sm:text-lg font-medium`}
                       dangerouslySetInnerHTML={{ __html: subHeader }}
                     />
                   </div>

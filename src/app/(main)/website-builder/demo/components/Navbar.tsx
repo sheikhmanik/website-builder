@@ -14,6 +14,7 @@ import {
   RotateCw,
   Phone,
   Settings,
+  Trash,
 } from "lucide-react";
 import Image from "next/image";
 import axios from "axios";
@@ -33,7 +34,8 @@ export default function Navbar() {
   const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
-  const [companyName, setCompanyName] = useState("Your Company Name");
+  const [companyName, setCompanyName] = useState("Title");
+  const [isCompanyName, setIsCompanyName] = useState(false);
   const [layout, setLayout] = useState<number>(4);
   const [callUs, setCallUs] = useState({
     title: "Call Us",
@@ -149,7 +151,8 @@ export default function Navbar() {
       if (navbarData) {
         setLayout(navbarData.layout);
         setLogo(navbarData.logo);
-        setCompanyName(navbarData.companyName ?? "Your Company Name");
+        setCompanyName(navbarData.companyName ?? "Title");
+        setIsCompanyName(navbarData.isCompanyName);
         setNavbarItems(navbarData.navbarItems ?? []);
         setDeletedItems(navbarData.deletedItems ?? []);
         setCallUs(navbarData.callUs);
@@ -179,11 +182,12 @@ export default function Navbar() {
       layout,
       logo,
       companyName,
+      isCompanyName,
       navbarItems,
       deletedItems,
       callUs,
     });
-  }, [layout, logo, companyName, navbarItems, deletedItems, callUs]);
+  }, [layout, logo, companyName, isCompanyName, navbarItems, deletedItems, callUs]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -216,7 +220,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call Button */}
                 <button
-                  className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg shadow-md transition"
+                  className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg shadow-md transition border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -338,7 +342,7 @@ export default function Navbar() {
               <div className="flex items-center justify-center gap-2">
                 {/* Call Button */}
                 <button
-                  className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition"
+                  className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -421,7 +425,7 @@ export default function Navbar() {
 
                 {/* Call button on right */}
                 <button
-                  className="p-2 shadow-lg transition"
+                  className="p-2 shadow-lg transition border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -542,7 +546,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call button */}
                 <button
-                  className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold"
+                  className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -625,7 +629,7 @@ export default function Navbar() {
 
                 {/* Call button on right */}
                 <button
-                  className="p-2 rounded-full shadow-lg transition"
+                  className="p-2 rounded-full shadow-lg transition border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -642,17 +646,25 @@ export default function Navbar() {
                     color: theme["--card-text"],
                   }}
                 >
-                  <div className="relative group pt-5">
-                    <p
-                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                      onClick={() => handleEditClick("companyName")}
-                      dangerouslySetInnerHTML={{ __html: companyName }}
-                    />
-                    <SquarePen
-                      size={24}
-                      className="absolute -top-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                      onClick={() => handleEditClick("companyName")}
-                    />
+                  <div className="pt-5 flex items-center justify-center gap-3">
+                    <div className="relative group">
+                      <p
+                        className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
+                        onClick={() => isCompanyName && handleEditClick("companyName")}
+                        dangerouslySetInnerHTML={{ __html: companyName }}
+                      />
+                      <SquarePen
+                        size={24}
+                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                        onClick={() => handleEditClick("companyName")}
+                      />
+                    </div>
+                    <div
+                      className="flex items-center justify-center cursor-pointer bg-red-500 p-1 rounded-md text-white"
+                      onClick={() => setIsCompanyName(!isCompanyName)}
+                    >
+                      <Trash2 size={16} />
+                    </div>
                   </div>
                   {navbarItems.map((item) => (
                     <Link
@@ -728,8 +740,8 @@ export default function Navbar() {
                 </div>
                 <div className="relative group">
                   <p
-                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                    onClick={() => handleEditClick("companyName")}
+                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white pr-5`}
+                    onClick={() => isCompanyName && handleEditClick("companyName")}
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
                   <SquarePen
@@ -737,6 +749,12 @@ export default function Navbar() {
                     className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
                     onClick={() => handleEditClick("companyName")}
                   />
+                </div>
+                <div
+                  className="flex items-center justify-center cursor-pointer"
+                  onClick={() => setIsCompanyName(!isCompanyName)}
+                >
+                  <Trash2 size={16} />
                 </div>
               </div>
 
@@ -768,7 +786,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call button */}
                 <button
-                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -812,13 +830,11 @@ export default function Navbar() {
 
       {layout === 4 && (
         <header
-          style={{
-            backgroundColor: "transparent",
-            // borderColor: theme["--border"],
-          }}
+          style={{ backgroundColor: "transparent" }}
           className="sticky top-14 z-40"
         >
           <nav className="w-full mx-auto">
+            
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3"
@@ -851,7 +867,7 @@ export default function Navbar() {
 
                 {/* Call button on right */}
                 <button
-                  className="p-2 rounded-full shadow-lg transition"
+                  className="p-2 rounded-full shadow-lg transition border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -868,17 +884,25 @@ export default function Navbar() {
                     color: theme["--card-text"],
                   }}
                 >
-                  <div className="relative group pt-5">
-                    <p
-                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                      onClick={() => handleEditClick("companyName")}
-                      dangerouslySetInnerHTML={{ __html: companyName }}
-                    />
-                    <SquarePen
-                      size={24}
-                      className="absolute -top-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                      onClick={() => handleEditClick("companyName")}
-                    />
+                  <div className="pt-5 flex items-center justify-center gap-3">
+                    <div className="relative group">
+                      <p
+                        className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
+                        onClick={() => isCompanyName && handleEditClick("companyName")}
+                        dangerouslySetInnerHTML={{ __html: companyName }}
+                      />
+                      <SquarePen
+                        size={24}
+                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                        onClick={() => handleEditClick("companyName")}
+                      />
+                    </div>
+                    <div
+                      className="flex items-center justify-center cursor-pointer bg-red-500 p-1 rounded-md text-white"
+                      onClick={() => setIsCompanyName(!isCompanyName)}
+                    >
+                      <Trash2 size={16} />
+                    </div>
                   </div>
                   {navbarItems.map((item) => (
                     <Link
@@ -954,8 +978,8 @@ export default function Navbar() {
                 </div>
                 <div className="relative group">
                   <p
-                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                    onClick={() => handleEditClick("companyName")}
+                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white pr-5`}
+                    onClick={() => isCompanyName && handleEditClick("companyName")}
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
                   <SquarePen
@@ -963,6 +987,12 @@ export default function Navbar() {
                     className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
                     onClick={() => handleEditClick("companyName")}
                   />
+                </div>
+                <div
+                  className="flex items-center justify-center cursor-pointer"
+                  onClick={() => setIsCompanyName(!isCompanyName)}
+                >
+                  <Trash2 size={16} />
                 </div>
               </div>
 
@@ -991,7 +1021,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Call button */}
                 <button
-                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold border"
                   style={{
                     backgroundColor: theme["--button-bg"],
                     color: theme["--button-text"],
@@ -1029,6 +1059,7 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
+
           </nav>
         </header>
       )}

@@ -49,7 +49,7 @@ export default function HomeAbout() {
     const { layout, header, subHeader, image, images, buttons } = { ...fallbackData, ...aboutData };
 
     return (
-        <div className="text-[var(--text)] bg-[var(--background)] px-5">
+        <div className="text-[var(--text)] bg-[var(--background)] px-5 pt-10">
 
             {layout === 1 && (
                 <div className="container mx-auto flex flex-col lg:flex-row items-center gap-5 lg:gap-10 px-3">
@@ -183,7 +183,7 @@ export default function HomeAbout() {
             )}
 
             {layout === 4 && (
-                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 px-3">
+                <div className="container mx-auto grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 sm:px-10 xl:px-15">
                     <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
                         <div className="flex flex-col items-center lg:items-start justify-center">
                             

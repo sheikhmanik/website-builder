@@ -47,7 +47,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   const [header, setHeader] = useState("Welcome to your restaurant!");
   const [subHeader, setSubHeader] = useState("Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.");
   const [image, setImage] = useState<string>(
-    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/00148c36680a4d92b8d570d9c3228b9e.jpg"
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg"
   );
   const [images, setImages] = useState([
     {
@@ -228,10 +228,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full max-w-4xl">
+          <div className="absolute top-20 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
             <div className="relative group px-8">
               <h1
-                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
+                className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -243,7 +243,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group px-8">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-white text-center`}
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-white text-center`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -503,13 +503,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="w-full h-full object-cover"
           />
 
-          <div
-            style={{ color: theme["--card-text"] }}
-            className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs"
-          >
+          <div className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs text-white">
             <div className="relative group">
               <h1
-                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1`}
+                className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1`}
                 onClick={() => handleEditClick("header")}
                 dangerouslySetInnerHTML={{ __html: header }}
               />
@@ -521,7 +518,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-black`}
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-black`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -576,7 +573,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             <div className="relative group px-8">
               <div className="border-b pb-3">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
@@ -589,7 +586,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             </div>
             <div className="relative group px-8">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />
@@ -734,7 +731,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
@@ -746,7 +743,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -811,7 +808,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             >
               <div className="relative group">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
@@ -823,7 +820,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -885,7 +882,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
@@ -897,7 +894,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />
@@ -942,7 +939,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
@@ -954,7 +951,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               </div>
               <div className="relative group">
                 <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
                   onClick={() => handleEditClick("subHeader")}
                   dangerouslySetInnerHTML={{ __html: subHeader }}
                 />

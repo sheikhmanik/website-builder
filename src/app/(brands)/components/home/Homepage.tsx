@@ -166,7 +166,7 @@ export default function Homepage({ slug }: { slug: string }) {
   return (
     <div className="bg-[var(--background)] text-[var(--text)]">
       <Hero />
-      <div className="flex flex-col gap-15 py-15">
+      <div className="flex flex-col gap-20 py-15">
         {sections.map((key, index) => {
           const Component = componentMap[key];
           if (!Component) return null;

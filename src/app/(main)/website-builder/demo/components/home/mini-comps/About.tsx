@@ -460,7 +460,7 @@ export default function AboutUs({
       )}
 
       {layout === 4 && (
-        <div className="container mx-auto pt-15 grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10">
+        <div className="container mx-auto pt-15 grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-10 sm:px-10 xl:px-15">
           <div className="w-full lg:col-span-2 h-full flex flex-col items-center justify-center">
             <div className="flex flex-col items-center lg:items-start justify-center">
               <div className="relative group">
