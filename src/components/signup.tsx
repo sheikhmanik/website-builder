@@ -35,9 +35,10 @@ import { useRouter } from "next/navigation";
 type Props = {
   onClose: () => void;
   onShowLogin: () => void;
+  inlineWindow?: boolean;
 };
 
-const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
+const Signup: FC<Props> = ({ onClose, onShowLogin, inlineWindow }) => {
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -457,15 +458,29 @@ const Signup: FC<Props> = ({ onClose, onShowLogin }) => {
   };
 
   return (
-    <div className="fixed w-full h-dvh bg-black/30 left-0 top-0 z-50">
+    <div
+      className={
+        inlineWindow
+          ? "w-full"
+          : "fixed w-full h-dvh bg-black/30 left-0 top-0 z-50"
+      }
+    >
       <div className="bg-white h-full overflow-auto w-[95%] max-w-[500px] mx-auto py-10 px-5">
-        <div className="flex flex-row items-center">
-          <h3 className="flex-1 text-lg font-bold">Sign Up</h3>
-          <IoClose size={25} color="#000" onClick={() => onClose()} />
-        </div>
+        {!inlineWindow && (
+          <div className="flex flex-row items-center">
+            <h3 className="flex-1 text-lg font-bold">Sign Up</h3>
+            <IoClose size={25} color="#000" onClick={() => onClose()} />
+          </div>
+        )}
         {!session && !verifyEmail && !verifyMobile && (
           <>
-            <p className="text-base font-medium text-center mt-7">
+            <p
+              className={
+                inlineWindow
+                  ? "text-base font-medium text-center"
+                  : "text-base font-medium text-center mt-7"
+              }
+            >
               Already have an account?{" "}
               <button
                 onClick={() => onShowLogin()}

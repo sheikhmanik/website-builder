@@ -153,6 +153,13 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
   };
 
   const doProcessKeywords = async () => {
+    if (Object.keys(competition).length == 6) {
+      alert(
+        "You can analyse upto 6 keywords. For more keywords, please upgrade your plan"
+      );
+      return;
+    }
+
     setLoading(true);
     setProcessKeyword(true);
     for (let i = 0; i < keywordsToProcess.length; i++) {

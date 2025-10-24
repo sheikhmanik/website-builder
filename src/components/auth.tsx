@@ -4,9 +4,10 @@ import WebLogin from "./login";
 
 type Props = {
   onClose: () => void;
+  inlineWindow?: boolean;
 };
 
-const Auth: FC<Props> = ({ onClose }) => {
+const Auth: FC<Props> = ({ onClose, inlineWindow }) => {
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(true);
 
@@ -14,6 +15,7 @@ const Auth: FC<Props> = ({ onClose }) => {
     <>
       {showSignup && (
         <Signup
+          inlineWindow={inlineWindow}
           onClose={onClose}
           onShowLogin={() => {
             setShowLogin(true);
@@ -23,6 +25,7 @@ const Auth: FC<Props> = ({ onClose }) => {
       )}
       {showLogin && (
         <WebLogin
+          inlineWindow={inlineWindow}
           onClose={onClose}
           onShowSignup={() => {
             setShowSignup(true);

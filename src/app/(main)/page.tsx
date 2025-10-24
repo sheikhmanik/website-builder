@@ -309,7 +309,7 @@ export default function Home() {
               },
               {
                 img: "/images/website_builder.png",
-                label: "AI Website Builder Agent",
+                label: "AI Website Builder+ AI Chatbot Agent",
                 w: "w-full",
                 link: "/ai-agents/website-builder-agent",
               },
@@ -401,65 +401,71 @@ export default function Home() {
             <div className="w-full md:w-1/2 md:pt-5">
               <div className="flex flex-col items-start justify-start">
                 {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                   <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                     Retention Agent
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                    Turn first-time diners into loyal regulars.
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Keep your customers coming back automatically.
                   </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Every loyal customer means higher lifetime value, more
+                    word-of-mouth, and steadier revenue.
+                  </p>
+                  <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p>
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Sends personalized offers and rebooking reminders.
+                        <strong>Brings back past diners</strong> with perfectly
+                        timed, personalized offers
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Rewards customers with loyalty points, gifts, and
-                        special occasion discounts.
+                        <strong>Celebrates birthdays & milestones</strong> to
+                        make every guest feel special
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Reaches them via Email, Message and WhatsApp to maximize
-                        conversions.
+                        <strong>Builds loyalty automatically</strong> through
+                        rewards, points, and exclusive perks
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Boosts repeat orders & revenue</strong> - all
+                        through WhatsApp, SMS, and Email
                       </span>
                     </div>
                   </div>
@@ -469,7 +475,7 @@ export default function Home() {
           </div>
 
           {/* Visibility agent */}
-          <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+          <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-18 gap-5">
             <img
               src="/images/visibility-agent-big.png"
               alt=""
@@ -478,65 +484,74 @@ export default function Home() {
             <div className="w-full md:w-1/2 md:pt-5">
               <div className="flex flex-col items-start justify-start">
                 {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                   <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                     Visibility Agent
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                    Dominate local search and attract more hungry customers.
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Be the first restaurant customers see everywhere.
                   </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Fuvii’s AI Visibility Agent learns your restaurant, cuisine,
+                    and location then boosts your presence across Google, Maps,
+                    Instagram, Facebook, and the web automatically.
+                  </p>
+                  {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Optimizes your Google Business Profile with localized
-                        keywords.
+                        <strong>Rank higher in local searches</strong> to
+                        attract more hungry customers
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Posts updates, engages with customers, and replies
-                        automatically.
+                        <strong>Save time and effort</strong> with automatic
+                        profile optimization and updates
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Helps your restaurant rank higher in local
+                        <strong>Use AI-driven local keywords</strong> to
+                        outperform competitors and capture attention
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>
+                          Increase footfall, orders, and online engagement
+                        </strong>{" "}
+                        effortlessly
                       </span>
                     </div>
                   </div>
@@ -545,7 +560,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7">
+          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-18">
             <img
               src="/images/website-builder-agent-big.png"
               alt=""
@@ -554,68 +569,75 @@ export default function Home() {
             <div className="w-full md:w-1/2 md:pt-5">
               <div className="flex flex-col items-start justify-start">
                 {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                   <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
-                    AI Website Builder Agent
+                    AI Website Builder + AI Chatbot Agent
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                    Your Complete Restaurant Website Built, Written, and Managed
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Your complete restaurant website Built, Written, and Managed
                     by AI.
                   </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Fuvii’s AI Website Builder creates a stunning, fully
+                    functional, mobile-friendly website tailored to your brand
+                    automatically.
+                  </p>
+                  {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        AI builds your restaurant’s entire website -
-                        beautifully, automatically, and true to your brand.
+                        <strong>Dedicated pages for each outlet</strong> with
+                        SEO-optimized local menus, photos, and offers
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Builds dedicated pages for every outlet with local
-                        menus, photos, and offers.
+                        <strong>AI Chatbot on every page</strong> - greets
+                        visitors, answers questions, recommends dishes, handles
+                        online ordering, processes payments, and manages table
+                        reservations
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        AI Chatbot-It greets every visitor, answers their
-                        questions, recommends dishes, and even helps them order
-                        or reserve a table
+                        <strong>Fully automated management</strong> - content,
+                        updates, and optimizations happen seamlessly
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Boosts engagement and conversions</strong> -
+                        smart, interactive, and frictionless online experience
                       </span>
                     </div>
                   </div>
@@ -625,72 +647,92 @@ export default function Home() {
           </div>
 
           {/* Content/SEO Agent */}
-          <div className="flex flex-col sm:flex-row items-start justify-between w-full pt-7 gap-5">
+          <div className="flex flex-col sm:flex-row items-start justify-between w-full pt-18 gap-5">
             <div className="w-full md:w-1/2 md:pt-5">
               <div className="flex flex-col items-start justify-start">
                 {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                   <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                     Google Business Profile (GBP) Agent
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                    The Engine Behind Your Restaurant’s Google Discovery.
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Get discovered first. Keep customers coming back.
                   </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Your Google profile is your digital storefront - the first
+                    impression new customers see. Fuvii’s GBP Agent polishes it
+                    automatically every day, so you stay ahead of competitors
+                    without lifting a finger.
+                  </p>
+                  {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        It automatically manages, updates, and optimizes your
-                        Google profile so your restaurant appears first & looks
-                        active
+                        Fresh photos, menus, and offers{" "}
+                        <strong>
+                          keep your listing appealing and trustworthy
+                        </strong>
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Updates photos, menus, and descriptions automatically
-                        Highlights trending dishes, offers, and events to keep
-                        your profile engaging.
+                        Highlights trending dishes, promotions, and events to
+                        <strong>attract more diners</strong>
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Auto-schedules posts to keep your brand active and
-                        fresh.
+                        Automated posts keep{" "}
+                        <strong>your brand visible and engaging 24/7</strong>
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        Ranks you higher in local searches so{" "}
+                        <strong>hungry customers find you first</strong>
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Maximizes first impressions</strong> - turning
+                        searches into real visits
                       </span>
                     </div>
                   </div>
@@ -704,7 +746,7 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7">
+          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-18">
             <img
               src="/images/review-boost-agent-big.png"
               alt=""
@@ -713,67 +755,80 @@ export default function Home() {
             <div className="w-full md:w-1/2 md:pt-5">
               <div className="flex flex-col items-start justify-start">
                 {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                   <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                     Review Boost Agent
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                    Turn every happy customer into a powerful marketing tool.
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Turn every review into growth, trust, and more customers.
                   </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Fuvii’s Review Boost Agent works 24/7 to boost your
+                    reputation, attract diners, and save you time -
+                    automatically.
+                  </p>
+                  {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Replies to every review 24/7 with AI-powered, brand
-                        aligned responses saving 5-10 hours weekly.
+                        Instant, persuasive replies to every review -{" "}
+                        <strong>
+                          keeps your brand voice consistent and saves 5-10 hours
+                          weekly
+                        </strong>
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Filters out negative reviews and pushes 5-star reviews
-                        directly to your Google Business Profile to improve your
-                        rankings.
+                        Amplifies positive reviews & posts 5★ ratings to Google
+                        <strong>
+                          builds credibility and drives more bookings
+                        </strong>
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <span className="mt-1">
-                        <svg width="20" height="20" fill="none">
-                          <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                          <path
-                            d="M6 10.5L9 13.5L14 8.5"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
                       </span>
                       <span className="text-gray-900 text-base sm:text-lg">
-                        Understand what customers love, spot recurring issues,
-                        and turn feedback into actionable growth data.
+                        Identifies strengths and recurring issues -{" "}
+                        <strong>
+                          helps you improve menu, service, and customer
+                          experience
+                        </strong>
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        Transforms feedback into actionable growth insights -
+                        <strong>make smarter business decisions</strong>
                       </span>
                     </div>
                   </div>
@@ -784,7 +839,7 @@ export default function Home() {
         </div>
 
         {/* Social Agent */}
-        <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+        <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-18 gap-5">
           <img
             src="/images/social-react-agent-big.png"
             alt=""
@@ -793,66 +848,81 @@ export default function Home() {
           <div className="w-full md:w-1/2 md:pt-5">
             <div className="flex flex-col items-start justify-start">
               {/* Reviews Agent Section */}
-              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                 <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                   Social Reach Agent
                 </p>
-                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                  Keep your restaurant always visible on social media.
+                <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                  Keep your restaurant always visible and top-of-mind on social
+                  media.
                 </p>
-                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                  It creates, schedules, and posts engaging content
+                  automatically, while also instantly replying to DMs and
+                  comments, so you never miss a customer interaction.
+                </p>
+                {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Creates engaging, keyword-rich posts tailored to your
-                      local audience.
+                      Keyword-rich, locally tailored posts -{" "}
+                      <strong>attract and engage your target audience</strong>
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Schedules content automatically to keep your profiles
-                      active.
+                      Automated posting -{" "}
+                      <strong>
+                        keeps Instagram, Facebook, and other platforms active
+                        daily
+                      </strong>
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Increases visibility, followers, and engagement while you
-                      focus on food.
+                      Auto-replies to messages and comments -{" "}
+                      <strong>
+                        provide instant responses without hiring a team
+                      </strong>
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      Boosts visibility, followers, and engagement -{" "}
+                      <strong>
+                        turning your social pages into a buzz-worthy marketing
+                        channel
+                      </strong>
                     </span>
                   </div>
                 </div>
@@ -862,69 +932,76 @@ export default function Home() {
         </div>
 
         {/* Upsell Order agent */}
-        <div className="flex flex-col sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+        <div className="flex flex-col sm:flex-row-reverse items-start justify-between w-full pt-18 gap-5">
           <div className="w-full md:w-1/2 md:pt-5">
             <div className="flex flex-col items-start justify-start">
               {/* Reviews Agent Section */}
-              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+              <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
                 <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
                   Upsell Agent
                 </p>
-                <p className="text-base sm:text-lg md:text-xl text-[#999999] max-w-xl font-medium mb-2">
-                  Boost your average order value instantly.
+                <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                  Boost your average order value effortlessly.
                 </p>
-                <div className="flex flex-col gap-3 w-full max-w-lg mt-4">
+                <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                  It suggests relevant add-ons, drinks, and desserts during
+                  checkout, using each customer’s recent order history to
+                  recommend what they’re most likely to buy.
+                </p>
+                {/* <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p> */}
+                <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Suggests relevant add-ons, drinks, and desserts during
-                      checkout.
+                      <strong>Smart, personalized suggestions</strong> “Add
+                      fries for just ₹49?” or “Pair with our house dessert?”
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Uses customer&apos;s recent order history to recommend
-                      what they&apos;re most likely to buy.
+                      <strong>Increases revenue per customer</strong> without
+                      being pushy
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1">
-                      <svg width="20" height="20" fill="none">
-                        <circle cx="10" cy="10" r="10" fill="#41D77A" />
-                        <path
-                          d="M6 10.5L9 13.5L14 8.5"
-                          stroke="#fff"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
                     </span>
                     <span className="text-gray-900 text-base sm:text-lg">
-                      Increases revenue per customer without feeling pushy.
+                      Automates upselling - quietly{" "}
+                      <strong>boosts ticket size with every order</strong>
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="relative top-2.5">
+                      <img
+                        src="/images/simple-tick.png"
+                        alt=""
+                        className="w-6 h-auto"
+                      />
+                    </span>
+                    <span className="text-gray-900 text-base sm:text-lg">
+                      <strong>Generates thousands more per month</strong> from
+                      small, consistent add-ons
                     </span>
                   </div>
                 </div>
@@ -1208,12 +1285,13 @@ export default function Home() {
         <div className="flex flex-col items-center justify-center pt-5 md:pt-10 w-full shadow-2xl rounded-4xl py-10 mt-10">
           <div className="flex flex-col items-center justify-center text-center gap-3">
             <p className="text-center text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-snug max-w-2xl">
-              Mobile First (All in one ordering) website
+              Online Ordering Built Right Into Your Website
             </p>
             <p className="text-black max-w-4xl">
-              Fast, elegant mobile sites handle dine-in via QR, takeout,
-              delivery, and reservations fully integrated with staff alerts and
-              kitchen systems.
+              Turn your restaurant’s website into a powerful ordering hub.
+              Customers can place Takeout, delivery, or table reservations
+              directly from your site-fully integrated with your staff alerts
+              and kitchen systems.
             </p>
           </div>
           <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 pt-7 px-5">
