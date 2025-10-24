@@ -5,6 +5,8 @@ import Loading from "../components/loading";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { postGbpReviewReply, removeGbpReviewReply } from "@/api";
+import { getKeywordAnalysis } from "../api";
+import { useRestaurant } from "../context/restaurant_context";
 
 type Props = {
   //accessToken: string | null;
@@ -40,6 +42,7 @@ const GoogleReviewCard: FC<Props> = ({
   const [loading, setLoading] = useState(false);
   const [review, setReview] = useState(item);
   const [replyContent, setReplyContent] = useState("");
+  const { restaurant } = useRestaurant();
 
   const getRatingNumber = (rating: string) => {
     const ratingNumbers: Record<string, number> = {
@@ -54,7 +57,17 @@ const GoogleReviewCard: FC<Props> = ({
   };
 
   const doGenerateReply = async () => {
+    if (!restaurant) return;
     setLoading(true);
+    const resp = await getKeywordAnalysis(restaurant.brand.businessId);
+    const keywords =
+      resp?.reduce((acc: string[], kw: any) => {
+        kw.TargetKeywords.forEach((it: any) => {
+          acc.push(it.keyword);
+        });
+        return acc;
+      }, []) || [];
+
     const { data } = await axios.post(
       `https://aiagent.fuvii.com/generate/review/reply`,
       {
@@ -67,6 +80,7 @@ const GoogleReviewCard: FC<Props> = ({
         neighborhood: location?.storefrontAddress.locality,
         restaurant_name: location?.title,
         website_url: location?.websiteUri,
+        keywords,
       }
     );
     //console.log(data);

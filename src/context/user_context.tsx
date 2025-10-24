@@ -1,5 +1,6 @@
 "use client";
 import Auth from "@/components/auth";
+import Loading from "@/components/shimmer_loading";
 import Signup from "@/components/signup";
 import {
   FC,
@@ -33,6 +34,7 @@ const LocalStateContext = createContext({} as Props);
 const LocalStateProvider = LocalStateContext.Provider;
 
 const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
+  const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [userName, setUserName] = useState<string | null>("Customer");
@@ -45,6 +47,7 @@ const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
       setUserId(usrId);
       setToken(usrId);
     }
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -77,6 +80,10 @@ const UserContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   // const setLoginCallback = (callback: () => void) => {
   //   loginCallback.current = callback;
   // };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <LocalStateProvider

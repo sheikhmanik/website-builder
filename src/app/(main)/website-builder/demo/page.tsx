@@ -1,16 +1,22 @@
 "use client";
+import Loading from "@/components/shimmer_loading";
 import Homepage from "./components/home/Homepage";
 //import { Metadata } from "next";
 //import { homepageMetadata } from "./components/metadata/homepage";
 import { useRestaurant } from "@/context/restaurant_context";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useUser } from "@/context/user_context";
 
 //export const metadata: Metadata = homepageMetadata;
 
 export default function Home() {
+  const [loading, setLoading] = useState(true);
+  const { userId } = useUser();
   const { restaurant } = useRestaurant();
 
   useEffect(() => {
+    if (!restaurant && userId) return;
+    //alert(restaurant?.brand?.websiteSlug);
     if (restaurant && restaurant.brand.websiteSlug) {
       window.localStorage.setItem("website_slug", restaurant.brand.websiteSlug);
     }
@@ -22,7 +28,13 @@ export default function Home() {
         `website-${new Date().getTime()}`
       );
     }
-  }, [restaurant]);
+
+    setLoading(false);
+  }, [restaurant, userId]);
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return <Homepage />;
 }
