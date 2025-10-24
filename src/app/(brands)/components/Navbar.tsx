@@ -317,13 +317,13 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-full shadow-lg px-6 py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
               {/* Logo left */}
-              <button className="focus:outline-none flex items-center justify-center">
+              <button className="focus:outline-none flex items-center justify-center gap-3">
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain"
+                  className="w-20 object-contain"
                 />
                 {isCompanyName && (
                   <p
@@ -339,7 +339,7 @@ export default function Navbar(payload: { slug: string }) {
                   <li key={item.href}>
                     <Link
                       href={`/${payload.slug}${item.href}`}
-                      className={`px-2 py-1 rounded-md transition ${
+                      className={`py-1 rounded-md transition ${
                         pathname === `/${payload.slug}${item.href}`
                           ? "bg-orange-500 shadow-md font-bold text-[var(--navbar-active-text)]"
                           : "hover:text-orange-600 font-semibold text-[var(--navbar-text)] "
@@ -355,7 +355,7 @@ export default function Navbar(payload: { slug: string }) {
               <div className="flex items-center gap-3">
                 <a
                   href={`tel:${callUs.number}`}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
+                  className="flex items-center gap-2 px-3 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
                 >
                   <Phone size={18} />
                   <span>{callUs.title}</span>
@@ -371,7 +371,7 @@ export default function Navbar(payload: { slug: string }) {
           <nav className="w-full mx-auto">
             
             {/* ================= Mobile Navbar ================= */}
-            <div className="relative flex lg:hidden items-center justify-between py-3 text-[var(--navbar-text)]">
+            <div className="relative flex lg:hidden items-center justify-between p-5 text-[var(--navbar-text)]">
               
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
@@ -402,7 +402,7 @@ export default function Navbar(payload: { slug: string }) {
                 </a>
               </div>
               {mobileOpen && (
-                <div className="absolute top-12 w-full bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
+                <div className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
                   {isCompanyName && (
                     <p
                       className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
@@ -426,13 +426,13 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between p-5 text-[var(--navbar-text)]">
               {/* Logo left */}
-              <button className="focus:outline-none flex items-center justify-center">
+              <button className="focus:outline-none flex items-center justify-center gap-3">
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain"
+                  className="w-20 object-contain"
                 />
                 {isCompanyName && (
                   <p
@@ -443,7 +443,7 @@ export default function Navbar(payload: { slug: string }) {
               </button>
 
               {/* Centered nav links */}
-              <ul className="flex text-lg font-medium">
+              <ul className="flex text-lg font-medium gap-4">
                 {navbarItems.map((item: any) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);
@@ -452,8 +452,8 @@ export default function Navbar(payload: { slug: string }) {
                     <li key={item.href}>
                       <Link
                         href={fullPath || "/"}
-                        className={`px-6 py-2 rounded-full transition flex items-center justify-center ${
-                          isActive ? "bg-white text-black rounded-full" : "hover:text-white/50"
+                        className={`py-2 rounded-full transition flex items-center justify-center ${
+                          isActive ? "px-6 bg-white text-black rounded-full" : "hover:text-white/50"
                         }`}
                       >
                         {item.label}
