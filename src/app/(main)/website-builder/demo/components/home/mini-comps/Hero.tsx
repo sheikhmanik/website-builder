@@ -210,7 +210,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       </div>
 
       {layout === 1 && (
-        <div className="relative w-full h-[calc(100vh+50px)]">
+        <div className="relative w-full h-[calc(100vh+50px)]" >
           <Image
             fill
             src={image}
@@ -552,12 +552,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 6 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-          <Image
-            fill
-            src={image}
-            alt="Testimonial Image"
-            className="w-full h-full object-cover"
-          />
 
           <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
@@ -607,15 +601,8 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               ))}
             </div>
           </div>
-          <div className="z-10 absolute right-1/2 left-1/2 bottom-30 flex items-center justify-center">
-            <div
-              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-              onClick={() => setIsImageModalOpen(true)}
-            >
-              <Upload size={28} className="text-white" />
-            </div>
-          </div>
-          <div className="absolute inset-0 bg-black/40"></div>
+          {/* <div className="absolute inset-0" style={{ backgroundColor: theme["--button-bg"] }} ></div> */}
+          <div className="absolute inset-0 bg-green-600"></div>
         </div>
       )}
 

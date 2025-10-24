@@ -78,10 +78,10 @@ export default function HomepageGallery({
     setSelectedImg(comp);
   }
 
-  const [layout, setLayout] = useState<number>(4);
+  const [layout, setLayout] = useState<number>(3);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 4) + 1);
+    setLayout((prevLayout) => (prevLayout % 3) + 1);
   }
 
   type EditingField = "header" | "subHeader" | null;
@@ -380,56 +380,57 @@ export default function HomepageGallery({
           </>
         )}
 
-        {layout === 2 && (
-          <div className="flex overflow-x-auto space-x-4 snap-x snap-mandatory pb-4 max-w-7xl">
-            {photos.map((p, idx) => (
-              <div
-                key={idx}
-                className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
-                onClick={() => openLargeImage(idx)}
-              >
-                <Image
-                  fill
-                  src={p}
-                  alt={`Gallery Photo ${idx + 1}`}
-                  className="object-cover hover:scale-105 transition-transform duration-300"
-                />
-
-                {/* Upload Button on Hover */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
-                  <div
-                    className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      imageClicked(idx)
-                    }}
-                  >
-                    <Upload size={28} className="text-white" />
-                  </div>
-                  <div
-                    className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDeletePhoto(idx)
-                    }}
-                  >
-                    <Trash size={28} className="text-white" />
+        {/* {layout === 2 && (
+          <div className="w-full overflow-hidden">
+            <div className="flex overflow-x-scroll gap-4 pb-4 w-full scroll-smooth snap-x snap-mandatory">
+              {photos.map((p, idx) => (
+                <div
+                  key={idx}
+                  className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg group snap-center"
+                  onClick={() => openLargeImage(idx)}
+                >
+                  <img
+                    alt=""
+                    src={p}
+                    className="absolute w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
+                    <div
+                      className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        imageClicked(idx);
+                      }}
+                    >
+                      <Upload size={28} className="text-white" />
+                    </div>
+                    <div
+                      className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeletePhoto(idx);
+                      }}
+                    >
+                      <Trash size={28} className="text-white" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-            <div
-              className="bg-[var(--card)] text-[var(--card-text)] rounded-xl flex items-center justify-center gap-1 cursor-pointer transition duration-300"
-              onClick={() => handleAddImage()}
-            >
-              <div className="w-72 h-96 flex items-center justify-center gap-1">
+              ))}
+              <div
+                style={{
+                  backgroundColor: theme["--card"],
+                  color: theme["--card-text"],
+                }}
+                className="flex-shrink-0 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition duration-300 w-[80vw] sm:w-72 h-[60vw] sm:h-96 snap-center"
+                onClick={handleAddImage}
+              >
                 <Plus /> Add photo
               </div>
             </div>
           </div>
-        )}
+        )} */}
 
-        {layout === 3 && (
+        {layout === 2 && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {photos.map((p, idx) => (
               <div
@@ -475,7 +476,7 @@ export default function HomepageGallery({
           </div>
         )}
         
-        {layout === 4 && (
+        {layout === 3 && (
           <div className="max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
             <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4">
               {photos.map((p, idx) => (

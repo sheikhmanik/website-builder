@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3, CalendarClock } from "lucide-react";
+import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3, CalendarClock, UserPlus } from "lucide-react";
 import { Comp } from "../home/Homepage";
 
 interface ButtonModalProps {
@@ -25,6 +25,7 @@ const sections: { label: string; value: Comp; icon: React.ElementType }[] = [
   { label: "Testimonials", value: "testimonials", icon: Quote },
   { label: "Blogs", value: "blogs", icon: Edit3 },
   { label: "Table Reservation", value: "tableReservation", icon: CalendarClock },
+  { label: "Referral", value: "referral", icon: UserPlus },
 ];
 
 export default function AddButtonModal({

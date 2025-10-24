@@ -268,12 +268,12 @@ export default function Hero() {
 
           {layout === 6 && (
               <div className="relative w-full h-screen">
-                  <Image
+                  {/* <Image
                       fill
                       src={image}
                       alt="Testimonial Image"
                       className="w-full h-full object-cover"
-                  />
+                  /> */}
                   
                   <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
                       <div className="relative group border-b-2 pb-3">
@@ -290,7 +290,7 @@ export default function Hero() {
                       </div>
                       <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                           {buttons.map((button: CustomButton) => (
-                              <div key={button.id} className="relative">
+                              <div key={button.id} className={`${secondaryFont.className} relative`}>
                                   <a
                                       style={{ backgroundColor: button.bgColor, color: button.textColor }}
                                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
@@ -304,7 +304,7 @@ export default function Hero() {
                           ))}
                       </div>
                   </div>
-                  <div className="absolute inset-0 bg-black/40"></div>
+                  <div className="absolute inset-0 bg-green-600"></div>
 
               </div>
           )}

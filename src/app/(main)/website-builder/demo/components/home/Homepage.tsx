@@ -18,6 +18,7 @@ import Reviews from "./mini-comps/Reviews";
 import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
 import TableReservation from "./mini-comps/TableReservation";
+import Referral from "./mini-comps/Referral";
 import { useModalContext } from "../store/Modal";
 import { usePageContent } from "../store/PageContent";
 import LayoutOne from "./mini-comps/layouts/1";
@@ -48,6 +49,7 @@ export type Comp =
   | "faq"
   | "blogs"
   | "tableReservation"
+  | "referral"
   | "layout1"
   | "layout2"
   | "layout3"
@@ -84,6 +86,7 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
   testimonials: Testimonials,
   blogs: Blogs,
   tableReservation: TableReservation,
+  referral: Referral,
   layout1: LayoutOne,
   layout2: LayoutTwo,
   layout3: LayoutThree,

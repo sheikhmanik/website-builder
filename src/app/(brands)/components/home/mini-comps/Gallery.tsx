@@ -19,7 +19,7 @@ export default function HomepageGallery() {
     const { secondaryFont } = useFont();
 
     const fallbackHomepageGalleryData = {
-        layout: 4,
+        layout: 3,
         header: "Our Gallery",
         subHeader: "Discover the visual feast at Haven Gallery with a curated selection of stunning images showcasing our Spanish oriented restaurant and delightful Continental and Fusion dishes.",
         photos: [
@@ -124,7 +124,7 @@ export default function HomepageGallery() {
             </>
             )}
 
-            {layout === 2 && (
+            {/* {layout === 2 && (
                 <div className="flex overflow-x-auto space-x-4 snap-x snap-mandatory pb-4 max-w-7xl">
                     {photos.map((p, idx) => (
                         <div
@@ -141,9 +141,9 @@ export default function HomepageGallery() {
                         </div>
                     ))}
                 </div>
-            )}
+            )} */}
 
-            {layout === 3 && (
+            {layout === 2 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {photos.map((p, idx) => (
                         <div
@@ -162,7 +162,7 @@ export default function HomepageGallery() {
                 </div>
             )}
 
-            {layout === 4 && (
+            {layout === 3 && (
                 <div className="max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
                     <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4">
                         {photos.map((p: string, idx: number) => (

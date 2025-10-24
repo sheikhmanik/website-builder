@@ -14,6 +14,7 @@ import Reviews from "./mini-comps/Reviews";
 import Testimonials from "./mini-comps/Testimonials";
 import Blogs from "./mini-comps/Blogs";
 import TableReservation from "./mini-comps/TableReservation";
+import Referral from "./mini-comps/Referral";
 import LayoutOne from "./mini-comps/layouts/1";
 import LayoutTwo from "./mini-comps/layouts/2";
 import LayoutThree from "./mini-comps/layouts/3";
@@ -42,6 +43,7 @@ const componentMap: Record<string, React.ComponentType> = {
   testimonials: Testimonials,
   blogs: Blogs,
   tableReservation: TableReservation,
+  referral: Referral,
   layout1: LayoutOne,
   layout2: LayoutTwo,
   layout3: LayoutThree,

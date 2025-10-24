@@ -422,13 +422,40 @@ export default function Navbar() {
             >
               {/* Floating menu toggle (left) */}
               <div className="flex items-center justify-between w-full px-5">
-                <button
-                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 shadow-lg"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                  style={{ color: theme["--navbar-text"] }}
-                >
-                  {mobileOpen ? <X /> : <Menu />}
-                </button>
+                <div className="flex items-center justify-center gap-1">
+                  <button
+                    className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 shadow-lg"
+                    onClick={() => setMobileOpen((prev) => !prev)}
+                    style={{ color: theme["--navbar-text"] }}
+                  >
+                    {mobileOpen ? <X /> : <Menu />}
+                  </button>
+                  <div className="bg-orange-500">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Logo in center */}
                 <div className="relative group cursor-pointer">
@@ -466,7 +493,7 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg"
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg py-3"
                   style={{
                     backgroundColor: theme["--card"],
                     color: theme["--card-text"],
@@ -483,32 +510,6 @@ export default function Navbar() {
                     </Link>
                   ))}
 
-                  {/* Controls */}
-                  <div className="bg-orange-500 mt-5">
-                    {[
-                      {
-                        icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
-                        onClick: regenerate,
-                      },
-                      {
-                        icon: <SquarePen size={16} />,
-                        tooltip: "Edit",
-                        onClick: () => setNavbarEdit(true),
-                      },
-                    ].map(({ icon, tooltip, onClick }, idx) => (
-                      <button
-                        key={idx}
-                        onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
-                      >
-                        {icon}
-                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                          {tooltip}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
             </div>
@@ -631,13 +632,40 @@ export default function Navbar() {
             >
               {/* Floating menu toggle (left) */}
               <div className="flex items-center justify-between w-full px-5">
-                <button
-                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                  style={{ color: theme["--navbar-text"] }}
-                >
-                  {mobileOpen ? <X /> : <Menu />}
-                </button>
+                <div className="flex items-center justify-center gap-1">
+                  <button
+                    className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                    onClick={() => setMobileOpen((prev) => !prev)}
+                    style={{ color: theme["--navbar-text"] }}
+                  >
+                    {mobileOpen ? <X /> : <Menu />}
+                  </button>
+                  <div className="bg-orange-500">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Logo in center */}
                 <div className="relative group cursor-pointer">
@@ -675,7 +703,7 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg"
+                  className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg py-3"
                   style={{
                     backgroundColor: theme["--card"],
                     color: theme["--card-text"],
@@ -712,32 +740,6 @@ export default function Navbar() {
                     </Link>
                   ))}
 
-                  {/* Controls */}
-                  <div className="bg-orange-500 mt-5">
-                    {[
-                      {
-                        icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
-                        onClick: regenerate,
-                      },
-                      {
-                        icon: <SquarePen size={16} />,
-                        tooltip: "Edit",
-                        onClick: () => setNavbarEdit(true),
-                      },
-                    ].map(({ icon, tooltip, onClick }, idx) => (
-                      <button
-                        key={idx}
-                        onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
-                      >
-                        {icon}
-                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                          {tooltip}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
             </div>
@@ -883,13 +885,40 @@ export default function Navbar() {
             >
               {/* Floating menu toggle (left) */}
               <div className="flex items-center justify-between w-full px-5">
-                <button
-                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                  style={{ color: theme["--navbar-text"] }}
-                >
-                  {mobileOpen ? <X /> : <Menu />}
-                </button>
+                <div className="flex items-center justify-center gap-1">
+                  <button
+                    className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                    onClick={() => setMobileOpen((prev) => !prev)}
+                    style={{ color: theme["--navbar-text"] }}
+                  >
+                    {mobileOpen ? <X /> : <Menu />}
+                  </button>
+                  <div className="bg-orange-500">
+                    {[
+                      {
+                        icon: <RotateCw size={16} />,
+                        tooltip: "Regenerate",
+                        onClick: regenerate,
+                      },
+                      {
+                        icon: <SquarePen size={16} />,
+                        tooltip: "Edit",
+                        onClick: () => setNavbarEdit(true),
+                      },
+                    ].map(({ icon, tooltip, onClick }, idx) => (
+                      <button
+                        key={idx}
+                        onClick={onClick}
+                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      >
+                        {icon}
+                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                          {tooltip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Logo in center */}
                 <div className="relative group cursor-pointer">
@@ -927,7 +956,7 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg px-5"
+                  className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg px-5 py-3"
                   style={{
                     backgroundColor: theme["--card"],
                     color: theme["--card-text"],
@@ -964,32 +993,6 @@ export default function Navbar() {
                     </Link>
                   ))}
 
-                  {/* Controls */}
-                  <div className="bg-orange-500 mt-5">
-                    {[
-                      {
-                        icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
-                        onClick: regenerate,
-                      },
-                      {
-                        icon: <SquarePen size={16} />,
-                        tooltip: "Edit",
-                        onClick: () => setNavbarEdit(true),
-                      },
-                    ].map(({ icon, tooltip, onClick }, idx) => (
-                      <button
-                        key={idx}
-                        onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
-                      >
-                        {icon}
-                        <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                          {tooltip}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
             </div>
