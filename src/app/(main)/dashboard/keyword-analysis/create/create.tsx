@@ -123,6 +123,7 @@ export default function CreateKeywordAnalysis() {
           ).map((t) => t.keyword)
         );
         setSelectedKeywords(item.TargetKeywords.map((t) => t.keyword));
+        setKeywordAnalysisId(existingId);
       }
     } catch (e) {
       console.log(e);
@@ -429,14 +430,14 @@ export default function CreateKeywordAnalysis() {
                       {selectedKeywords.includes(keyword) ? (
                         <button
                           onClick={() => doRemoveKeywordFromTarget(keyword)}
-                          className="text-xs text-white bg-fuviired rounded-md px-3 py-2 mt-2 cursor-pointer"
+                          className="text-xs text-fuviired underline  mt-2 cursor-pointer"
                         >
                           Remove Keyword
                         </button>
                       ) : (
                         <button
                           onClick={() => doAddKeywordToTarget(keyword)}
-                          className="text-xs text-white bg-fuviigreen rounded-md px-3 py-2 mt-2 cursor-pointer"
+                          className="text-xs text-fuviigreen underline mt-2 cursor-pointer"
                         >
                           Add this Keyword to My Target List
                         </button>

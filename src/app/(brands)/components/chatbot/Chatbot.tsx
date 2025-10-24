@@ -525,6 +525,31 @@ export default function Chatbot() {
         id: restaurantId,
         brandId,
         name: restaurantName,
+        address:
+          "Landmark 5, 2nd Ave, RBI Quarters, Besant Nagar, Chennai, Tamil Nadu 600090, India",
+        city: "Chennai",
+        area: "Adyar",
+        maps_url: "https://maps.app.goo.gl/7RifKTbFXjEmdn6S8",
+        menu_url: "https://fuvii.com/zwarma-brand/order-online",
+        order_url: "https://fuvii.com/zwarma-brand/order-online",
+        reservation_url: "https://fuvii.com/zwarma-brand/reserve-table",
+        specialties: [
+          "paneer tikka",
+          "paneer 65",
+          "mutton briyani",
+          "chicken 65",
+          "chicken tikka",
+        ],
+        offers: [{ name: "10% discount on orders above Rs.750" }],
+        timings: {
+          Sunday: "11am-10pm",
+          Monday: "11am-10pm",
+          Tuesday: "11am-10pm",
+          Wednesday: "11am-10pm",
+          Thursday: "11am-10pm",
+          Friday: "11am-10pm",
+          Saturday: "11am-10pm",
+        },
       },
       customer: {
         customerId: "cust_1234",
@@ -851,6 +876,21 @@ export default function Chatbot() {
                   </span>
                 </p> */}
                 <p className="text-sm">{h.message}</p>
+                {(h.buttons?.length ?? 0) > 0 &&
+                  (h.buttons?.[0]?.label
+                    ?.toLowerCase()
+                    .includes("google maps") ||
+                    h.buttons?.[0]?.label?.toLowerCase().includes("order") ||
+                    h.buttons?.[0]?.label?.toLowerCase().includes("book")) && (
+                    <Link
+                      href={h.buttons?.[0]?.url ?? "#"}
+                      target="_blank"
+                      className="bg-white rounded-md text-sm font-semibold text-black p-1.5 cursor-pointer mt-2 inline-block"
+                      onClick={() => {}}
+                    >
+                      {h.buttons?.[0]?.label}
+                    </Link>
+                  )}
                 {(h.buttons?.length ?? 0) > 0 &&
                   h.ui_type == "show_actions" && (
                     <div className="flex flex-col gap-3 mt-3">
