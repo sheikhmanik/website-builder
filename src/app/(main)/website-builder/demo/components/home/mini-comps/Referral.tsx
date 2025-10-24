@@ -13,6 +13,9 @@ import {
   Trash,
   FilePlus2,
   WandSparkles,
+  Clipboard,
+  Share2,
+  Copy,
 } from "lucide-react";
 import axios from "axios";
 import EditModal from "../../ui/EditModal";
@@ -72,7 +75,7 @@ export default function Referral({
   }
 
   const [editingField, setEditingField] = useState<
-    "header" | "subHeader" | null
+    "header" | "subHeader" | "referralLink" | null
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
@@ -82,6 +85,15 @@ export default function Referral({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+
+  const [copied, setCopied] = useState(false);
+  const [referralLink, setReferralLink] = useState("https://yourapp.com/referral/MANIK");
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(referralLink);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   const { updateSection } = usePageContent();
   const [dataFetched, setDataFetched] = useState(false);
@@ -104,7 +116,7 @@ export default function Referral({
     setEditingButtonId(null);
   }
 
-  function handleEditClick(field: "header" | "subHeader") {
+  function handleEditClick(field: "header" | "subHeader" | "referralLink") {
     setEditingField(field);
     setIsModalOpen(true);
   }
@@ -114,6 +126,8 @@ export default function Referral({
       setHeader(newValue);
     } else if (editingField === "subHeader") {
       setSubHeader(newValue);
+    } else if (editingField === "referralLink") {
+      setReferralLink(newValue);
     }
     setIsModalOpen(false);
   }
@@ -306,6 +320,7 @@ export default function Referral({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
+              
               <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
                 {buttons.map((button) => (
                   <div key={button.id} className="relative">
@@ -324,6 +339,40 @@ export default function Referral({
                     </a>
                   </div>
                 ))}
+              </div>
+
+              <div className="w-full flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-4">
+                {/* Textbox */}
+                <input
+                  type="text"
+                  readOnly
+                  value={referralLink}
+                  className="w-full sm:flex-1 px-3 py-2 border rounded-md text-gray-700 bg-white cursor-text"
+                  onClick={() => handleEditClick("referralLink")}
+                />
+
+                {/* Buttons */}
+                <div className="flex items-center gap-2 relative">
+                  <button
+                    onClick={handleCopy}
+                    className="flex items-center gap-1 bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 transition"
+                  >
+                    <Copy size={18} />
+                    Copy
+                  </button>
+
+                  <button className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition">
+                    <Share2 size={18} />
+                    Share
+                  </button>
+
+                  {/* Tooltip */}
+                  {copied && (
+                    <span className="absolute -top-8 left-2 bg-black text-white text-sm px-2 py-1 rounded-md">
+                      Copied!
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -385,10 +434,7 @@ export default function Referral({
                 ))}
               </div>
             </div>
-            <div
-              className="absolute inset-0 bg-black/40 rounded-2xl group"
-              onClick={() => document.getElementById("philosophyImg")?.click()}
-            >
+            <div className="absolute inset-0 bg-black/40 rounded-2xl group">
               <div className="absolute rigth-1/2 left-1/2 top-5 flex items-center justify-center">
                 <div
                   className="bg-orange-500 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer shadow-lg"
@@ -572,6 +618,8 @@ export default function Referral({
             ? header
             : editingField === "subHeader"
             ? subHeader
+            : editingField === "referralLink"
+            ? referralLink
             : ""
         }
       />
