@@ -169,7 +169,7 @@ export default function Homepage({ slug }: { slug: string }) {
     <div className="bg-[var(--background)] text-[var(--text)]">
       <Hero />
       <div className="flex flex-col items-center justify-center">
-        <div className="flex flex-col gap-20 py-15 max-w-[1280px]">
+        <div className="flex flex-col gap-20 py-15 w-full xl:w-[75%]">
           {sections.map((key, index) => {
             const Component = componentMap[key];
             if (!Component) return null;
