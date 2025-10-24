@@ -294,12 +294,12 @@ export default function Navbar(payload: { slug: string }) {
               </div>
               {mobileOpen && (
                 <div className="absolute top-12 w-full bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
-                  {isCompanyName && (
+                  {/* {isCompanyName && (
                     <p
                       className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
                       dangerouslySetInnerHTML={{ __html: companyName }}
                     />
-                  )}
+                  )} */}
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -325,12 +325,12 @@ export default function Navbar(payload: { slug: string }) {
                   height={60}
                   className="w-20 object-contain"
                 />
-                {isCompanyName && (
+                {/* {isCompanyName && (
                   <p
                     className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
-                )}
+                )} */}
               </button>
 
               {/* Centered nav links */}
@@ -403,12 +403,12 @@ export default function Navbar(payload: { slug: string }) {
               </div>
               {mobileOpen && (
                 <div className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
-                  {isCompanyName && (
+                  {/* {isCompanyName && (
                     <p
                       className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
                       dangerouslySetInnerHTML={{ __html: companyName }}
                     />
-                  )}
+                  )} */}
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -434,12 +434,12 @@ export default function Navbar(payload: { slug: string }) {
                   height={60}
                   className="w-20 object-contain"
                 />
-                {isCompanyName && (
+                {/* {isCompanyName && (
                   <p
                     className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
-                )}
+                )} */}
               </button>
 
               {/* Centered nav links */}

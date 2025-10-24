@@ -27,7 +27,8 @@ export default function Reviews() {
 
     const fallbackReviewsData = {
         layout: 4,
-        headline: "Customer Reviews",
+        headline: "What Our Guests Say",
+        subHeader: "Rated 4.8/5 based on 256 reviews",
         reviewsData: [
             {
               "id": 1,
@@ -111,7 +112,7 @@ export default function Reviews() {
             }
         ],
         buttons: [],
-    };      
+    };
     
     const { data, loading } = useWebsiteData();
 
@@ -273,7 +274,7 @@ export default function Reviews() {
             )}
 
             {layout === 4 && (
-            <div className={`${secondaryFont.className} px-5 py-10 relative`}>
+            <div className={`${secondaryFont.className} px-5 relative`}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-5 gap-8">
                 {reviewsData.map((review: Review, i: number) => (
                     <div

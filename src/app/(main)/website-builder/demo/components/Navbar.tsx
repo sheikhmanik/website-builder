@@ -681,7 +681,7 @@ export default function Navbar() {
                     color: theme["--card-text"],
                   }}
                 >
-                  <div className="pt-5 flex items-center justify-center gap-3">
+                  {/* <div className="pt-5 flex items-center justify-center gap-3">
                     <div className="relative group">
                       <p
                         className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
@@ -700,7 +700,7 @@ export default function Navbar() {
                     >
                       <Trash2 size={16} />
                     </div>
-                  </div>
+                  </div> */}
                   {navbarItems.map((item) => (
                     <Link
                       key={item.href}
@@ -773,7 +773,7 @@ export default function Navbar() {
                     />
                   </div>
                 </div>
-                <div className="relative group">
+                {/* <div className="relative group">
                   <p
                     className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
                     onClick={() => isCompanyName && handleEditClick("companyName")}
@@ -790,7 +790,7 @@ export default function Navbar() {
                   onClick={() => setIsCompanyName(!isCompanyName)}
                 >
                   <Trash2 size={16} />
-                </div>
+                </div> */}
               </div>
 
               {/* Centered nav links */}
@@ -933,7 +933,7 @@ export default function Navbar() {
                     color: theme["--card-text"],
                   }}
                 >
-                  <div className="pt-5 flex items-center justify-center gap-3">
+                  {/* <div className="pt-5 flex items-center justify-center gap-3">
                     <div className="relative group">
                       <p
                         className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
@@ -952,7 +952,7 @@ export default function Navbar() {
                     >
                       <Trash2 size={16} />
                     </div>
-                  </div>
+                  </div> */}
                   {navbarItems.map((item) => (
                     <Link
                       key={item.href}
@@ -1025,7 +1025,7 @@ export default function Navbar() {
                     />
                   </div>
                 </div>
-                <div className="relative group">
+                {/* <div className="relative group">
                   <p
                     className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
                     onClick={() => isCompanyName && handleEditClick("companyName")}
@@ -1042,7 +1042,7 @@ export default function Navbar() {
                   onClick={() => setIsCompanyName(!isCompanyName)}
                 >
                   <Trash2 size={16} />
-                </div>
+                </div> */}
               </div>
 
               {/* Centered nav links */}

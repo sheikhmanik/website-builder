@@ -29,7 +29,7 @@ export default function Hero() {
         <>
 
             {layout === 1 && (
-                <div className="relative w-full h-[350px] flex items-center justify-center">
+                <div className="relative w-full h-[450px] flex items-center justify-center">
                     {image && (
                         <Image
                             fill
@@ -57,7 +57,7 @@ export default function Hero() {
             )}
 
             {layout === 2 && (
-            <div className="relative w-full h-[300px]">
+            <div className="relative w-full h-[400px]">
                 {image && (
                     <Image
                         fill

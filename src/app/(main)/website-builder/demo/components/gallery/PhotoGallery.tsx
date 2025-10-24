@@ -1,10 +1,8 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
-  ArrowDown,
-  ArrowUp,
   Plus,
   RotateCw,
   Save,
@@ -16,6 +14,7 @@ import EditModal from "../ui/EditModal";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import axios from "axios";
+import LargeImageModal from "../ui/LargeImageModal";
 
 export default function PhotoGallery() {
   const [layout, setLayout] = useState<number>(1);
@@ -44,6 +43,14 @@ export default function PhotoGallery() {
 
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
+
+  const [isLargeImageOpen, setIsLargeImageOpen] = useState(false);
+  const [largeImageIndex, setLargeImageIndex] = useState(0);
+
+  function openLargeImage(index: number) {
+    setLargeImageIndex(index);
+    setIsLargeImageOpen(true);
+  }
 
   function imageClicked(comp: number) {
     setIsImageModalOpen(true);
@@ -218,7 +225,10 @@ export default function PhotoGallery() {
             {photos.length > 0 && (
               <div className="max-w-5xl mx-auto">
                 {/* Big Featured Image */}
-                <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group">
+                <div
+                  className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group"
+                  onClick={() => openLargeImage(0)}
+                >
                   <Image
                     fill
                     src={photos[0]}
@@ -230,7 +240,10 @@ export default function PhotoGallery() {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div
                       className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                      onClick={() => imageClicked(0)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        imageClicked(0);
+                      }}
                     >
                       <Upload size={28} className="text-white" />
                     </div>
@@ -243,11 +256,12 @@ export default function PhotoGallery() {
 
                 {/* Thumbnails Grid */}
                 {photos.length > 1 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
                     {photos.slice(1).map((p, idx) => (
                       <div
                         key={idx + 1}
                         className="relative w-full h-40 rounded-xl overflow-hidden shadow-md group"
+                        onClick={() => openLargeImage(idx+1)}
                       >
                         <Image
                           fill
@@ -256,28 +270,22 @@ export default function PhotoGallery() {
                           className="object-cover hover:scale-105 transition-transform duration-300"
                         />
 
-                        <input
-                          id={`imageUpload-${idx + 1}`}
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => handleImageChange(e, idx + 1)}
-                        />
-
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300  gap-1 bg-black/40">
                           <div
                             className="bg-orange-500 p-2 rounded-full cursor-pointer shadow-md"
-                            onClick={() => imageClicked(idx + 1)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              imageClicked(idx + 1);
+                            }}
                           >
                             <Upload size={22} className="text-white" />
                           </div>
                           <div
                             className="bg-orange-500 text-white p-2 rounded-full cursor-pointer shadow-md"
-                            onClick={
-                              photos.length > 2
-                                ? () => handleDeletePhoto(idx + 1)
-                                : () => {}
-                            }
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              photos.length > 2 && handleDeletePhoto(idx + 1);
+                            }}
                           >
                             <Trash size={22} className="text-white" />
                           </div>
@@ -303,6 +311,7 @@ export default function PhotoGallery() {
               <div
                 key={idx}
                 className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
+                onClick={() => openLargeImage(idx)}
               >
                 <Image
                   fill
@@ -315,13 +324,19 @@ export default function PhotoGallery() {
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
                   <div
                     className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => imageClicked(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      imageClicked(idx);
+                    }}
                   >
                     <Upload size={28} className="text-white" />
                   </div>
                   <div
                     className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
-                    onClick={() => handleDeletePhoto(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeletePhoto(idx);
+                    }}
                   >
                     <Trash size={28} className="text-white" />
                   </div>
@@ -345,6 +360,7 @@ export default function PhotoGallery() {
               <div
                 key={idx}
                 className="relative w-full h-48 sm:h-56 md:h-64 rounded-lg overflow-hidden shadow-md group"
+                onClick={() => openLargeImage(idx)}
               >
                 <Image
                   fill
@@ -355,13 +371,19 @@ export default function PhotoGallery() {
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
                   <div
                     className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => imageClicked(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      imageClicked(idx);
+                    }}
                   >
                     <Upload size={28} className="text-white" />
                   </div>
                   <div
                     className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
-                    onClick={() => handleDeletePhoto(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeletePhoto(idx);
+                    }}
                   >
                     <Trash size={28} className="text-white" />
                   </div>
@@ -399,6 +421,15 @@ export default function PhotoGallery() {
           setIsImageModalOpen(false);
         }}
       />
+
+      <LargeImageModal
+        isOpen={isLargeImageOpen}
+        images={photos}
+        currentIndex={largeImageIndex}
+        onClose={() => setIsLargeImageOpen(false)}
+        setCurrentIndex={setLargeImageIndex}
+      />
+
     </div>
   );
 }

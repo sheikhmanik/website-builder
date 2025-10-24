@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 import { useFont } from "../../store/FontContext";
+import LargeImageModal from "../../ui/LargeImageModal";
 
 type CustomButton = {
     id: number;
@@ -52,9 +54,17 @@ export default function HomepageGallery() {
     const galleryData = homepage?.data?.gallery;
 
     const { layout, header, subHeader, photos, buttons } = { ...fallbackHomepageGalleryData, ...galleryData };
+
+    const [isLargeImageOpen, setIsLargeImageOpen] = useState(false);
+    const [largeImageIndex, setLargeImageIndex] = useState(0);
+
+    function openLargeImage(index: number) {
+        setLargeImageIndex(index);
+        setIsLargeImageOpen(true);
+    }
     
     return (
-        <div className="container mx-auto text-[var(--text)] px-3">
+        <div className="container mx-auto text-[var(--text)] px-5">
 
             <div className="flex flex-col items-center justify-center">
                 <p
@@ -74,26 +84,30 @@ export default function HomepageGallery() {
             {photos.length > 0 && (
             <div className="max-w-5xl mx-auto">
                 {/* Big Featured Image */}
-                <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group">
-                <Image
-                    fill
-                    src={photos[0]}
-                    alt="Featured Photo"
-                    className="object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div
+                    className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group"
+                    onClick={() => openLargeImage(0)}
+                >
+                    <Image
+                        fill
+                        src={photos[0]}
+                        alt="Featured Photo"
+                        className="object-cover hover:scale-105 transition-transform duration-500"
+                    />
 
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent text-white p-4 text-lg">
-                    Featured Photo
-                </div>
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent text-white p-4 text-lg">
+                        Featured Photo
+                    </div>
                 </div>
 
                 {/* Thumbnails Grid */}
                 {photos.length > 1 && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
                     {photos.slice(1).map((p, idx) => (
                     <div
                         key={idx + 1}
                         className="relative w-full h-40 rounded-xl overflow-hidden shadow-md group"
+                        onClick={() => openLargeImage(idx+1)}
                     >
                         <Image
                             fill
@@ -114,8 +128,9 @@ export default function HomepageGallery() {
                 <div className="flex overflow-x-auto space-x-4 snap-x snap-mandatory pb-4 max-w-7xl">
                     {photos.map((p, idx) => (
                         <div
-                        key={idx}
-                        className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
+                            key={idx}
+                            className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
+                            onClick={() => openLargeImage(idx)}
                         >
                             <Image
                                 fill
@@ -134,6 +149,7 @@ export default function HomepageGallery() {
                         <div
                             key={idx}
                             className="relative w-full h-48 sm:h-56 md:h-64 rounded-lg overflow-hidden shadow-md group"
+                            onClick={() => openLargeImage(idx)}
                         >
                             <Image
                                 fill
@@ -151,8 +167,9 @@ export default function HomepageGallery() {
                     <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4">
                         {photos.map((p: string, idx: number) => (
                             <div
-                            key={idx}
-                            className="relative mb-3 break-inside-avoid group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                                key={idx}
+                                className="relative mb-3 break-inside-avoid group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                                onClick={() => openLargeImage(idx)}
                             >
                                 <Image
                                     src={p}
@@ -184,6 +201,14 @@ export default function HomepageGallery() {
             </div>
             
             </div>
+
+            <LargeImageModal
+                isOpen={isLargeImageOpen}
+                images={photos}
+                currentIndex={largeImageIndex}
+                onClose={() => setIsLargeImageOpen(false)}
+                setCurrentIndex={setLargeImageIndex}
+            />
 
         </div>
     )

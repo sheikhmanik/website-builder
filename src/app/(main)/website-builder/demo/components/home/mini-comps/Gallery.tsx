@@ -21,6 +21,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
+import LargeImageModal from "../../ui/LargeImageModal";
 
 type CustomButton = {
   id: number;
@@ -63,6 +64,14 @@ export default function HomepageGallery({
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
   const { updateSection } = usePageContent();
+
+  const [isLargeImageOpen, setIsLargeImageOpen] = useState(false);
+  const [largeImageIndex, setLargeImageIndex] = useState(0);
+  function openLargeImage(index: number) {
+    setLargeImageIndex(index);
+    setIsLargeImageOpen(true);
+  }
+
 
   function imageClicked(comp: number) {
     setIsImageModalOpen(true);
@@ -200,7 +209,7 @@ export default function HomepageGallery({
 
   return (
     <div
-      className="container mx-auto pt-15 px-3"
+      className="container mx-auto pt-15 px-5"
       style={{ color: theme["--text"] }}
     >
       
@@ -289,9 +298,12 @@ export default function HomepageGallery({
         {layout === 1 && (
           <>
             {photos.length > 0 && (
-              <div className="max-w-5xl mx-auto">
+              <div className="max-w-5xl mx-auto flex flex-col gap-4">
                 {/* Big Featured Image */}
-                <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group">
+                <div
+                  className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-xl group"
+                  onClick={() => openLargeImage(0)}
+                >
                   <Image
                     fill
                     src={photos[0]}
@@ -303,7 +315,10 @@ export default function HomepageGallery({
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div
                       className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                      onClick={() => imageClicked(0)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        imageClicked(0)
+                      }}
                     >
                       <Upload size={28} className="text-white" />
                     </div>
@@ -316,7 +331,7 @@ export default function HomepageGallery({
 
                 {/* Thumbnails Grid */}
                 {photos.length > 1 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {photos.slice(1).map((p, idx) => (
                       <div
                         key={idx + 1}
@@ -329,20 +344,23 @@ export default function HomepageGallery({
                           className="object-cover hover:scale-105 transition-transform duration-300"
                         />
 
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300  gap-1 bg-black/40">
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300  gap-1 bg-black/40"
+                        onClick={() => openLargeImage(idx+1)}>
                           <div
                             className="bg-orange-500 p-2 rounded-full cursor-pointer shadow-md"
-                            onClick={() => imageClicked(idx + 1)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              imageClicked(idx + 1)
+                            }}
                           >
                             <Upload size={22} className="text-white" />
                           </div>
                           <div
                             className="bg-orange-500 text-white p-2 rounded-full cursor-pointer shadow-md"
-                            onClick={
-                              photos.length > 2
-                                ? () => handleDeletePhoto(idx + 1)
-                                : () => {}
-                            }
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              photos.length > 2 && handleDeletePhoto(idx + 1);
+                            }}
                           >
                             <Trash size={22} className="text-white" />
                           </div>
@@ -368,6 +386,7 @@ export default function HomepageGallery({
               <div
                 key={idx}
                 className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
+                onClick={() => openLargeImage(idx)}
               >
                 <Image
                   fill
@@ -380,13 +399,19 @@ export default function HomepageGallery({
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
                   <div
                     className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => imageClicked(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      imageClicked(idx)
+                    }}
                   >
                     <Upload size={28} className="text-white" />
                   </div>
                   <div
                     className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
-                    onClick={() => handleDeletePhoto(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeletePhoto(idx)
+                    }}
                   >
                     <Trash size={28} className="text-white" />
                   </div>
@@ -410,6 +435,7 @@ export default function HomepageGallery({
               <div
                 key={idx}
                 className="relative w-full h-48 sm:h-56 md:h-64 rounded-lg overflow-hidden shadow-md group"
+                onClick={() => openLargeImage(idx)}
               >
                 <Image
                   fill
@@ -421,13 +447,19 @@ export default function HomepageGallery({
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 gap-1">
                   <div
                     className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => imageClicked(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      imageClicked(idx);
+                    }}
                   >
                     <Upload size={28} className="text-white" />
                   </div>
                   <div
                     className="bg-orange-500 text-white p-3 rounded-full cursor-pointer shadow-md"
-                    onClick={() => handleDeletePhoto(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeletePhoto(idx)
+                    }}
                   >
                     <Trash size={28} className="text-white" />
                   </div>
@@ -450,6 +482,7 @@ export default function HomepageGallery({
                 <div
                   key={idx}
                   className="relative mb-3 break-inside-avoid group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  onClick={() => openLargeImage(idx)}
                 >
                   <Image
                     src={p}
@@ -463,13 +496,19 @@ export default function HomepageGallery({
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity duration-300 rounded-xl">
                     <div
                       className="bg-orange-500 p-2 sm:p-3 rounded-full cursor-pointer shadow-md hover:scale-110 transition-transform"
-                      onClick={() => imageClicked(idx)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        imageClicked(idx)
+                      }}
                     >
                       <Upload size={22} className="text-white" />
                     </div>
                     <div
                       className="bg-orange-500 p-2 sm:p-3 rounded-full cursor-pointer shadow-md hover:scale-110 transition-transform"
-                      onClick={() => handleDeletePhoto(idx)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeletePhoto(idx)
+                      }}
                     >
                       <Trash size={22} className="text-white" />
                     </div>
@@ -508,6 +547,7 @@ export default function HomepageGallery({
             </div>
           ))}
         </div>
+
       </div>
 
       <EditModal
@@ -540,6 +580,15 @@ export default function HomepageGallery({
         setIsOpen={setIsButtonModification}
         handleDeleteButton={handleDeleteButton}
       />
+      
+      <LargeImageModal
+        isOpen={isLargeImageOpen}
+        images={photos}
+        currentIndex={largeImageIndex}
+        onClose={() => setIsLargeImageOpen(false)}
+        setCurrentIndex={setLargeImageIndex}
+      />
+
     </div>
   );
 }

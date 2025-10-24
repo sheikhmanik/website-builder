@@ -115,7 +115,7 @@ export default function Hero() {
   return (
     <>
       <div className="relative container mx-auto">
-        <div className="absolute top-15 right-4 flex bg-orange-500 rounded z-30">
+        <div className="absolute top-30 right-4 flex bg-orange-500 rounded z-30">
           {[
             {
               icon: <RotateCw size={15} />,
@@ -138,7 +138,7 @@ export default function Hero() {
       </div>
 
       {layout === 1 && (
-        <div className="relative w-full h-[350px] flex items-center justify-center">
+        <div className="relative w-full h-[450px] flex items-center justify-center">
           <Image
             fill
             src={image}
@@ -174,7 +174,7 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-10 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-10 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -186,7 +186,7 @@ export default function Hero() {
       )}
 
       {layout === 2 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[400px]">
           <Image
             fill
             src={image}
@@ -224,7 +224,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="absolute right-1/2 left-1/2 top-10 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-10 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
@@ -271,7 +271,7 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute right-1/2 left-1/2 top-10 flex items-center justify-center">
+          <div className="absolute right-1/2 left-1/2 bottom-30 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}
