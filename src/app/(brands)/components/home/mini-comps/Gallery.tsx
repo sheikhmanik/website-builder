@@ -92,6 +92,7 @@ export default function HomepageGallery() {
                         fill
                         src={photos[0]}
                         alt="Featured Photo"
+                        loading="eager"
                         className="object-cover hover:scale-105 transition-transform duration-500"
                     />
 
@@ -113,6 +114,7 @@ export default function HomepageGallery() {
                             fill
                             src={p}
                             alt={`Photo ${idx + 2}`}
+                            loading="eager"
                             className="object-cover hover:scale-105 transition-transform duration-300"
                         />
                     </div>
@@ -123,25 +125,6 @@ export default function HomepageGallery() {
             )}
             </>
             )}
-
-            {/* {layout === 2 && (
-                <div className="flex overflow-x-auto space-x-4 snap-x snap-mandatory pb-4 max-w-7xl">
-                    {photos.map((p, idx) => (
-                        <div
-                            key={idx}
-                            className="relative flex-shrink-0 w-72 h-96 rounded-xl overflow-hidden shadow-lg snap-center group"
-                            onClick={() => openLargeImage(idx)}
-                        >
-                            <Image
-                                fill
-                                src={p}
-                                alt={`Gallery Photo ${idx + 1}`}
-                                className="object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                        </div>
-                    ))}
-                </div>
-            )} */}
 
             {layout === 2 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -155,6 +138,7 @@ export default function HomepageGallery() {
                                 fill
                                 src={p}
                                 alt={`Gallery Photo ${idx + 1}`}
+                                loading="eager"
                                 className="object-cover hover:scale-105 transition-transform duration-300"
                             />
                         </div>
@@ -176,6 +160,7 @@ export default function HomepageGallery() {
                                     alt={`Gallery ${idx + 1}`}
                                     width={500}
                                     height={500}
+                                    loading="eager"
                                     className="w-full h-auto rounded-lg object-cover hover:scale-105 transition-transform duration-500"
                                 />
                             </div>

@@ -130,6 +130,7 @@ export default function ImageBoard({
                         alt="dummy"
                         width={400}
                         height={400}
+                        loading="eager"
                         className="w-full h-auto rounded-lg object-cover"
                       />
                     </div>
