@@ -28,11 +28,11 @@ export default function ImageBoard({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // if (file.size > 1024 * 1024) {
-    //   alert("File size must be less than 1 MB");
-    //   e.target.value = "";
-    //   return;
-    // }
+    if (file.size > 1024 * 1024) {
+      alert("File size must be less than 1 MB");
+      e.target.value = "";
+      return;
+    }
 
     const ext = "." + file.name.split(".").pop();
     try {
