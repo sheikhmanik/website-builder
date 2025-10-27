@@ -675,3 +675,15 @@ export const verifyOtp = async (
 
   return data;
 };
+
+export const getShareUrl = async (payload: {
+  userId: string;
+  profileId?: string;
+  restaurantId?: string;
+  offerId?: string;
+  postId?: string;
+  content: string;
+}) => {
+  const { data } = await API.post('/share/url/create', payload);
+  return data;
+};

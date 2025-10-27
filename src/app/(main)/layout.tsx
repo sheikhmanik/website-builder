@@ -17,6 +17,7 @@ import { DineinContextProvider } from "@/context/dinein_order";
 import { ThemeProvider } from "./website-builder/demo/components/theme/ThemeContext";
 import { ModalProvider } from "./website-builder/demo/components/store/Modal";
 import { RestaurantContextProvider } from "@/context/restaurant_context";
+import { CustomerContextProvider } from "@/context/customer_auth_context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,19 +64,21 @@ export default function RootLayout({
           <AlertProvider>
             <LocationContextProvider>
               <UserContextProvider>
-                <RestaurantContextProvider>
-                  <FirebaseContextProvider>
-                    <DineinContextProvider>
-                      <ModalProvider>
-                        <ThemeProvider>
-                          {!isSiteBuildeDemo && <WebsiteHeader />}
-                          <div className="w-full">{children}</div>
-                          {!isSiteBuildeDemo && <WebsiteFooter />}
-                        </ThemeProvider>
-                      </ModalProvider>
-                    </DineinContextProvider>
-                  </FirebaseContextProvider>
-                </RestaurantContextProvider>
+                <CustomerContextProvider>
+                  <RestaurantContextProvider>
+                    <FirebaseContextProvider>
+                      <DineinContextProvider>
+                        <ModalProvider>
+                          <ThemeProvider>
+                            {!isSiteBuildeDemo && <WebsiteHeader />}
+                            <div className="w-full">{children}</div>
+                            {!isSiteBuildeDemo && <WebsiteFooter />}
+                          </ThemeProvider>
+                        </ModalProvider>
+                      </DineinContextProvider>
+                    </FirebaseContextProvider>
+                  </RestaurantContextProvider>
+                </CustomerContextProvider>
               </UserContextProvider>
             </LocationContextProvider>
           </AlertProvider>

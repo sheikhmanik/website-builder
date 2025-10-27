@@ -27,6 +27,8 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
+import { useUser } from "@/context/customer_auth_context";
+import { getShareUrl } from "@/api";
 
 type CustomButton = {
   id: number;
@@ -41,10 +43,12 @@ export default function Referral({
   movePosition,
   deleteComponent,
 }: SectionProps) {
-  const [layout, setLayout] = useState<number>(1);
-  const { theme } = useTheme();
-  const { primary, secondary } = useFont();
 
+  const { theme } = useTheme();
+  const { secondary } = useFont();
+  const { userId, setPopupLogin } = useUser();
+  
+  const [layout, setLayout] = useState<number>(2);
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
@@ -87,12 +91,63 @@ export default function Referral({
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
 
   const [copied, setCopied] = useState(false);
-  const [referralLink, setReferralLink] = useState("https://yourapp.com/referral/MANIK");
+  const [referralLink, setReferralLink] = useState("https://yourapp.com/referral/dummy");
 
   const handleCopy = async () => {
+    if (!userId) {
+      setPopupLogin({
+        popLogin: true,
+        onComplete: (userId) => {
+          console.log("User logged in:", userId);
+        },
+      });
+      return;
+    }
     await navigator.clipboard.writeText(referralLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+  };
+  const handleShare = async () => {
+    if (!userId) {
+      setPopupLogin({
+        popLogin: true,
+        onComplete: (userId) => {
+          console.log("User logged in:", userId);
+        },
+      });
+      return;
+    }
+    try {
+      const response = await getShareUrl({
+        userId,
+        content: "website",
+        restaurantId: "cm2yr7k0b05lzu078hao7ngxv"
+      });
+      let shareUrl = response?.url || "";
+      if (!shareUrl) {
+        console.error("Share URL not found in response:", response);
+        return;
+      }
+
+      const currentHost = window.location.origin;
+      shareUrl = shareUrl.replace("fuvii.com", currentHost);
+
+      // Use Web Share API if available
+      if (navigator.share) {
+        await navigator.share({
+          title: "Check out my website!",
+          text: "Here’s something cool I built:",
+          url: shareUrl,
+        });
+      } else {
+        // Fallback — copy link to clipboard if Share API not supported
+        await navigator.clipboard.writeText(shareUrl);
+        alert("Share not supported on this browser. Link copied!");
+      }
+
+    } catch (error) {
+      console.error("Something went wrong..", error);
+    }
   };
 
   const { updateSection } = usePageContent();
@@ -175,15 +230,16 @@ export default function Referral({
       const homepage = res.data.find(
         (section: any) => section.sectionName === "homepage"
       );
-      const homeabout = homepage.data.referral;
+      const referralData = homepage.data.referral;
 
-      if (homeabout) {
-        setLayout(homeabout.layout);
-        setHeader(homeabout.header);
-        setSubHeader(homeabout.subHeader);
-        setImage(homeabout.image);
-        setImages(homeabout.images ?? []);
-        setButtons(homeabout.buttons);
+      if (referralData) {
+        setLayout(referralData.layout);
+        setHeader(referralData.header);
+        setSubHeader(referralData.subHeader);
+        setImage(referralData.image);
+        setImages(referralData.images ?? []);
+        setButtons(referralData.buttons);
+        setReferralLink(referralData.referralLink);
       }
     } catch (error: any) {
       if (error.response) {
@@ -212,8 +268,9 @@ export default function Referral({
       image,
       images,
       buttons,
+      referralLink,
     });
-  }, [layout, header, subHeader, image, images, buttons, dataFetched]);
+  }, [layout, header, subHeader, image, images, buttons, referralLink]);
 
   return (
     <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>
@@ -321,7 +378,7 @@ export default function Referral({
                 />
               </div>
               
-              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+              <div className={`${availableFonts[secondary].className} ${buttons?.length > 1 && "mt-3"} flex flex-wrap items-center justify-center gap-4`}>
                 {buttons.map((button) => (
                   <div key={button.id} className="relative">
                     <a
@@ -341,7 +398,7 @@ export default function Referral({
                 ))}
               </div>
 
-              <div className="w-full flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-4">
+              <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
                 {/* Textbox */}
                 <input
                   type="text"
@@ -351,7 +408,7 @@ export default function Referral({
                   onClick={() => handleEditClick("referralLink")}
                 />
 
-                {/* Buttons */}
+                {/* Copy & Share Buttons */}
                 <div className="flex items-center gap-2 relative">
                   <button
                     onClick={handleCopy}
@@ -361,7 +418,10 @@ export default function Referral({
                     Copy
                   </button>
 
-                  <button className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition">
+                  <button
+                    onClick={handleShare}
+                    className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition"
+                  >
                     <Share2 size={18} />
                     Share
                   </button>
@@ -381,7 +441,7 @@ export default function Referral({
 
       {layout === 2 && (
         <div className="pt-15">
-          <div className="relative container mx-auto w-full min-h-[400px] flex items-center justify-center py-10">
+          <div className="relative container mx-auto w-full min-h-[450px] flex items-center justify-center py-10">
             <Image
               fill
               src={image}
@@ -414,7 +474,7 @@ export default function Referral({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              <div className={`${buttons?.length > 1 && "mt-3"} flex flex-wrap items-center justify-center gap-4`}>
                 {buttons.map((button) => (
                   <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                     <a
@@ -432,6 +492,42 @@ export default function Referral({
                     </a>
                   </div>
                 ))}
+              </div>
+              <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
+                {/* Textbox */}
+                <input
+                  type="text"
+                  readOnly
+                  value={referralLink}
+                  className="w-full sm:flex-1 px-3 py-2 border rounded-md text-gray-700 bg-white cursor-text"
+                  onClick={() => handleEditClick("referralLink")}
+                />
+                
+                {/* Copy & Share Buttons */}
+                <div className="flex items-center gap-2 relative">
+                  <button
+                    onClick={handleCopy}
+                    className="flex items-center gap-1 bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 transition"
+                  >
+                    <Copy size={18} />
+                    Copy
+                  </button>
+
+                  <button
+                    onClick={handleShare}
+                    className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition"
+                  >
+                    <Share2 size={18} />
+                    Share
+                  </button>
+
+                  {/* Tooltip */}
+                  {copied && (
+                    <span className="absolute -top-8 left-2 bg-black text-white text-sm px-2 py-1 rounded-md">
+                      Copied!
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
             <div className="absolute inset-0 bg-black/40 rounded-2xl group">
@@ -477,7 +573,7 @@ export default function Referral({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              <div className={`${buttons?.length > 1 && "mt-3"} flex flex-wrap items-center justify-center gap-4`}>
                 {buttons.map((button) => (
                   <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
                     <a
@@ -495,6 +591,42 @@ export default function Referral({
                     </a>
                   </div>
                 ))}
+              </div>
+              <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
+                {/* Textbox */}
+                <input
+                  type="text"
+                  readOnly
+                  value={referralLink}
+                  className="w-full sm:flex-1 px-3 py-2 border rounded-md text-gray-700 bg-white cursor-text"
+                  onClick={() => handleEditClick("referralLink")}
+                />
+                
+                {/* Copy & Share Buttons */}
+                <div className="flex items-center gap-2 relative">
+                  <button
+                    onClick={handleCopy}
+                    className="flex items-center gap-1 bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 transition"
+                  >
+                    <Copy size={18} />
+                    Copy
+                  </button>
+
+                  <button
+                    onClick={handleShare}
+                    className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition"
+                  >
+                    <Share2 size={18} />
+                    Share
+                  </button>
+
+                  {/* Tooltip */}
+                  {copied && (
+                    <span className="absolute -top-8 left-2 bg-black text-white text-sm px-2 py-1 rounded-md">
+                      Copied!
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
             <div
@@ -534,7 +666,7 @@ export default function Referral({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+              <div className={`${availableFonts[secondary].className} ${buttons?.length > 1 && "mt-3"} flex flex-wrap items-center justify-center gap-4`}>
                 {buttons.map((button) => (
                   <div key={button.id} className="relative">
                     <a
@@ -552,6 +684,42 @@ export default function Referral({
                     </a>
                   </div>
                 ))}
+              </div>
+            </div>
+            <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
+              {/* Textbox */}
+              <input
+                type="text"
+                readOnly
+                value={referralLink}
+                className="w-full sm:flex-1 px-3 py-2 border rounded-md text-gray-700 bg-white cursor-text"
+                onClick={() => handleEditClick("referralLink")}
+              />
+              
+              {/* Copy & Share Buttons */}
+              <div className="flex items-center gap-2 relative">
+                <button
+                  onClick={handleCopy}
+                  className="flex items-center gap-1 bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 transition"
+                >
+                  <Copy size={18} />
+                  Copy
+                </button>
+
+                <button
+                  onClick={handleShare}
+                  className="flex items-center gap-1 bg-green-500 text-white px-3 py-2 rounded-md hover:bg-green-600 transition"
+                >
+                  <Share2 size={18} />
+                  Share
+                </button>
+
+                {/* Tooltip */}
+                {copied && (
+                  <span className="absolute -top-8 left-2 bg-black text-white text-sm px-2 py-1 rounded-md">
+                    Copied!
+                  </span>
+                )}
               </div>
             </div>
           </div>
