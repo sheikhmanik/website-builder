@@ -18,9 +18,10 @@ import { useUser } from "@/context/user_context";
 type Props = {
   onClose: () => void;
   onShowSignup: () => void;
+  inlineWindow?: boolean;
 };
 
-const WebLogin: FC<Props> = ({ onClose, onShowSignup }) => {
+const WebLogin: FC<Props> = ({ onClose, onShowSignup, inlineWindow }) => {
   const [loading, setLoading] = useState(false);
   const [useEmailLogin, setUseEmailLogin] = useState(true);
   //const [showPinBox, setShowPinBox] = useState(false);
@@ -109,13 +110,27 @@ const WebLogin: FC<Props> = ({ onClose, onShowSignup }) => {
   };
 
   return (
-    <div className="fixed w-full h-dvh bg-black/30 left-0 top-0 z-50">
+    <div
+      className={
+        inlineWindow
+          ? "w-full"
+          : "fixed w-full h-dvh bg-black/30 left-0 top-0 z-50"
+      }
+    >
       <div className="bg-white h-full overflow-auto w-[95%] max-w-[500px] mx-auto py-10 px-5">
-        <div className="flex flex-row items-center">
-          <h3 className="flex-1 text-lg font-bold">Login</h3>
-          <IoClose size={25} color="#000" onClick={() => onClose()} />
-        </div>
-        <p className="text-base font-medium text-center mt-7">
+        {!inlineWindow && (
+          <div className="flex flex-row items-center">
+            <h3 className="flex-1 text-lg font-bold">Login</h3>
+            <IoClose size={25} color="#000" onClick={() => onClose()} />
+          </div>
+        )}
+        <p
+          className={
+            inlineWindow
+              ? "text-base font-medium text-center"
+              : "text-base font-medium text-center mt-7"
+          }
+        >
           Don&apos;t have an account?{" "}
           <button
             onClick={() => onShowSignup()}
