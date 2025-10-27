@@ -36,6 +36,7 @@ import { useUser } from "@/context/customer_auth_context";
 import SetDeliveryLocation from "@/components/orderonline/delivery_location";
 import { getDistanceFromLatLonInKm } from "@/utils";
 import CartItemCard from "./cart_item_card";
+import Login from "@/components/customer_login";
 
 export default function Chatbot() {
   const [isClosed, setIsClosed] = useState(false);
@@ -51,6 +52,16 @@ export default function Chatbot() {
         url?: string;
       }[];
       menuItems?: RestaurantMenu;
+      source?: string;
+      bookingDetails?: {
+        bookingId: string;
+        pax: number;
+        bookTime: string;
+        restaurant: {
+          id: string;
+          address: string;
+        };
+      };
       type?: string;
       ui_type?: string;
     }[]
@@ -111,7 +122,7 @@ export default function Chatbot() {
   const kotQueue = useStateProvider((state) => state.kotQueue);
   const reserCart = useStateProvider((state) => state.reset);
   const { updatePayment, requestCheckout, requestCancelOrder } = useFirebase();
-  const { userId } = useUser();
+  const { userId, userName, setLogin } = useUser();
   const { Razorpay } = useRazorpay();
   const bookingState = useRef<any>({ stage: "idle", data: {} });
   const existingOrderScanned = useRef(false);
@@ -596,9 +607,10 @@ export default function Chatbot() {
         },
       },
       customer: {
-        customerId: "cust_1234",
-        name: "Azad",
-        phone: "9999999999",
+        customerId: userId,
+        id: userId,
+        name: userName,
+        phone: "",
       },
       booking_state: bookingState.current,
       message: chatMsg,
@@ -606,20 +618,82 @@ export default function Chatbot() {
 
     if (data?.response) {
       bookingState.current = data.booking_state;
-      setHistory((h) => [
-        ...h,
-        {
-          from: "bot",
-          message: data.response,
-          buttons: data.buttons,
-          ui_type: data.ui_type,
-          type: data.type,
-          time: new Date(),
-        },
-      ]);
-      setActiveComponent(data.ui_type ?? null);
-      if (data.type == "booking_progress" && data.ui_type == "guest_selector") {
-        loadTableBookingSettings();
+      if (data.type == "booking_success") {
+        setActiveComponent(null);
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message: "Congrats! Your booking has been confirmed",
+            ui_type: "booking_success",
+            bookingDetails: {
+              bookingId: data.debug_booking_response.item.bookingId,
+              bookTime: data.debug_booking_response.item.bookTime,
+              pax: data.debug_booking_response.item.pax,
+              restaurant: {
+                id: data.debug_booking_response.item.restaurant.id,
+                address: data.debug_booking_response.item.restaurant.address,
+              },
+            },
+            time: new Date(),
+          },
+        ]);
+      } else if (data.action == "await_customer_verification") {
+        // Prompt customer login
+        if (!userId) {
+          // setPopupLogin({
+          //   popLogin: true,
+          //   onComplete: () => {
+          //     setTimeout(() => {
+          //       sendChatToAI("user_verified");
+          //     }, 1000);
+          //   },
+          // });
+          setActiveComponent("login_window");
+          setTimeout(() => {
+            setHistory((h) => [
+              ...h,
+              {
+                from: "bot",
+                message: "Please provide your details",
+                type: "login_window",
+                time: new Date(),
+              },
+            ]);
+          }, 500);
+        } else {
+          setActiveComponent("confirm_booking");
+          setTimeout(() => {
+            setHistory((h) => [
+              ...h,
+              {
+                from: "bot",
+                message: "Please confirm your booking details",
+                ui_type: "confirm_booking",
+                time: new Date(),
+              },
+            ]);
+          }, 500);
+        }
+      } else {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message: data.response,
+            buttons: data.buttons,
+            ui_type: data.ui_type,
+            type: data.type,
+            time: new Date(),
+          },
+        ]);
+        setActiveComponent(data.ui_type ?? null);
+        if (
+          data.type == "booking_progress" &&
+          data.ui_type == "guest_selector"
+        ) {
+          loadTableBookingSettings();
+        }
       }
     }
     setProceeding(false);
@@ -714,6 +788,34 @@ export default function Chatbot() {
     } finally {
       setProceeding(false);
     }
+  };
+
+  // Get formatted booking date
+  const getFormattedBookingDate = () => {
+    if (bookingState.current?.data.date) {
+      const pts = bookingState.current.data.date.toString().split("-");
+      return format(
+        new Date(
+          parseInt(pts[0].toString()),
+          parseInt(pts[1].toString()) - 1,
+          parseInt(pts[2].toString())
+        ),
+        "dd-MM-yyyy"
+      );
+    }
+    return "";
+  };
+
+  const getFormattedBookingTime = () => {
+    if (bookingState.current?.data.time) {
+      const pts = bookingState.current.data.time.toString().split(":");
+      return (
+        intervalSlots[
+          parseInt(pts[0].toString()) * 60 + parseInt(pts[1].toString())
+        ] ?? ""
+      );
+    }
+    return "";
   };
 
   const initPayment = async () => {
@@ -896,7 +998,7 @@ export default function Chatbot() {
           />
         </div>
         <div
-          className="h-[420px] sm:h-[380px] overflow-auto bg-white p-3 flex flex-col gap-3"
+          className="h-[420px] sm:h-[380px] overflow-auto bg-white p-3 flex flex-col gap-3 relative"
           ref={chatWindow}
         >
           {history.map((h, idx) => (
@@ -1007,6 +1109,75 @@ export default function Chatbot() {
                     )}
                   </div>
                 )}
+                {h.ui_type == "booking_success" && (
+                  <div className="mt-2 flex flex-col gap-1.5 text-sm">
+                    <p>
+                      Booking ID: <strong>{h.bookingDetails?.bookingId}</strong>
+                    </p>
+                    <p>
+                      No. of guest(s): <strong>{h.bookingDetails?.pax}</strong>
+                    </p>
+                    <p>
+                      Date of visit:{" "}
+                      <strong>
+                        {h.bookingDetails?.bookTime &&
+                          format(
+                            new Date(h.bookingDetails?.bookTime),
+                            "dd-MM-yyyy"
+                          )}
+                      </strong>
+                    </p>
+                    <p>
+                      Time of visit:{" "}
+                      <strong>
+                        {h.bookingDetails?.bookTime &&
+                          format(
+                            new Date(h.bookingDetails.bookTime),
+                            "hh:mm a"
+                          )}
+                      </strong>
+                    </p>
+                    <p>
+                      Venue:{" "}
+                      <strong>{h.bookingDetails?.restaurant.address}</strong>
+                    </p>
+                  </div>
+                )}
+                {h.ui_type == "confirm_booking" &&
+                  activeComponent == "confirm_booking" && (
+                    <div className="mt-2 flex flex-col gap-1.5 text-sm">
+                      <p>
+                        No. of guest(s):{" "}
+                        <strong>{bookingState.current?.data.guests}</strong>
+                      </p>
+                      <p>
+                        Date of visit:{" "}
+                        <strong>{getFormattedBookingDate()}</strong>
+                      </p>
+                      <p>
+                        Time of visit:{" "}
+                        <strong>{getFormattedBookingTime()}</strong>
+                      </p>
+                      <p>
+                        Venue:{" "}
+                        <strong>
+                          {restaurant?.address ??
+                            "Landmark 5, 2nd Ave, RBI Quarters, Besant Nagar, Chennai, Tamil Nadu 600090, India"}
+                        </strong>
+                      </p>
+                      <button
+                        className="w-full bg-white text-black
+                     text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                        onClick={() => {
+                          setTimeout(() => {
+                            sendChatToAI("user_verified");
+                          }, 1000);
+                        }}
+                      >
+                        Confirm Booking
+                      </button>
+                    </div>
+                  )}
                 {h.ui_type == "set_delivery_location" && (
                   <button
                     className="w-full bg-white text-black
@@ -1171,6 +1342,21 @@ export default function Chatbot() {
                         onChooseOrderType: () => {
                           alert("Please choose an order type");
                         },
+                        onPromptLogin: () => {
+                          setActiveComponent("login_window");
+                          setTimeout(() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "bot",
+                                message: "Please provide your details",
+                                type: "login_window",
+                                source: "online_order",
+                                time: new Date(),
+                              },
+                            ]);
+                          }, 500);
+                        },
                       }}
                     />
                   ))}
@@ -1298,6 +1484,47 @@ export default function Chatbot() {
                   )}
                 </div>
               )}
+              {h.type == "login_window" &&
+                activeComponent == "login_window" && (
+                  <div className="w-full mt-5 border-solid border-[1px] border-[#ccc] rounded-md p-3">
+                    <Login
+                      onCancel={() => {}}
+                      onComplete={(userId: string) => {
+                        setLogin(userId);
+                        if (h.source == "online_order") {
+                          setActiveComponent(null);
+                          const catId = activeCategory;
+                          setActiveCategory(null);
+                          setTimeout(() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "bot",
+                                message: "Please continue your order",
+                                time: new Date(),
+                              },
+                            ]);
+                            setActiveCategory(catId);
+                          }, 500);
+                        } else {
+                          setActiveComponent("confirm_booking");
+                          setTimeout(() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "bot",
+                                message: "Please confirm your booking details",
+                                ui_type: "confirm_booking",
+                                time: new Date(),
+                              },
+                            ]);
+                          }, 500);
+                        }
+                      }}
+                      showAsPage={true}
+                    />
+                  </div>
+                )}
             </div>
           ))}
           {/* This invisible div acts as an anchor to scroll into view */}

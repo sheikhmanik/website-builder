@@ -382,16 +382,20 @@ const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
     <div
       className={`${
         showAsPage
-          ? "w-full"
+          ? "w-full relative"
           : "fixed w-full h-full bg-black/30 left-0 top-0 z-50"
       }`}
     >
-      <div className="w-full sm:w-[60%] h-full mx-auto relative">
+      <div
+        className={
+          showAsPage ? "w-full" : "w-full sm:w-[60%] h-full mx-auto relative"
+        }
+      >
         {profileId ? (
           <div
             className={`${
               showAsPage
-                ? "bg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                ? "bg-white w-full"
                 : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
             }`}
           >
@@ -440,7 +444,7 @@ const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
           <div
             className={`${
               showAsPage
-                ? "bbg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                ? "bg-white w-full"
                 : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
             }`}
           >
@@ -493,7 +497,7 @@ const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
           <div
             className={`${
               showAsPage
-                ? "bg-white w-full p-10 rounded-lg border-solid border-[#ccc] border-[1px]"
+                ? "bg-white w-full"
                 : "h-[80%] bg-white w-full absolute left-0 bottom-0 p-5"
             }`}
           >
@@ -579,7 +583,7 @@ const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
                   type="checkbox"
                   className="w-[20px] h-[20px]"
                 />
-                <p className="text-sm font-normal">
+                <p className="text-xs font-normal">
                   I accept the{" "}
                   <span
                     onClick={() => setShowTerms(true)}
@@ -609,6 +613,7 @@ const Login: FC<Props> = ({ onCancel, onComplete, showAsPage }) => {
         {showCodeSearch && (
           <CountryCodeSearchPopup
             items={countryCodes}
+            showAsPage={showAsPage}
             onClose={() => setShowCodeSearch(false)}
             onSelectItem={(item) => {
               setCode(item.value);

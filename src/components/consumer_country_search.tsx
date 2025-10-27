@@ -11,12 +11,14 @@ type Props = {
   items: SearchItem[];
   onSelectItem: (item: SearchItem) => void;
   onClose: () => void;
+  showAsPage?: boolean;
 };
 
 const CountryCodeSearchPopup: FC<Props> = ({
   items,
   onClose,
   onSelectItem,
+  showAsPage,
 }) => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
@@ -43,7 +45,13 @@ const CountryCodeSearchPopup: FC<Props> = ({
   }, [query]);
 
   return (
-    <div className="w-full h-dvh flex flex-col p-4 bg-white fixed left-0 top-0 z-50">
+    <div
+      className={
+        showAsPage
+          ? "w-full h-full flex flex-col bg-white absolute left-0 top-0 z-50"
+          : "w-full h-dvh flex flex-col p-4 bg-white fixed left-0 top-0 z-50"
+      }
+    >
       <div className="flex flex-row items-center gap-4">
         <IoArrowBackOutline size={25} color="#000" onClick={() => onClose()} />
         <div className="flex-1 flex flex-row items-center border-solid border-[1px] border-black/30 rounded-md">
