@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import axios from "axios";
 import { WebsiteDataProvider } from "../components/store/WebsiteDataContext";
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import {
   Noto_Sans,
   Lobster,
@@ -312,56 +312,16 @@ const themes: Record<string, Theme> = {
 };
 
 const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-noto-sans",
-});
-const lobster = Lobster({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-lobster",
-});
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-roboto",
-});
-const pacifico = Pacifico({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-pacifico",
-});
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-open-sans",
-});
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-lato",
-});
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-montserrat",
-});
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-poppins",
-});
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-oswald",
-});
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-raleway",
-});
+const notoSans = Noto_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-noto-sans" });
+const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font-lobster" });
+const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-roboto" });
+const pacifico = Pacifico({ subsets: ["latin"], weight: ["400"], variable: "--font-pacifico" });
+const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-open-sans" });
+const lato = Lato({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-lato" });
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-montserrat" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-poppins" });
+const oswald = Oswald({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-oswald" });
+const raleway = Raleway({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-raleway" });
 
 const availableFonts: any = {
   PlayfairDisplay: playfairDisplay,
