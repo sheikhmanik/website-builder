@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { getS3UploadUrl, uploadFileToS3 } from "../utils/s3Upload"; // Make sure these are imported
 import imgUrl from "../../uploaded-image-urls.json";
+import imageCompression from "browser-image-compression";
 
 interface ImageBoardProps {
   isOpen: boolean;
@@ -27,11 +28,24 @@ export default function ImageBoard({
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    let imageFile = file;
 
-    if (file.size > 1024 * 1024) {
-      alert("File size must be less than 1 MB");
-      e.target.value = "";
-      return;
+    if (file.size > 500 * 1024) {
+      try {
+        const options = {
+          maxSizeMB: 0.5, // Target below 500 KB
+          maxWidthOrHeight: 1920, // Optional resize
+          useWebWorker: true,
+        };
+        imageFile = await imageCompression(file, options);
+        console.log(
+          `Compressed from ${(file.size / 1024).toFixed(1)} KB → ${(imageFile.size / 1024).toFixed(1)} KB`
+        );
+      } catch (err) {
+        console.error("Compression failed:", err);
+        alert("Image compression failed. Please try again.");
+        return;
+      }
     }
 
     const ext = "." + file.name.split(".").pop();
@@ -42,7 +56,7 @@ export default function ImageBoard({
         const imageUrl = await uploadFileToS3(
           uploadUrl.url,
           `${uploadUrl.fileName}${ext}`,
-          file
+          imageFile
         );
 
         setUploadedImage(imageUrl); // Show thumbnail preview
@@ -129,7 +143,7 @@ export default function ImageBoard({
           {upload && (
             <div className="flex-1 flex flex-col items-center justify-center border rounded-lg p-2 shrink-0">
               <h3 className="text-sm font-medium mb-2">
-                Upload image less than 1 mb
+                Upload image less than 500 kb (Recommended)
               </h3>
               <label className="cursor-pointer text-blue-600 underline">
                 <input

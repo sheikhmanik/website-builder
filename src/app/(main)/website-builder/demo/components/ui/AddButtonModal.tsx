@@ -485,9 +485,10 @@ export default function AddButtonModal({
                       <img src="/images/img-icon.png" alt="" className="w-5 p-[1px]" />
                     </div>
                     <div className="flex flex-col gap-2 w-full">
+                      <div className="w-full h-12 flex items-center justify-center text-xs">text</div>
+                      {/* <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
                       <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
-                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
-                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-3 border border-gray-400 rounded-lg"></div> */}
                     </div>
                   </div>
                 </div>
