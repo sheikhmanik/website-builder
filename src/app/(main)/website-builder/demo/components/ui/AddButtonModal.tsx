@@ -431,7 +431,9 @@ export default function AddButtonModal({
                       <img src="/images/img-icon.png" alt="" className="w-5 p-[1px]" />
                     </div>
                     <div className="flex flex-col w-1/2">
-                      <div className="w-full h-24 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-24 border border-gray-400 rounded-lg flex items-center justify-center">
+                        <p className="text-xs">text</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -451,7 +453,9 @@ export default function AddButtonModal({
                     }}
                   >
                     <div className="flex flex-col w-1/2">
-                      <div className="w-full h-24 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-24 border border-gray-400 rounded-lg flex items-center justify-center">
+                        <p className="text-xs">text</p>
+                      </div>
                     </div>
                     <div className="w-1/2 h-24 border border-gray-400 rounded-tr-lg rounded-br-lg bg-gray-100 flex items-center justify-center">
                       <img src="/images/img-icon.png" alt="" className="w-5 p-[1px]" />
@@ -477,7 +481,9 @@ export default function AddButtonModal({
                       <img src="/images/img-icon.png" alt="" className="w-5 p-[1px]" />
                     </div>
                     <div className="flex flex-col w-full">
-                      <div className="w-full h-12 border border-gray-400 rounded-lg"></div>
+                      <div className="w-full h-12 border border-gray-400 rounded-lg flex items-center justify-center">
+                        <p className="text-xs">text</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -498,7 +504,9 @@ export default function AddButtonModal({
                   >
                     <div className="w-full h-24 border border-gray-400 rounded-lg bg-gray-100 p-2 flex items-center justify-center">
                       <div className="flex flex-col w-full">
-                        <div className="w-full h-20 border border-gray-400 rounded-lg"></div>
+                        <div className="w-full h-20 border border-gray-400 rounded-lg flex items-center justify-center">
+                          <p className="text-xs">text</p>
+                        </div>
                       </div>
                     </div>
                   </div>
