@@ -5,7 +5,7 @@ import { useWebsiteData } from "../store/WebsiteDataContext";
 import axios from "axios";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { format } from "date-fns";
+import { differenceInHours, format } from "date-fns";
 import {
   BookingSetting,
   createOrderInput,
@@ -101,6 +101,8 @@ export default function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const chatWindow = useRef<HTMLDivElement | null>(null);
   const groupId = useStateProvider((state) => state.groupId);
+  const cartDate = useStateProvider((state) => state.cartDate);
+  const setConnCartDate = useStateProvider((state) => state.setCartDate);
   const orderType = useStateProvider((state) => state.orderType);
   const setOrderType = useStateProvider((state) => state.setOrderType);
   const cartTotal = useStateProvider((state) => state.total);
@@ -108,10 +110,11 @@ export default function Chatbot() {
   const cartItems = useStateProvider((state) => state.items);
   const kotQueue = useStateProvider((state) => state.kotQueue);
   const reserCart = useStateProvider((state) => state.reset);
-  const { updatePayment, requestCheckout } = useFirebase();
+  const { updatePayment, requestCheckout, requestCancelOrder } = useFirebase();
   const { userId } = useUser();
   const { Razorpay } = useRazorpay();
   const bookingState = useRef<any>({ stage: "idle", data: {} });
+  const existingOrderScanned = useRef(false);
   const finaltotal = useStateProvider(
     (state) =>
       state.total +
@@ -216,6 +219,47 @@ export default function Chatbot() {
     }
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
+
+  // Check cart already exists
+  useEffect(() => {
+    if (groupId && cartDate && !existingOrderScanned.current) {
+      existingOrderScanned.current = true;
+      const hoursDiff = differenceInHours(new Date(), new Date(cartDate));
+      if (hoursDiff >= 2) {
+        // Show running order
+        setTimeout(() => {
+          setHistory((h) => [
+            ...h,
+            {
+              from: "bot",
+              message:
+                "You have an existing order. How do you want to proceed?",
+              ui_type: "running_order_detected",
+              time: new Date(),
+            },
+          ]);
+        }, 1000);
+      } else {
+        setConnCartDate(null);
+        setTimeout(() => {
+          setHistory((h) => [
+            ...h,
+            {
+              from: "bot",
+              message: `${orderType.toUpperCase()} order`,
+              time: new Date(),
+            },
+            {
+              from: "bot",
+              message: "Your cart",
+              ui_type: "show_cart",
+              time: new Date(),
+            },
+          ]);
+        }, 1000);
+      }
+    }
+  }, [groupId, cartDate]);
 
   const isToday = useMemo(() => {
     return (
@@ -980,6 +1024,92 @@ export default function Chatbot() {
                     Confirm
                   </button>
                 )}
+                {h.ui_type == "running_order_detected" && (
+                  <div>
+                    <p className="text-sm underline mt-2">
+                      Items in your existing cart
+                    </p>
+                    <div className="flex flex-col gap-1">
+                      {Object.values(cartItems).map((mi) => (
+                        <p
+                          key={mi.ref}
+                          className="text-sm text-white capitalize"
+                        >
+                          {mi.item.name.toLowerCase()} x {mi.quantity}
+                        </p>
+                      ))}
+                    </div>
+                    <p className="text-base text-white mt-2">
+                      Total Amount: ₹{cartTotal}
+                    </p>
+                    <button
+                      className="w-full bg-white text-black
+                     text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        setConnCartDate(null);
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "bot",
+                            message: "Your cart",
+                            ui_type: "show_cart",
+                            time: new Date(),
+                          },
+                        ]);
+                      }}
+                    >
+                      Continue with exiting order
+                    </button>
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={async () => {
+                        const resp = confirm(
+                          "Do you want to cancel your existing order?"
+                        );
+
+                        if (resp) {
+                          await requestCancelOrder();
+                          setConnCartDate(null);
+                          setOrderType("");
+                          setHistory((h) => [
+                            ...h,
+                            {
+                              from: "bot",
+                              message: "Your exiting order has been cancelled",
+                              time: new Date(),
+                            },
+                            {
+                              from: "bot",
+                              message: "Choose an option below",
+                              time: new Date(),
+                              ui_type: "show_actions",
+                              buttons: [
+                                {
+                                  id: "takeout",
+                                  label: "Takeout",
+                                },
+                                {
+                                  id: "delivery",
+                                  label: "Delivery",
+                                },
+                                {
+                                  id: "booking",
+                                  label: "Book a Table",
+                                },
+                                {
+                                  id: "review",
+                                  label: "Write a Review",
+                                },
+                              ],
+                            },
+                          ]);
+                        }
+                      }}
+                    >
+                      Cancel the existing order
+                    </button>
+                  </div>
+                )}
                 {h.ui_type == "confirm_delivery_address" && (
                   <div>
                     <button
@@ -1182,6 +1312,7 @@ export default function Chatbot() {
           </div>
         )}
         {["takeout", "delivery"].includes(orderType) &&
+          !cartDate &&
           activeComponent != "delivery_address" && (
             <div className="flex flex-row bg-white p-3 gap-2 border-solid border-t-black/50 border-t-[1px]">
               <button

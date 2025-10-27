@@ -78,6 +78,7 @@ const FirebaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const restaurantName = useStateProvider((state) => state.restaurantName);
   const posOrderId = useStateProvider((state) => state.posOrderId);
   const setGroupId = useStateProvider((state) => state.setGroupId);
+  const setConnCartDate = useStateProvider((state) => state.setCartDate);
   const setRestaurantId = useStateProvider((state) => state.setRestaurantId);
   const setBrandId = useStateProvider((state) => state.setBrandId);
   const setRestaurantName = useStateProvider(
@@ -318,6 +319,7 @@ const FirebaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
     const resp = await getConnections(userId);
     if (resp && resp.groupId) {
       setGroupId(resp.groupId);
+      setConnCartDate(resp.createdAt);
       setRestaurantId(resp.restaurantId);
       setBrandId(resp.brandId);
       setRestaurantName(resp.restaurantName);
@@ -354,6 +356,7 @@ const FirebaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
     if (resp && resp.groupId) {
       setGroupId(resp.groupId);
+      setConnCartDate(resp.createdAt);
       setRestaurantId(restaurantId);
       setBrandId(brandId);
       setRestaurantName(restaurantName);
