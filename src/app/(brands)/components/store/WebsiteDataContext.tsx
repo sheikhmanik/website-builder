@@ -8,6 +8,7 @@ import {
   ReactNode,
 } from "react";
 import axios from "axios";
+import { notFound } from "next/navigation";
 
 interface WebsiteDataContextType {
   data: any | null;
@@ -57,6 +58,10 @@ export const WebsiteDataProvider = ({
   useEffect(() => {
     fetchWebsiteData();
   }, [brandslug]);
+
+  if (!loading && (!data || (data?.length ?? 0) == 0)) {
+    return notFound();
+  }
 
   return (
     <WebsiteDataContext.Provider value={{ data, loading, error }}>

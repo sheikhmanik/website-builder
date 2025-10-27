@@ -14,6 +14,7 @@ const offerSortOrder: Record<string, number> = {
 
 const stateProvider = (set: any, get: any) => ({
   groupId: -1,
+  cartDate: "",
   restaurantId: "",
   restaurantName: "",
   restaurantLocation: "",
@@ -76,6 +77,8 @@ const stateProvider = (set: any, get: any) => ({
   },
   // Update actions
   setGroupId: (groupId: number) => set(() => ({ groupId: groupId })),
+  setCartDate: (connCartDate: string | null) =>
+    set(() => ({ cartDate: connCartDate })),
   setRestaurantId: (restaurantId: string) =>
     set(() => ({ restaurantId: restaurantId })),
   setRestaurantName: (restaurantName: string) =>
