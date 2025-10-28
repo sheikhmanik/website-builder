@@ -248,7 +248,7 @@ export default function FAQ({
     setLayout(data.layout);
     setHeader(data.header);
     setFaqs(data.faqs || []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

@@ -247,7 +247,7 @@ export default function Referral({
     setSubHeader(data.subHeader);
     setImage(data.image);
     setImages(data.images ?? []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
     setReferralLink(data.referralLink);
   }, [homepageDataFetched, homepageData]);
 

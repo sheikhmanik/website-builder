@@ -147,7 +147,7 @@ export default function Commitment({
     setSubHeader(data.subHeader);
     setImage(data.image);
     setImages(data.images ?? []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

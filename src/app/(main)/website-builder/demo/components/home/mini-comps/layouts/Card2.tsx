@@ -125,7 +125,7 @@ export default function CardTwo({
   
     setImageSrc(data.imageSrc);
     setText(data.text);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

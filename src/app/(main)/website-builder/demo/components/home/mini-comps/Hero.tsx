@@ -133,53 +133,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     setEditingImageId(id);
   }
 
-  const [loading, setLoading] = useState(true);
-  // async function fetchHomepageHeroData() {
-  //   try {
-  //     const slug = window.localStorage.getItem("website_slug");
-  //     const res = await axios.post(
-  //       "https://api.fuvii.com/website/draft/get",
-  //       {
-  //         slug,
-  //       },
-  //       {
-  //         headers: { "Content-Type": "application/json" },
-  //       }
-  //     );
-
-  //     const homepage = res.data.find(
-  //       (section: any) => section.sectionName === "homepage"
-  //     );
-  //     const homepageHeroData = homepage.data.hero;
-
-  //     if (homepageHeroData) {
-  //       setLayout(homepageHeroData.layout);
-  //       setHeader(homepageHeroData.header);
-  //       setSubHeader(homepageHeroData.subHeader);
-  //       setImage(homepageHeroData.image);
-  //       setImages(homepageHeroData.images ?? []);
-  //       setButtons(homepageHeroData.buttons);
-  //     }
-  //   } catch (error: any) {
-  //     if (error.response) {
-  //       console.error(
-  //         "Error fetching data:",
-  //         `Status: ${error.response.status}, Response:`,
-  //         error.response.data
-  //       );
-  //     } else {
-  //       console.error("Error fetching data:", error.message);
-  //     }
-  //   } finally {
-  //     setLoading(false);
-  //     setDataFetched(true);
-  //   }
-  // }
-
-  // useEffect(() => {
-  //   fetchHomepageHeroData();
-  // }, []);
-
   useEffect(() => {
     if (!homepageDataFetched || !homepageData) return;
   
@@ -192,7 +145,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     setSubHeader(data.subHeader);
     setImage(data.image);
     setImages(data.images ?? []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
@@ -207,397 +160,471 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     });
   }, [layout, header, subHeader, image, images, buttons]);
 
-  // if (!dataFetched && loading) return null;
-  
-  // if (dataFetched && !loading) {
-    return (
-      <div className="">
-        
-        <div className="relative container mx-auto">
-          <div className="absolute top-24 sm:top-32 right-3 flex bg-orange-500 rounded z-30">
-            {[
-              {
-                icon: <RotateCw size={15} />,
-                tooltip: "Regenerate",
-                onClick: regenerate,
-              },
-              {
-                icon: <FilePlus2 size={15} />,
-                tooltip: "Add Section",
-                onClick: () => openModalButton(),
-              },
-              {
-                icon: <WandSparkles size={15} />,
-                tooltip: "Edit With Ai",
-                onClick: () => console.log("This button is for Ai"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
-              },
-            ].map(({ icon, tooltip, onClick }, idx) => (
-              <button
-                key={idx}
-                onClick={onClick}
-                className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
-              >
-                {icon}
-                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                  {tooltip}
-                </span>
-              </button>
-            ))}
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const timer = setTimeout(() => setReady(true), 50);
+      return () => clearTimeout(timer);
+    }
+  }, [homepageDataFetched]);
+
+  if (!homepageDataFetched || !ready) {
+    return null;
+  }
+
+  return (
+    <div className="">
+      
+      <div className="relative container mx-auto">
+        <div className="absolute top-24 sm:top-32 right-3 flex bg-orange-500 rounded z-30">
+          {[
+            {
+              icon: <RotateCw size={15} />,
+              tooltip: "Regenerate",
+              onClick: regenerate,
+            },
+            {
+              icon: <FilePlus2 size={15} />,
+              tooltip: "Add Section",
+              onClick: () => openModalButton(),
+            },
+            {
+              icon: <WandSparkles size={15} />,
+              tooltip: "Edit With Ai",
+              onClick: () => console.log("This button is for Ai"),
+            },
+            {
+              icon: <Plus size={15} />,
+              tooltip: "Add Button",
+              onClick: () => handleAddButton(),
+            },
+          ].map(({ icon, tooltip, onClick }, idx) => (
+            <button
+              key={idx}
+              onClick={onClick}
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+            >
+              {icon}
+              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                {tooltip}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {layout === 1 && (
+        <div className="relative w-full h-[calc(100vh+50px)]" >
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute top-32 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
+            <div className="relative group px-8">
+              <h1
+                className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group px-8">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-white text-center`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute bottom-52 left-1/2 -translate-x-1/2 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
           </div>
         </div>
-  
-        {layout === 1 && (
-          <div className="relative w-full h-[calc(100vh+50px)]" >
-            <Image
-              fill
-              src={image}
-              alt="Testimonial Image"
-              className="w-full h-full object-cover"
-            />
-  
-            <div className="absolute top-32 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
-              <div className="relative group px-8">
-                <h1
-                  className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
-                  onClick={() => handleEditClick("header")}
-                  dangerouslySetInnerHTML={{ __html: header }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
-              </div>
-              <div className="relative group px-8">
-                <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-white text-center`}
-                  onClick={() => handleEditClick("subHeader")}
-                  dangerouslySetInnerHTML={{ __html: subHeader }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("subHeader")}
-                />
-              </div>
-  
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                    <a
-                      style={{
-                        backgroundColor: button.bgColor,
-                        color: button.textColor,
-                      }}
-                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      onClick={() => {
-                        setIsButtonModification(true);
-                        setEditingButtonId(button.id);
-                      }}
-                    >
-                      {button.text}
-                    </a>
-                  </div>
-                ))}
-              </div>
+      )}
+
+      {layout === 2 && (
+        <div className="relative w-full h-[450px]">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+
+          <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3 pb-5">
+            <div className="relative group">
+              <p
+                className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-white p-1`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={22}
+                className="absolute -top-6 left-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
             </div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                onClick={() => setIsImageModalOpen(true)}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
+
+            <div className="relative group">
+              <p
+                className={`${availableFonts[secondary].className} text-xl sm:text-2xl font-bold max-w-4xl border border-transparent hover:border-dashed hover:border-white p-1`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={22}
+                className="absolute -top-6 left-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-start gap-4">
+              {buttons.map((button) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
-        )}
-  
-        {layout === 2 && (
-          <div className="relative w-full h-[450px]">
-            <Image
-              fill
-              src={image}
-              alt="Testimonial Image"
-              className="w-full h-full object-cover"
-            />
-  
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-  
-            <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3 pb-5">
-              <div className="relative group">
-                <p
-                  className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-white p-1`}
-                  onClick={() => handleEditClick("header")}
-                  dangerouslySetInnerHTML={{ __html: header }}
-                />
-                <SquarePen
-                  size={22}
-                  className="absolute -top-6 left-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
-              </div>
-  
-              <div className="relative group">
-                <p
-                  className={`${availableFonts[secondary].className} text-xl sm:text-2xl font-bold max-w-4xl border border-transparent hover:border-dashed hover:border-white p-1`}
-                  onClick={() => handleEditClick("subHeader")}
-                  dangerouslySetInnerHTML={{ __html: subHeader }}
-                />
-                <SquarePen
-                  size={22}
-                  className="absolute -top-6 left-0 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("subHeader")}
-                />
-              </div>
-  
-              <div className="flex flex-wrap items-start gap-4">
-                {buttons.map((button) => (
-                  <div key={button.id} className="relative">
-                    <a
-                      style={{
-                        backgroundColor: button.bgColor,
-                        color: button.textColor,
-                      }}
-                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      onClick={() => {
-                        setIsButtonModification(true);
-                        setEditingButtonId(button.id);
-                      }}
-                    >
-                      {button.text}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-  
-            <div className="absolute right-1/2 left-1/2 top-30 sm:top-36 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                onClick={() => setIsImageModalOpen(true)}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
-            </div>
-          </div>
-        )}
-  
-        {layout === 3 && (
-          <div className="relative w-full h-[450px] flex items-center justify-center">
-            <Image
-              fill
-              src={image}
-              alt="Image"
-              className="w-full h-full object-cover"
-            />
-  
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-  
-            <div className="absolute z-10 bg-black/50 backdrop-blur-md rounded-2xl p-6 text-center max-w-lg mx-auto">
-              <div className="relative group">
-                <h1
-                  className={`${availableFonts[primary].className} text-orange-400 text-lg font-semibold border border-transparent hover:border-dashed hover:border-gray-300`}
-                  onClick={() => handleEditClick("header")}
-                  dangerouslySetInnerHTML={{ __html: header }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
-              </div>
-              <div className="relative group">
-                <h2
-                  className={`${availableFonts[secondary].className} text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300`}
-                  onClick={() => handleEditClick("subHeader")}
-                  dangerouslySetInnerHTML={{ __html: subHeader }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("subHeader")}
-                />
-              </div>
-  
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
-                {buttons.map((button) => (
-                  <div key={button.id} className="relative">
-                    <a
-                      style={{
-                        backgroundColor: button.bgColor,
-                        color: button.textColor,
-                      }}
-                      className={`${availableFonts[secondary].className} px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer`}
-                      onClick={() => {
-                        setIsButtonModification(true);
-                        setEditingButtonId(button.id);
-                      }}
-                    >
-                      {button.text}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="absolute right-1/2 left-1/2 bottom-5 sm:bottom-10 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                onClick={() => setIsImageModalOpen(true)}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
-            </div>
-          </div>
-        )}
-  
-        {layout === 4 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-            <Image
-              fill
-              src={image}
-              alt="Testimonial Image"
-              className="w-full h-full object-cover"
-            />
+
+          <div className="absolute right-1/2 left-1/2 top-30 sm:top-36 flex items-center justify-center">
             <div
-              style={{
-                backgroundColor: theme["--card"],
-                color: theme["--card-text"],
-              }}
-              className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5"
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
             >
-              <div className="relative group">
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 3 && (
+        <div className="relative w-full h-[450px] flex items-center justify-center">
+          <Image
+            fill
+            src={image}
+            alt="Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+
+          <div className="absolute z-10 bg-black/50 backdrop-blur-md rounded-2xl p-6 text-center max-w-lg mx-auto">
+            <div className="relative group">
+              <h1
+                className={`${availableFonts[primary].className} text-orange-400 text-lg font-semibold border border-transparent hover:border-dashed hover:border-gray-300`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group">
+              <h2
+                className={`${availableFonts[secondary].className} text-xl font-bold text-white mt-1 border border-transparent hover:border-dashed hover:border-gray-300`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+              {buttons.map((button) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className={`${availableFonts[secondary].className} px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer`}
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute right-1/2 left-1/2 bottom-5 sm:bottom-10 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 4 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+          <div
+            style={{
+              backgroundColor: theme["--card"],
+              color: theme["--card-text"],
+            }}
+            className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5"
+          >
+            <div className="relative group">
+              <h1
+                className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-white`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 5 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs text-white">
+            <div className="relative group">
+              <h1
+                className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1`}
+                onClick={() => handleEditClick("header")}
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
+            </div>
+            <div className="relative group">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-black`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
+            <div
+              className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+              onClick={() => setIsImageModalOpen(true)}
+            >
+              <Upload size={28} className="text-white" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 6 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
+            <div className="relative group px-8">
+              <div className="border-b pb-3">
                 <h1
-                  className={`${availableFonts[primary].className} text-emerald-900 text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                   onClick={() => handleEditClick("header")}
                   dangerouslySetInnerHTML={{ __html: header }}
                 />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
               </div>
-              <div className="relative group">
-                <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold text-green-900 border border-transparent hover:border-dashed hover:border-white`}
-                  onClick={() => handleEditClick("subHeader")}
-                  dangerouslySetInnerHTML={{ __html: subHeader }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("subHeader")}
-                />
-              </div>
-  
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                    <a
-                      style={{
-                        backgroundColor: button.bgColor,
-                        color: button.textColor,
-                      }}
-                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      onClick={() => {
-                        setIsButtonModification(true);
-                        setEditingButtonId(button.id);
-                      }}
-                    >
-                      {button.text}
-                    </a>
-                  </div>
-                ))}
-              </div>
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("header")}
+              />
             </div>
-            <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                onClick={() => setIsImageModalOpen(true)}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
+            <div className="relative group px-8">
+              <h2
+                className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
+                onClick={() => handleEditClick("subHeader")}
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+              <SquarePen
+                size={24}
+                className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                onClick={() => handleEditClick("subHeader")}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button) => (
+                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    onClick={() => {
+                      setIsButtonModification(true);
+                      setEditingButtonId(button.id);
+                    }}
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
-        )}
-  
-        {layout === 5 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-            <Image
-              fill
-              src={image}
-              alt="Testimonial Image"
-              className="w-full h-full object-cover"
-            />
-  
-            <div className="absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs text-white">
-              <div className="relative group">
-                <h1
-                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-black p-1`}
-                  onClick={() => handleEditClick("header")}
-                  dangerouslySetInnerHTML={{ __html: header }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("header")}
-                />
-              </div>
-              <div className="relative group">
-                <h2
-                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-black`}
-                  onClick={() => handleEditClick("subHeader")}
-                  dangerouslySetInnerHTML={{ __html: subHeader }}
-                />
-                <SquarePen
-                  size={24}
-                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                  onClick={() => handleEditClick("subHeader")}
-                />
-              </div>
-  
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                    <a
-                      style={{
-                        backgroundColor: button.bgColor,
-                        color: button.textColor,
-                      }}
-                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      onClick={() => {
-                        setIsButtonModification(true);
-                        setEditingButtonId(button.id);
-                      }}
-                    >
-                      {button.text}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
-              <div
-                className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                onClick={() => setIsImageModalOpen(true)}
-              >
-                <Upload size={28} className="text-white" />
-              </div>
-            </div>
-          </div>
-        )}
-  
-        {layout === 6 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
+          {/* <div className="absolute inset-0" style={{ backgroundColor: theme["--button-bg"] }} ></div> */}
+          <div className="absolute inset-0 bg-green-600"></div>
+        </div>
+      )}
+
+      {layout === 7 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div
+            style={{
+              background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
+            }}
+            className="absolute inset-0 group"
+          ></div>
+
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
+            <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
               <div className="relative group px-8">
-                <div className="border-b pb-3">
+                <div className="border-b-2 pb-3">
                   <h1
                     className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                     onClick={() => handleEditClick("header")}
@@ -622,7 +649,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
-  
+
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
                   <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
@@ -643,453 +670,388 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 ))}
               </div>
             </div>
-            {/* <div className="absolute inset-0" style={{ backgroundColor: theme["--button-bg"] }} ></div> */}
-            <div className="absolute inset-0 bg-green-600"></div>
-          </div>
-        )}
-  
-        {layout === 7 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div
-              style={{
-                background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
-              }}
-              className="absolute inset-0 group"
-            ></div>
-  
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
-              <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
-                <div className="relative group px-8">
-                  <div className="border-b-2 pb-3">
-                    <h1
-                      className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
-                      onClick={() => handleEditClick("header")}
-                      dangerouslySetInnerHTML={{ __html: header }}
+            <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
+              {images.map((img, index) => {
+                
+                // Slightly tilt first and last image
+                const rotation = index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
+
+                return (
+                  <div
+                    key={img.id}
+                    className={`relative w-[110px] h-[150px] sm:w-[180px] sm:h-[250px] md:w-[220px] md:h-[300px] lg:w-[290px] lg:h-[350px] transform ${rotation} transition-transform duration-500`}
+                  >
+                    <Image
+                      alt=""
+                      src={img.src}
+                      width={300}
+                      height={500}
+                      className="absolute inset-0 w-full h-full object-cover rounded-lg sm:rounded-xl lg:rounded-2xl shadow-xl"
                     />
-                  </div>
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("header")}
-                  />
-                </div>
-                <div className="relative group px-8">
-                  <h2
-                    className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white text-center max-w-4xl`}
-                    onClick={() => handleEditClick("subHeader")}
-                    dangerouslySetInnerHTML={{ __html: subHeader }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("subHeader")}
-                  />
-                </div>
-  
-                <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                  {buttons.map((button) => (
-                    <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                      <a
-                        style={{
-                          backgroundColor: button.bgColor,
-                          color: button.textColor,
-                        }}
-                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                        onClick={() => {
-                          setIsButtonModification(true);
-                          setEditingButtonId(button.id);
-                        }}
+                    <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center scale-75 md:scale-100">
+                      <div
+                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                        onClick={() => imageClicked(img.id)}
                       >
-                        {button.text}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
-                {images.map((img, index) => {
-                  
-                  // Slightly tilt first and last image
-                  const rotation = index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
-  
-                  return (
-                    <div
-                      key={img.id}
-                      className={`relative w-[110px] h-[150px] sm:w-[180px] sm:h-[250px] md:w-[220px] md:h-[300px] lg:w-[290px] lg:h-[350px] transform ${rotation} transition-transform duration-500`}
-                    >
-                      <Image
-                        alt=""
-                        src={img.src}
-                        width={300}
-                        height={500}
-                        className="absolute inset-0 w-full h-full object-cover rounded-lg sm:rounded-xl lg:rounded-2xl shadow-xl"
-                      />
-                      <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center scale-75 md:scale-100">
-                        <div
-                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                          onClick={() => imageClicked(img.id)}
-                        >
-                          <Upload size={28} className="text-white" />
-                        </div>
+                        <Upload size={28} className="text-white" />
                       </div>
                     </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-  
-        {layout === 8 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
-  
-            <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
-              <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
-                <div className="relative group">
-                  <h1
-                    className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
-                    onClick={() => handleEditClick("header")}
-                    dangerouslySetInnerHTML={{ __html: header }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("header")}
-                  />
-                </div>
-                <div className="relative group">
-                  <h2
-                    className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
-                    onClick={() => handleEditClick("subHeader")}
-                    dangerouslySetInnerHTML={{ __html: subHeader }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("subHeader")}
-                  />
-                </div>
-  
-                <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                  {buttons.map((button) => (
-                    <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                      <a
-                        style={{
-                          backgroundColor: button.bgColor,
-                          color: button.textColor,
-                        }}
-                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                        onClick={() => {
-                          setIsButtonModification(true);
-                          setEditingButtonId(button.id);
-                        }}
-                      >
-                        {button.text}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
-                <Image
-                  src={image}
-                  alt="Testimonial Image"
-                  width={500}
-                  height={500}
-                  className="absolute object-cover w-full h-full"
-                />
-                <div className="z-10 absolute inset-0 flex items-center justify-center">
-                  <div
-                    className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => setIsImageModalOpen(true)}
-                  >
-                    <Upload size={28} className="text-white" />
                   </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
-        )}
-  
-        {layout === 9 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
-  
-            <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
-              <div
-                style={{ backgroundColor: theme["--button-bg"], color: theme["button-text"] }}
-                className="flex flex-col items-center justify-center text-white gap-3 md:w-1/2 py-15 px-10 rounded-2xl text-center"
-              >
-                <div className="relative group">
-                  <h1
-                    className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
-                    onClick={() => handleEditClick("header")}
-                    dangerouslySetInnerHTML={{ __html: header }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("header")}
-                  />
-                </div>
-                <div className="relative group">
-                  <h2
-                    className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
-                    onClick={() => handleEditClick("subHeader")}
-                    dangerouslySetInnerHTML={{ __html: subHeader }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("subHeader")}
-                  />
-                </div>
-  
-                <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                  {buttons.map((button) => (
-                    <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                      <a
-                        style={{
-                          backgroundColor: button.bgColor,
-                          color: button.textColor,
-                        }}
-                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                        onClick={() => {
-                          setIsButtonModification(true);
-                          setEditingButtonId(button.id);
-                        }}
-                      >
-                        {button.text}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
-        )}
-  
-        {layout === 10 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
-  
-            <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
-              <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
-                <Image
-                  src={image}
-                  alt="Testimonial Image"
-                  width={500}
-                  height={500}
-                  className="absolute object-cover w-full h-full"
-                />
-                <div className="z-10 absolute inset-0 flex items-center justify-center">
-                  <div
-                    className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                    onClick={() => setIsImageModalOpen(true)}
-                  >
-                    <Upload size={28} className="text-white" />
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
-                <div className="relative group">
-                  <h1
-                    className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
-                    onClick={() => handleEditClick("header")}
-                    dangerouslySetInnerHTML={{ __html: header }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("header")}
-                  />
-                </div>
-                <div className="relative group">
-                  <h2
-                    className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
-                    onClick={() => handleEditClick("subHeader")}
-                    dangerouslySetInnerHTML={{ __html: subHeader }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("subHeader")}
-                  />
-                </div>
-  
-                <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                  {buttons.map((button) => (
-                    <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                      <a
-                        style={{
-                          backgroundColor: button.bgColor,
-                          color: button.textColor,
-                        }}
-                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                        onClick={() => {
-                          setIsButtonModification(true);
-                          setEditingButtonId(button.id);
-                        }}
-                      >
-                        {button.text}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
-        )}
-  
-        {layout === 11 && (
-          <div className="relative w-full h-[calc(100vh+50px)]">
-  
-            <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
-  
-            <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
-              <div className="flex flex-col items-center justify-center text-center md:text-start md:items-start md:justify-start text-white gap-3 md:w-1/2">
-                <div className="relative group">
-                  <h1
-                    className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
-                    onClick={() => handleEditClick("header")}
-                    dangerouslySetInnerHTML={{ __html: header }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("header")}
-                  />
-                </div>
-                <div className="relative group">
-                  <h2
-                    className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
-                    onClick={() => handleEditClick("subHeader")}
-                    dangerouslySetInnerHTML={{ __html: subHeader }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("subHeader")}
-                  />
-                </div>
-  
-                <div className="flex flex-wrap items-center justify-center gap-4">
-                  {buttons.map((button) => (
-                    <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
-                      <a
-                        style={{
-                          backgroundColor: button.bgColor,
-                          color: button.textColor,
-                        }}
-                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                        onClick={() => {
-                          setIsButtonModification(true);
-                          setEditingButtonId(button.id);
-                        }}
-                      >
-                        {button.text}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto pt-5 sm:pt-0">
-                <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
-                  {images.slice(0, 2).map((img) => (
-                    <div
-                      key={img.id}
-                      className="relative aspect-square w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] transform transition-transform duration-500"
-                    >
-                      <Image
-                        alt=""
-                        src={img.src}
-                        width={300}
-                        height={300}
-                        className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
-                      />
-                      <div className="z-10 absolute inset-0 flex items-center justify-center">
-                        <div
-                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                          onClick={() => imageClicked(img.id)}
-                        >
-                          <Upload size={28} className="text-white" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="relative row-span-2 w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] h-full transform transition-transform duration-500">
-                  {images[2] && (
-                    <>
-                      <Image
-                        alt=""
-                        src={images[2].src}
-                        width={300}
-                        height={600}
-                        className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
-                      />
-                      <div className="z-10 absolute inset-0 flex items-center justify-center">
-                        <div
-                          className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
-                          onClick={() => imageClicked(images[2].id)}
-                        >
-                          <Upload size={28} className="text-white" />
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
-        )}
-  
-        <EditModal
-          isOpen={isModalOpen}
-          value={editingField === "header" ? header : subHeader}
-          onClose={() => setIsModalOpen(false)}
-          onSave={handleSave}
-        />
-  
-        <ImageBoard
-          isOpen={isImageModalOpen}
-          onClose={() => {
-            setIsImageModalOpen(false);
-            setEditingImageId(null);
-          }}
-          onSelectImage={(img) => {
-            if (editingImageId) {
-              setImages((prevImages) =>
-                prevImages.map((image) =>
-                  image.id === editingImageId ? { ...image, src: img } : image
                 )
-              );
-              setEditingImageId(null);
-            } else {
-              setImage(img);
-            }
-            setIsImageModalOpen(false);
-          }}
-        />
-  
-        <EditButtonModal
-          isOpen={isButtonModification}
-          buttons={buttons}
-          editingButtonId={editingButtonId}
-          setButtons={setButtons}
-          setIsOpen={setIsButtonModification}
-          handleDeleteButton={handleDeleteButton}
-        />
-      </div>
-    );
-  // }
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {layout === 8 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+            <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+              <div className="relative group">
+                <h1
+                  className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
+              <Image
+                src={image}
+                alt="Testimonial Image"
+                width={500}
+                height={500}
+                className="absolute object-cover w-full h-full"
+              />
+              <div className="z-10 absolute inset-0 flex items-center justify-center">
+                <div
+                  className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <Upload size={28} className="text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
+      {layout === 9 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+            <div
+              style={{ backgroundColor: theme["--button-bg"], color: theme["button-text"] }}
+              className="flex flex-col items-center justify-center text-white gap-3 md:w-1/2 py-15 px-10 rounded-2xl text-center"
+            >
+              <div className="relative group">
+                <h1
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
+      {layout === 10 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+            <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
+              <Image
+                src={image}
+                alt="Testimonial Image"
+                width={500}
+                height={500}
+                className="absolute object-cover w-full h-full"
+              />
+              <div className="z-10 absolute inset-0 flex items-center justify-center">
+                <div
+                  className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                  onClick={() => setIsImageModalOpen(true)}
+                >
+                  <Upload size={28} className="text-white" />
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
+              <div className="relative group">
+                <h1
+                  className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1`}
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
+      {layout === 11 && (
+        <div className="relative w-full h-[calc(100vh+50px)]">
+
+          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+
+          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
+            <div className="flex flex-col items-center justify-center text-center md:text-start md:items-start md:justify-start text-white gap-3 md:w-1/2">
+              <div className="relative group">
+                <h1
+                  className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1"
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className="relative group">
+                <h2
+                  className={`${availableFonts[secondary].className} text-md sm:text-lg font-medium border border-transparent hover:border-dashed hover:border-white`}
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-400 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                {buttons.map((button) => (
+                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto pt-5 sm:pt-0">
+              <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">
+                {images.slice(0, 2).map((img) => (
+                  <div
+                    key={img.id}
+                    className="relative aspect-square w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] transform transition-transform duration-500"
+                  >
+                    <Image
+                      alt=""
+                      src={img.src}
+                      width={300}
+                      height={300}
+                      className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
+                    />
+                    <div className="z-10 absolute inset-0 flex items-center justify-center">
+                      <div
+                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                        onClick={() => imageClicked(img.id)}
+                      >
+                        <Upload size={28} className="text-white" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="relative row-span-2 w-[75%] sm:w-[150px] md:w-[200px] lg:w-[250px] h-full transform transition-transform duration-500">
+                {images[2] && (
+                  <>
+                    <Image
+                      alt=""
+                      src={images[2].src}
+                      width={300}
+                      height={600}
+                      className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
+                    />
+                    <div className="z-10 absolute inset-0 flex items-center justify-center">
+                      <div
+                        className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
+                        onClick={() => imageClicked(images[2].id)}
+                      >
+                        <Upload size={28} className="text-white" />
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
+
+      <EditModal
+        isOpen={isModalOpen}
+        value={editingField === "header" ? header : subHeader}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSave}
+      />
+
+      <ImageBoard
+        isOpen={isImageModalOpen}
+        onClose={() => {
+          setIsImageModalOpen(false);
+          setEditingImageId(null);
+        }}
+        onSelectImage={(img) => {
+          if (editingImageId) {
+            setImages((prevImages) =>
+              prevImages.map((image) =>
+                image.id === editingImageId ? { ...image, src: img } : image
+              )
+            );
+            setEditingImageId(null);
+          } else {
+            setImage(img);
+          }
+          setIsImageModalOpen(false);
+        }}
+      />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
+      />
+    </div>
+  );
 }

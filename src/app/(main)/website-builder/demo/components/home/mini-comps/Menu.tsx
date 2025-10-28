@@ -545,7 +545,7 @@ export default function Homemenu({
     setMenuImg(data.menuImg);
     setMenusData(data.menusData ?? []);
     setCompleteMenu(data.completeMenu ?? []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

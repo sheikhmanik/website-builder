@@ -28,6 +28,7 @@ export default function Navbar() {
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
   const { theme } = useTheme();
+  const { homepageDataFetched, updateSection, navbarData } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
@@ -136,58 +137,19 @@ export default function Navbar() {
     setIsModalOpen(false);
   }
 
-  const [dataFetched, setDataFetched] = useState(false);
-  const { updateSection } = usePageContent();
-
-  async function fetchNavbarData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const navbar = res.data.find(
-        (section: any) => section.sectionName === "navbar"
-      );
-
-      const navbarData = navbar.data.navbarData;
-
-      if (navbarData) {
-        setLayout(navbarData.layout);
-        setLogo(navbarData.logo);
-        setCompanyName(navbarData.companyName ?? "Title");
-        setIsCompanyName(navbarData.isCompanyName);
-        setNavbarItems(navbarData.navbarItems ?? []);
-        setDeletedItems(navbarData.deletedItems ?? []);
-        setCallUs(navbarData.callUs);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching footer data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching footer data:", error.message);
-      }
-    }
-
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !navbarData) return;
+    setLayout(navbarData.layout);
+    setLogo(navbarData.logo);
+    setCompanyName(navbarData.companyName ?? "Title");
+    setIsCompanyName(navbarData.isCompanyName);
+    setNavbarItems(navbarData.navbarItems ?? []);
+    setDeletedItems(navbarData.deletedItems ?? []);
+    setCallUs(navbarData.callUs);
+  }, [homepageDataFetched, navbarData]);
 
   useEffect(() => {
-    fetchNavbarData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("navbar", "navbarData", {
       layout,
       logo,

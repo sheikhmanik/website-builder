@@ -166,7 +166,7 @@ export default function LayoutThree({
   
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

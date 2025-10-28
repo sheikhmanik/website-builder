@@ -167,7 +167,7 @@ export default function LayoutOne({
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

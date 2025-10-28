@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
-import axios from "axios";
 import { useTheme } from "../../theme/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";
@@ -150,6 +149,7 @@ export default function Reviews({
   const [rating, setRating] = useState<number | null>(null);
   const [title, setTitle] = useState("");
   const [review, setReview] = useState("");
+  const [name, setName] = useState("");
 
   const [editingField, setEditingField] = useState<EditingField>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -187,6 +187,7 @@ export default function Reviews({
         setRating(reviewData.rating);
         setTitle(reviewData.title);
         setReview(reviewData.review);
+        setName(reviewData.name);
         setEditingId(id);
       }
     }
@@ -282,7 +283,7 @@ export default function Reviews({
     setHeadline(data.headline);
     setSubHeader(data.subHeader);
     setReviewsData(data.reviewsData || []);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
@@ -670,7 +671,7 @@ export default function Reviews({
                   </div>
                   <div className="relative group">
                     <p
-                      className="text-xl sm:text-2xl md:text-3xl font-bold border border-transparent hover:border-dashed hover:border-white"
+                      className="text-md sm:text-lg md:text-xl font-bold border border-transparent hover:border-dashed hover:border-white"
                       onClick={() => handleEditClick("name", review.id)}
                       dangerouslySetInnerHTML={{ __html: review.name }}
                     />
@@ -746,6 +747,8 @@ export default function Reviews({
             ? review
             : editingField === "title"
             ? title
+            : editingField === "name"
+            ? name
             : ""
         }
       />

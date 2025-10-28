@@ -169,7 +169,7 @@ export default function LayoutSix({
   
     setHeader(data.header);
     setObjects(data.objects);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

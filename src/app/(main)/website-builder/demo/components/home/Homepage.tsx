@@ -62,7 +62,8 @@ export type Comp =
   | "card1"
   | "card2"
   | "card3"
-  | "card4";
+  | "card4"
+;
 
 export type SectionProps = {
   // sectionId?: string;
@@ -107,6 +108,7 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
+  const { homepageDataFetched, updateSection, homepageSections } = usePageContent();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -135,25 +137,6 @@ export default function Homepage() {
     { id: randomString(10), type: "homegallery" },
     { id: randomString(10), type: "reviews" },
     { id: randomString(10), type: "faq" },
-    // { id: randomString(10), type: "highlights" },
-    // { id: randomString(10), type: "miniContact" },
-    // { id: randomString(10), type: "services" },
-    // { id: randomString(10), type: "homepagemap" },
-    // { id: randomString(10), type: "testimonials" },
-    // { id: randomString(10), type: "blogs" },
-    // { id: randomString(10), type: "layout1" },
-    // { id: randomString(10), type: "layout2" },
-    // { id: randomString(10), type: "layout3" },
-    // { id: randomString(10), type: "layout4" },
-    // { id: randomString(10), type: "layout5" },
-    // { id: randomString(10), type: "layout6" },
-    // { id: randomString(10), type: "layout7" },
-    // { id: randomString(10), type: "layout8" },
-    // { id: randomString(10), type: "layout9" },
-    // { id: randomString(10), type: "card1" },
-    // { id: randomString(10), type: "card2" },
-    // { id: randomString(10), type: "card3" },
-    // { id: randomString(10), type: "card4" },
   ]);
 
   useEffect(() => {
@@ -235,52 +218,13 @@ export default function Homepage() {
     setSections((prev) => prev.filter((s) => s.id !== id));
   }
 
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchHomepageSections() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepageSections = res.data.find(
-        (section: any) => section.sectionName === "homepageSectionsOrder"
-      );
-      console.log(homepageSections);
-      const sectionOrder = homepageSections.data.sections;
-
-      if (sectionOrder) {
-        setSections(sectionOrder.sections);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching blogs data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching blogs data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageSections) return;
+    setSections(homepageSections);
+  }, [homepageDataFetched, homepageSections]);
 
   useEffect(() => {
-    fetchHomepageSections();
-  }, []);
-
-  const { content, updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepageSectionsOrder", "sections", {
       sections,
     });
@@ -319,6 +263,19 @@ export default function Homepage() {
     sendThemeToDB();
   }, []);
 
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const timer = setTimeout(() => setReady(true), 50);
+      return () => clearTimeout(timer);
+    }
+  }, [homepageDataFetched]);
+
+  if (!homepageDataFetched || !ready) {
+    return null;
+  }
+  
   return (
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
@@ -357,5 +314,5 @@ export default function Homepage() {
         onGenerate={handleAddComponent}
       />
     </div>
-  );
+  )
 }

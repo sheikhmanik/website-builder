@@ -122,7 +122,7 @@ export default function LayoutNine({
   
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

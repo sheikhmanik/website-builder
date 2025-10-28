@@ -122,7 +122,7 @@ export default function LayoutEight({
   
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

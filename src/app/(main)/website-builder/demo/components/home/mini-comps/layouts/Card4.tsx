@@ -95,7 +95,7 @@ export default function CardFour({
   
     setImageSrc(sectionData.imageSrc);
     setText(sectionData.text);
-    setButtons(sectionData.buttons);
+    setButtons(sectionData.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

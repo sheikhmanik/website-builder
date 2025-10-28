@@ -106,7 +106,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setLayout(data.layout);
     setAddress(data.address);
     setImage(data.image);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
   
   useEffect(() => {

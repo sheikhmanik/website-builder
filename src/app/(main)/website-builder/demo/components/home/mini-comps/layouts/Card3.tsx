@@ -126,7 +126,7 @@ export default function CardThree({
   
     setImageSrc(data.imageSrc);
     setText(data.text);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

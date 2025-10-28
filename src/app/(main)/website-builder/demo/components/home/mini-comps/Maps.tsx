@@ -239,7 +239,7 @@ export default function HomeMap({
     setLayout(data.layout);
     setHeader(data.header);
     setAddressData(data.addressData);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

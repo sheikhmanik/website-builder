@@ -242,7 +242,7 @@ export default function Blogs({
     setLayout(data.layout);
     setHeader(data.header);
     setBlogs(data.blogs);
-    setButtons(data.buttons || []);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

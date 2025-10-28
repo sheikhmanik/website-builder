@@ -181,7 +181,7 @@ export default function HomepageGallery({
     setHeader(data.header);
     setSubHeader(data.subHeader);
     setPhotos(data.photos);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

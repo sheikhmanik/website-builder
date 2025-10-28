@@ -161,7 +161,7 @@ export default function LayoutFive({
   
     setHeader(data.header);
     setObjects(data.objects);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

@@ -125,7 +125,7 @@ export default function CardOne({
   
     setImageSrc(data.imageSrc);
     setText(data.text);
-    setButtons(data.buttons);
+    setButtons(data.buttons ?? []);
   }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {

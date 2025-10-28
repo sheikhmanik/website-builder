@@ -40,7 +40,10 @@ type PageContentContextType = {
     data: any
   ) => void;
   homepageDataFetched: boolean;
-  homepageData: any
+  homepageData: any;
+  homepageSections: any;
+  navbarData: any;
+  footerData: any;
 };
 
 const PageContentContext = createContext<PageContentContextType | undefined>(
@@ -51,6 +54,9 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   
   const [content, setContent] = useState<PageContentType>({});
   const [homepageData, setHomePageData] = useState();
+  const [homepageSections, setHomepageSections] = useState();
+  const [navbarData, setNavbarData] = useState();
+  const [footerData, setFooterData] = useState();
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
@@ -85,8 +91,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   }, [content]);
 
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
+
   async function fetchHomepageData() {
     try {
+
       const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
         "https://api.fuvii.com/website/draft/get",
@@ -97,10 +105,22 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
           headers: { "Content-Type": "application/json" },
         }
       );
+
       const homepageDataFromDB = res.data.find( (section: any) => section.sectionName === "homepage" );
-      if (homepageDataFromDB) {
-        setHomePageData(homepageDataFromDB)
-      }
+      if (homepageDataFromDB) {setHomePageData(homepageDataFromDB)}
+
+      const homepageSections = res.data.find((section: any) => section.sectionName === "homepageSectionsOrder");
+      const sectionOrder = homepageSections.data.sections;
+      if (sectionOrder) {setHomepageSections(sectionOrder.sections)}
+
+      const navbar = res.data.find((section: any) => section.sectionName === "navbar");
+      const navbarInfo = navbar.data.navbarData;
+      if (navbarInfo) { setNavbarData(navbarInfo) }
+      
+      const footer = res.data.find((section: any) => section.sectionName === "footer");
+      const footerInfo = footer.data.footerData;
+      if (footerInfo) { setFooterData(footerInfo) }
+
     } catch (error: any) {
       if (error.response) {
         console.error(
@@ -138,7 +158,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched }}>
+    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched, homepageSections, navbarData, footerData }}>
       {children}
     </PageContentContext.Provider>
   );
