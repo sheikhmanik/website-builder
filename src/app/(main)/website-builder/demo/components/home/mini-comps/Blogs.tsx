@@ -44,8 +44,39 @@ export default function Blogs({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackBlogsData = {
+    layout: 1,
+    header: "Latest Blogs",
+    blogs: [
+      {
+        title: "How to Enjoy Fine Dining",
+        excerpt:
+          "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+      },
+      {
+        title: "Catering Trends 2025",
+        excerpt:
+          "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9153542ab3684476a4ce0899eb9a6b45.jpg",
+      },
+      {
+        title: "The Future of Customer Care",
+        excerpt:
+          "A look at how businesses are evolving customer care for a more personalized and human touch.",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/269cbaae5b71447087294d6f3df9d600.jpg",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
   const [header, setHeader] = useState("Latest Blogs");
@@ -92,50 +123,49 @@ export default function Blogs({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
-  async function fetchHomepageBlogsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+  // async function fetchHomepageBlogsData() {
+  //   try {
+  //     const slug = window.localStorage.getItem("website_slug");
+  //     const res = await axios.post(
+  //       "https://api.fuvii.com/website/draft/get",
+  //       {
+  //         slug,
+  //       },
+  //       {
+  //         headers: { "Content-Type": "application/json" },
+  //       }
+  //     );
 
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homepageBlogsData = homepage.data.blogs;
+  //     const homepage = res.data.find(
+  //       (section: any) => section.sectionName === "homepage"
+  //     );
+  //     const homepageBlogsData = homepage.data.blogs;
 
-      if (homepageBlogsData) {
-        setLayout(homepageBlogsData.layout);
-        setHeader(homepageBlogsData.header);
-        setBlogs(homepageBlogsData.blogs);
-        setButtons(homepageBlogsData.buttons || []);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching blogs data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching blogs data:", error.message);
-      }
-    }
+  //     if (homepageBlogsData) {
+  //       setLayout(homepageBlogsData.layout);
+  //       setHeader(homepageBlogsData.header);
+  //       setBlogs(homepageBlogsData.blogs);
+  //       setButtons(homepageBlogsData.buttons || []);
+  //     }
+  //   } catch (error: any) {
+  //     if (error.response) {
+  //       console.error(
+  //         "Error fetching blogs data:",
+  //         `Status: ${error.response.status}, Response:`,
+  //         error.response.data
+  //       );
+  //     } else {
+  //       console.error("Error fetching blogs data:", error.message);
+  //     }
+  //   }
 
-    setDataFetched(true);
-  }
+  //   setDataFetched(true);
+  // }
 
-  useEffect(() => {
-    fetchHomepageBlogsData();
-  }, []);
+  // useEffect(() => {
+  //   fetchHomepageBlogsData();
+  // }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -202,10 +232,21 @@ export default function Blogs({
     }
   }
 
-  const { updateSection } = usePageContent();
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const blogsData = homepageData?.data?.blogs;
+  
+    const data = { ...fallbackBlogsData, ...blogsData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setBlogs(data.blogs);
+    setButtons(data.buttons || []);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "blogs", {
       layout,
       header,
@@ -219,6 +260,7 @@ export default function Blogs({
       className="relative container mx-auto px-5"
       style={{ color: theme["--text"] }}
     >
+      
       {/* Action buttons */}
       <div className="relative container mx-auto">
         <div className="absolute right-0 flex bg-orange-500 rounded z-30">

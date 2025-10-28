@@ -38,14 +38,34 @@ export default function AboutUs({
   movePosition,
   deleteComponent,
 }: SectionProps) {
-  const [layout, setLayout] = useState<number>(4);
+
+  const fallbackData = {
+    layout: 4,
+    header: "About Us",
+    subHeader: "Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.",
+    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+    images: [
+      {
+        id: 1,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
+      },
+      {
+        id: 2,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
+      },
+      {
+        id: 3,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+  
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
-
-  function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 4) + 1);
-  }
-
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  
+  const [layout, setLayout] = useState<number>(4);
   const [header, setHeader] = useState("About Us");
   const [subHeader, setSubHeader] = useState("Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.");
   const [image, setImage] = useState<string>(
@@ -65,6 +85,11 @@ export default function AboutUs({
       src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
     },
   ]);
+  
+  function regenerate() {
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
+  }
+
   const [editingImageId, setEditingImageId] = useState<number | null>(null);
   function imageClicked(id: number) {
     setIsImageModalOpen(true);
@@ -82,51 +107,6 @@ export default function AboutUs({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchHomeaboutData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homeabout = homepage.data.about;
-
-      if (homeabout) {
-        setLayout(homeabout.layout);
-        setHeader(homeabout.header);
-        setSubHeader(homeabout.subHeader);
-        setImage(homeabout.image);
-        setImages(homeabout.images ?? []);
-        setButtons(homeabout.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchHomeaboutData();
-  }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -187,10 +167,23 @@ export default function AboutUs({
     setLoading(false);
   };
 
-  const { updateSection } = usePageContent();
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const aboutData = homepageData?.data?.about;
+  
+    const data = { ...fallbackData, ...aboutData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setImage(data.image);
+    setImages(data.images ?? []);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "about", {
       layout,
       header,
@@ -199,7 +192,7 @@ export default function AboutUs({
       images,
       buttons,
     });
-  }, [layout, header, subHeader, image, images, buttons, dataFetched]);
+  }, [layout, header, subHeader, image, images, buttons]);
 
   return (
     <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>

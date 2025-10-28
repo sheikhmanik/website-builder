@@ -44,9 +44,33 @@ export default function Referral({
   deleteComponent,
 }: SectionProps) {
 
+  const fallbackData = {
+    layout: 2,
+    header: "Refer a friend and get rewarded",
+    subHeader: "Share the joy with your friends and unlock exclusive rewards. Our referral program is designed to make it easy and rewarding to invite others, helping your friends discover our services while you enjoy special perks and benefits along the way.",
+    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+    images: [
+        {
+          id: 1,
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
+        },
+        {
+          id: 2,
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
+        },
+        {
+          id: 3,
+          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
+        },
+    ],
+    buttons: [] as CustomButton[],
+    referralLink: "https://yourapp.com/referral/dummy",
+  };
+
   const { theme } = useTheme();
   const { secondary } = useFont();
   const { userId, setPopupLogin } = useUser();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
   
   const [layout, setLayout] = useState<number>(2);
   function regenerate() {
@@ -150,9 +174,6 @@ export default function Referral({
     }
   };
 
-  const { updateSection } = usePageContent();
-  const [dataFetched, setDataFetched] = useState(false);
-
   function handleAddButton() {
     const newButton: CustomButton = {
       id: Date.now(),
@@ -214,53 +235,24 @@ export default function Referral({
     // setLoading(false);
   };
 
-  async function fetchReferralData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const referralData = homepage.data.referral;
-
-      if (referralData) {
-        setLayout(referralData.layout);
-        setHeader(referralData.header);
-        setSubHeader(referralData.subHeader);
-        setImage(referralData.image);
-        setImages(referralData.images ?? []);
-        setButtons(referralData.buttons);
-        setReferralLink(referralData.referralLink);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.contactus;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setImage(data.image);
+    setImages(data.images ?? []);
+    setButtons(data.buttons);
+    setReferralLink(data.referralLink);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchReferralData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "referral", {
       layout,
       header,

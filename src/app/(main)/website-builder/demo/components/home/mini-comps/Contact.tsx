@@ -27,8 +27,22 @@ export default function MiniContactDetails({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    layout: 1,
+    header: "Get in Touch With Us",
+    subHeader:
+      "Contact for a delightful dining experience. We are here to answer your queries.",
+    email: "info@restaurant.com",
+    address: "123, ABC Street, Surat, India",
+    number: "+91 1234567890",
+    image:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -50,44 +64,6 @@ export default function MiniContactDetails({
     "header" | "subHeader" | "email" | "address" | "number" | null
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchContactUsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const contactUsSection = homepage.data.contactus;
-
-      if (contactUsSection) {
-        setLayout(contactUsSection.layout);
-        setHeader(contactUsSection.header);
-        setSubHeader(contactUsSection.subHeader);
-        setEmail(contactUsSection.email);
-        setAddress(contactUsSection.address);
-        setNumber(contactUsSection.number);
-        setImage(contactUsSection.image);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchContactUsData();
-  }, []);
 
   function handleEditClick(
     field: "header" | "subHeader" | "email" | "address" | "number"
@@ -111,10 +87,24 @@ export default function MiniContactDetails({
     setIsModalOpen(false);
   }
 
-  const { updateSection } = usePageContent();
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.contactus;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setEmail(data.email);
+    setAddress(data.address);
+    setNumber(data.number);
+    setImage(data.image);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "contactus", {
       layout,
       header,

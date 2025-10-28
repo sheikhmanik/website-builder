@@ -35,8 +35,26 @@ export default function LayoutEight({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    imageSrc:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+    texts: [
+      {
+        id: 1,
+        text: "Discover a world of inspiration and creativity. Showcase your best work and let your visuals speak louder than words.",
+      },
+      {
+        id: 2,
+        text: "Your story deserves to be seen — display your talent with elegance and clarity.",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg"
@@ -60,8 +78,6 @@ export default function LayoutEight({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [showEditWithAI, setShowEditWithAI] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [dataFetched, setDataFetched] = useState(false);
 
   // ---------- Text Editing ----------
   const handleEditClick = (textId: number) => {
@@ -97,41 +113,20 @@ export default function LayoutEight({
     setEditingButtonId(null);
   };
 
-  // ---------- Fetch Data ----------
-  async function fetchLayout8Data() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        { slug },
-        { headers: { "Content-Type": "application/json" } }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const sectionData = homepage?.data?.layout8;
-
-      if (sectionData) {
-        setImageSrc(sectionData.imageSrc);
-        setTexts(sectionData.texts);
-        setButtons(sectionData.buttons);
-      }
-    } catch (error: any) {
-      console.error("Error fetching layout8 data:", error.message);
-    } finally {
-      setDataFetched(true);
-    }
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.layout8;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setImageSrc(data.imageSrc);
+    setTexts(data.texts);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchLayout8Data();
-  }, []);
-
-  const { updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "layout8", {
       imageSrc,
       texts,
@@ -139,7 +134,6 @@ export default function LayoutEight({
     });
   }, [imageSrc, texts, buttons]);
 
-  // ---------- Render ----------
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>
       

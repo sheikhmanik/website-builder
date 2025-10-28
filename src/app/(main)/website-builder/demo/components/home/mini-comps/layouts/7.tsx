@@ -33,8 +33,35 @@ export default function LayoutSeven({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    header: "Delicious Indian Cuisine!",
+    objects: [
+      {
+        id: 1,
+        itemName: "Butter Chicken",
+        itemText:
+          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 2,
+        itemName: "Paneer Tikka Masala",
+        itemText:
+          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+      {
+        id: 3,
+        itemName: "Biriyani Feast",
+        itemText:
+          "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [header, setHeader] = useState<string>("Delicious Indian Cuisine!");
   const [objects, setObjects] = useState([
@@ -63,7 +90,6 @@ export default function LayoutSeven({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
   const [editingField, setEditingField] = useState<
     "header" | "itemName" | "itemText" | null
@@ -136,54 +162,22 @@ export default function LayoutSeven({
   
   function handleDeleteItem(id: number) {
     setObjects((prev) => prev.filter((obj) => obj.id !== id));
-  }  
-
-  async function fetchLayout7Data() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const sectionData = homepage?.data?.layout7;
-
-      if (sectionData) {
-        setHeader(sectionData.header);
-        setObjects(sectionData.objects);
-        setButtons(sectionData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    } finally {
-      setDataFetched(true);
-    }
   }
 
   useEffect(() => {
-    fetchLayout7Data();
-  }, []);
-
-  const { updateSection } = usePageContent();
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.layout7;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setHeader(data.header);
+    setObjects(data.objects);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "layout7", {
       header,
       objects,

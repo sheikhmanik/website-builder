@@ -24,8 +24,15 @@ type CustomButton = {
 
 export default function TableReservation({  openModalButton, movePosition, deleteComponent }: SectionProps) {
 
+  const fallbackData = {
+    layout: 1,
+    address: "97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040",
+    image: "/images/haven-map.png"
+  }
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
   const [address, setAddress] = useState("97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040");
@@ -35,9 +42,6 @@ export default function TableReservation({  openModalButton, movePosition, delet
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  
-  const { updateSection } = usePageContent();
-  const [dataFetched, setDataFetched] = useState(false);
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 1) + 1);
@@ -92,43 +96,21 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setIsModalOpen(false);
   }
 
-  async function fetchTableReservationData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const tableReserveSection = homepage.data.tableReservation;
-
-      if (tableReserveSection) {
-        setLayout(tableReserveSection.layout);
-        setAddress(tableReserveSection.address);
-        setImage(tableReserveSection.image);
-        setButtons(tableReserveSection.buttons);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-
-    setDataFetched(true);
-  }
-
   useEffect(() => {
-    fetchTableReservationData();
-  }, []);
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.tableReservation;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setAddress(data.address);
+    setImage(data.image);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
   
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "tableReservation", {
       layout,
       address,

@@ -36,8 +36,37 @@ export default function HomepageGallery({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackHomepageGalleryData = {
+    layout: 3,
+    header: "Our Gallery",
+    subHeader: "Discover the visual feast at Haven Gallery with a curated selection of stunning images showcasing our Spanish oriented restaurant and delightful Continental and Fusion dishes.",
+    photos: [
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c99f825fddb544b0b97bcc6714b39e84.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b3f8cb17b6774082bd72f777bf8ee9c5.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/bd24cc8ab9e7457a92b2069a27ff4e25.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/0a6a0037b7f64084b33b2f2571ab00bd.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/073d34c16d4341c287432ad859c2434e.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/65cdf9c1ec334a88a166bf2466b6bd5b.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/59414d5d1b5b4b27be64fb5781e4b79a.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/b94d93d095be4a5b9acb076eac919378.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/04cda7c16b5b41839ab5d62dc6f8757b.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9c07ffa3e81b475395d133c69d6dc114.jpg",
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/322c0c1a46ea48dfabb8c6db0cae00cc.jpg",
+    ],
+    buttons: [],
+  };
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [photos, setPhotos] = useState<string[]>([
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6a85968f74444a26bcb747c707968828.jpg",
@@ -63,7 +92,6 @@ export default function HomepageGallery({
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
   const [dataFetched, setDataFetched] = useState(false);
-  const { updateSection } = usePageContent();
 
   const [isLargeImageOpen, setIsLargeImageOpen] = useState(false);
   const [largeImageIndex, setLargeImageIndex] = useState(0);
@@ -129,25 +157,6 @@ export default function HomepageGallery({
     setIsModalOpen(false);
   }
 
-  // handle image update by index
-  function handleImageChange(
-    e: React.ChangeEvent<HTMLInputElement>,
-    idx: number
-  ) {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPhotos((prev) =>
-          prev.map((photo, i) =>
-            i === idx ? (reader.result as string) : photo
-          )
-        );
-      };
-      reader.readAsDataURL(file);
-    }
-  }
-
   function handleDeletePhoto(index: number) {
     if (photos.length > 1) {
       const updatedPhotos = photos.filter((p, idx) => idx !== index);
@@ -160,44 +169,23 @@ export default function HomepageGallery({
     setIsImageModalOpen(true);
   }
 
-  async function fetchGalleryData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homeGallery = homepage.data.gallery;
-
-      if (homeGallery) {
-        setLayout(homeGallery.layout);
-        setHeader(homeGallery.header);
-        setSubHeader(homeGallery.subHeader);
-        setPhotos(homeGallery.photos);
-        setButtons(homeGallery.buttons);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const galleryData = homepageData?.data?.gallery;
+  
+    const data = { ...fallbackHomepageGalleryData, ...galleryData };
+    console.log(data);
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setPhotos(data.photos);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchGalleryData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "gallery", {
       layout,
       header,

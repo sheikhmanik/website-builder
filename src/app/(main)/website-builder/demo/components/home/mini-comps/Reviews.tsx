@@ -42,8 +42,98 @@ export default function Reviews({
   deleteComponent,
 }: SectionProps) {
 
+  const fallbackData = {
+    layout: 4,
+    headline: "What Our Guests Say",
+    subHeader: "Rated 4.8/5 based on 256 reviews",
+    reviewsData: [
+        {
+          "id": 1,
+          "name": "Aarav Mehta",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6881c0453f3347d59a52bea814c52668.jpg",
+          "rating": 4.8,
+          "title": "Excellent Customer Service",
+          "review": "The staff was incredibly friendly and attentive. They made my experience unforgettable."
+        },
+        {
+          "id": 2,
+          "name": "Priya Sharma",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ccfa65a25dbb42f29f4f495b15c81973.jpg",
+          "rating": 4.6,
+          "title": "Fast and Reliable Delivery",
+          "review": "My order arrived on time and in perfect condition. Very satisfied with the service."
+        },
+        {
+          "id": 3,
+          "name": "Rohan Das",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+          "rating": 4.7,
+          "title": "User-Friendly Interface",
+          "review": "Navigating the website was a breeze. I could find what I needed in seconds."
+        },
+        {
+          "id": 4,
+          "name": "Maya Iyer",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5782a9d493014a3d86d9872dee3532ff.jpg",
+          "rating": 4.9,
+          "title": "Amazing Quality",
+          "review": "The product exceeded my expectations in terms of quality and performance. Highly recommend!"
+        },
+        {
+          "id": 5,
+          "name": "Aditya Verma",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3220172ff67d44bab3e40e4b9fa7d562.jpg",
+          "rating": 4.5,
+          "title": "Great Value for Money",
+          "review": "Affordable pricing without compromising on quality. Will definitely buy again."
+        },
+        {
+          "id": 6,
+          "name": "Neha Kapoor",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/4c656be88d21463cafcb4f406f0dedd0.jpg",
+          "rating": 4.7,
+          "title": "Quick Support Response",
+          "review": "I had an issue with my order and support resolved it within hours. Excellent service!"
+        },
+        {
+          "id": 7,
+          "name": "Vikram Singh",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ebc9f70514d04e97b7d97221e29f2342.jpg",
+          "rating": 4.6,
+          "title": "Seamless Booking Experience",
+          "review": "Booking my appointment online was simple and hassle-free. Very convenient."
+        },
+        {
+          "id": 8,
+          "name": "Ishita Roy",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/bb1c51e076364b418abbf9eba940aaca.jpg",
+          "rating": 4.8,
+          "title": "High-Quality Product",
+          "review": "The item arrived exactly as described and works perfectly. Very happy with my purchase."
+        },
+        {
+          "id": 9,
+          "name": "Kabir Nair",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/54321d72b3f041e59f1d546e29f2e5c9.jpg",
+          "rating": 4.7,
+          "title": "Friendly and Helpful Staff",
+          "review": "Everyone I interacted with was polite and helpful. Made my visit enjoyable."
+        },
+        {
+          "id": 10,
+          "name": "Sanya Khanna",
+          "image": "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/147c62d5763341f59c0a3f6cc2dfd7e3.jpg",
+          "rating": 4.9,
+          "title": "Excellent Overall Experience",
+          "review": "From start to finish, the entire experience was smooth, professional, and satisfying."
+        }
+    ],
+    buttons: [],
+  };
+
   const { theme } = useTheme();
   const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(4);
 
@@ -69,9 +159,6 @@ export default function Reviews({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-
-  const { updateSection } = usePageContent();
-  const [dataFetched, setDataFetched] = useState(false);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -184,51 +271,22 @@ export default function Reviews({
     setEditingId(reviewId);
   }
 
-  async function fetchReviewsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const reviewsData = homepage.data.reviews;
-
-      if (reviewsData) {
-        setLayout(reviewsData.layout);
-        setHeadline(reviewsData.headline);
-        setSubHeader(reviewsData.subHeader);
-        setReviewsData(reviewsData.reviewsData || []);
-        setButtons(reviewsData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.reviews;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeadline(data.headline);
+    setSubHeader(data.subHeader);
+    setReviewsData(data.reviewsData || []);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchReviewsData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "reviews", {
       layout,
       headline,

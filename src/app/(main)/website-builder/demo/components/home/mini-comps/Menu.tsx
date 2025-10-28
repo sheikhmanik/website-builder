@@ -36,8 +36,111 @@ export default function Homemenu({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    layout: 5,
+    header: "Menu",
+    subHeader: "Our Delicious Menu",
+    menuImg:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8099a33e9e504ab99b29e47bc07ea556.jpg",
+    menusData: [
+      {
+        id: 1,
+        title: "Margherita Pizza",
+        description:
+          "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+        price: "$9.99",
+      },
+      {
+        id: 2,
+        title: "Grilled Chicken Salad",
+        description:
+          "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+        price: "$11.50",
+      },
+      {
+        id: 3,
+        title: "Spaghetti Carbonara",
+        description:
+          "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+        price: "$13.75",
+      },
+      {
+        id: 4,
+        title: "Cheeseburger",
+        description:
+          "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+        price: "$10.25",
+      },
+    ],
+    completeMenu: [
+      {
+        id: 1,
+        category: "Starter Menu Items",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+        items: [
+          {
+            id: 1,
+            title: "Garlic Bread",
+            description: "Toasted bread topped with garlic butter and herbs.",
+            price: "$4.50",
+          },
+          {
+            id: 2,
+            title: "Bruschetta",
+            description: "Grilled bread with diced tomatoes, basil, and olive oil.",
+            price: "$5.75",
+          },
+          {
+            id: 3,
+            title: "Caesar Salad",
+            description: "Crisp romaine lettuce with Caesar dressing and croutons.",
+            price: "$6.25",
+          },
+        ],
+      },
+      {
+        id: 2,
+        category: "Main Menu Items",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/977c7a774c354f99af49a1930ff76491.jpg",
+        items: [
+          {
+            id: 4,
+            title: "Margherita Pizza",
+            description:
+              "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce.",
+            price: "$9.99",
+          },
+          {
+            id: 5,
+            title: "Grilled Chicken Salad",
+            description:
+              "Grilled chicken breast served over mixed greens with cherry tomatoes, cucumbers, and vinaigrette.",
+            price: "$11.50",
+          },
+          {
+            id: 6,
+            title: "Spaghetti Carbonara",
+            description:
+              "Pasta tossed in creamy sauce with pancetta, parmesan cheese, and black pepper.",
+            price: "$13.75",
+          },
+          {
+            id: 7,
+            title: "Cheeseburger",
+            description:
+              "Juicy beef patty with cheddar cheese, lettuce, tomato, and pickles on a brioche bun.",
+            price: "$10.25",
+          },
+        ],
+      },
+    ],
+    buttons: [],
+  };
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(5);
 
@@ -168,8 +271,6 @@ export default function Homemenu({
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [editingCategoryId, setEditingCategoryId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
-  const { updateSection } = usePageContent();
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -431,53 +532,24 @@ export default function Homemenu({
     setMenusData([...menusData, newMenu]);
   }
 
-  async function fetchHomemenuData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const homemenuSection = homepage.data.menu;
-
-      if (homemenuSection) {
-        setLayout(homemenuSection.layout);
-        setHeader(homemenuSection.header);
-        setSubHeader(homemenuSection.subHeader);
-        setMenuImg(homemenuSection.menuImg);
-        setMenusData(homemenuSection.menusData ?? []);
-        setCompleteMenu(homemenuSection.completeMenu ?? []);
-        setButtons(homemenuSection.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.menu;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setMenuImg(data.menuImg);
+    setMenusData(data.menusData ?? []);
+    setCompleteMenu(data.completeMenu ?? []);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchHomemenuData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "menu", {
       layout,
       header,
@@ -487,7 +559,7 @@ export default function Homemenu({
       completeMenu,
       buttons,
     });
-  }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons, dataFetched]);
+  }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons]);
 
   return (
     <div

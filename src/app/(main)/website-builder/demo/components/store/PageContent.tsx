@@ -39,6 +39,8 @@ type PageContentContextType = {
     section: string,
     data: any
   ) => void;
+  homepageDataFetched: boolean;
+  homepageData: any
 };
 
 const PageContentContext = createContext<PageContentContextType | undefined>(
@@ -46,7 +48,9 @@ const PageContentContext = createContext<PageContentContextType | undefined>(
 );
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
+  
   const [content, setContent] = useState<PageContentType>({});
+  const [homepageData, setHomePageData] = useState();
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
@@ -80,6 +84,42 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     sendContentToAPI(content);
   }, [content]);
 
+  const [homepageDataFetched, setHomepageDataFetched] = useState(false);
+  async function fetchHomepageData() {
+    try {
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        {
+          slug,
+        },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      const homepageDataFromDB = res.data.find( (section: any) => section.sectionName === "homepage" );
+      if (homepageDataFromDB) {
+        setHomePageData(homepageDataFromDB)
+      }
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    } finally {
+      setHomepageDataFetched(true);
+    }
+  }
+
+  useEffect(() => {
+    fetchHomepageData();
+  }, [])
+
   const updateSection = (
     page: keyof PageContentType,
     section: string,
@@ -98,7 +138,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <PageContentContext.Provider value={{ content, updateSection }}>
+    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched }}>
       {children}
     </PageContentContext.Provider>
   );

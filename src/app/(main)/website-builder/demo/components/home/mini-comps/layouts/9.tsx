@@ -35,8 +35,26 @@ export default function LayoutNine({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    imageSrc:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+    texts: [
+      {
+        id: 1,
+        text: "Discover a world of inspiration and creativity. Showcase your best work and let your visuals speak louder than words.",
+      },
+      {
+        id: 2,
+        text: "Your story deserves to be seen — display your talent with elegance and clarity.",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/fe9541c6fded4169834af805bb873713.jpg"
@@ -60,8 +78,6 @@ export default function LayoutNine({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [showEditWithAI, setShowEditWithAI] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [dataFetched, setDataFetched] = useState(false);
 
   // ---------- Text Editing ----------
   const handleEditClick = (textId: number) => {
@@ -97,41 +113,20 @@ export default function LayoutNine({
     setEditingButtonId(null);
   };
 
-  // ---------- Fetch Data ----------
-  async function fetchlayout9Data() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        { slug },
-        { headers: { "Content-Type": "application/json" } }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const sectionData = homepage?.data?.layout9;
-
-      if (sectionData) {
-        setImageSrc(sectionData.imageSrc);
-        setTexts(sectionData.texts);
-        setButtons(sectionData.buttons);
-      }
-    } catch (error: any) {
-      console.error("Error fetching layout9 data:", error.message);
-    } finally {
-      setDataFetched(true);
-    }
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.layout9;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setImageSrc(data.imageSrc);
+    setTexts(data.texts);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchlayout9Data();
-  }, []);
-
-  const { updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "layout9", {
       imageSrc,
       texts,
@@ -139,7 +134,6 @@ export default function LayoutNine({
     });
   }, [imageSrc, texts, buttons]);
 
-  // ---------- Render ----------
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>
       

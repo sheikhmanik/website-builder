@@ -50,8 +50,60 @@ export default function Testimonials({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+  
+  const fallbackData = {
+    layout: 1,
+    headline: "What Our Customers Say",
+    testimonialsData: [
+      {
+        id: 1,
+        name: "John Doe",
+        role: "CEO, ExampleCorp",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+        testimonial:
+          "Fuvii transformed our online presence! The service was outstanding and the results speak for themselves.",
+      },
+      {
+        id: 2,
+        name: "Jane Smith",
+        role: "Marketing Head, BrandX",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+        testimonial:
+          "Absolutely amazing experience. The team was professional, attentive, and delivered beyond expectations.",
+      },
+      {
+        id: 3,
+        name: "Alice Johnson",
+        role: "Freelancer",
+        image:
+          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+        testimonial:
+          "I love how intuitive and user-friendly everything is. Highly recommend Fuvii for anyone looking to level up their website.",
+      },
+    ],
+    buttons: [
+      {
+        id: 101,
+        text: "Read More",
+        bgColor: "#3B82F6",
+        textColor: "#FFFFFF",
+        url: "#",
+      },
+      {
+        id: 102,
+        text: "Contact Us",
+        bgColor: "#F97316",
+        textColor: "#FFFFFF",
+        url: "#",
+      },
+    ],
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -201,52 +253,21 @@ export default function Testimonials({
     setTestimonialsData((prev) => [...prev, newTestimonial]);
   }
 
-  const { updateSection } = usePageContent();
-
-  async function fetchTestimonialsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const testimonialsData = homepage.data.testimonials;
-
-      if (testimonialsData) {
-        setLayout(testimonialsData.layout);
-        setHeadline(testimonialsData.headline);
-        setTestimonialsData(testimonialsData.testimonialsData || []);
-        setButtons(testimonialsData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.testimonials;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeadline(data.headline);
+    setTestimonialsData(data.testimonialsData || []);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchTestimonialsData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "testimonials", {
       headline,
       layout,

@@ -35,8 +35,30 @@ export default function LayoutThree({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    imageSrc:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+    texts: [
+      {
+        id: 1,
+        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+      },
+      {
+        id: 2,
+        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+      },
+      {
+        id: 3,
+        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+      },
+    ],
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -64,7 +86,6 @@ export default function LayoutThree({
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
   const [showEditWithAI, setShowEditWithAI] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [dataFetched, setDataFetched] = useState(false);
 
   function handleEditClick(textId: number) {
     setEditingTextId(textId);
@@ -136,52 +157,20 @@ export default function LayoutThree({
     setLoading(false);
   };
 
-  async function fetchLayout3Data() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const sectionData = homepage?.data?.layout3;
-
-      if (sectionData) {
-        setImageSrc(sectionData.imageSrc);
-        setTexts(sectionData.texts);
-        setButtons(sectionData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    } finally {
-      setDataFetched(true);
-    }
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.layout3;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setImageSrc(data.imageSrc);
+    setTexts(data.texts);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchLayout3Data();
-  }, []);
-
-  const { updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "layout3", {
       imageSrc,
       texts,

@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
@@ -42,8 +42,34 @@ export default function Highlights({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    layout: 1,
+    header: "Why us?",
+    component1: {
+      header: "Savor Our Signature Dishes",
+      subHeader:
+        "Experience a gastronomic journey like never before with our delectable signature dishes that are crafted with meticulous care and finest ingredients. From classic favorites to innovative creations, our restaurant offers a diverse menu to tantalize your taste buds.",
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+    },
+    component2: {
+      header: "Unwind in a Stylish Ambiance",
+      subHeader:
+        "Relish your dining experience in a stylish and welcoming ambiance that exudes charm and elegance. Whether you are dining alone, with friends, or hosting a special event, our restaurant provides the perfect setting to create lasting memories.",
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+    },
+    component3: {
+      header: "Exceptional Service with a Smile",
+      subHeader:
+        "Our dedicated team of professionals is committed to providing exceptional service with a warm smile. We prioritize customer satisfaction and aim to cater to your needs with efficiency and hospitality, making your visit truly memorable.",
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
+    },
+    buttons: [],
+  };
+
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -107,51 +133,6 @@ export default function Highlights({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchHighlightsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const highlightsData = homepage.data.highlights;
-
-      if (highlightsData) {
-        setLayout(highlightsData.layout);
-        setHeader(highlightsData.header);
-        setComponent1(highlightsData.component1);
-        setComponent2(highlightsData.component2);
-        setComponent3(highlightsData.component3);
-        setButtons(highlightsData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchHighlightsData();
-  }, []);
 
   function handleAddButton() {
     const newButton: CustomButton = {
@@ -260,10 +241,23 @@ export default function Highlights({
     setLoading(false);
   };
 
-  const { updateSection } = usePageContent();
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.highlights;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setLayout(data.layout);
+    setHeader(data.header);
+    setComponent1(data.component1);
+    setComponent2(data.component2);
+    setComponent3(data.component3);
+    setButtons(data.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "highlights", {
       layout,
       header,
@@ -279,7 +273,6 @@ export default function Highlights({
     component2,
     component3,
     buttons,
-    dataFetched,
   ]);
 
   return (

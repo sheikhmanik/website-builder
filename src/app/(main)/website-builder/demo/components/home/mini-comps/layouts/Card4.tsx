@@ -34,8 +34,17 @@ export default function CardFour({
   movePosition,
   deleteComponent,
 }: SectionProps) {
+
+  const fallbackData = {
+    imageSrc:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+    text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+    buttons: [] as CustomButton[],
+  };
+
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -49,7 +58,6 @@ export default function CardFour({
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
   function handleEditClick() {
     setIsModalOpen(true);
@@ -78,52 +86,20 @@ export default function CardFour({
     setEditingButtonId(null);
   }
 
-  async function fetchcard4Data() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const homepage = res.data.find(
-        (section: any) => section.sectionName === "homepage"
-      );
-      const sectionData = homepage?.data?.card4;
-
-      if (sectionData) {
-        setImageSrc(sectionData.imageSrc);
-        setText(sectionData.text);
-        setButtons(sectionData.buttons);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    } finally {
-      setDataFetched(true);
-    }
-  }
+  useEffect(() => {
+    if (!homepageDataFetched || !homepageData) return;
+  
+    const sectionData = homepageData.data?.card4;
+  
+    const data = { ...fallbackData, ...sectionData };
+  
+    setImageSrc(sectionData.imageSrc);
+    setText(sectionData.text);
+    setButtons(sectionData.buttons);
+  }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    fetchcard4Data();
-  }, []);
-
-  const { updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "card4", {
       imageSrc,
       text,

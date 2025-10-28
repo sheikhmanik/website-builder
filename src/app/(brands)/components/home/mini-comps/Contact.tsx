@@ -18,7 +18,7 @@ export default function MiniContactDetails() {
         number: "+91 1234567890",
         image:
           "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
-    };      
+    };
 
     const { data, loading } = useWebsiteData();
 
