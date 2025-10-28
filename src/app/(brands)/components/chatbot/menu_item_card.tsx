@@ -17,6 +17,7 @@ type Props = {
   restaurantName: string;
   location: string;
   onChooseOrderType: () => void;
+  onPromptLogin: () => void;
 };
 
 const MenuItemCard: FC<Props> = ({
@@ -26,6 +27,7 @@ const MenuItemCard: FC<Props> = ({
   restaurantName,
   location,
   onChooseOrderType,
+  onPromptLogin,
 }) => {
   const [isItemClicked, setIsItemClicked] = useState(false);
   const { userId, userName, setPopupLogin } = useUser();
@@ -66,7 +68,8 @@ const MenuItemCard: FC<Props> = ({
     }
 
     if (!userId) {
-      setPopupLogin({ popLogin: true });
+      //setPopupLogin({ popLogin: true });
+      onPromptLogin();
       return;
     }
 

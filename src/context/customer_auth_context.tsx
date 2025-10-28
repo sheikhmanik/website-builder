@@ -22,7 +22,7 @@ type Props = {
   userId: string | null;
   userName: string | null;
   token: string | null;
-  setLogin: (id: string, name: string) => void;
+  setLogin: (id: string) => void;
   logout: (callback: () => void) => void;
   setPopupLogin: Dispatch<SetStateAction<LoginAction | null>>;
 };
@@ -62,12 +62,12 @@ const CustomerContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
     callback();
   };
 
-  const setLogin = (id: string, name: string) => {
+  const setLogin = (id: string) => {
     setUserId(id);
     setToken(id);
-    setUserName(name);
-    window.localStorage.setItem("userId", id);
-    window.localStorage.setItem("name", name);
+    const name = window.localStorage.getItem("name");
+    setUserName(name ?? "Customer");
+    //window.localStorage.setItem("userId", id);
   };
 
   // const setLoginCallback = (callback: () => void) => {
