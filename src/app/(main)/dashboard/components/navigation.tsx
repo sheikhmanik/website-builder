@@ -259,6 +259,13 @@ export default function AdminNavigation() {
             >
               Tier Based Loyalty
             </Link>
+            <Link
+              href={"/dashboard/loyalty/redemption"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Loyalty Redemption Setup
+            </Link>
           </div>
         </div>
         <div className="flex flex-col">
@@ -279,6 +286,13 @@ export default function AdminNavigation() {
             Reviews & Feedback
           </Link>
           <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"/dashboard/googlereviews/rewards"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Setup Rewards for Feedback
+            </Link>
             <Link
               href={"/dashboard/googlereviews"}
               onClick={() => setShowMenu(false)}

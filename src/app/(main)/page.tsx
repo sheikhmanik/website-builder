@@ -164,7 +164,7 @@ export default function Home() {
                 No marketing team. No agencies. No staff required — our AI
                 handles your growth automatically, 24/7
               </p>
-              <p className="mt-8 font-bold text-base">
+              <p className="mt-8 font-normal text-base">
                 {/* See how you stack up against competitors and win more local
               searches. */}
                 Check your restaurant&apos;s ranking on Google Maps and Search

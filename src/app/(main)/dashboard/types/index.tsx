@@ -576,6 +576,21 @@ export type ReferralProgramData = {
   item?: RestaurantMenuItem;
 };
 
+export type FeedbackRewardData = {
+  offerId?: string;
+  id?: string;
+  restaurantId?: string;
+  rewardType: NthVisitSetupData["rewardType"];
+  loyaltyFor: string;
+  loyaltyPoints: number;
+  discountType: "percentage" | "flat";
+  discountValue?: number;
+  freeItemId?: string;
+  item?: RestaurantMenuItem;
+  freeItem?: RestaurantMenuItem[];
+  showItems?: boolean;
+};
+
 export type LoyaltyData = {
   title?: string;
   offerId?: string;
@@ -1298,4 +1313,14 @@ export type KeywordAnalysis = {
     currentRank: number;
     currentUpdatedOn?: string;
   }[];
+};
+
+export type RedemptionSlot = {
+  id?: string;
+  loyaltyPoints: number;
+  redeemType: "amount" | "item" | "cashback" | null;
+  discountValue?: number;
+  capping?: number;
+  freeItem?: RestaurantMenuItem[];
+  isOn: boolean;
 };

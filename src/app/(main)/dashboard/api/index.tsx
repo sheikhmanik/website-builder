@@ -3,6 +3,7 @@ import {
   Business,
   DailyReportInput,
   DynamicOfferData,
+  FeedbackRewardData,
   NewMenuItemType,
   OfferData,
   OfferType,
@@ -885,5 +886,45 @@ export const removeTargetKeyword = async (payload: {
   keyword: string;
 }) => {
   const { data } = await API.post("/keyword/analysis/target/remove", payload);
+  return data;
+};
+
+// get redemption list
+export const getRedemptionsList = async (restaurantId: string) => {
+  const { data } = await API.post("/redemption/list", {
+    restaurantId,
+  });
+  return data;
+};
+
+// create redemption
+export const createRedemptions = async (payload: {
+  id?: string;
+  restaurantId: string;
+  loyaltyPoints: number;
+  redeemType: string;
+  discountValue?: number;
+  capping?: number;
+  freeItemId?: string;
+  isOn: boolean;
+}) => {
+  const { data } = await API.post("/redemption/create", payload);
+  return data;
+};
+
+// List availble offers
+export const listFeedbackRewards = async (payload: {
+  restaurantId: string;
+  userId?: string;
+  offerId?: string;
+  id?: string;
+}) => {
+  const { data } = await API.post("/feedback/rewards/list", payload);
+  return data;
+};
+
+// List availble offers
+export const updateFeedbackRewards = async (payload: FeedbackRewardData) => {
+  const { data } = await API.post("/referralprogram/upsert", payload);
   return data;
 };

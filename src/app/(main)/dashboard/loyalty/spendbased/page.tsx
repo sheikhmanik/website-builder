@@ -2,10 +2,12 @@
 import { createOffer, listOffers } from "../../api";
 import DiscountSetup from "../../components/discount_setup";
 import Loading from "../../components/loading";
+import ModalWindow from "../../components/modal_window";
 import { useRestaurant } from "../../context/restaurant_context";
 import { DiscountSetupData, OfferData } from "../../types";
 import { FC, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import LoyaltyRedemptionSettings from "../redemption/redemption_settings";
 //import RedemptionSettings from "../redemption_settings";
 
 type Props = object;
@@ -14,6 +16,7 @@ const SpendBasedLoyalty: FC<Props> = () => {
   const [loading, setLoading] = useState(false);
   const [getDiscountProps, setGetDicountProps] = useState(false);
   const [offers, setOffers] = useState<OfferData[]>([]);
+  const [showRedemption, setShowRedemption] = useState(false);
   const { restaurant } = useRestaurant();
 
   // Offer attributes
@@ -212,6 +215,13 @@ const SpendBasedLoyalty: FC<Props> = () => {
                   amount. For example, if a spend of ₹10 earns 5 points, then a
                   spend of ₹100 will earn 50 points.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setShowRedemption(true)}
+                  className="text-sm text-fuviiblue underline cursor-pointer"
+                >
+                  Manage / Setup Loyalty Redemption
+                </button>
               </div>
 
               {/* <div>
@@ -320,6 +330,20 @@ const SpendBasedLoyalty: FC<Props> = () => {
         </div> */}
       </div>
       <Loading loading={loading} />
+
+      <ModalWindow
+        showWindow={showRedemption}
+        onCloseWindow={() => setShowRedemption(false)}
+      >
+        <div className="max-h-[500px] overflow-auto">
+          <h1 className="text-xl text-black font-medium">
+            Redemption Settings for Loyalty Points
+          </h1>
+          <div className="mt-2">
+            <LoyaltyRedemptionSettings />
+          </div>
+        </div>
+      </ModalWindow>
     </div>
   );
 };
