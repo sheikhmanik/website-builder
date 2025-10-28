@@ -181,7 +181,7 @@ export default function Testimonials() {
 
   return (
     <div
-      className="relative container mx-auto my-10 px-4"
+      className="relative container mx-auto my-10 px-4 mt-15"
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
       <div className="absolute right-4 z-30">

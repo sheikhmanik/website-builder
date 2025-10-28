@@ -107,7 +107,7 @@ export default function Hero() {
 
   return (
     <div className="relative">
-      <div className="absolute top-4 left-0 right-9 z-30">
+      <div className="absolute top-20 left-0 right-9 z-30">
         <div className="container mx-auto flex justify-end">
           <button
             onClick={regenerate}
@@ -119,18 +119,18 @@ export default function Hero() {
       </div>
 
       {layout === 1 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[350px]">
           <div className="relative w-full">
-            <div className="relative w-full h-[300px] overflow-hidden">
+            <div className="relative w-full h-[350px] overflow-hidden">
               <Image
                 width={1000}
                 height={1000}
                 alt="Testimonial Banner"
                 src={heroImg}
-                className="w-full object-cover"
+                className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute top-10 inset-0 flex items-center justify-center">
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex items-center justify-center">
               <div
                 className="z-10 bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
                 onClick={() => setIsImageModalOpen(true)}
@@ -163,18 +163,18 @@ export default function Hero() {
       )}
 
       {layout === 2 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[350px]">
           <div className="relative w-full">
-            <div className="w-full h-[300px] overflow-hidden">
+            <div className="w-full h-[350px] overflow-hidden">
               <Image
                 width={1000}
                 height={1000}
                 alt="Testimonial Banner"
                 src={heroImg}
-                className="w-full object-cover object-center"
+                className="w-full h-full object-cover object-center"
               />
             </div>
-            <div className="z-10 absolute top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
+            <div className="z-10 absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
               <div
                 className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
                 onClick={() => setIsImageModalOpen(true)}
@@ -215,7 +215,7 @@ export default function Hero() {
             alt="Testimonial Image"
             className="w-full h-full object-cover border-b-2 border-orange-300"
           />
-          <div className="z-10 absolute top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
+          <div className="z-10 absolute bottom-52 left-1/2 -translate-x-1/2 flex items-center justify-center">
             <div
               className="bg-orange-500 p-3 rounded-full cursor-pointer shadow-lg"
               onClick={() => setIsImageModalOpen(true)}

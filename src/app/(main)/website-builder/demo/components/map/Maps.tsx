@@ -207,9 +207,10 @@ export default function Map() {
   return (
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
+      className="pt-5"
     >
       <div className="relative container mx-auto pb-15 px-5 max-w-[1280px]">
-        <div className="relative container mx-auto">
+        <div className="relative container mx-auto top-10">
           <div className="absolute top-15 right-0 flex bg-orange-500 rounded z-30">
             {[
               {

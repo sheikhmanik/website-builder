@@ -176,7 +176,7 @@ export default function Reviews() {
   }, [layout, headline1, headline2, headline3, reviewsData]);
 
   return (
-    <div className="relative container mx-auto py-10 px-4 mt-32">
+    <div className="relative container mx-auto py-10 px-4 mt-10">
       <div className="absolute right-4 z-30">
         <button
           onClick={regenerate}

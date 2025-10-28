@@ -60,7 +60,7 @@ export default function Blogs() {
   } = { ...fallbackBlogsData, ...blogsData };
 
   return (
-    <div className="pb-20 bg-[var(--background)] text-[var(--text)] ">
+    <div className="py-20 bg-[var(--background)] text-[var(--text)] ">
     <div className="relative container mx-auto px-5 max-w-[1280px]">
 
       {/* Header & Sub Header */}

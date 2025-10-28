@@ -181,7 +181,7 @@ export default function Blogs() {
     >
       <div className="relative container mx-auto pt-15 px-5 max-w-[1280px]">
         {/* Action buttons */}
-        <div className="relative container mx-auto">
+        <div className="relative container mx-auto top-10">
           <div className="absolute right-0 flex bg-orange-500 rounded z-30">
             {[
               {

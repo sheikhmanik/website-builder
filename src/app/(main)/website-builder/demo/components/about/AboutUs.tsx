@@ -162,7 +162,8 @@ export default function AboutUs() {
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
       <div className="relative container mx-auto py-15 px-5 max-w-[1280px]">
-        <div className="relative container mx-auto">
+        
+        <div className="relative container mx-auto top-10">
           <div className="absolute right-0 flex bg-orange-500 rounded z-30">
             {[
               {

@@ -100,7 +100,7 @@ export default function Navbar(payload: { slug: string }) {
                 </button>
               </div>
               {mobileOpen && (
-                <div className="absolute top-10 w-full py-5 bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
+                <div className="absolute top-10 w-full py-5 bg-[var(--card)]/50 text-[var(--card-text)] flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -196,7 +196,7 @@ export default function Navbar(payload: { slug: string }) {
                 </a>
               </div>
               {mobileOpen && (
-                <div className="absolute top-12 w-full bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg p-4">
+                <div className="absolute top-12 w-full bg-[var(--card)]/50 text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg p-4">
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -293,13 +293,7 @@ export default function Navbar(payload: { slug: string }) {
                 </a>
               </div>
               {mobileOpen && (
-                <div className="absolute top-12 w-full bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
-                  {/* {isCompanyName && (
-                    <p
-                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                      dangerouslySetInnerHTML={{ __html: companyName }}
-                    />
-                  )} */}
+                <div className="absolute top-12 w-full bg-[var(--card)]/50 text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -376,7 +370,7 @@ export default function Navbar(payload: { slug: string }) {
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
                 <button
-                  className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                  className="cursor-pointer bg-[var(--button-bg)] text-[var(--button-text)] rounded-full border border-white/20 backdrop-blur-md p-2 shadow-lg"
                   onClick={() => setMobileOpen((prev) => !prev)}
                 >
                   {mobileOpen ? <X /> : <Menu />}
@@ -402,13 +396,7 @@ export default function Navbar(payload: { slug: string }) {
                 </a>
               </div>
               {mobileOpen && (
-                <div className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
-                  {/* {isCompanyName && (
-                    <p
-                      className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                      dangerouslySetInnerHTML={{ __html: companyName }}
-                    />
-                  )} */}
+                <div className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto bg-[var(--card)]/50 text-[var(--card-text)] flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg p-4">
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}

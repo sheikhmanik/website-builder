@@ -40,7 +40,7 @@ export default function AboutUsFetch() {
     } = { ...fallbackAboutUsData, ...aboutUsData };
 
   return (
-        <div className="bg-[var(--background)] text-[var(--text)]">
+        <div className="bg-[var(--background)] text-[var(--text)] pt-10">
         <div className="relative container mx-auto pb-15 py-15 px-4 max-w-[1280px]">
         
         {layout === 1 && (

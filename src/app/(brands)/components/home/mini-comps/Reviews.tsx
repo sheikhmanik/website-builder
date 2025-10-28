@@ -312,7 +312,7 @@ export default function Reviews() {
                     </div>
                     <div className="relative group">
                         <p
-                            className="text-xl sm:text-2xl md:text-3xl font-bold"
+                            className="text-md sm:text-lg md:text-xl font-bold"
                             dangerouslySetInnerHTML={{ __html: review.name }}
                         />
                     </div>

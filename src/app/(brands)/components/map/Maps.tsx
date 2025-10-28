@@ -37,7 +37,7 @@ export default function Map() {
     );
 
     return (
-        <div className="bg-[var(--background)] text-[var(--text)]">
+        <div className="bg-[var(--background)] text-[var(--text)] pt-15">
         <div className="relative container mx-auto px-5 pb-20 max-w-[1280px]">
             
             <div className="flex items-center justify-center">

@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <div className="relative">
       {layout === 1 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[350px]">
           <img
             src={heroImg}
             alt="Testimonial Image"
@@ -52,7 +52,7 @@ export default function Hero() {
       )}
 
       {layout === 2 && (
-        <div className="relative w-full h-[300px]">
+        <div className="relative w-full h-[350px]">
           <img
             src={heroImg}
             alt="Testimonial Image"

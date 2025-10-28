@@ -252,9 +252,9 @@ export default function Navbar() {
               </div>
               {mobileOpen && (
                 <div
-                  className="absolute top-10 py-5 w-full flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden"
+                  className="absolute top-10 py-5 w-full flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden backdrop-blur-md"
                   style={{
-                    backgroundColor: theme["--card"],
+                    backgroundColor: `${theme["--card"]}50`,
                     color: theme["--card-text"],
                   }}
                 >
@@ -457,7 +457,7 @@ export default function Navbar() {
                 <div
                   className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg py-3"
                   style={{
-                    backgroundColor: theme["--card"],
+                    backgroundColor: `${theme["--card"]}50`,
                     color: theme["--card-text"],
                   }}
                 >
@@ -667,7 +667,7 @@ export default function Navbar() {
                 <div
                   className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg py-3"
                   style={{
-                    backgroundColor: theme["--card"],
+                    backgroundColor: `${theme["--card"]}50`,
                     color: theme["--card-text"],
                   }}
                 >
@@ -840,18 +840,18 @@ export default function Navbar() {
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-5"
-              style={{
-                // backgroundColor: theme["--navbar-bg"],
-                color: theme["--navbar-text"],
-              }}
+              style={{ color: theme["--navbar-text"] }}
             >
               {/* Floating menu toggle (left) */}
               <div className="flex items-center justify-between w-full px-5">
                 <div className="flex items-center justify-center gap-1">
                   <button
-                    className="cursor-pointer bg-white/20 text-white backdrop-blur-md p-2 rounded-full shadow-lg"
+                    className="cursor-pointer backdrop-blur-md p-2 rounded-full border border-white/20 shadow-lg"
                     onClick={() => setMobileOpen((prev) => !prev)}
-                    style={{ color: theme["--navbar-text"] }}
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
                   >
                     {mobileOpen ? <X /> : <Menu />}
                   </button>
@@ -920,30 +920,10 @@ export default function Navbar() {
                 <div
                   className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg px-5 py-3"
                   style={{
-                    backgroundColor: theme["--card"],
+                    backgroundColor: `${theme["--card"]}50`,
                     color: theme["--card-text"],
                   }}
                 >
-                  {/* <div className="pt-5 flex items-center justify-center gap-3">
-                    <div className="relative group">
-                      <p
-                        className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
-                        onClick={() => isCompanyName && handleEditClick("companyName")}
-                        dangerouslySetInnerHTML={{ __html: companyName }}
-                      />
-                      <SquarePen
-                        size={24}
-                        className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                        onClick={() => handleEditClick("companyName")}
-                      />
-                    </div>
-                    <div
-                      className="flex items-center justify-center cursor-pointer bg-red-500 p-1 rounded-md text-white"
-                      onClick={() => setIsCompanyName(!isCompanyName)}
-                    >
-                      <Trash2 size={16} />
-                    </div>
-                  </div> */}
                   {navbarItems.map((item) => (
                     <Link
                       key={item.href}
