@@ -943,8 +943,8 @@ export default function Navbar() {
             <div
               className="hidden lg:flex items-center justify-between p-5 w-full"
               style={{
-                // backgroundColor: theme["--navbar-bg"],
-                color: theme["--navbar-text"],
+                // color: isScrolled ? theme["--navbar-text"] : theme["--text"],
+                color: isScrolled ? theme["--navbar-text"] : "#4FA59E",
               }}
             >
               {/* Logo left */}
@@ -970,24 +970,6 @@ export default function Navbar() {
                     />
                   </div>
                 </div>
-                {/* <div className="relative group">
-                  <p
-                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
-                    onClick={() => isCompanyName && handleEditClick("companyName")}
-                    dangerouslySetInnerHTML={{ __html: companyName }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("companyName")}
-                  />
-                </div>
-                <div
-                  className="flex items-center justify-center cursor-pointer "
-                  onClick={() => setIsCompanyName(!isCompanyName)}
-                >
-                  <Trash2 size={16} />
-                </div> */}
               </div>
 
               {/* Centered nav links */}
