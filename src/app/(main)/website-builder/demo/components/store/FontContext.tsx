@@ -13,6 +13,21 @@ import {
   Oswald,
   Raleway,
   Playfair_Display,
+  Merriweather,
+  Inter,
+  Source_Sans_3,
+  Ubuntu,
+  Quicksand,
+  Righteous,
+  PT_Serif,
+  Karla,
+  Cabin,
+  Josefin_Sans,
+  Nunito,
+  Exo_2,
+  Rubik,
+  Arvo,
+  Manrope,
 } from "next/font/google";
 import { usePageContent } from "./PageContent";
 import axios from "axios";
@@ -28,6 +43,21 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["400","700"], varia
 const poppins = Poppins({ subsets: ["latin"], weight: ["400","700"], variable: "--font-poppins" });
 const oswald = Oswald({ subsets: ["latin"], weight: ["400","700"], variable: "--font-oswald" });
 const raleway = Raleway({ subsets: ["latin"], weight: ["400","700"], variable: "--font-raleway" });
+const merriweather = Merriweather({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-merriweather" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-inter" });
+const sourceSans3 = Source_Sans_3({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-source-sans-3" });
+const ubuntu = Ubuntu({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-ubuntu" });
+const quicksand = Quicksand({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-quicksand" });
+const righteous = Righteous({ subsets: ["latin"], weight: ["400"], variable: "--font-righteous" });
+const ptSerif = PT_Serif({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-pt-serif" });
+const karla = Karla({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-karla" });
+const cabin = Cabin({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-cabin" });
+const josefinSans = Josefin_Sans({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-josefin-sans" });
+const nunito = Nunito({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-nunito" });
+const exo2 = Exo_2({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-exo-2" });
+const rubik = Rubik({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-rubik" });
+const arvo = Arvo({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-arvo" });
+const manrope = Manrope({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-manrope" });
 
 export const availableFonts = {
   PlayfairDisplay: { className: playfairDisplay.className, variable: "--font-playfair-display" },
@@ -41,6 +71,21 @@ export const availableFonts = {
   Poppins: { className: poppins.className, variable: "--font-poppins" },
   Oswald: { className: oswald.className, variable: "--font-oswald" },
   Raleway: { className: raleway.className, variable: "--font-raleway" },
+  Merriweather: { className: merriweather.className, variable: "--font-merriweather" },
+  Inter: { className: inter.className, variable: "--font-inter" },
+  SourceSans3: { className: sourceSans3.className, variable: "--font-source-sans-3" },
+  Ubuntu: { className: ubuntu.className, variable: "--font-ubuntu" },
+  Quicksand: { className: quicksand.className, variable: "--font-quicksand" },
+  Righteous: { className: righteous.className, variable: "--font-righteous" },
+  PTSerif: { className: ptSerif.className, variable: "--font-pt-serif" },
+  Karla: { className: karla.className, variable: "--font-karla" },
+  Cabin: { className: cabin.className, variable: "--font-cabin" },
+  JosefinSans: { className: josefinSans.className, variable: "--font-josefin-sans" },
+  Nunito: { className: nunito.className, variable: "--font-nunito" },
+  Exo2: { className: exo2.className, variable: "--font-exo-2" },
+  Rubik: { className: rubik.className, variable: "--font-rubik" },
+  Arvo: { className: arvo.className, variable: "--font-arvo" },
+  Manrope: { className: manrope.className, variable: "--font-manrope" },
 };
 
 type FontContextType = {

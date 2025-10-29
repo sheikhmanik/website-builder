@@ -28,15 +28,16 @@ export default function Brand() {
 
   const [activePicker, setActivePicker] = useState<string | null>(null);
 
-  return (
-    <div className="max-w-3xl mx-auto overflow-y-auto">
-      <div className="flex flex-col shadow-md p-4 rounded-lg bg-white border border-gray-200 max-w-sm">
+  const [logoSize, setLogoSize] = useState<number | null>(null);
 
+  return (
+    <div className="max-w-3xl mx-auto overflow-y-auto space-y-5">
+      
+      <div className="flex flex-col shadow-md p-4 rounded-lg bg-white border border-gray-200 max-w-sm">
         <div className="flex items-center gap-2 mb-4">
           <ALargeSmall size={20} className="text-orange-500" />
           <span className="font-semibold text-gray-700 text-lg">Fonts</span>
         </div>
-
         <div className="flex flex-col mb-3">
           <label className="text-sm font-medium text-gray-600 mb-1">Primary Font</label>
           <select
@@ -55,7 +56,6 @@ export default function Brand() {
             ))}
           </select>
         </div>
-
         <div className="flex flex-col">
           <label className="text-sm font-medium text-gray-600 mb-1">Secondary Font</label>
           <select
@@ -74,9 +74,49 @@ export default function Brand() {
             ))}
           </select>
         </div>
-        
       </div>
-      <div className="pt-10">
+
+      <div className="flex flex-col shadow-md p-4 rounded-lg bg-white border border-gray-200 max-w-sm">
+        {/* <div className="flex flex-col space-y-2">
+          <label htmlFor="logoSize" className="text-gray-700 font-medium">
+            Logo Size
+          </label>
+          <input
+            id="logoSize"
+            type="range"
+            min="50"
+            max="200"
+            defaultValue="100"
+            onChange={(e) => {
+              const logo = document.getElementById("website-logo");
+              if (logo) {
+                logo.style.width = `${e.target.value}px`;
+              }
+            }}
+            className="w-full accent-blue-500 cursor-pointer"
+          />
+        </div> */}
+        <div className="flex flex-col gap-2">
+          <p>Logo size</p>
+          <div className="grid grid-cols-5 w-full">
+            <div
+              className="col-span-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 font-semibold text-xl cursor-pointer"
+              // onClick={() => setLogoSize()}
+            >
+              -
+            </div>
+            <div className="col-span-3"></div>
+            <div
+              className="col-span-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 font-semibold text-xl cursor-pointer"
+              // onClick={() => setLogoSize()}
+            >
+              +
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="pt-5">
         <h2 className="text-xl font-semibold mb-4">Brand Colors</h2>
         <p className="text-gray-500 mb-6 text-sm">
           Click the color square to edit the variable for the selected theme.

@@ -412,7 +412,7 @@ export default function Navbar(payload: { slug: string }) {
             </div>
 
             {/* ================= Desktop Navbar ================= */}
-            <div className="hidden lg:flex items-center justify-between p-5 text-[var(--navbar-text)]">
+            <div className="hidden lg:flex items-center justify-between p-5">
               {/* Logo left */}
               <button className="focus:outline-none flex items-center justify-center gap-3">
                 <Image
@@ -425,7 +425,7 @@ export default function Navbar(payload: { slug: string }) {
               </button>
 
               {/* Centered nav links */}
-              <ul className="flex text-lg font-medium gap-4">
+              <ul className={`${isScrolled ? "text-[var(--navbar-text)]" : "text-[#4FA59E]"} flex text-lg font-medium gap-4`}>
                 {navbarItems.map((item: any) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);
