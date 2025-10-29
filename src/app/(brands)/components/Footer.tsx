@@ -3,11 +3,10 @@
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 import { useFont } from "./store/FontContext";
+import { usePathname } from "next/navigation";
 
 export default function Footer(payload: { slug: string }) {
-
   const { secondaryFont } = useFont();
-
   const footerFallbackData = {
     layout: 1,
     header: "No 1 Restaurant in Surat",
@@ -36,13 +35,16 @@ export default function Footer(payload: { slug: string }) {
       { href: "/menu", label: "Menu" },
     ],
   };
-
   const { data, loading } = useWebsiteData();
+  const pathname = usePathname();
+  const footerNotRequired =
+    pathname.indexOf("/post-review") >= 0 || pathname.indexOf("/chatbot") >= 0;
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;
 
-  const footerSection = data.find((s: any) => s.sectionName === "footer")?.data?.footerData;
+  const footerSection = data.find((s: any) => s.sectionName === "footer")?.data
+    ?.footerData;
 
   const {
     layout,
@@ -61,9 +63,12 @@ export default function Footer(payload: { slug: string }) {
     footerItems,
   } = { ...footerFallbackData, ...footerSection };
 
+  if (footerNotRequired) {
+    return null;
+  }
+
   return (
     <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] py-5 relative">
-      
       {layout === 1 && (
         <>
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 py-5">

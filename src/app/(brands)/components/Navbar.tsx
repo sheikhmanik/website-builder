@@ -9,7 +9,6 @@ import Link from "next/link";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Navbar(payload: { slug: string }) {
-
   const fallbackNavbarData = {
     layout: 4,
     logo: "/images/demo_logo.png",
@@ -17,9 +16,27 @@ export default function Navbar(payload: { slug: string }) {
     isCompanyName: false,
     navbarItems: [
       { href: "/", label: "Home", title: "", description: "", keywords: "" },
-      { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
-      { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
-      { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
+      {
+        href: "/order-online",
+        label: "Order Online",
+        title: "",
+        description: "",
+        keywords: "",
+      },
+      {
+        href: "/reserve-table",
+        label: "Book a Table",
+        title: "",
+        description: "",
+        keywords: "",
+      },
+      {
+        href: "/menu",
+        label: "Menu",
+        title: "",
+        description: "",
+        keywords: "",
+      },
       { href: "/map", label: "Map", title: "", description: "", keywords: "" },
       // { href: "/", label: "Home", title: "", description: "", keywords: "" },
       // { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
@@ -39,37 +56,50 @@ export default function Navbar(payload: { slug: string }) {
     },
   };
 
-  const baseUrlPath = "/website-builder/demo";
+  const baseUrlPath = `/${payload.slug}`;
   const pathname = usePathname();
   const normalize = (path: string) => path.replace(/\/+$/, "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-    useEffect(() => {
-      const handleScroll = () => {
-        setIsScrolled(window.scrollY > 10); // change 10 to when you want it to trigger
-      };
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+
+  const headerNotRequired = pathname.indexOf("/chatbot") >= 0;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10); // change 10 to when you want it to trigger
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const { data, loading } = useWebsiteData();
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;
 
-  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data?.navbarData;
+  const navbarSection = data.find((s: any) => s.sectionName === "navbar")?.data
+    ?.navbarData;
 
-  const { layout, logo, companyName, isCompanyName, callUs, navbarItems = [] } = { ...fallbackNavbarData, ...navbarSection };
+  const {
+    layout,
+    logo,
+    companyName,
+    isCompanyName,
+    callUs,
+    navbarItems = [],
+  } = { ...fallbackNavbarData, ...navbarSection };
+
+  if (headerNotRequired) {
+    return null;
+  }
 
   return (
     <>
-    
       {layout === 1 && (
         <header
           className={`px-4 py-3 shadow-md sticky top-0 z-40 bg-[var(--navbar-bg)] text-[var(--navbar-text)]`}
         >
           <nav className="container mx-auto mt-2 w-full">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between">
               <button className="focus:outline-none">
@@ -114,7 +144,6 @@ export default function Navbar(payload: { slug: string }) {
                 </div>
               )}
             </div>
-
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
@@ -163,10 +192,8 @@ export default function Navbar(payload: { slug: string }) {
       {layout === 2 && (
         <header className="pt-4 sticky top-0 z-40 border-[var(--border)] ">
           <nav className="w-[95%] mx-auto">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
-              
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
                 <button
@@ -260,10 +287,8 @@ export default function Navbar(payload: { slug: string }) {
       {layout === 3 && (
         <header className="pt-4 sticky top-0 z-40 border-[var(--border)] ">
           <nav className="w-[95%] mx-auto">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between py-3 rounded-full bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
-              
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
                 <button
@@ -361,12 +386,14 @@ export default function Navbar(payload: { slug: string }) {
       )}
 
       {layout === 4 && (
-        <header className={`${isScrolled ? "bg-[var(--navbar-bg)]" : ""} fixed top-0 w-full z-40 transition-all duration-500`}>
+        <header
+          className={`${
+            isScrolled ? "bg-[var(--navbar-bg)]" : ""
+          } fixed top-0 w-full z-40 transition-all duration-500`}
+        >
           <nav className="w-full mx-auto">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between p-5 text-[var(--navbar-text)]">
-              
               <div className="flex items-center justify-between w-full px-5">
                 {/* Floating menu toggle (left) */}
                 <button
@@ -435,13 +462,17 @@ export default function Navbar(payload: { slug: string }) {
                 {navbarItems.map((item: any) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);
-                  const isActive = currentPath === fullPath || (item.href === "/" && currentPath === "");
+                  const isActive =
+                    currentPath === fullPath ||
+                    (item.href === "/" && currentPath === "");
                   return (
                     <li key={item.href}>
                       <Link
                         href={fullPath || "/"}
                         className={`py-2 rounded-full transition flex items-center justify-center ${
-                          isActive ? "px-6 bg-white text-black rounded-full" : "hover:text-white/50"
+                          isActive
+                            ? "px-6 bg-white text-black rounded-full"
+                            : "hover:text-white/50"
                         }`}
                       >
                         {item.label}
@@ -462,11 +493,9 @@ export default function Navbar(payload: { slug: string }) {
                 </a>
               </div>
             </div>
-
           </nav>
         </header>
       )}
-
     </>
   );
 }
