@@ -252,12 +252,12 @@ export default function Footer() {
   
         {/* Controls */}
         <div className="relative container mx-auto">
-          <div className="absolute right-3 flex bg-orange-500 rounded z-30">
-            <div className="bg-orange-500">
+          <div className="absolute right-3 flex bg-fuviiblue rounded z-30">
+            <div className="bg-fuviiblue">
               {[
                 {
                   icon: <RotateCw size={16} />,
-                  tooltip: "Regenerate",
+                  tooltip: "Regenerate new design",
                   onClick: regenerate,
                 },
                 {
@@ -269,7 +269,7 @@ export default function Footer() {
                 <button
                   key={idx}
                   onClick={onClick}
-                  className="relative hover:bg-orange-600 text-white p-2 transition group"
+                  className="relative hover:bg-blue-700 text-white p-2 transition group"
                 >
                   {icon}
                   <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">

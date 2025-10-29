@@ -177,13 +177,28 @@ export default function Reviews() {
 
   return (
     <div className="relative container mx-auto py-10 px-4 mt-10">
-      <div className="absolute right-4 z-30">
-        <button
-          onClick={regenerate}
-          className="bg-orange-500 text-white text-[.8rem] sm:text-[.9rem] px-2 py-1 sm:px-4 sm:py-2 rounded shadow-lg hover:bg-orange-600 transition cursor-pointer"
-        >
-          <RotateCw size={16} />
-        </button>
+      
+      <div className="relative container mx-auto">
+        <div className="absolute right-3 flex bg-fuviiblue rounded z-30">
+          {[
+            {
+              icon: <RotateCw size={15} />,
+              tooltip: "Regenerate new design",
+              onClick: regenerate,
+            },
+          ].map(({ icon, tooltip, onClick }, idx) => (
+            <button
+              key={idx}
+              onClick={onClick}
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
+            >
+              {icon}
+              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                {tooltip}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div

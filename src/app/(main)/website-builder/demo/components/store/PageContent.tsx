@@ -97,28 +97,25 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
       const slug = window.localStorage.getItem("website_slug");
       const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
+        "https://api.fuvii.com/website/draft/get", { slug }, {
           headers: { "Content-Type": "application/json" },
         }
       );
 
-      const homepageDataFromDB = res.data.find( (section: any) => section.sectionName === "homepage" );
+      const homepageDataFromDB = res.data?.find( (section: any) => section.sectionName === "homepage" );
       if (homepageDataFromDB) {setHomePageData(homepageDataFromDB)}
 
-      const homepageSections = res.data.find((section: any) => section.sectionName === "homepageSectionsOrder");
-      const sectionOrder = homepageSections.data.sections;
+      const homepageSections = res.data?.find((section: any) => section.sectionName === "homepageSectionsOrder");
+      const sectionOrder = homepageSections?.data?.sections;
       if (sectionOrder) {setHomepageSections(sectionOrder.sections)}
 
-      const navbar = res.data.find((section: any) => section.sectionName === "navbar");
-      const navbarInfo = navbar.data.navbarData;
+      const navbar = res.data?.find((section: any) => section.sectionName === "navbar");
+      const navbarInfo = navbar?.data?.navbarData;
       if (navbarInfo) { setNavbarData(navbarInfo) }
+      console.log(navbarInfo);
       
       const footer = res.data.find((section: any) => section.sectionName === "footer");
-      const footerInfo = footer.data.footerData;
+      const footerInfo = footer?.data?.footerData;
       if (footerInfo) { setFooterData(footerInfo) }
 
     } catch (error: any) {

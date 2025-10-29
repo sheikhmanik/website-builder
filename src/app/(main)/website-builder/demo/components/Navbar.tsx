@@ -27,7 +27,7 @@ export default function Navbar() {
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
   const { theme } = useTheme();
-  const { homepageDataFetched, updateSection, navbarData } = usePageContent();
+  const { homepageDataFetched, updateSection, navbarData, content } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
@@ -138,16 +138,16 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !navbarData) return;
+    if (!homepageDataFetched || !navbarData ) return;
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
-    setLogoSize(navbarData.logoSize ?? 0);
+    setLogoSize((content?.navbar?.navbarData?.logoSize) || (navbarData.logoSize) || 0);
     setCompanyName(navbarData.companyName ?? "Title");
     setIsCompanyName(navbarData.isCompanyName);
     setNavbarItems(navbarData.navbarItems ?? []);
     setDeletedItems(navbarData.deletedItems ?? []);
     setCallUs(navbarData.callUs);
-  }, [homepageDataFetched, navbarData]);
+  }, [homepageDataFetched, navbarData, content?.navbar?.navbarData?.logoSize]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
@@ -161,7 +161,7 @@ export default function Navbar() {
       deletedItems,
       callUs,
     });
-  }, [layout, logo, companyName, isCompanyName, navbarItems, deletedItems, callUs]);
+  }, [layout, logo, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -169,6 +169,7 @@ export default function Navbar() {
 
   return (
     <>
+
       {layout === 1 && (
         <header
           style={{
@@ -251,7 +252,7 @@ export default function Navbar() {
                     <button
                       key={idx}
                       onClick={onClick}
-                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-orange-500 hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-fuviiblue hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
                     >
                       {icon}
                       <span className="absolute -top-9 right-0 px-3 py-2 text-xs text-white bg-gray-700 rounded shadow-md opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition duration-200 whitespace-nowrap">
@@ -357,7 +358,7 @@ export default function Navbar() {
                   {[
                     {
                       icon: <RotateCw size={15} />,
-                      tooltip: "Regenerate",
+                      tooltip: "Regenerate new design",
                       onClick: regenerate,
                     },
                     {
@@ -369,7 +370,7 @@ export default function Navbar() {
                     <button
                       key={idx}
                       onClick={onClick}
-                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-orange-500 hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+                      className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg bg-fuviiblue hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
                     >
                       {icon}
                       <span className="absolute -top-9 right-0 px-3 py-2 text-xs text-white bg-gray-700 rounded shadow-md opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition duration-200 whitespace-nowrap">
@@ -412,11 +413,11 @@ export default function Navbar() {
                   >
                     {mobileOpen ? <X /> : <Menu />}
                   </button>
-                  <div className="bg-orange-500">
+                  <div className="bg-fuviiblue">
                     {[
                       {
                         icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
+                        tooltip: "Regenerate new design",
                         onClick: regenerate,
                       },
                       {
@@ -428,7 +429,7 @@ export default function Navbar() {
                       <button
                         key={idx}
                         onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                        className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
                         <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
@@ -584,11 +585,11 @@ export default function Navbar() {
                 </button>
 
                 {/* Controls */}
-                <div className="bg-orange-500 flex">
+                <div className="bg-fuviiblue flex">
                   {[
                     {
                       icon: <RotateCw size={16} />,
-                      tooltip: "Regenerate",
+                      tooltip: "Regenerate new design",
                       onClick: regenerate,
                     },
                     {
@@ -600,10 +601,10 @@ export default function Navbar() {
                     <button
                       key={idx}
                       onClick={onClick}
-                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      className="relative hover:bg-blue-700 text-white p-2 transition group"
                     >
                       {icon}
-                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                      <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                         {tooltip}
                       </span>
                     </button>
@@ -640,11 +641,11 @@ export default function Navbar() {
                   >
                     {mobileOpen ? <X /> : <Menu />}
                   </button>
-                  <div className="bg-orange-500">
+                  <div className="bg-fuviiblue">
                     {[
                       {
                         icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
+                        tooltip: "Regenerate new design",
                         onClick: regenerate,
                       },
                       {
@@ -656,7 +657,7 @@ export default function Navbar() {
                       <button
                         key={idx}
                         onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                        className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
                         <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
@@ -852,11 +853,11 @@ export default function Navbar() {
                 </button>
 
                 {/* Controls */}
-                <div className="bg-orange-500 flex">
+                <div className="bg-fuviiblue flex">
                   {[
                     {
                       icon: <RotateCw size={16} />,
-                      tooltip: "Regenerate",
+                      tooltip: "Regenerate new design",
                       onClick: regenerate,
                     },
                     {
@@ -868,10 +869,10 @@ export default function Navbar() {
                     <button
                       key={idx}
                       onClick={onClick}
-                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      className="relative hover:bg-blue-700 text-white p-2 transition group"
                     >
                       {icon}
-                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                      <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                         {tooltip}
                       </span>
                     </button>
@@ -911,7 +912,7 @@ export default function Navbar() {
                   >
                     {mobileOpen ? <X /> : <Menu />}
                   </button>
-                  <div className="bg-orange-500">
+                  <div className="bg-fuviiblue">
                     {[
                       {
                         icon: <RotateCw size={16} />,
@@ -927,7 +928,7 @@ export default function Navbar() {
                       <button
                         key={idx}
                         onClick={onClick}
-                        className="relative hover:bg-orange-600 text-white p-2 transition group"
+                        className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
                         <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
@@ -1082,7 +1083,7 @@ export default function Navbar() {
                 </button>
 
                 {/* Controls */}
-                <div className="bg-orange-500 flex">
+                <div className="bg-fuviiblue flex">
                   {[
                     {
                       icon: <RotateCw size={16} />,
@@ -1098,10 +1099,10 @@ export default function Navbar() {
                     <button
                       key={idx}
                       onClick={onClick}
-                      className="relative hover:bg-orange-600 text-white p-2 transition group"
+                      className="relative hover:bg-blue-700 text-white p-2 transition group"
                     >
                       {icon}
-                      <span className="absolute -top-9 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                      <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                         {tooltip}
                       </span>
                     </button>

@@ -191,12 +191,16 @@ export default function LayoutSeven({
       style={{ color: theme["--text"] }}
     >
       <div className="relative mx-auto">
-        <div className="absolute right-0 flex bg-orange-500 rounded z-30">
+        <div className="absolute right-0 flex bg-fuviiblue rounded z-30">
           {[
             {
               icon: <FilePlus2 size={15} />,
-              tooltip: "Add Section",
+              tooltip: "Add a new Section / Page",
               onClick: () => openModalButton("layout7"),
+            },
+            {
+              icon: <WandSparkles size={15} />,
+              tooltip: "Edit content with Ai",
             },
             {
               icon: <ArrowUp size={15} />,
@@ -214,10 +218,6 @@ export default function LayoutSeven({
               onClick: () => deleteComponent("layout7"),
             },
             {
-              icon: <WandSparkles size={15} />,
-              tooltip: "Edit With Ai",
-            },
-            {
               icon: <Plus size={15} />,
               tooltip: "Add Button",
               onClick: () => handleAddButton(),
@@ -226,7 +226,7 @@ export default function LayoutSeven({
             <button
               key={idx}
               onClick={onClick}
-              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
             >
               {icon}
               <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">

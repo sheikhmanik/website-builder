@@ -103,7 +103,7 @@ export default function Brand() {
             </div>
 
             <div className="col-span-3 flex items-center justify-center bg-gradient-to-r from-gray-50 to-gray-100 font-medium text-gray-700 text-lg tracking-wide">
-              {logoSize}%
+              {logoSize}
             </div>
 
             <div

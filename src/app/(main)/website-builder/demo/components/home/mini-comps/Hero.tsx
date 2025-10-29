@@ -177,21 +177,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     <div className="">
       
       <div className="relative container mx-auto">
-        <div className="absolute top-24 sm:top-32 right-3 flex bg-orange-500 rounded z-30">
+        <div className="absolute top-24 sm:top-32 right-3 flex bg-fuviiblue rounded z-30">
           {[
             {
               icon: <RotateCw size={15} />,
-              tooltip: "Regenerate",
+              tooltip: "Regenerate new design",
               onClick: regenerate,
             },
             {
               icon: <FilePlus2 size={15} />,
-              tooltip: "Add Section",
+              tooltip: "Add a new Section / Page",
               onClick: () => openModalButton(),
             },
             {
               icon: <WandSparkles size={15} />,
-              tooltip: "Edit With Ai",
+              tooltip: "Edit content with Ai",
               onClick: () => console.log("This button is for Ai"),
             },
             {
@@ -203,7 +203,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             <button
               key={idx}
               onClick={onClick}
-              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-orange-600 transition cursor-pointer group flex items-center justify-center"
+              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
             >
               {icon}
               <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
@@ -223,7 +223,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute top-32 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
+          <div className="absolute top-40 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
             <div className="relative group px-8">
               <h1
                 className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
@@ -621,7 +621,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
             className="absolute inset-0 group"
           ></div>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
+          <div className="absolute inset-0 sm:pt-10 md:pt-15 flex flex-col items-center justify-center gap-5">
             <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
               <div className="relative group px-8">
                 <div className="border-b-2 pb-3">
