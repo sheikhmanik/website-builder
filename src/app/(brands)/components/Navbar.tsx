@@ -449,12 +449,6 @@ export default function Navbar(payload: { slug: string }) {
                   height={60}
                   className="w-20 object-contain"
                 />
-                {/* {isCompanyName && (
-                  <p
-                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                    dangerouslySetInnerHTML={{ __html: companyName }}
-                  />
-                )} */}
               </button>
 
               {/* Centered nav links */}
