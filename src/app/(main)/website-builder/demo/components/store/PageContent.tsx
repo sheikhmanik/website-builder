@@ -140,21 +140,38 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     fetchHomepageData();
   }, [])
 
+  // const updateSection = (
+  //   page: keyof PageContentType,
+  //   section: string,
+  //   data: any
+  // ) => {
+  //   setContent((prev) => {
+  //     const updated = {
+  //       ...prev,
+  //       [page]: {
+  //         ...prev[page],
+  //         [section]: data,
+  //       },
+  //     };
+  //     return updated;
+  //   });
+  // };
+
   const updateSection = (
     page: keyof PageContentType,
     section: string,
     data: any
   ) => {
-    setContent((prev) => {
-      const updated = {
-        ...prev,
-        [page]: {
-          ...prev[page],
-          [section]: data,
+    setContent((prev) => ({
+      ...prev,
+      [page]: {
+        ...prev[page],
+        [section]: {
+          ...prev[page]?.[section],
+          ...data, // merge instead of replace
         },
-      };
-      return updated;
-    });
+      },
+    }));
   };
 
   return (

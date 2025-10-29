@@ -17,7 +17,6 @@ import {
   Trash,
 } from "lucide-react";
 import Image from "next/image";
-import axios from "axios";
 import EditModal from "./ui/EditModal";
 import ImageBoard from "./ui/ImageBoard";
 import Link from "next/link";
@@ -33,6 +32,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [logo, setLogo] = useState("/images/demo_logo.png");
+  const [logoSize, setLogoSize] = useState<number>(0);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
   const [companyName, setCompanyName] = useState("Title");
@@ -141,6 +141,7 @@ export default function Navbar() {
     if (!homepageDataFetched || !navbarData) return;
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
+    setLogoSize(navbarData.logoSize ?? 0);
     setCompanyName(navbarData.companyName ?? "Title");
     setIsCompanyName(navbarData.isCompanyName);
     setNavbarItems(navbarData.navbarItems ?? []);
@@ -153,6 +154,7 @@ export default function Navbar() {
     updateSection("navbar", "navbarData", {
       layout,
       logo,
+      logoSize,
       companyName,
       isCompanyName,
       navbarItems,
@@ -186,7 +188,16 @@ export default function Navbar() {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="w-20 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
                 />
                 {/* Hover overlay */}
@@ -280,7 +291,16 @@ export default function Navbar() {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="w-20 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
                 />
                 {/* Hover overlay */}
@@ -426,7 +446,16 @@ export default function Navbar() {
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="w-20 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -491,7 +520,16 @@ export default function Navbar() {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="w-20 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
                 />
                 {/* Hover overlay */}
@@ -636,7 +674,16 @@ export default function Navbar() {
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="w-20 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -722,7 +769,16 @@ export default function Navbar() {
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="w-20 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -889,7 +945,16 @@ export default function Navbar() {
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="w-20 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}
@@ -955,7 +1020,16 @@ export default function Navbar() {
                     alt="Logo"
                     width={150}
                     height={60}
-                    className="w-20 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                   {/* Hover overlay */}

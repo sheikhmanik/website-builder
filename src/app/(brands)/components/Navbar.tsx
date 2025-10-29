@@ -9,9 +9,11 @@ import Link from "next/link";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Navbar(payload: { slug: string }) {
+  
   const fallbackNavbarData = {
     layout: 4,
     logo: "/images/demo_logo.png",
+    logoSize: 0,
     companyName: "Title",
     isCompanyName: false,
     navbarItems: [
@@ -83,8 +85,7 @@ export default function Navbar(payload: { slug: string }) {
   const {
     layout,
     logo,
-    companyName,
-    isCompanyName,
+    logoSize,
     callUs,
     navbarItems = [],
   } = { ...fallbackNavbarData, ...navbarSection };
@@ -108,7 +109,16 @@ export default function Navbar(payload: { slug: string }) {
                   alt="Logo"
                   width={120}
                   height={50}
-                  className="h-10 sm:h-12 lg:h-14 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                 />
               </button>
               <div className="flex items-center gap-3">
@@ -153,7 +163,16 @@ export default function Navbar(payload: { slug: string }) {
                   alt="Logo"
                   width={120}
                   height={50}
-                  className="h-10 sm:h-12 lg:h-14 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                 />
               </button>
 
@@ -210,7 +229,16 @@ export default function Navbar(payload: { slug: string }) {
                     alt="Logo"
                     width={140}
                     height={55}
-                    className="h-10 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                   />
                 </button>
 
@@ -247,7 +275,16 @@ export default function Navbar(payload: { slug: string }) {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="h-12 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                 />
               </button>
 
@@ -305,7 +342,16 @@ export default function Navbar(payload: { slug: string }) {
                     alt="Logo"
                     width={140}
                     height={55}
-                    className="h-10 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                   />
                 </button>
 
@@ -342,7 +388,16 @@ export default function Navbar(payload: { slug: string }) {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="w-20 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                 />
                 {/* {isCompanyName && (
                   <p
@@ -410,7 +465,16 @@ export default function Navbar(payload: { slug: string }) {
                     alt="Logo"
                     width={140}
                     height={55}
-                    className="h-10 object-contain"
+                    className={`
+                      ${logoSize === 2 
+                        ? "w-24" 
+                        : logoSize === 4 
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
+                      } 
+                    object-contain`}
                   />
                 </button>
 
@@ -447,7 +511,16 @@ export default function Navbar(payload: { slug: string }) {
                   alt="Logo"
                   width={150}
                   height={60}
-                  className="w-20 object-contain"
+                  className={`
+                    ${logoSize === 2 
+                      ? "w-24" 
+                      : logoSize === 4 
+                      ? "w-28"
+                      : logoSize === 6
+                      ? "w-32"
+                      : "w-20"
+                    } 
+                  object-contain`}
                 />
               </button>
 

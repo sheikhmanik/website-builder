@@ -2,14 +2,16 @@
 
 import { ALargeSmall } from "lucide-react";
 import { useTheme } from "./ThemeContext";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChromePicker, ColorResult } from "react-color";
 import { createPortal } from "react-dom";
 import { useFont, availableFonts } from "../store/FontContext";
+import { usePageContent } from "../store/PageContent";
 
 export default function Brand() {
   const { theme, updateCustomTheme } = useTheme();
   const { primary, secondary, setPrimary, setSecondary } = useFont();
+  const { homepageDataFetched, updateSection, navbarData } = usePageContent();
 
   const variables = [
     { name: "--background", label: "Background" },
@@ -28,7 +30,19 @@ export default function Brand() {
 
   const [activePicker, setActivePicker] = useState<string | null>(null);
 
-  const [logoSize, setLogoSize] = useState<number | null>(null);
+  const [logoSize, setLogoSize] = useState<number>(0);
+
+  useEffect(() => {
+    if (!homepageDataFetched || !navbarData) return;
+    setLogoSize(navbarData.logoSize ?? 0);
+  }, [homepageDataFetched, navbarData]);
+
+  useEffect(() => {
+    if (!homepageDataFetched) return;
+    updateSection("navbar", "navbarData", {
+      logoSize
+    });
+  }, [logoSize]);
 
   return (
     <div className="max-w-3xl mx-auto overflow-y-auto space-y-5">
@@ -77,38 +91,24 @@ export default function Brand() {
       </div>
 
       <div className="flex flex-col shadow-md p-4 rounded-lg bg-white border border-gray-200 max-w-sm">
-        {/* <div className="flex flex-col space-y-2">
-          <label htmlFor="logoSize" className="text-gray-700 font-medium">
-            Logo Size
-          </label>
-          <input
-            id="logoSize"
-            type="range"
-            min="50"
-            max="200"
-            defaultValue="100"
-            onChange={(e) => {
-              const logo = document.getElementById("website-logo");
-              if (logo) {
-                logo.style.width = `${e.target.value}px`;
-              }
-            }}
-            className="w-full accent-blue-500 cursor-pointer"
-          />
-        </div> */}
-        <div className="flex flex-col gap-2">
-          <p>Logo size</p>
-          <div className="grid grid-cols-5 w-full">
+        <div className="flex flex-col gap-3 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+          <p className="text-gray-700 font-semibold text-sm tracking-wide">Logo Size increase by</p>
+          
+          <div className="grid grid-cols-5 w-full rounded-lg overflow-hidden py-1">
             <div
-              className="col-span-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 font-semibold text-xl cursor-pointer"
-              // onClick={() => setLogoSize()}
+              className="col-span-1 flex items-center justify-center bg-gray-100 hover:bg-gray-200 active:scale-95 transition-all font-bold text-xl cursor-pointer select-none"
+              onClick={() => setLogoSize(prev => (prev <= 0 ? 0 : prev - 2))}
             >
-              -
+              –
             </div>
-            <div className="col-span-3"></div>
+
+            <div className="col-span-3 flex items-center justify-center bg-gradient-to-r from-gray-50 to-gray-100 font-medium text-gray-700 text-lg tracking-wide">
+              {logoSize}%
+            </div>
+
             <div
-              className="col-span-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 font-semibold text-xl cursor-pointer"
-              // onClick={() => setLogoSize()}
+              className="col-span-1 flex items-center justify-center bg-gray-100 hover:bg-gray-200 active:scale-95 transition-all font-bold text-xl cursor-pointer select-none"
+              onClick={() => setLogoSize(prev => (prev >= 6 ? 6 : prev + 2))}
             >
               +
             </div>
