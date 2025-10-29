@@ -9,6 +9,7 @@ import { differenceInHours, format } from "date-fns";
 import {
   BookingSetting,
   createOrderInput,
+  OrderHistoryItem,
   OrderTypeSetting,
   RestaurantItem,
   RestaurantMenu,
@@ -19,6 +20,7 @@ import {
   getAddressFromLatLng,
   getDeliverySettings,
   getDineInSettings,
+  getLastVisitForFeedback,
   getPaymentCredentials,
   getRestaurantMenu,
   getTodayTableStatus,
@@ -38,6 +40,7 @@ import { getDistanceFromLatLonInKm } from "@/utils";
 import CartItemCard from "./cart_item_card";
 import Login from "@/components/customer_login";
 import { usePathname } from "next/navigation";
+import StarRating from "@/components/star_rating";
 
 export default function Chatbot() {
   const pathname = usePathname();
@@ -112,6 +115,16 @@ export default function Chatbot() {
   const [restaurant, setRestaurant] = useState<RestaurantItem | null>(null);
   const [items, setItems] = useState<RestaurantMenu[]>([]);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [lastOrder, setLastOrder] = useState<OrderHistoryItem | null>(null);
+  // Feedback states
+  const [overallRatings, setOverallRatings] = useState(0);
+  const [selectedItems, setSelectedItems] = useState<
+    { id: string; name: string }[]
+  >([]);
+  const [itemRatings, setItemRatings] = useState<Record<string, number>>({});
+  const [postText, setPostText] = useState("");
+  const [googleReviewText, setGoogleReviewText] = useState("");
+
   const { data, loading } = useWebsiteData();
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const chatWindow = useRef<HTMLDivElement | null>(null);
@@ -174,6 +187,7 @@ export default function Chatbot() {
   const restaurantId = "cm2yr7k0b05lzu078hao7ngxv";
   const brandId = "cm1wdlft100a5u0j8w7dke35y";
   const restaurantName = "Demo Restaurant";
+  const reviewUrl = "https://g.page/r/CVQzPZHxbOapEAE/review";
   const intervalSlots: Record<number, string> = {
     0: "12:00 am",
     30: "12:30 am",
@@ -253,6 +267,8 @@ export default function Chatbot() {
               time: new Date(),
             },
           ]);
+          // Load online menu
+          doLoadOnlineMenu(orderType);
         }, 1000);
       } else {
         setConnCartDate(null);
@@ -822,6 +838,214 @@ export default function Chatbot() {
     return "";
   };
 
+  const doGetLastOrderDetails = async () => {
+    //alert(userId);
+    //if (!userId) return;
+    setProceeding(true);
+    try {
+      const resp = await getLastVisitForFeedback(brandId, userId ?? undefined);
+      if (resp) {
+        setLastOrder(resp);
+        const orderedItems: { id: string; name: string }[] = [];
+        resp.items.forEach((mi: any) => {
+          if (mi && !mi.item.name.toLowerCase().includes("water")) {
+            orderedItems.push({
+              id: mi.item.id,
+              name: mi.item.name,
+            });
+          }
+        });
+        setSelectedItems(orderedItems);
+
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message: `I have found an order placed on ${format(
+              new Date(resp.createdAt),
+              "dd-MM-yyyy"
+            )}`,
+            time: new Date(),
+          },
+          {
+            from: "bot",
+            message: "Give overall star rating for the restaurant",
+            ui_type: "overall_rating",
+            time: new Date(),
+          },
+        ]);
+      } else {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "bot",
+            message:
+              "I can't find any past orders. Please palce an order to give a review.",
+            ui_type: "show_actions",
+            buttons: [
+              {
+                id: "takeout",
+                label: "Takeout",
+              },
+              {
+                id: "delivery",
+                label: "Delivery",
+              },
+              {
+                id: "booking",
+                label: "Book a Table",
+              },
+              {
+                id: "review",
+                label: "Write a Review",
+              },
+            ],
+            time: new Date(),
+          },
+        ]);
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setProceeding(false);
+    }
+  };
+
+  const doPostReview = async () => {
+    setActiveComponent(null);
+    if (overallRatings < 3) {
+      setHistory((h) => [
+        ...h,
+        {
+          from: "user",
+          message: postText,
+          time: new Date(),
+        },
+        {
+          from: "bot",
+          message: "Thank you. Your review has been sent to the restaurant.",
+          time: new Date(),
+        },
+        {
+          from: "bot",
+          message: "Choose an option below",
+          time: new Date(),
+          ui_type: "show_actions",
+          buttons: [
+            {
+              id: "takeout",
+              label: "Takeout",
+            },
+            {
+              id: "delivery",
+              label: "Delivery",
+            },
+            {
+              id: "booking",
+              label: "Book a Table",
+            },
+            {
+              id: "review",
+              label: "Write a Review",
+            },
+          ],
+        },
+      ]);
+    } else {
+      if (googleReviewText) {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "user",
+            message: postText,
+            time: new Date(),
+          },
+          {
+            from: "bot",
+            message: "Thank you. Your review has been sent to the restaurant.",
+            time: new Date(),
+          },
+          {
+            from: "bot",
+            message:
+              "Just tap on the button below to copy & paste on Google Reviews",
+            ui_type: "post_to_google",
+            time: new Date(),
+          },
+        ]);
+      } else {
+        setHistory((h) => [
+          ...h,
+          {
+            from: "user",
+            message: postText,
+            time: new Date(),
+          },
+          {
+            from: "bot",
+            message: "Thank you. Your review has been sent to the restaurant.",
+            time: new Date(),
+          },
+          {
+            from: "bot",
+            message: "Refining your feedback for Google reviews...",
+            time: new Date(),
+          },
+        ]);
+
+        setProceeding(true);
+        const resp = await axios.post(
+          "https://api.fuvii.com/keyword/analysis/list",
+          {
+            businessId: lastOrder?.restaurant.brand?.business?.id,
+          }
+        );
+
+        const targetKeywords: string[] = [];
+        if (resp?.data?.TargetKeywords) {
+          resp?.data?.TargetKeywords.forEach((key: any) => {
+            targetKeywords.push(key.keyword);
+          });
+        }
+
+        const { data } = await axios.post(
+          "https://aiagent.fuvii.com/googlereview/from/feedback",
+          {
+            restaurant_name: lastOrder?.restaurant.name,
+            overall_rating: overallRatings,
+            ambience_rating: 0,
+            service_rating: 0,
+            dishes: selectedItems.reduce((acc: Record<string, number>, mi) => {
+              if (itemRatings[mi.id] >= 0) {
+                acc[mi.name] = itemRatings[mi.id];
+              }
+              return acc;
+            }, {}),
+            comment: postText,
+            city: lastOrder?.restaurant.city,
+            seo_keywords: targetKeywords,
+          }
+        );
+        setProceeding(false);
+
+        if (data?.generated_review) {
+          setGoogleReviewText(data.generated_review);
+
+          setHistory((h) => [
+            ...h,
+            {
+              from: "bot",
+              message:
+                "I have refined your feedback and drafted the below content to post on Google Reviews. Just tap on the button below to copy & paste on Google Reviews",
+              ui_type: "post_to_google",
+              time: new Date(),
+            },
+          ]);
+        }
+      }
+    }
+  };
+
   const initPayment = async () => {
     const resp = await getPaymentCredentials();
     // Create payment
@@ -1060,6 +1284,42 @@ export default function Chatbot() {
                             if (b.id == "booking") {
                               sendChatToAI(b.label);
                               setOrderType("");
+                            } else if (b.id == "review") {
+                              //sendChatToAI(b.label);
+                              // setHistory((h) => [
+                              //   ...h,
+                              //   {
+                              //     from: "user",
+                              //     message: b.label,
+                              //     time: new Date(),
+                              //   },
+                              // ]);
+                              if (!userId) {
+                                setActiveComponent("login_window");
+                                setTimeout(() => {
+                                  setHistory((h) => [
+                                    ...h,
+                                    {
+                                      from: "bot",
+                                      message: "Please provide your details",
+                                      type: "login_window",
+                                      source: "feedback",
+                                      time: new Date(),
+                                    },
+                                  ]);
+                                }, 500);
+                              } else {
+                                setHistory((h) => [
+                                  ...h,
+                                  {
+                                    from: "bot",
+                                    message:
+                                      "Checking for your last order in our restaurant.",
+                                    time: new Date(),
+                                  },
+                                ]);
+                                doGetLastOrderDetails();
+                              }
                             } else {
                               setOrderType(b.id != "delivery" ? b.id : "");
                               doLoadOnlineMenu(b.id);
@@ -1331,6 +1591,236 @@ export default function Chatbot() {
                     </button>
                   </div>
                 )}
+                {h.ui_type == "overall_rating" && (
+                  <div className="bg-white flex flex-col justify-center items-center mt-1.5 p-2 rounded-md">
+                    <StarRating
+                      size={34}
+                      value={overallRatings}
+                      enableRating={true}
+                      onChangeRating={(newRating) => {
+                        setOverallRatings(newRating);
+                      }}
+                    />
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        if (overallRatings <= 0) {
+                          setHistory((h) => [
+                            ...h,
+                            {
+                              from: "bot",
+                              message: `Overall rating cannot be blank`,
+                              time: new Date(),
+                              //ui_type: "choose_category",
+                            },
+                          ]);
+                          return;
+                        }
+                        setHistory((h) => [
+                          ...h,
+                          {
+                            from: "user",
+                            message: `Overall Ratings: ${overallRatings}`,
+                            time: new Date(),
+                            //ui_type: "choose_category",
+                          },
+                          {
+                            from: "bot",
+                            message: "Give ratings for the items you had",
+                            ui_type: "item_ratings",
+                            time: new Date(),
+                            //ui_type: "choose_category",
+                          },
+                        ]);
+                      }}
+                    >
+                      Confirm
+                    </button>
+                  </div>
+                )}
+                {h.ui_type == "item_ratings" && (
+                  <div className="bg-white flex flex-col mt-1.5 p-2 rounded-md">
+                    {selectedItems.map((si) => (
+                      <div
+                        className="flex flex-row items-center py-3 border-solid border-b-[1px] border-b-black/30"
+                        key={si.id}
+                      >
+                        <p className="text-sm font-semibold flex-1 capitalize text-black">
+                          {si.name.toLowerCase()}
+                        </p>
+                        <StarRating
+                          size={22}
+                          value={itemRatings[si.id] || 0}
+                          enableRating={true}
+                          onChangeRating={(newRating) => {
+                            setItemRatings((prev) => ({
+                              ...prev,
+                              [si.id]: newRating,
+                            }));
+                          }}
+                        />
+                      </div>
+                    ))}
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        setActiveComponent("short_review");
+                        setTimeout(() => {
+                          setHistory((h) => [
+                            ...h,
+                            {
+                              from: "bot",
+                              message:
+                                "Thank you. Add your short review for the feedback",
+                              time: new Date(),
+                              ui_type: "short_review",
+                            },
+                          ]);
+                        }, 500);
+                      }}
+                    >
+                      Confirm
+                    </button>
+                    <button
+                      className="text-black/50 text-xs underline mt-1.5 cursor-pointer"
+                      onClick={() => {
+                        setActiveComponent("short_review");
+                        setTimeout(() => {
+                          setHistory((h) => [
+                            ...h,
+                            {
+                              from: "user",
+                              message: "Skip",
+                              time: new Date(),
+                            },
+                            {
+                              from: "bot",
+                              message: "Add your short review for the feedback",
+                              time: new Date(),
+                              ui_type: "short_review",
+                            },
+                          ]);
+                        }, 500);
+                      }}
+                    >
+                      Skip
+                    </button>
+                  </div>
+                )}
+                {h.ui_type == "short_review" &&
+                  activeComponent == "short_review" && (
+                    <div className="bg-white flex flex-col mt-1.5 p-2 rounded-md">
+                      <textarea
+                        onChange={(e) => setPostText(e.target.value)}
+                        value={postText}
+                        className="mt-2 border-solid border-[1px] border-black/40 rounded-md w-full py-3 text-left px-3 text-sm text-black"
+                        placeholder="Write your short review"
+                        rows={5}
+                      ></textarea>
+                      <button
+                        className="text-black/50 text-xs mt-1.5 cursor-pointer text-left"
+                        onClick={async () => {
+                          setProceeding(true);
+                          const resp = await axios.post(
+                            "https://api.fuvii.com/keyword/analysis/list",
+                            {
+                              businessId:
+                                lastOrder?.restaurant.brand?.business?.id,
+                            }
+                          );
+
+                          const targetKeywords: string[] = [];
+                          if (resp?.data?.TargetKeywords) {
+                            resp?.data?.TargetKeywords.forEach((key: any) => {
+                              targetKeywords.push(key.keyword);
+                            });
+                          }
+
+                          const { data } = await axios.post(
+                            "https://aiagent.fuvii.com/googlereview/from/feedback",
+                            {
+                              restaurant_name: lastOrder?.restaurant.name,
+                              overall_rating: overallRatings,
+                              ambience_rating: 0,
+                              service_rating: 0,
+                              dishes: selectedItems.reduce(
+                                (acc: Record<string, number>, mi) => {
+                                  if (itemRatings[mi.id] >= 0) {
+                                    acc[mi.name] = itemRatings[mi.id];
+                                  }
+                                  return acc;
+                                },
+                                {}
+                              ),
+                              comment: postText,
+                              city: lastOrder?.restaurant.city,
+                              seo_keywords: targetKeywords,
+                            }
+                          );
+                          setProceeding(false);
+
+                          if (data?.generated_review) {
+                            setPostText(data.generated_review);
+                            setGoogleReviewText(data.generated_review);
+                          }
+                        }}
+                      >
+                        Draft a review message with AI based on your ratings
+                      </button>
+                      <button
+                        className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                        onClick={() => doPostReview()}
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        className="text-black/50 text-xs underline mt-1.5 cursor-pointer"
+                        onClick={() => {
+                          setHistory((h) => [
+                            ...h,
+                            {
+                              from: "user",
+                              message: "Skip",
+                              time: new Date(),
+                            },
+                          ]);
+                          doPostReview();
+                        }}
+                      >
+                        Skip
+                      </button>
+                    </div>
+                  )}
+                {h.ui_type == "post_to_google" && (
+                  <div className="mt-1.5 bg-white p-2 rounded-md">
+                    <p className="text-sm text-black">{googleReviewText}</p>
+                    <button
+                      className="w-full bg-[var(--button-bg)] text-[var(--button-text)] text-sm font-medium rounded-md py-2.5 mt-2 cursor-pointer"
+                      onClick={() => {
+                        navigator.clipboard
+                          .writeText(googleReviewText)
+                          .then(() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "bot",
+                                message: "Review text copied. Redirecting...",
+                                time: new Date(),
+                              },
+                            ]);
+                            setTimeout(() => {
+                              document.location = reviewUrl;
+                            }, 2000);
+                          })
+                          .catch((err) => {
+                            alert("Failed to copy: " + err.toString());
+                          });
+                      }}
+                    >
+                      Copy & Paste on Google Reviews
+                    </button>
+                  </div>
+                )}
               </div>
               {h.ui_type == "show_menu_items" && (
                 <div className="flex flex-col gap-3 mt-3">
@@ -1509,6 +1999,23 @@ export default function Chatbot() {
                               },
                             ]);
                             setActiveCategory(catId);
+                          }, 500);
+                        } else if (h.source == "feedback") {
+                          setActiveComponent(null);
+                          setTimeout(() => {
+                            setHistory((h) => [
+                              ...h,
+                              {
+                                from: "bot",
+                                message:
+                                  "Thank you. Checking for your last order in our restaurant.",
+                                time: new Date(),
+                              },
+                            ]);
+                            setTimeout(() => {
+                              //alert("checking order details");
+                              doGetLastOrderDetails();
+                            }, 1000);
                           }, 500);
                         } else {
                           setActiveComponent("confirm_booking");

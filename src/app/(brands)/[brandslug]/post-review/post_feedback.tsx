@@ -57,6 +57,7 @@ const PostFeedback: FC<Props> = ({ brandSlud }) => {
   const [captureVideo, setCaptureVideo] = useState(false);
   const [showGooglePost, setShowGooglePost] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [showCopyFlash, setshowCopyFlash] = useState(false);
   const [googleReviewText, setGoogleReviewText] = useState("");
   const { userId, userName, setPopupLogin } = useUser();
 
@@ -111,42 +112,52 @@ const PostFeedback: FC<Props> = ({ brandSlud }) => {
       return;
     }
 
-    setShowGooglePost(true);
-    const resp = await axios.post(
-      "https://api.fuvii.com/keyword/analysis/list",
-      {
-        businessId: order.restaurant.brand?.business?.id,
-      }
-    );
-
-    const targetKeywords: string[] = [];
-    if (resp?.data?.TargetKeywords) {
-      resp?.data?.TargetKeywords.forEach((key: any) => {
-        targetKeywords.push(key.keyword);
-      });
+    if (overallRatings < 3) {
+      toast.success("Your review has been sent to the restaurant");
+      return;
     }
 
-    const { data } = await axios.post(
-      "https://aiagent.fuvii.com/googlereview/from/feedback",
-      {
-        restaurant_name: order.restaurant.name,
-        overall_rating: overallRatings,
-        ambience_rating: ambience,
-        service_rating: service,
-        dishes: selectedItems.reduce((acc: Record<string, number>, mi) => {
-          if (itemRatings[mi.id] >= 0) {
-            acc[mi.name] = itemRatings[mi.id];
-          }
-          return acc;
-        }, {}),
-        comment: postText,
-        city: order.restaurant.city,
-        seo_keywords: targetKeywords,
-      }
-    );
+    if (googleReviewText) {
+      // Dp nothing
+      setShowGooglePost(true);
+    } else {
+      setShowGooglePost(true);
+      const resp = await axios.post(
+        "https://api.fuvii.com/keyword/analysis/list",
+        {
+          businessId: order.restaurant.brand?.business?.id,
+        }
+      );
 
-    if (data?.generated_review) {
-      setGoogleReviewText(data.generated_review);
+      const targetKeywords: string[] = [];
+      if (resp?.data?.TargetKeywords) {
+        resp?.data?.TargetKeywords.forEach((key: any) => {
+          targetKeywords.push(key.keyword);
+        });
+      }
+
+      const { data } = await axios.post(
+        "https://aiagent.fuvii.com/googlereview/from/feedback",
+        {
+          restaurant_name: order.restaurant.name,
+          overall_rating: overallRatings,
+          ambience_rating: ambience,
+          service_rating: service,
+          dishes: selectedItems.reduce((acc: Record<string, number>, mi) => {
+            if (itemRatings[mi.id] >= 0) {
+              acc[mi.name] = itemRatings[mi.id];
+            }
+            return acc;
+          }, {}),
+          comment: postText,
+          city: order.restaurant.city,
+          seo_keywords: targetKeywords,
+        }
+      );
+
+      if (data?.generated_review) {
+        setGoogleReviewText(data.generated_review);
+      }
     }
 
     // const postPhotos: {
@@ -282,53 +293,68 @@ const PostFeedback: FC<Props> = ({ brandSlud }) => {
                     )}
                   </div>
                 </div>
-                {googleReviewText ? (
-                  showToast ? (
-                    <button className="bg-green-700 py-3.5 text-base font-semibold text-white rounded-md flex flex-row items-center justify-center gap-2.5">
-                      <span>Review text copied. Redirecting...</span>
-                    </button>
+                <div className="relative w-full">
+                  {googleReviewText ? (
+                    showToast ? (
+                      <button className="bg-green-700 py-3.5 text-base font-semibold text-white rounded-md flex flex-row items-center justify-center gap-2.5 w-full">
+                        <span>Review text copied. Redirecting...</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          if (googleReviewText) {
+                            setshowCopyFlash(true);
+                            setTimeout(() => {
+                              setshowCopyFlash(false);
+                            }, 2000);
+                            setShowToast(true);
+                            navigator.clipboard
+                              .writeText(googleReviewText)
+                              .then(() => {
+                                //console.log("Text copied to clipboard!");
+                                // Redirect to google review
+                                setShowToast(true);
+                                setTimeout(() => {
+                                  document.location = reviewUrl;
+                                }, 2500);
+                              })
+                              .catch((err) => {
+                                alert("Failed to copy: " + err.toString());
+                              });
+                          }
+                        }}
+                        className="bg-green-700 py-3.5 text-sm font-semibold text-white rounded-md flex flex-row items-center justify-center gap-1.5 w-full"
+                      >
+                        <FaRegCopy
+                          size={18}
+                          color="#fff"
+                          className="inline-block"
+                        />
+                        <span>Copy & Paste on Google Reviews</span>
+                        <IoIosArrowForward
+                          size={19}
+                          color="#fff"
+                          className="inline-block"
+                        />
+                      </button>
+                    )
                   ) : (
                     <button
-                      onClick={() => {
-                        if (googleReviewText) {
-                          navigator.clipboard
-                            .writeText(googleReviewText)
-                            .then(() => {
-                              //console.log("Text copied to clipboard!");
-                              // Redirect to google review
-                              setShowToast(true);
-                              setTimeout(() => {
-                                document.location = reviewUrl;
-                              }, 2000);
-                            })
-                            .catch((err) => {
-                              alert("Failed to copy: " + err.toString());
-                            });
-                        }
-                      }}
-                      className="bg-green-700 py-3.5 text-sm font-semibold text-white rounded-md flex flex-row items-center justify-center gap-1.5"
+                      //onClick={() => doPostReview()}
+                      className="bg-[#ccc] py-3.5 text-base font-semibold text-black/50 rounded-md flex flex-row items-center justify-center gap-2.5 w-full"
                     >
-                      <FaRegCopy
-                        size={18}
-                        color="#fff"
-                        className="inline-block"
-                      />
-                      <span>Copy & Paste on Google Reviews</span>
-                      <IoIosArrowForward
-                        size={19}
-                        color="#fff"
-                        className="inline-block"
-                      />
+                      <span>Please wait...</span>
                     </button>
-                  )
-                ) : (
-                  <button
-                    //onClick={() => doPostReview()}
-                    className="bg-[#ccc] py-3.5 text-base font-semibold text-black/50 rounded-md flex flex-row items-center justify-center gap-2.5"
-                  >
-                    <span>Please wait...</span>
-                  </button>
-                )}
+                  )}
+                  {showCopyFlash && (
+                    <button
+                      type="button"
+                      className="bg-black w-fit px-5 py-2.5 rounded-lg text-xs text-white absolute -top-12 left-1/2 transform -translate-x-1/2 shadow-lg"
+                    >
+                      Review text copied.
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -440,7 +466,7 @@ const PostFeedback: FC<Props> = ({ brandSlud }) => {
                 )}
               </div>
 
-              <div className="bg-white rounded-xl p-4  border-solid border-[1px] border-black/30">
+              <div className="bg-white rounded-xl p-4  border-solid border-[1px] border-black/30 relative">
                 <h3 className="text-lg font-semibold">
                   Write your short review
                 </h3>
@@ -449,10 +475,70 @@ const PostFeedback: FC<Props> = ({ brandSlud }) => {
                 </p>
                 <textarea
                   onChange={(e) => setPostText(e.target.value)}
+                  value={postText}
                   className="mt-2 border-solid border-[1px] border-black/40 rounded-md w-full py-3 text-left px-3 text-sm text-black"
                   placeholder="Write your short review"
                   rows={5}
                 ></textarea>
+                <button
+                  className="text-black/50 text-xs mt-1 cursor-pointer text-left"
+                  onClick={async () => {
+                    setShowToast(true);
+                    const resp = await axios.post(
+                      "https://api.fuvii.com/keyword/analysis/list",
+                      {
+                        businessId: order?.restaurant.brand?.business?.id,
+                      }
+                    );
+
+                    const targetKeywords: string[] = [];
+                    if (resp?.data?.TargetKeywords) {
+                      resp?.data?.TargetKeywords.forEach((key: any) => {
+                        targetKeywords.push(key.keyword);
+                      });
+                    }
+
+                    const { data } = await axios.post(
+                      "https://aiagent.fuvii.com/googlereview/from/feedback",
+                      {
+                        restaurant_name: order?.restaurant.name,
+                        overall_rating: overallRatings,
+                        ambience_rating: 0,
+                        service_rating: 0,
+                        dishes: selectedItems.reduce(
+                          (acc: Record<string, number>, mi) => {
+                            if (itemRatings[mi.id] >= 0) {
+                              acc[mi.name] = itemRatings[mi.id];
+                            }
+                            return acc;
+                          },
+                          {}
+                        ),
+                        comment: postText,
+                        city: order?.restaurant.city,
+                        seo_keywords: targetKeywords,
+                      }
+                    );
+                    setShowToast(false);
+
+                    if (data?.generated_review) {
+                      setPostText(data.generated_review);
+                      setGoogleReviewText(data.generated_review);
+                    }
+                  }}
+                >
+                  Draft a review message with AI based on your ratings
+                </button>
+                {showToast && (
+                  <div className="absolute left-0 top-0 bg-black/10 h-full w-full flex flex-col items-center justify-center">
+                    <>
+                      <p className="text-sm text-black mb-3">
+                        Creating review draft for you. Please wait{" "}
+                      </p>
+                      <BounceLoading loading={true} />
+                    </>
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-row items-center gap-5">

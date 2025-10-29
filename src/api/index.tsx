@@ -693,3 +693,15 @@ export const getOrderForFeedback = async (orderId: string) => {
 
   return data;
 };
+
+export const getLastVisitForFeedback = async (
+  brandId: string,
+  userId?: string
+) => {
+  const { data } = await API.post("/feedback/lastvisit/get", {
+    brandId,
+    userId,
+  });
+
+  return data;
+};
