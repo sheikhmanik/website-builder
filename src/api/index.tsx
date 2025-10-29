@@ -684,6 +684,12 @@ export const getShareUrl = async (payload: {
   postId?: string;
   content: string;
 }) => {
-  const { data } = await API.post('/share/url/create', payload);
+  const { data } = await API.post("/share/url/create", payload);
+  return data;
+};
+
+export const getOrderForFeedback = async (orderId: string) => {
+  const { data } = await API.post("/feedback/order/get", { orderId });
+
   return data;
 };

@@ -27,7 +27,7 @@ const StarRating: FC<Props> = ({
         <IoIosStar
           size={size ?? 24}
           className="text-yellow-400 cursor-pointer"
-          onClick={() => updateRating(1)}
+          onClick={() => (value == 1 ? updateRating(0) : updateRating(1))}
         />
       ) : (
         <IoIosStarOutline
@@ -40,7 +40,7 @@ const StarRating: FC<Props> = ({
         <IoIosStar
           size={size ?? 24}
           className="text-yellow-400 cursor-pointer"
-          onClick={() => updateRating(2)}
+          onClick={() => (value == 2 ? updateRating(0) : updateRating(2))}
         />
       ) : (
         <IoIosStarOutline
@@ -53,7 +53,7 @@ const StarRating: FC<Props> = ({
         <IoIosStar
           size={size ?? 24}
           className="text-yellow-400 cursor-pointer"
-          onClick={() => updateRating(3)}
+          onClick={() => (value == 3 ? updateRating(0) : updateRating(3))}
         />
       ) : (
         <IoIosStarOutline
@@ -66,7 +66,7 @@ const StarRating: FC<Props> = ({
         <IoIosStar
           size={size ?? 24}
           className="text-yellow-400 cursor-pointer"
-          onClick={() => updateRating(4)}
+          onClick={() => (value == 4 ? updateRating(0) : updateRating(4))}
         />
       ) : (
         <IoIosStarOutline
@@ -79,7 +79,7 @@ const StarRating: FC<Props> = ({
         <IoIosStar
           size={size ?? 24}
           className="text-yellow-400 cursor-pointer"
-          onClick={() => updateRating(5)}
+          onClick={() => (value == 5 ? updateRating(0) : updateRating(5))}
         />
       ) : (
         <IoIosStarOutline

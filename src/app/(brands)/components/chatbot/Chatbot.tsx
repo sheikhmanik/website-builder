@@ -37,9 +37,13 @@ import SetDeliveryLocation from "@/components/orderonline/delivery_location";
 import { getDistanceFromLatLonInKm } from "@/utils";
 import CartItemCard from "./cart_item_card";
 import Login from "@/components/customer_login";
+import { usePathname } from "next/navigation";
 
 export default function Chatbot() {
-  const [isClosed, setIsClosed] = useState(false);
+  const pathname = usePathname();
+  const [isClosed, setIsClosed] = useState(
+    pathname.indexOf("/post-review") >= 0
+  );
   const [message, setMessage] = useState("");
   const [history, setHistory] = useState<
     {

@@ -586,6 +586,12 @@ export type OrderHistoryItem = {
     contact: string;
     city: string;
     gst?: string;
+    brand?: {
+      id: string;
+      business?: {
+        id: string;
+      };
+    };
   };
   orderType: {
     id: string;
