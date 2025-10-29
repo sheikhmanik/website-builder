@@ -157,7 +157,7 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
       {/* <div className="px-3.5 py-2">
         <Image src={Logo} alt="Logo" className="w-auto h-[80px]" />
       </div> */}
-      <div className="w-full flex flex-col gap-3 items-center bg-black/25 py-3 px-3.5 sm:px-0">
+      <div className="w-full flex flex-col gap-3 items-center py-3 px-3.5 sm:px-0">
         {/* <div className="flex-1">
         <h2 className="text-sm font-semibold text-white">{restaurant?.name}</h2>
         <p className="text-xs text-white">{restaurant?.location}</p>

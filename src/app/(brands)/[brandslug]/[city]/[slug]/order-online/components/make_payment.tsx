@@ -89,56 +89,34 @@ const MakePayment: FC<Props> = ({
   const { Razorpay } = useRazorpay();
   const { userId } = useUser();
 
-  const intervalSlots: Record<number, string> = {
-    0: "12:00 am",
-    30: "12:30 am",
-    60: "01:00 am",
-    90: "01:30 am",
-    120: "02:00 am",
-    150: "02:30 am",
-    180: "03:00 am",
-    210: "03:30 am",
-    240: "04:00 am",
-    270: "04:30 am",
-    300: "05:00 am",
-    330: "05:30 am",
-    360: "06:00 am",
-    390: "06:30 am",
-    420: "07:00 am",
-    450: "07:30 am",
-    480: "08:00 am",
-    510: "08:30 am",
-    540: "09:00 am",
-    570: "09:30 am",
-    600: "10:00 am",
-    630: "10:30 am",
-    660: "11:00 am",
-    690: "11:30 am",
-    720: "12:00 pm",
-    750: "12:30 pm",
-    780: "01:00 pm",
-    810: "01:30 pm",
-    840: "02:00 pm",
-    870: "02:30 pm",
-    900: "03:00 pm",
-    930: "03:30 pm",
-    960: "04:00 pm",
-    990: "04:30 pm",
-    1020: "05:00 pm",
-    1050: "05:30 pm",
-    1080: "06:00 pm",
-    1110: "06:30 pm",
-    1140: "07:00 pm",
-    1170: "07:30 pm",
-    1200: "08:00 pm",
-    1230: "08:30 pm",
-    1260: "09:00 pm",
-    1290: "09:30 pm",
-    1320: "10:00 pm",
-    1350: "10:30 pm",
-    1380: "11:00 pm",
-    1410: "11:30 pm",
-  };
+  function generateTimeMap(stepMinutes = 15) {
+    const totalMinutes = 24 * 60; // 1440
+    const obj: any = {};
+    const map = new Map();
+
+    for (let mins = 0; mins < totalMinutes; mins += stepMinutes) {
+      const hour24 = Math.floor(mins / 60);
+      const minute = mins % 60;
+
+      // convert to 12-hour clock
+      const period = hour24 < 12 ? "am" : "pm";
+      let hour12 = hour24 % 12;
+      if (hour12 === 0) hour12 = 12;
+
+      // pad minutes
+      const minuteStr = minute.toString().padStart(2, "0");
+      const hourStr = hour12.toString().padStart(2, "0");
+
+      const label = `${hourStr}:${minuteStr} ${period}`;
+
+      obj[mins] = label;
+      map.set(mins, label);
+    }
+
+    return obj;
+  }
+
+  const intervalSlots: Record<number, string> = generateTimeMap();
 
   useEffect(() => {
     if (!restaurantId) return;
@@ -224,7 +202,7 @@ const MakePayment: FC<Props> = ({
             moment(new Date()).format("DD-MM-YYYY") ==
             moment(selectedDate).format("DD-MM-YYYY");
 
-          const interval = 30;
+          const interval = 15;
           timeslot.slots.forEach((slot) => {
             let start = slot.start ?? 0;
             let end = slot.end ?? 0;
@@ -235,7 +213,7 @@ const MakePayment: FC<Props> = ({
                 new Date().getHours() * 60 + new Date().getMinutes();
               const nextSlot = curTime + interval;
               while (end > start && start < nextSlot) {
-                start += 30;
+                start += 15;
               }
 
               const availSlot: {
@@ -257,7 +235,7 @@ const MakePayment: FC<Props> = ({
                     label: intervalSlots[start] ?? "NA",
                     enabled: true,
                   });
-                  start += 30;
+                  start += 15;
                 }
               }
 
@@ -381,7 +359,10 @@ const MakePayment: FC<Props> = ({
                 <p>₹{deliveryCharges.toFixed(2)}</p>
               </div>
             )}
-            <p className="text-2xl font-semibold">Order Total: ₹{finalTotal}</p>
+            <div className="flex flex-row items-center">
+              <p className="text-xl font-semibold flex-1">Order Total</p>
+              <p className="text-xl font-semibold">₹{finalTotal}</p>
+            </div>
             {orderType == "delivery" && (
               <div className="mt-3">
                 <p className="text-sm font-semibold">Delivery Address</p>
@@ -393,7 +374,7 @@ const MakePayment: FC<Props> = ({
                 <p className="text-sm mt-2">{deliveryAddress.address}</p>
               </div>
             )}
-            <div className="flex flex-col my-3 border-solid border-[1px] border-[#bbb] rounded-md p-4">
+            <div className="flex flex-col my-3 border-solid border-[1px] border-[#bbb] rounded-md p-4 mb-10">
               <h3 className="text-base font-bold">
                 Schedule your {orderType == "takeout" ? "Pickup" : "Delivery"}
               </h3>
@@ -475,7 +456,7 @@ const MakePayment: FC<Props> = ({
 
                   initPayment();
                 }}
-                className="bg-[var(--button-bg)] text-[var(--button-text)] w-full text-base font-semibold rounded-md py-3"
+                className="bg-[var(--button-bg)] text-[var(--button-text)] w-full text-base font-semibold rounded-md py-3 fixed left-0 bottom-0"
               >
                 <p>Make Online Payment</p>
                 <p className="text-xs font-normal">

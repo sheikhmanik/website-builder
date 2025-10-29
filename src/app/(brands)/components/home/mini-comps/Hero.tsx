@@ -5,22 +5,23 @@ import { useWebsiteData } from "../../store/WebsiteDataContext";
 import { useFont } from "../../store/FontContext";
 
 type CustomButton = {
-    id: number;
-    text: string;
-    bgColor: string;
-    textColor: string;
-    url: string;
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
 };
 
 export default function Hero() {
-
   const { secondaryFont } = useFont();
 
   const fallbackHeroData = {
     layout: 7,
     header: "Welcome to your restaurant!",
-    subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
+    subHeader:
+      "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
+    image:
+      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
     images: [
       {
         id: 1,
@@ -46,275 +47,324 @@ export default function Hero() {
   const homepage = data.find((s: any) => s.sectionName === "homepage");
   const homepageHeroData = homepage?.data?.hero;
 
-  const { layout, header, subHeader, image, images, buttons } = { ...fallbackHeroData, ...homepageHeroData };
+  const { layout, header, subHeader, image, images, buttons } = {
+    ...fallbackHeroData,
+    ...homepageHeroData,
+  };
 
   return (
     <>
-
       {layout === 1 && (
-          <div className="relative w-full h-screen">
-              <Image
-                  fill
-                  src={image}
-                  alt="Testimonial Image"
-                  className="w-full h-full object-cover"
-              />
-              
-              <div className="absolute top-36 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
-                  <div className="relative group">
-                      <h1
-                          className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <h2
-                          className="text-md sm:text-lg font-semibold text-center max-w-4xl"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className="relative">
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
 
+          <div className="absolute top-36 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
+            <div className="relative group">
+              <h1
+                className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <h2
+                className="text-md sm:text-lg font-semibold text-center max-w-4xl"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button: CustomButton) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       )}
 
       {layout === 2 && (
-          <div className="relative w-full h-[450px] pb-5">
-              
-              <Image
-                  fill
-                  src={image}
-                  alt="Testimonial Image"
-                  className="w-full h-full object-cover"
-              />
+        <div className="relative w-full h-[450px] pb-5">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-              
-              <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3">
-                  <div className="relative group">
-                      <p
-                          className="text-orange-400 text-md"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <p
-                          className="text-xl sm:text-2xl font-bold max-w-4xl"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-start gap-4 py-3">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className="relative">
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
-              
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+
+          <div className="absolute inset-x-0 bottom-4 container mx-auto px-5 text-white flex flex-col gap-3">
+            <div className="relative group">
+              <p
+                className="text-orange-400 text-md"
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <p
+                className="text-xl sm:text-2xl font-bold max-w-4xl"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-start gap-4 py-3">
+              {buttons.map((button: CustomButton) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       )}
 
       {layout === 3 && (
-          <div className="relative w-full h-[450px] flex items-center justify-center">
-              <Image
-                  fill
-                  src={image}
-                  alt="Testimonial Image"
-                  className="w-full h-full object-cover"
+        <div className="relative w-full h-[450px] flex items-center justify-center">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+
+          <div className="absolute z-10 bg-black/10 backdrop-blur-md rounded-2xl p-6 text-center max-w-lg mx-auto">
+            <div className="relative group">
+              <h1
+                className="text-orange-400 text-lg font-semibold"
+                dangerouslySetInnerHTML={{ __html: header }}
               />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-
-              <div className="absolute z-10 bg-black/50 backdrop-blur-md rounded-2xl p-6 text-center max-w-lg mx-auto">
-                  <div className="relative group">
-                      <h1
-                          className="text-orange-400 text-lg font-semibold"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <h2
-                          className="text-xl font-bold text-white mt-1"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className={`${secondaryFont.className} relative`}>
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
-
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <h2
+                className="text-xl font-bold text-white mt-1"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+              {buttons.map((button: CustomButton) => (
+                <div
+                  key={button.id}
+                  className={`${secondaryFont.className} relative`}
+                >
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       )}
 
       {layout === 4 && (
-          <div className="relative w-full h-screen">
-              <Image
-                  fill
-                  src={image}
-                  alt="Testimonial Image"
-                  className="w-full h-full object-cover"
-              />
-              
-              <div className="bg-[var(--card)] text-[var(--card-text)] absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5">
-                  <div className="relative group">
-                      <h1
-                          className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <h2
-                          className="text-md sm:text-lg font-semibold"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className="relative">
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
 
+          <div className="bg-[var(--card)] text-[var(--card-text)] absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-2xl px-5">
+            <div className="relative group">
+              <h1
+                className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <h2
+                className="text-md sm:text-lg font-semibold"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button: CustomButton) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       )}
 
       {layout === 5 && (
-          <div className="relative w-full h-screen">
-              <Image
-                  fill
-                  src={image}
-                  alt="Testimonial Image"
-                  className="w-full h-full object-cover"
-              />
-              
-              <div className="text-white absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs">
-                  <div className="relative group">
-                      <h1
-                          className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <h2
-                          className="text-md sm:text-lg font-semibold"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className="relative">
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
+        <div className="relative w-full h-screen">
+          <Image
+            fill
+            src={image}
+            alt="Testimonial Image"
+            className="w-full h-full object-cover"
+          />
 
+          <div className="text-white absolute top-28 sm:top-36 lg:top-40 left-9 sm:left-15 lg:left-20 flex flex-col items-start justify-start gap-3 w-[300px] sm:w-[450px] lg:w-[600px] py-10 rounded-4xl px-5 backdrop-blur-xs">
+            <div className="relative group">
+              <h1
+                className="text-3xl sm:text-4xl xl:text-5xl font-semibold"
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <h2
+                className="text-md sm:text-lg font-semibold"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button: CustomButton) => (
+                <div key={button.id} className="relative">
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       )}
 
       {layout === 6 && (
-          <div className="relative w-full h-screen">
-              {/* <Image
+        <div className="relative w-full h-screen">
+          {/* <Image
                   fill
                   src={image}
                   alt="Testimonial Image"
                   className="w-full h-full object-cover"
               /> */}
-              
-              <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
-                  <div className="relative group border-b-2 pb-3">
-                      <h1
-                          className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
-                          dangerouslySetInnerHTML={{ __html: header }}
-                      />
-                  </div>
-                  <div className={`${secondaryFont.className} relative group`}>
-                      <h2
-                          className="text-md sm:text-lg font-medium text-center max-w-4xl"
-                          dangerouslySetInnerHTML={{ __html: subHeader }}
-                      />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
-                      {buttons.map((button: CustomButton) => (
-                          <div key={button.id} className={`${secondaryFont.className} relative`}>
-                              <a
-                                  style={{ backgroundColor: button.bgColor, color: button.textColor }}
-                                  className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                                  href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                              >
-                                  {button.text}
-                              </a>
-                          </div>
-                      ))}
-                  </div>
-              </div>
-              <div className="absolute inset-0 bg-green-600"></div>
 
+          <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full px-5">
+            <div className="relative group border-b-2 pb-3">
+              <h1
+                className="text-3xl sm:text-4xl xl:text-5xl font-semibold text-center"
+                dangerouslySetInnerHTML={{ __html: header }}
+              />
+            </div>
+            <div className={`${secondaryFont.className} relative group`}>
+              <h2
+                className="text-md sm:text-lg font-medium text-center max-w-4xl"
+                dangerouslySetInnerHTML={{ __html: subHeader }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
+              {buttons.map((button: CustomButton) => (
+                <div
+                  key={button.id}
+                  className={`${secondaryFont.className} relative`}
+                >
+                  <a
+                    style={{
+                      backgroundColor: button.bgColor,
+                      color: button.textColor,
+                    }}
+                    className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                    href={
+                      button.url.startsWith("http://") ||
+                      button.url.startsWith("https://")
+                        ? button.url
+                        : `https://${button.url}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {button.text}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
+          <div className="absolute inset-0 bg-green-600"></div>
+        </div>
       )}
 
       {layout === 7 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
           <div
             style={{
-              background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
+              background:
+                "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
             }}
             className="absolute inset-0 group"
           ></div>
@@ -338,11 +388,22 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons.map((button: CustomButton) => (
-                  <div key={button.id} className={`${secondaryFont.className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${secondaryFont.className} relative`}
+                  >
                     <a
-                      style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                      href={
+                        button.url.startsWith("http://") ||
+                        button.url.startsWith("https://")
+                          ? button.url
+                          : `https://${button.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -354,9 +415,13 @@ export default function Hero() {
             </div>
             <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
               {images.map((img: any, index: number) => {
-                
                 // Slightly tilt first and last image
-                const rotation = index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
+                const rotation =
+                  index === 0
+                    ? "rotate-6"
+                    : index === images.length - 1
+                    ? "-rotate-6"
+                    : "rotate-0";
 
                 return (
                   <div
@@ -371,7 +436,7 @@ export default function Hero() {
                       className="absolute inset-0 w-full h-full object-cover rounded-lg sm:rounded-xl lg:rounded-2xl shadow-xl"
                     />
                   </div>
-                )
+                );
               })}
             </div>
           </div>
@@ -379,11 +444,10 @@ export default function Hero() {
       )}
 
       {layout === 8 && (
-        <div className="relative w-full h-[calc(100vh+50px)]">
+        <div className="relative w-full py-14">
+          <div className="relative bg-[var(--card)] inset-0 group "></div>
 
-          <div className="absolute bg-[var(--card)]  inset-0 group"></div>
-
-          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+          <div className="relative inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
             <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
@@ -400,11 +464,22 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons.map((button: CustomButton) => (
-                  <div key={button.id} className={`${secondaryFont.className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${secondaryFont.className} relative`}
+                  >
                     <a
-                      style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                      href={
+                        button.url.startsWith("http://") ||
+                        button.url.startsWith("https://")
+                          ? button.url
+                          : `https://${button.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -424,16 +499,15 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       )}
 
       {layout === 9 && (
-        <div className="relative w-full h-[calc(100vh+50px)]">
+        <div className="relative w-full py-14">
+          <div className="relative bg-[var(--card)]  inset-0 group"></div>
 
-          <div className="absolute bg-[var(--card)]  inset-0 group"></div>
-
-          <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
+          <div className="relative inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
             <div className="bg-[var(--button-bg)] text-[var(--button-text)] flex flex-col items-center justify-center text-center px-10 py-15 rounded-2xl gap-3 md:w-1/2">
               <div className="relative group">
                 <h1
@@ -450,11 +524,22 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons.map((button: CustomButton) => (
-                  <div key={button.id} className={`${secondaryFont.className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${secondaryFont.className} relative`}
+                  >
                     <a
-                      style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                      href={
+                        button.url.startsWith("http://") ||
+                        button.url.startsWith("https://")
+                          ? button.url
+                          : `https://${button.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -465,13 +550,12 @@ export default function Hero() {
               </div>
             </div>
           </div>
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       )}
 
       {layout === 10 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
           <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
@@ -500,11 +584,22 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
                 {buttons.map((button: CustomButton) => (
-                  <div key={button.id} className={`${secondaryFont.className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${secondaryFont.className} relative`}
+                  >
                     <a
-                      style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                      href={
+                        button.url.startsWith("http://") ||
+                        button.url.startsWith("https://")
+                          ? button.url
+                          : `https://${button.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -515,13 +610,12 @@ export default function Hero() {
               </div>
             </div>
           </div>
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       )}
 
       {layout === 11 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
           <div className="absolute bg-[var(--card)]  inset-0 group"></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
@@ -541,11 +635,22 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-">
                 {buttons.map((button: CustomButton) => (
-                  <div key={button.id} className={`${secondaryFont.className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${secondaryFont.className} relative`}
+                  >
                     <a
-                      style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
                       className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
-                      href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                      href={
+                        button.url.startsWith("http://") ||
+                        button.url.startsWith("https://")
+                          ? button.url
+                          : `https://${button.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -585,10 +690,9 @@ export default function Hero() {
               </div>
             </div>
           </div>
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       )}
-
     </>
-  )
+  );
 }

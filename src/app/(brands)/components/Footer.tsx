@@ -38,7 +38,9 @@ export default function Footer(payload: { slug: string }) {
   const { data, loading } = useWebsiteData();
   const pathname = usePathname();
   const footerNotRequired =
-    pathname.indexOf("/post-review") >= 0 || pathname.indexOf("/chatbot") >= 0;
+    pathname.indexOf("/post-review") >= 0 ||
+    pathname.indexOf("/chatbot") >= 0 ||
+    pathname.indexOf("/order-online") >= 0;
 
   if (loading) return null;
   if (!data) return <p>No data available</p>;

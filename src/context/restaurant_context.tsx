@@ -104,9 +104,9 @@ const RestaurantContextProvider: FC<{ children: ReactNode }> = ({
     }
   }, [restaurants]);
 
-  if (token && restaurants.length === 0) {
-    return <Loading />;
-  }
+  // if (token && restaurants.length === 0) {
+  //   return <Loading />;
+  // }
 
   return (
     <LocalStateProvider

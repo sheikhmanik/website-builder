@@ -369,7 +369,7 @@ const ManageManuItems: FC<Props> = () => {
                   Add New Menu Item
                 </button>
                 <Link
-                  href="/menuitems/excel"
+                  href="/dashboard/onlineorder/menu/excel"
                   className="text-xs bg-white rounded-md px-5 py-3 border-solid border-[1px] border-fuviiblue text-fuviiblue"
                 >
                   Upload via Excel

@@ -1324,3 +1324,35 @@ export type RedemptionSlot = {
   freeItem?: RestaurantMenuItem[];
   isOn: boolean;
 };
+
+export type ExcelMenuData = {
+  Id: string | null;
+  ERP_Id?: string | null;
+  Main_Category: string | null;
+  Category: string;
+  Department?: string | null;
+  Product_Name: string;
+  Type: "non_veg" | "veg";
+  Alias: string | null;
+  Ean_Barcode: string | null;
+  marginPricing?: boolean;
+  costPrice?: number;
+  sellingMargin?: number;
+  Description: string | null;
+  Product_Tag: string | null;
+  Purchase_Item: "yes" | "no" | null;
+  Purchase_Price?: number;
+  Purchase_Unit?: string;
+  Production_Item: "yes" | "no" | null;
+  Production_Price?: number;
+  Production_Unit?: string;
+  Stock_Unit?: string;
+  Stock_Factor?: number;
+  Production_Factor?: number;
+  Min_Stock?: number;
+  Inventory_Main_Category?: string;
+  Inventory_Sub_Category?: string;
+  Prices: Record<string, number>;
+  Modifiers: Record<string, number>;
+  Taxes: Record<string, string>;
+};

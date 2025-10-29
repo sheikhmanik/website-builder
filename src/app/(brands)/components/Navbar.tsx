@@ -9,7 +9,6 @@ import Link from "next/link";
 import { useWebsiteData } from "./store/WebsiteDataContext";
 
 export default function Navbar(payload: { slug: string }) {
-  
   const fallbackNavbarData = {
     layout: 4,
     logo: "/images/demo_logo.png",
@@ -103,24 +102,25 @@ export default function Navbar(payload: { slug: string }) {
           <nav className="container mx-auto mt-2 w-full">
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between">
-              <button className="focus:outline-none">
+              <Link href={`/${payload.slug}`} className="focus:outline-none">
                 <Image
                   src={logo}
                   alt="Logo"
                   width={120}
                   height={50}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                 />
-              </button>
+              </Link>
               <div className="flex items-center gap-3">
                 {/* Call Button */}
                 <a
@@ -140,7 +140,7 @@ export default function Navbar(payload: { slug: string }) {
                 </button>
               </div>
               {mobileOpen && (
-                <div className="absolute top-10 w-full py-5 bg-[var(--card)]/50 text-[var(--card-text)] flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
+                <div className="absolute top-10 w-full py-5 bg-[var(--card)] text-[var(--card-text)] flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden">
                   {navbarItems.map((item: any) => (
                     <Link
                       key={item.href}
@@ -157,24 +157,25 @@ export default function Navbar(payload: { slug: string }) {
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
-              <button className="focus:outline-none">
+              <Link href={`/${payload.slug}`}>
                 <Image
                   src={logo}
                   alt="Logo"
                   width={120}
                   height={50}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                 />
-              </button>
+              </Link>
 
               <ul className="flex gap-5">
                 {navbarItems.map((item: any) => (
@@ -223,24 +224,25 @@ export default function Navbar(payload: { slug: string }) {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <Link href={`/${payload.slug}`}>
                   <Image
                     src={logo}
                     alt="Logo"
                     width={140}
                     height={55}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                   />
-                </button>
+                </Link>
 
                 {/* Call button on right */}
                 <a
@@ -269,24 +271,25 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between backdrop-blur-md shadow-lg px-6 py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
               {/* Logo left */}
-              <button className="focus:outline-none">
+              <Link href={`/${payload.slug}`}>
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                 />
-              </button>
+              </Link>
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
@@ -336,24 +339,25 @@ export default function Navbar(payload: { slug: string }) {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <Link href={`/${payload.slug}`}>
                   <Image
                     src={logo}
                     alt="Logo"
                     width={140}
                     height={55}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                   />
-                </button>
+                </Link>
 
                 {/* Call button on right */}
                 <a
@@ -382,20 +386,24 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-full shadow-lg px-6 py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
               {/* Logo left */}
-              <button className="focus:outline-none flex items-center justify-center gap-3">
+              <Link
+                href={`/${payload.slug}`}
+                className="focus:outline-none flex items-center justify-center gap-3"
+              >
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                 />
@@ -405,7 +413,7 @@ export default function Navbar(payload: { slug: string }) {
                     dangerouslySetInnerHTML={{ __html: companyName }}
                   />
                 )} */}
-              </button>
+              </Link>
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
@@ -459,24 +467,25 @@ export default function Navbar(payload: { slug: string }) {
                 </button>
 
                 {/* Logo in center */}
-                <button className="focus:outline-none">
+                <Link href={`/${payload.slug}`}>
                   <Image
                     src={logo}
                     alt="Logo"
                     width={140}
                     height={55}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                   />
-                </button>
+                </Link>
 
                 {/* Call button on right */}
                 <a
@@ -505,27 +514,35 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between p-5">
               {/* Logo left */}
-              <button className="focus:outline-none flex items-center justify-center gap-3">
+              <Link
+                href={`/${payload.slug}`}
+                className="focus:outline-none flex items-center justify-center gap-3"
+              >
                 <Image
                   src={logo}
                   alt="Logo"
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                 />
-              </button>
+              </Link>
 
               {/* Centered nav links */}
-              <ul className={`${isScrolled ? "text-[var(--navbar-text)]" : "text-[#4FA59E]"} flex text-lg font-medium gap-4`}>
+              <ul
+                className={`${
+                  isScrolled ? "text-[var(--navbar-text)]" : "text-[#4FA59E]"
+                } flex text-lg font-medium gap-4`}
+              >
                 {navbarItems.map((item: any) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);

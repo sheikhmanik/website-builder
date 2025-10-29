@@ -3,6 +3,7 @@ import {
   Business,
   DailyReportInput,
   DynamicOfferData,
+  ExcelMenuData,
   FeedbackRewardData,
   NewMenuItemType,
   OfferData,
@@ -926,5 +927,21 @@ export const listFeedbackRewards = async (payload: {
 // List availble offers
 export const updateFeedbackRewards = async (payload: FeedbackRewardData) => {
   const { data } = await API.post("/referralprogram/upsert", payload);
+  return data;
+};
+
+// Upload excel data
+export const uploadExcelData = async (
+  businessId: string,
+  brandId: string,
+  restaurantId: string,
+  excelData: ExcelMenuData[],
+  modifierData: any,
+  addonData: any
+) => {
+  const { data } = await API.post(
+    `restaurants/${businessId}/${brandId}/${restaurantId}/uploadmenuexcel`,
+    { excelData, modifierData, addonData }
+  );
   return data;
 };

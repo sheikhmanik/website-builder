@@ -394,9 +394,9 @@ export default function CartPage() {
   return (
     <Suspense>
       {/* <MetaTags /> */}
-      <div className="flex flex-col bg-black/10 w-full sm:max-w-[75%] mx-auto">
+      <div className="flex flex-col bg-black/10 w-full sm:max-w-[75%] mx-auto pb-10">
         <div className="flex-1 flex flex-col">
-          <div className="flex flex-row gap-3 items-center bg-black py-3 px-4 sm:px-0">
+          <div className="flex sm:hidden flex-row gap-3 items-center bg-black py-3 px-4 sm:px-0">
             <IoArrowBackOutline size={22} color="#fff" onClick={() => back()} />
             <div className="flex-1">
               <h2 className="text-sm font-semibold text-white">

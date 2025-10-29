@@ -39,12 +39,12 @@ export default function BrandOrderPage({
 
   return (
     <div className="bg-[var(--background)]">
-      <div className="w-full sm:max-w-[80%] mx-auto py-8">
-        <div className="flex flex-row items-center w-full">
+      <div className="w-full sm:max-w-[80%] mx-auto py-8 px-10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full">
           <h1 className="text-2xl font-semibold text-[var(--text)] flex-[1.5]">
             Choose an outlet to order
           </h1>
-          <div className="flex-1">
+          <div className="flex-1 w-full">
             <input
               type="text"
               value={query}
@@ -54,7 +54,7 @@ export default function BrandOrderPage({
             />
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-5 w-full mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full mt-8">
           {restaurants
             //?.filter((r) => r.name.toLowerCase().includes("haven"))
             .filter(
