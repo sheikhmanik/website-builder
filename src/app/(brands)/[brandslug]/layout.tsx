@@ -329,7 +329,6 @@ const themes: Record<string, Theme> = {
   },
 };
 
-<<<<<<< HEAD
 const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
 const notoSans = Noto_Sans({ subsets: ["latin"], weight: ["400","500","700"], variable: "--font-noto-sans" });
 const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font-lobster" });
@@ -356,63 +355,6 @@ const exo2 = Exo_2({ subsets: ["latin"], weight: ["400", "700"], variable: "--fo
 const rubik = Rubik({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-rubik" });
 const arvo = Arvo({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-arvo" });
 const manrope = Manrope({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-manrope" });
-=======
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-playfair-display",
-});
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-noto-sans",
-});
-const lobster = Lobster({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-lobster",
-});
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-roboto",
-});
-const pacifico = Pacifico({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-pacifico",
-});
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-open-sans",
-});
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-lato",
-});
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-montserrat",
-});
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-poppins",
-});
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-oswald",
-});
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-raleway",
-});
->>>>>>> 707d4a850ff97271455fe9377eb7c2a591fefadd
 
 const availableFonts: any = {
   PlayfairDisplay: playfairDisplay,
