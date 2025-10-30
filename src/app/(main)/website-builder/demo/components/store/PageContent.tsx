@@ -43,6 +43,8 @@ type PageContentContextType = {
   homepageData: any;
   homepageSections: any;
   navbarData: any;
+  logoSize: number;
+  setLogoSize: any;
   footerData: any;
 };
 
@@ -56,6 +58,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   const [homepageData, setHomePageData] = useState();
   const [homepageSections, setHomepageSections] = useState();
   const [navbarData, setNavbarData] = useState();
+  const [logoSize, setLogoSize] = useState<number>(0);
   const [footerData, setFooterData] = useState();
 
   const sendContentToAPI = async (payload: PageContentType) => {
@@ -87,7 +90,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    sendContentToAPI(content);
+    const timer = setTimeout(() => {
+      sendContentToAPI(content);
+    }, 1000);
+    return () => clearTimeout(timer);
   }, [content]);
 
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
@@ -172,7 +178,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched, homepageSections, navbarData, footerData }}>
+    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched, homepageSections, navbarData, logoSize, setLogoSize, footerData }}>
       {children}
     </PageContentContext.Provider>
   );

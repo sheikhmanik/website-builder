@@ -27,12 +27,11 @@ export default function Navbar() {
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
   const { theme } = useTheme();
-  const { homepageDataFetched, updateSection, navbarData, content } = usePageContent();
+  const { homepageDataFetched, updateSection, navbarData, logoSize, setLogoSize } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [logo, setLogo] = useState("/images/demo_logo.png");
-  const [logoSize, setLogoSize] = useState<number>(0);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
   const [companyName, setCompanyName] = useState("Title");
@@ -139,15 +138,16 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!homepageDataFetched || !navbarData ) return;
+    console.log(navbarData);
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
-    setLogoSize((content?.navbar?.navbarData?.logoSize) || (navbarData.logoSize) || 0);
+    setLogoSize(navbarData.logoSize);
     setCompanyName(navbarData.companyName ?? "Title");
     setIsCompanyName(navbarData.isCompanyName);
     setNavbarItems(navbarData.navbarItems ?? []);
     setDeletedItems(navbarData.deletedItems ?? []);
     setCallUs(navbarData.callUs);
-  }, [homepageDataFetched, navbarData, content?.navbar?.navbarData?.logoSize]);
+  }, [homepageDataFetched, navbarData]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
@@ -161,7 +161,7 @@ export default function Navbar() {
       deletedItems,
       callUs,
     });
-  }, [layout, logo, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);
+  }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -1249,7 +1249,7 @@ export default function Navbar() {
             <span className="font-semibold">Phone Number:</span>
             <input
               type="text"
-              value={callUs.number}
+              value={callUs?.number}
               onChange={(e) => setCallUs({ ...callUs, number: e.target.value })}
               className="w-full border px-3 py-2 rounded mb-3"
               placeholder="Phone Number"

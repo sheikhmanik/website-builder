@@ -11,7 +11,7 @@ import { usePageContent } from "../store/PageContent";
 export default function Brand() {
   const { theme, updateCustomTheme } = useTheme();
   const { primary, secondary, setPrimary, setSecondary } = useFont();
-  const { homepageDataFetched, updateSection, navbarData } = usePageContent();
+  const { homepageDataFetched, navbarData, logoSize, setLogoSize } = usePageContent();
 
   const variables = [
     { name: "--background", label: "Background" },
@@ -30,19 +30,10 @@ export default function Brand() {
 
   const [activePicker, setActivePicker] = useState<string | null>(null);
 
-  const [logoSize, setLogoSize] = useState<number>(0);
-
   useEffect(() => {
     if (!homepageDataFetched || !navbarData) return;
-    setLogoSize(navbarData.logoSize ?? 0);
+    setLogoSize(navbarData?.logoSize ?? 0);
   }, [homepageDataFetched, navbarData]);
-
-  useEffect(() => {
-    if (!homepageDataFetched) return;
-    updateSection("navbar", "navbarData", {
-      logoSize
-    });
-  }, [logoSize]);
 
   return (
     <div className="max-w-3xl mx-auto overflow-y-auto space-y-5">
@@ -97,7 +88,7 @@ export default function Brand() {
           <div className="grid grid-cols-5 w-full rounded-lg overflow-hidden py-1">
             <div
               className="col-span-1 flex items-center justify-center bg-gray-100 hover:bg-gray-200 active:scale-95 transition-all font-bold text-xl cursor-pointer select-none"
-              onClick={() => setLogoSize(prev => (prev <= 0 ? 0 : prev - 2))}
+              onClick={() => setLogoSize((prev: number) => (prev <= 0 ? 0 : prev - 2))}
             >
               –
             </div>
@@ -108,7 +99,7 @@ export default function Brand() {
 
             <div
               className="col-span-1 flex items-center justify-center bg-gray-100 hover:bg-gray-200 active:scale-95 transition-all font-bold text-xl cursor-pointer select-none"
-              onClick={() => setLogoSize(prev => (prev >= 6 ? 6 : prev + 2))}
+              onClick={() => setLogoSize((prev: number) => (prev >= 6 ? 6 : prev + 2))}
             >
               +
             </div>
