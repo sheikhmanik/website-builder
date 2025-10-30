@@ -312,7 +312,7 @@ export default function Navbar() {
                   {[
                     {
                       icon: <RotateCw size={15} />,
-                      tooltip: "Regenerate",
+                      tooltip: "Regenerate new design",
                       onClick: regenerate,
                     },
                     {
@@ -563,7 +563,7 @@ export default function Navbar() {
                         className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
-                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        <span className="absolute -top-7 left-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                           {tooltip}
                         </span>
                       </button>
@@ -850,7 +850,7 @@ export default function Navbar() {
                         className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
-                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        <span className="absolute -top-7 left-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                           {tooltip}
                         </span>
                       </button>
@@ -1164,7 +1164,7 @@ export default function Navbar() {
                     {[
                       {
                         icon: <RotateCw size={16} />,
-                        tooltip: "Regenerate",
+                        tooltip: "Regenerate new design",
                         onClick: regenerate,
                       },
                       {
@@ -1179,7 +1179,7 @@ export default function Navbar() {
                         className="relative hover:bg-blue-700 text-white p-2 transition group"
                       >
                         {icon}
-                        <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                        <span className="absolute -top-7 left-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
                           {tooltip}
                         </span>
                       </button>
@@ -1394,7 +1394,7 @@ export default function Navbar() {
                   {[
                     {
                       icon: <RotateCw size={16} />,
-                      tooltip: "Regenerate",
+                      tooltip: "Regenerate new design",
                       onClick: regenerate,
                     },
                     {

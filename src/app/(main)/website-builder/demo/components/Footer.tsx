@@ -251,32 +251,35 @@ export default function Footer() {
       >
   
         {/* Controls */}
-        <div className="relative container mx-auto">
-          <div className="absolute right-3 flex bg-fuviiblue rounded z-30">
-            <div className="bg-fuviiblue">
-              {[
-                {
-                  icon: <RotateCw size={16} />,
-                  tooltip: "Regenerate new design",
-                  onClick: regenerate,
-                },
-                {
-                  icon: <SquarePen size={16} />,
-                  tooltip: "Edit",
-                  onClick: () => setFooterEdit(true),
-                },
-              ].map(({ icon, tooltip, onClick }, idx) => (
-                <button
-                  key={idx}
-                  onClick={onClick}
-                  className="relative hover:bg-blue-700 text-white p-2 transition group"
-                >
-                  {icon}
-                  <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                    {tooltip}
-                  </span>
-                </button>
-              ))}
+        <div className="relative container mx-auto pb-5">
+          <div className="absolute right-3 bg-fuviiblue flex flex-col">
+            <p className="text-white font-medium px-2 pt-1 text-sm">Manage Footer</p>
+            <div className="flex rounded z-30">
+              <div className="bg-fuviiblue">
+                {[
+                  {
+                    icon: <RotateCw size={16} />,
+                    tooltip: "Regenerate new design",
+                    onClick: regenerate,
+                  },
+                  {
+                    icon: <SquarePen size={16} />,
+                    tooltip: "Edit",
+                    onClick: () => setFooterEdit(true),
+                  },
+                ].map(({ icon, tooltip, onClick }, idx) => (
+                  <button
+                    key={idx}
+                    onClick={onClick}
+                    className="relative hover:bg-blue-700 text-white p-2 transition group"
+                  >
+                    {icon}
+                    <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                      {tooltip}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
