@@ -322,6 +322,7 @@ interface ThemeContextType {
   theme: Theme;
   setTheme: any;
   themeName: ThemeName;
+  setThemeName: any;
   setThemeByName: (name: ThemeName) => void;
   updateCustomTheme: (variable: string, value: string) => void;
 }
@@ -397,7 +398,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         slug,
         content: [{ sectionName: "activeTheme", activeTheme: name }],
       });
-      console.log("✅ Theme saved to DB:", name);
     } catch (err) {
       console.error("Error saving theme:", err);
     }
@@ -415,13 +415,10 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         slug,
         content: [{ sectionName: "customTheme", customTheme: updated }],
       });
-
       await axios.post("https://api.fuvii.com/website/content/update", {
         slug,
         content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
       });
-
-      console.log("✅ Custom theme updated:", updated);
     } catch (err) {
       console.error("Error updating custom theme:", err);
     }
@@ -433,7 +430,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, themeName, setThemeByName, updateCustomTheme }}
+      value={{ theme, setTheme, themeName, setThemeName, setThemeByName, updateCustomTheme }}
     >
       {children}
     </ThemeContext.Provider>

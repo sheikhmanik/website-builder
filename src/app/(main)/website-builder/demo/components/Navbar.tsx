@@ -28,7 +28,7 @@ export default function Navbar() {
 
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, setThemeName } = useTheme();
   const { homepageDataFetched, updateSection, navbarData, logoSize, setLogoSize } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -135,7 +135,6 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!homepageDataFetched || !navbarData ) return;
-    console.log(navbarData);
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
     setLogoSize(navbarData.logoSize);
@@ -160,27 +159,30 @@ export default function Navbar() {
     });
   }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);  
   
+  
   // ======================= CONVERTING IMAGE TO THEME =========================
+  
+  const [showModalForTheme, setShowModalForTheme] = useState(false);
+  const [applyImageTheme, setApplyImageTheme] = useState(false);
+  const [extractedColors, setExtractedColors] = useState<{}>({});
+
   async function handleImageColorTheme(imageUrl: string) {
     try {
       const img = new window.Image();
       img.crossOrigin = "anonymous";
       img.src = imageUrl;
-  
-      img.onload = async () => {
+
+      img.onload = () => {
         const colorThief = new ColorThief();
         const palette = colorThief.getPalette(img, 5);
         if (!palette || palette.length === 0) return;
-  
+
         const rgbToHex = (r: number, g: number, b: number) =>
-          "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
-  
+          "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("")
+        ;
+
         const colors = palette.map(c => rgbToHex(c[0], c[1], c[2]));
-        console.log("Extracted Colors:", colors);
-  
-        const confirmApply = window.confirm("Do you want to generate a theme from this image?");
-        if (!confirmApply) return;
-  
+
         const newThemeVars = {
           "--background": colors[3] || "#FFFFFF",
           "--text": "#1a1a1a",
@@ -195,31 +197,43 @@ export default function Navbar() {
           "--button-bg": colors[2],
           "--button-text": "#ffffff",
         };
-  
-        const mergedTheme = { ...theme, ...newThemeVars };
-        setTheme(mergedTheme);
 
-        const slug = window.localStorage.getItem("website_slug");
-        try {
-          await axios.post("https://api.fuvii.com/website/content/update", {
-            slug,
-            content: [{ sectionName: "customTheme", customTheme: mergedTheme }],
-          });
-  
-          await axios.post("https://api.fuvii.com/website/content/update", {
-            slug,
-            content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
-          });
-  
-          console.log("✅ Custom theme saved:", mergedTheme);
-        } catch (err) {
-          console.error("❌ Failed to update theme:", err);
-        }
+        setExtractedColors(newThemeVars);
+        setShowModalForTheme(true);
       };
     } catch (error) {
       console.error("Error generating theme from image:", error);
     }
   }
+  useEffect(() => {
+    if (!applyImageTheme || !extractedColors) return;
+    setThemeName("custom");
+
+    (async () => {
+
+      const mergedTheme = { ...theme, ...extractedColors };
+      setTheme(mergedTheme);
+
+      const slug = window.localStorage.getItem("website_slug");
+      try {
+        await axios.post("https://api.fuvii.com/website/content/update", {
+          slug,
+          content: [{ sectionName: "customTheme", customTheme: mergedTheme }],
+        });
+
+        await axios.post("https://api.fuvii.com/website/content/update", {
+          slug,
+          content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
+        });
+      } catch (err) {
+        console.error("❌ Failed to update theme:", err);
+      }
+
+      // close modal and reset trigger
+      setShowModalForTheme(false);
+      setApplyImageTheme(false);
+    })();
+  }, [applyImageTheme]);
 
   // =========================================================
   // ======================== RETURN =========================
@@ -1550,6 +1564,66 @@ export default function Navbar() {
           </div>
         </div>
       </>
+
+      {showModalForTheme && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="bg-white p-10 rounded-xl shadow-2xl w-80 sm:w-96 max-h-[80vh] overflow-hidden transition-transform transform">
+            <h2 className="text-lg font-semibold mb-4 text-center">
+              Generated a theme from this image
+            </h2>
+
+            <div className="grid grid-cols-1 gap-3 sm:px-4 relative max-h-[50vh] pr-2 sm:pr-3 md:pr-5 overflow-y-auto">
+              {Object.entries(extractedColors).map(([key, value]) => {
+                // Convert "--navbar-bg" → "Navbar BG"
+                const label = key
+                  .replace(/^--/, "") // remove leading --
+                  .split("-") // split words
+                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // capitalize
+                  .join(" ");
+
+                return (
+                  <div
+                    key={key}
+                    className="flex items-center justify-between gap-3"
+                  >
+                    <label className="text-sm sm:text-md font-semibold">
+                      {label}:
+                    </label>
+
+                    <div
+                      className="w-7 h-7 sm:w-10 sm:h-10 rounded-full border shadow-sm hover:scale-105 transition-transform"
+                      style={{ backgroundColor: value as string }}
+                      title={`${label}: ${value}`}
+                      onClick={() => navigator.clipboard.writeText(value as string)} // copy hex
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-end gap-3 mt-4">
+              <button
+                onClick={() => {
+                  setShowModalForTheme(false);
+                  setApplyImageTheme(false);
+                }}
+                className="px-3 py-2 rounded-md text-sm font-semibold bg-gray-300 hover:bg-gray-400 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setApplyImageTheme(true);
+                  setShowModalForTheme(false);
+                }}
+                className="px-3 py-2 rounded-md text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              >
+                Apply This Theme
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <EditModal
         isOpen={isModalOpen}
