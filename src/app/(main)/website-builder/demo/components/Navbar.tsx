@@ -80,11 +80,6 @@ export default function Navbar() {
   ]);
   const [editingField, setEditingField] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // ===== Refs =====
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  // ===== Handlers =====
   
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -163,11 +158,9 @@ export default function Navbar() {
       deletedItems,
       callUs,
     });
-  }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);
-
+  }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);  
   
-  
-  // ======================= IMAGE COLOR → THEME =========================  
+  // ======================= CONVERTING IMAGE TO THEME =========================
   async function handleImageColorTheme(imageUrl: string) {
     try {
       const img = new window.Image();
@@ -327,7 +320,66 @@ export default function Navbar() {
                   ))}
                 </div>
               </div>
-              {mobileOpen && (
+              <div
+                className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
+                  mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                <div
+                  className={`w-3/4 max-w-xs h-full shadow-2xl p-6 flex flex-col items-start space-y-4 transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileOpen ? "translate-x-0" : "translate-x-full"
+                  }`}
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                    borderLeft: `1px solid ${theme["--border"]}`,
+                  }}
+                  onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+                >
+                  <div className="flex items-center justify-between p-3 w-full border-b">
+                    <Link href="/" >
+                      <Image
+                        src={logo}
+                        alt="Logo"
+                        width={150}
+                        height={60}
+                        className={`
+                          ${logoSize === 2 
+                            ? "w-24" 
+                            : logoSize === 4 
+                            ? "w-28"
+                            : logoSize === 6
+                            ? "w-32"
+                            : "w-20"
+                          } 
+                        object-contain`}
+                      />
+                    </Link>
+                    <button
+                      onClick={() => setMobileOpen(false)}
+                      className="self-center text-2xl font-bold hover:scale-110 transition-transform"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Navbar Items */}
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              {/* {mobileOpen && (
                 <div
                   className="absolute top-10 py-5 w-full flex flex-col items-center justify-center mt-3 space-y-2 lg:hidden backdrop-blur-md"
                   style={{
@@ -346,7 +398,7 @@ export default function Navbar() {
                     </Link>
                   ))}
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* ================= Desktop Navbar ================= */}
@@ -548,7 +600,66 @@ export default function Navbar() {
                   <Phone size={18} />
                 </button>
               </div>
-              {mobileOpen && (
+              <div
+                className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
+                  mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                <div
+                  className={`w-3/4 max-w-xs h-full shadow-2xl p-6 flex flex-col items-start space-y-4 transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileOpen ? "translate-x-0" : "translate-x-full"
+                  }`}
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                    borderLeft: `1px solid ${theme["--border"]}`,
+                  }}
+                  onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+                >
+                  <div className="flex items-center justify-between p-3 w-full border-b">
+                    <Link href="/" >
+                      <Image
+                        src={logo}
+                        alt="Logo"
+                        width={150}
+                        height={60}
+                        className={`
+                          ${logoSize === 2 
+                            ? "w-24" 
+                            : logoSize === 4 
+                            ? "w-28"
+                            : logoSize === 6
+                            ? "w-32"
+                            : "w-20"
+                          } 
+                        object-contain`}
+                      />
+                    </Link>
+                    <button
+                      onClick={() => setMobileOpen(false)}
+                      className="self-center text-2xl font-bold hover:scale-110 transition-transform"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Navbar Items */}
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              {/* {mobileOpen && (
                 <div
                   className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md shadow-lg py-3"
                   style={{
@@ -568,7 +679,7 @@ export default function Navbar() {
                   ))}
 
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* ================= Desktop Navbar ================= */}
@@ -776,7 +887,66 @@ export default function Navbar() {
                   <Phone size={18} />
                 </button>
               </div>
-              {mobileOpen && (
+              <div
+                className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
+                  mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                <div
+                  className={`w-3/4 max-w-xs h-full shadow-2xl p-6 flex flex-col items-start space-y-4 transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileOpen ? "translate-x-0" : "translate-x-full"
+                  }`}
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                    borderLeft: `1px solid ${theme["--border"]}`,
+                  }}
+                  onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+                >
+                  <div className="flex items-center justify-between p-3 w-full border-b">
+                    <Link href="/" >
+                      <Image
+                        src={logo}
+                        alt="Logo"
+                        width={150}
+                        height={60}
+                        className={`
+                          ${logoSize === 2 
+                            ? "w-24" 
+                            : logoSize === 4 
+                            ? "w-28"
+                            : logoSize === 6
+                            ? "w-32"
+                            : "w-20"
+                          } 
+                        object-contain`}
+                      />
+                    </Link>
+                    <button
+                      onClick={() => setMobileOpen(false)}
+                      className="self-center text-2xl font-bold hover:scale-110 transition-transform"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Navbar Items */}
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              {/* {mobileOpen && (
                 <div
                   className="absolute top-12 w-full flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg py-3"
                   style={{
@@ -784,7 +954,7 @@ export default function Navbar() {
                     color: theme["--card-text"],
                   }}
                 >
-                  {/* <div className="pt-5 flex items-center justify-center gap-3">
+                  <div className="pt-5 flex items-center justify-center gap-3">
                     <div className="relative group">
                       <p
                         className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
@@ -803,7 +973,7 @@ export default function Navbar() {
                     >
                       <Trash2 size={16} />
                     </div>
-                  </div> */}
+                  </div>
                   {navbarItems.map((item) => (
                     <Link
                       key={item.href}
@@ -814,9 +984,8 @@ export default function Navbar() {
                       {item.label}
                     </Link>
                   ))}
-
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* ================= Desktop Navbar ================= */}
@@ -1047,7 +1216,66 @@ export default function Navbar() {
                   <Phone size={18} />
                 </button>
               </div>
-              {mobileOpen && (
+              <div
+                className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
+                  mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                <div
+                  className={`w-3/4 max-w-xs h-full shadow-2xl p-6 flex flex-col items-start space-y-4 transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileOpen ? "translate-x-0" : "translate-x-full"
+                  }`}
+                  style={{
+                    backgroundColor: theme["--card"],
+                    color: theme["--card-text"],
+                    borderLeft: `1px solid ${theme["--border"]}`,
+                  }}
+                  onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+                >
+                  <div className="flex items-center justify-between p-3 w-full border-b">
+                    <Link href="/" >
+                      <Image
+                        src={logo}
+                        alt="Logo"
+                        width={150}
+                        height={60}
+                        className={`
+                          ${logoSize === 2 
+                            ? "w-24" 
+                            : logoSize === 4 
+                            ? "w-28"
+                            : logoSize === 6
+                            ? "w-32"
+                            : "w-20"
+                          } 
+                        object-contain`}
+                      />
+                    </Link>
+                    <button
+                      onClick={() => setMobileOpen(false)}
+                      className="self-center text-2xl font-bold hover:scale-110 transition-transform"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Navbar Items */}
+                  {navbarItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={baseUrlPath + item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1"
+                      style={{ color: theme["--card-text"] }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              {/* {mobileOpen && (
                 <div
                   className="absolute top-14 left-1/2 -translate-x-1/2 w-[95%] mx-auto flex flex-col items-center justify-center mt-4 space-y-3 lg:hidden backdrop-blur-md rounded-4xl shadow-lg px-5 py-3"
                   style={{
@@ -1067,7 +1295,7 @@ export default function Navbar() {
                   ))}
 
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* ================= Desktop Navbar ================= */}
@@ -1335,7 +1563,7 @@ export default function Navbar() {
         onClose={() => setIsImageModalOpen(false)}
         onSelectImage={(logo) => {
           setLogo(logo);
-          handleImageColorTheme(logo); // 🎨 generate theme from uploaded image
+          handleImageColorTheme(logo);
         }}
       />
     </>
