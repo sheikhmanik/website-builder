@@ -254,62 +254,65 @@ export default function HomeMap({
 
   return (
     <div>
-      <div className="relative container mx-auto px-5">
+      <div className="relative container mx-auto px-5 mt-15">
         
-        <div className="relative container mx-auto">
-          <div className="absolute top-15 right-0 flex bg-fuviiblue rounded z-30">
-            {[
-              {
-                icon: <RotateCw size={15} />,
-                tooltip: "Regenerate new design",
-                onClick: regenerate,
-              },
-              {
-                icon: <FilePlus2 size={15} />,
-                tooltip: "Add a new Section / Page",
-                onClick: () => openModalButton("homepagemap"),
-              },
-              {
-                icon: <WandSparkles size={15} />,
-                tooltip: "Edit content with Ai",
-                onClick: () => console.log("This button is for Ai"),
-              },
-              {
-                icon: <ArrowUp size={15} />,
-                tooltip: "Move Up",
-                onClick: () => movePosition("homepagemap", "up"),
-              },
-              {
-                icon: <ArrowDown size={15} />,
-                tooltip: "Move Down",
-                onClick: () => movePosition("homepagemap", "down"),
-              },
-              {
-                icon: <Trash size={15} />,
-                tooltip: "Delete",
-                onClick: () => deleteComponent("homepagemap"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
-              },
-            ].map(({ icon, tooltip, onClick }, idx) => (
-              <button
-                key={idx}
-                onClick={onClick}
-                className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
-              >
-                {icon}
-                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                  {tooltip}
-                </span>
-              </button>
-            ))}
+        <div className="relative container mx-auto pb-5">
+          <div className="absolute right-0 bg-fuviiblue flex flex-col">
+            <p className="text-white font-medium px-2 pt-1 text-sm">Manage Map</p>
+            <div className="flex rounded z-30">
+              {[
+                {
+                  icon: <RotateCw size={15} />,
+                  tooltip: "Regenerate new design",
+                  onClick: regenerate,
+                },
+                {
+                  icon: <FilePlus2 size={15} />,
+                  tooltip: "Add a new Section / Page",
+                  onClick: () => openModalButton("homepagemap"),
+                },
+                {
+                  icon: <WandSparkles size={15} />,
+                  tooltip: "Edit content with Ai",
+                  onClick: () => console.log("This button is for Ai"),
+                },
+                {
+                  icon: <ArrowUp size={15} />,
+                  tooltip: "Move Up",
+                  onClick: () => movePosition("homepagemap", "up"),
+                },
+                {
+                  icon: <ArrowDown size={15} />,
+                  tooltip: "Move Down",
+                  onClick: () => movePosition("homepagemap", "down"),
+                },
+                {
+                  icon: <Trash size={15} />,
+                  tooltip: "Delete",
+                  onClick: () => deleteComponent("homepagemap"),
+                },
+                {
+                  icon: <Plus size={15} />,
+                  tooltip: "Add Button",
+                  onClick: () => handleAddButton(),
+                },
+              ].map(({ icon, tooltip, onClick }, idx) => (
+                <button
+                  key={idx}
+                  onClick={onClick}
+                  className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
+                >
+                  {icon}
+                  <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                    {tooltip}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-center pt-15">
+        <div className="flex items-center justify-center">
           <div className="text-center mb-8 pt-15 max-w-2xl">
             <div className="relative group">
               <h1

@@ -177,40 +177,43 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
     <div className="">
       
       <div className="relative container mx-auto">
-        <div className="absolute top-24 sm:top-32 right-3 flex bg-fuviiblue rounded z-30">
-          {[
-            {
-              icon: <RotateCw size={15} />,
-              tooltip: "Regenerate new design",
-              onClick: regenerate,
-            },
-            {
-              icon: <FilePlus2 size={15} />,
-              tooltip: "Add a new Section / Page",
-              onClick: () => openModalButton(),
-            },
-            {
-              icon: <WandSparkles size={15} />,
-              tooltip: "Edit content with Ai",
-              onClick: () => console.log("This button is for Ai"),
-            },
-            {
-              icon: <Plus size={15} />,
-              tooltip: "Add Button",
-              onClick: () => handleAddButton(),
-            },
-          ].map(({ icon, tooltip, onClick }, idx) => (
-            <button
-              key={idx}
-              onClick={onClick}
-              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
-            >
-              {icon}
-              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                {tooltip}
-              </span>
-            </button>
-          ))}
+        <div className="absolute top-24 sm:top-32 right-3 flex flex-col bg-fuviiblue rounded z-30">
+          <p className="text-white font-medium px-2 pt-1 text-sm">Manage Banner</p>
+          <div className="flex">
+            {[
+              {
+                icon: <RotateCw size={15} />,
+                tooltip: "Regenerate new design",
+                onClick: regenerate,
+              },
+              {
+                icon: <FilePlus2 size={15} />,
+                tooltip: "Add a new Section / Page",
+                onClick: () => openModalButton(),
+              },
+              {
+                icon: <WandSparkles size={15} />,
+                tooltip: "Edit content with Ai",
+                onClick: () => console.log("This button is for Ai"),
+              },
+              {
+                icon: <Plus size={15} />,
+                tooltip: "Add Button",
+                onClick: () => handleAddButton(),
+              },
+            ].map(({ icon, tooltip, onClick }, idx) => (
+              <button
+                key={idx}
+                onClick={onClick}
+                className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
+              >
+                {icon}
+                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                  {tooltip}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

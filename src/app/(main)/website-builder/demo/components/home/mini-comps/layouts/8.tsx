@@ -137,51 +137,53 @@ export default function LayoutEight({
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>
       
-      <div className="container relative">
-        {/* Control Buttons */}
-        <div className="absolute right-0 flex bg-fuviiblue rounded z-30 mr-5">
-          {[
-            {
-              icon: <FilePlus2 size={15} />,
-              tooltip: "Add a new Section / Page",
-              onClick: () => openModalButton("layout8"),
-            },
-            {
-              icon: <WandSparkles size={15} />,
-              tooltip: "Edit content with Ai",
-            },
-            {
-              icon: <ArrowUp size={15} />,
-              tooltip: "Move Up",
-              onClick: () => movePosition("layout8", "up"),
-            },
-            {
-              icon: <ArrowDown size={15} />,
-              tooltip: "Move Down",
-              onClick: () => movePosition("layout8", "down"),
-            },
-            {
-              icon: <Trash size={15} />,
-              tooltip: "Delete",
-              onClick: () => deleteComponent("layout8"),
-            },
-            {
-              icon: <Plus size={15} />,
-              tooltip: "Add Button",
-              onClick: handleAddButton,
-            },
-          ].map(({ icon, tooltip, onClick }, idx) => (
-            <button
-              key={idx}
-              onClick={onClick}
-              className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
-            >
-              {icon}
-              <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
-                {tooltip}
-              </span>
-            </button>
-          ))}
+      <div className="relative container mx-auto pb-5">
+        <div className="absolute right-0 bg-fuviiblue flex flex-col">
+          <p className="text-white font-medium px-2 pt-1 text-sm">Manage Showcase Layout</p>
+          <div className="flex rounded z-30 mr-5">
+            {[
+              {
+                icon: <FilePlus2 size={15} />,
+                tooltip: "Add a new Section / Page",
+                onClick: () => openModalButton("layout8"),
+              },
+              {
+                icon: <WandSparkles size={15} />,
+                tooltip: "Edit content with Ai",
+              },
+              {
+                icon: <ArrowUp size={15} />,
+                tooltip: "Move Up",
+                onClick: () => movePosition("layout8", "up"),
+              },
+              {
+                icon: <ArrowDown size={15} />,
+                tooltip: "Move Down",
+                onClick: () => movePosition("layout8", "down"),
+              },
+              {
+                icon: <Trash size={15} />,
+                tooltip: "Delete",
+                onClick: () => deleteComponent("layout8"),
+              },
+              {
+                icon: <Plus size={15} />,
+                tooltip: "Add Button",
+                onClick: handleAddButton,
+              },
+            ].map(({ icon, tooltip, onClick }, idx) => (
+              <button
+                key={idx}
+                onClick={onClick}
+                className="relative text-white text-[.8rem] sm:text-[.9rem] px-2 py-2 shadow-lg hover:bg-blue-700 transition cursor-pointer group flex items-center justify-center"
+              >
+                {icon}
+                <span className="absolute -top-7 right-0 px-3 py-1 text-xs text-white bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                  {tooltip}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
