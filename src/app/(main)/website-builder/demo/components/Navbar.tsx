@@ -21,12 +21,14 @@ import EditModal from "./ui/EditModal";
 import ImageBoard from "./ui/ImageBoard";
 import Link from "next/link";
 import { usePageContent } from "./store/PageContent";
+import ColorThief from "color-thief-browser";
+import axios from "axios";
 
 export default function Navbar() {
 
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { homepageDataFetched, updateSection, navbarData, logoSize, setLogoSize } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -162,6 +164,69 @@ export default function Navbar() {
       callUs,
     });
   }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);
+
+  
+  
+  // ======================= IMAGE COLOR → THEME =========================  
+  async function handleImageColorTheme(imageUrl: string) {
+    try {
+      const img = new window.Image();
+      img.crossOrigin = "anonymous";
+      img.src = imageUrl;
+  
+      img.onload = async () => {
+        const colorThief = new ColorThief();
+        const palette = colorThief.getPalette(img, 5);
+        if (!palette || palette.length === 0) return;
+  
+        const rgbToHex = (r: number, g: number, b: number) =>
+          "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+  
+        const colors = palette.map(c => rgbToHex(c[0], c[1], c[2]));
+        console.log("Extracted Colors:", colors);
+  
+        const confirmApply = window.confirm("Do you want to generate a theme from this image?");
+        if (!confirmApply) return;
+  
+        const newThemeVars = {
+          "--background": colors[3] || "#FFFFFF",
+          "--text": "#1a1a1a",
+          "--navbar-bg": colors[0],
+          "--navbar-text": "#ffffff",
+          "--navbar-active-text": colors[1],
+          "--footer-bg": colors[0],
+          "--footer-text": "#ffffff",
+          "--card": colors[3] || "#ffffff",
+          "--card-text": "#000000",
+          "--border": colors[4] || "#b2b2b2",
+          "--button-bg": colors[2],
+          "--button-text": "#ffffff",
+        };
+  
+        const mergedTheme = { ...theme, ...newThemeVars };
+        setTheme(mergedTheme);
+
+        const slug = window.localStorage.getItem("website_slug");
+        try {
+          await axios.post("https://api.fuvii.com/website/content/update", {
+            slug,
+            content: [{ sectionName: "customTheme", customTheme: mergedTheme }],
+          });
+  
+          await axios.post("https://api.fuvii.com/website/content/update", {
+            slug,
+            content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
+          });
+  
+          console.log("✅ Custom theme saved:", mergedTheme);
+        } catch (err) {
+          console.error("❌ Failed to update theme:", err);
+        }
+      };
+    } catch (error) {
+      console.error("Error generating theme from image:", error);
+    }
+  }
 
   // =========================================================
   // ======================== RETURN =========================
@@ -1268,7 +1333,10 @@ export default function Navbar() {
       <ImageBoard
         isOpen={isImageModalOpen}
         onClose={() => setIsImageModalOpen(false)}
-        onSelectImage={(logo) => setLogo(logo)}
+        onSelectImage={(logo) => {
+          setLogo(logo);
+          handleImageColorTheme(logo); // 🎨 generate theme from uploaded image
+        }}
       />
     </>
   );

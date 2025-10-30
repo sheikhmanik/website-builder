@@ -320,6 +320,7 @@ type Theme = Record<string, string>;
 
 interface ThemeContextType {
   theme: Theme;
+  setTheme: any;
   themeName: ThemeName;
   setThemeByName: (name: ThemeName) => void;
   updateCustomTheme: (variable: string, value: string) => void;
@@ -432,7 +433,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, themeName, setThemeByName, updateCustomTheme }}
+      value={{ theme, setTheme, themeName, setThemeByName, updateCustomTheme }}
     >
       {children}
     </ThemeContext.Provider>
