@@ -26,6 +26,7 @@ import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import Image from "next/image";
 import ImageBoard from "../../ui/ImageBoard";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -311,7 +312,7 @@ export default function Reviews({
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("reviews"),
               },
@@ -334,11 +335,6 @@ export default function Reviews({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("reviews"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -733,6 +729,12 @@ export default function Reviews({
             </div>
           ))}
         </div>
+        <button
+          className={`${buttons.length > 0 && "mt-5"}`}
+          onClick={() => handleAddButton()}
+        >
+          <AddDashedButton/>
+        </button>
       </div>
 
       <EditModal

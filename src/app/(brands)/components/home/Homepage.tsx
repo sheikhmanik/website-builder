@@ -6,7 +6,7 @@ import Hero from "./mini-comps/Hero";
 import HomepageGallery from "./mini-comps/Gallery";
 import Homemenu from "./mini-comps/Menu";
 import MiniContactDetails from "./mini-comps/Contact";
-import AboutUs from "./mini-comps/AboutUs";
+import AboutUs from "./mini-comps/About";
 import Commitment from "./mini-comps/Commitment";
 import Maps from "./mini-comps/Maps";
 import Services from "./mini-comps/Services";

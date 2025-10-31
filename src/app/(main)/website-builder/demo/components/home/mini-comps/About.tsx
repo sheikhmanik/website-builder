@@ -24,6 +24,7 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -62,7 +63,7 @@ export default function AboutUs({
   };
   
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
   const { homepageDataFetched, homepageData, updateSection } = usePageContent();
   
   const [layout, setLayout] = useState<number>(4);
@@ -208,7 +209,7 @@ export default function AboutUs({
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("aboutus"),
               },
@@ -231,11 +232,6 @@ export default function AboutUs({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("aboutus"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -301,6 +297,12 @@ export default function AboutUs({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
           </div>
           <div className="w-full flex-1 relative overflow-hidden">
@@ -380,6 +382,12 @@ export default function AboutUs({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div
               className="absolute inset-0 bg-black/40 rounded-2xl group"
@@ -446,6 +454,12 @@ export default function AboutUs({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div
               className="absolute inset-0 rounded-2xl"
@@ -503,6 +517,12 @@ export default function AboutUs({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
           </div>
           <div className="w-full lg:col-span-3 relative overflow-hidden">

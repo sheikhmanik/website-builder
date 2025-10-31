@@ -28,6 +28,7 @@ type CustomButton = {
 import { homepageMetadata } from "../../metadata/homepage";
 import { useFont, availableFonts } from "../../store/FontContext";
 import { useTheme } from "../../theme/ThemeContext";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
 
@@ -187,7 +188,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton(),
               },
@@ -195,11 +196,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 icon: <WandSparkles size={15} />,
                 tooltip: "Edit content with Ai",
                 onClick: () => console.log("This button is for Ai"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -271,6 +267,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <button
+              className={`${buttons.length > 0 && "mt-5"}`}
+              onClick={() => handleAddButton()}
+            >
+              <AddDashedButton/>
+            </button>
           </div>
           <div className="absolute bottom-52 left-1/2 -translate-x-1/2 flex items-center justify-center">
             <div
@@ -340,6 +342,14 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
+            </div>
           </div>
 
           <div className="absolute right-1/2 left-1/2 top-30 sm:top-36 flex items-center justify-center">
@@ -354,7 +364,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 3 && (
-        <div className="relative w-full h-[450px] flex items-center justify-center">
+        <div className="relative w-full h-[550px] flex items-center justify-center">
           <Image
             fill
             src={image}
@@ -409,6 +419,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <button
+              className={`${buttons.length > 0 && "mt-5"}`}
+              onClick={() => handleAddButton()}
+            >
+              <AddDashedButton/>
+            </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-5 sm:bottom-10 flex items-center justify-center">
             <div
@@ -480,6 +496,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <button
+              className={`${buttons.length > 0 && "mt-5"}`}
+              onClick={() => handleAddButton()}
+            >
+              <AddDashedButton/>
+            </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
             <div
@@ -546,6 +568,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <button
+              className={`${buttons.length > 0 && "mt-5"}`}
+              onClick={() => handleAddButton()}
+            >
+              <AddDashedButton/>
+            </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
             <div
@@ -608,6 +636,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 </div>
               ))}
             </div>
+            <button
+              className={`${buttons.length > 0 && "mt-5"}`}
+              onClick={() => handleAddButton()}
+            >
+              <AddDashedButton/>
+            </button>
           </div>
           {/* <div className="absolute inset-0" style={{ backgroundColor: theme["--button-bg"] }} ></div> */}
           <div className="absolute inset-0 bg-green-600"></div>
@@ -672,6 +706,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
               {images.map((img, index) => {
@@ -758,6 +798,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
               <Image
@@ -835,6 +881,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
           </div>
           <div className="absolute inset-0 bg-black/40"></div>
@@ -909,6 +961,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
           </div>
           <div className="absolute inset-0 bg-black/40"></div>
@@ -966,6 +1024,12 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto pt-5 sm:pt-0">
               <div className="flex flex-col items-end justify-end gap-1 sm:gap-2 w-full sm:w-auto">

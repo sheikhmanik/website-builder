@@ -4,6 +4,14 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { useWebsiteData } from "../../store/WebsiteDataContext";
 import { useFont } from "../../store/FontContext";
 
+type CustomButton = {
+    id: number;
+    text: string;
+    bgColor: string;
+    textColor: string;
+    url: string;
+};
+
 export default function MiniContactDetails() {
 
     const { secondaryFont } = useFont();
@@ -16,8 +24,8 @@ export default function MiniContactDetails() {
         email: "info@restaurant.com",
         address: "123, ABC Street, Surat, India",
         number: "+91 1234567890",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+        image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+        buttons: [] as CustomButton[],
     };
 
     const { data, loading } = useWebsiteData();
@@ -28,7 +36,7 @@ export default function MiniContactDetails() {
     const homepage = data.find((s: any) => s.sectionName === "homepage");
     const contactUsSection = homepage?.data?.contactus;
 
-    const { layout, header, subHeader, email, address, number, image } = { ...fallbackMiniContactData, ...contactUsSection };
+    const { layout, header, subHeader, email, address, number, image, buttons } = { ...fallbackMiniContactData, ...contactUsSection };
 
     return (
         <div className="relative container mx-auto px-5 bg-[var(--background)] text-[var(--text)]">
@@ -180,6 +188,22 @@ export default function MiniContactDetails() {
                     </div>
                 </div>
             )}
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-5">
+                {buttons.map((button: CustomButton) => (
+                    <div key={button.id} className="relative">
+                        <a
+                            style={{ backgroundColor: button.bgColor, color: button.textColor }}
+                            className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                            href={button.url.startsWith("http://") || button.url.startsWith("https://") ? button.url : `https://${button.url}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {button.text}
+                        </a>
+                    </div>
+                ))}
+            </div>
 
         </div>
     )

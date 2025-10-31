@@ -22,6 +22,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -579,7 +580,7 @@ export default function Homemenu({
                   onClick: regenerate,
                 },
                 {
-                  icon: <FilePlus2 size={15} />,
+                  icon: <Plus size={15} />,
                   tooltip: "Add a new Section / Page",
                   onClick: () => openModalButton("homemenu"),
                 },
@@ -602,11 +603,6 @@ export default function Homemenu({
                   icon: <Trash size={15} />,
                   tooltip: "Delete",
                   onClick: () => deleteComponent("homemenu"),
-                },
-                {
-                  icon: <Plus size={15} />,
-                  tooltip: "Add Button",
-                  onClick: () => handleAddButton(),
                 },
               ].map(({ icon, tooltip, onClick }, idx) => (
                 <button
@@ -1042,6 +1038,12 @@ export default function Homemenu({
             </div>
           ))}
         </div>
+        <button
+          className={`${buttons.length > 0 && "mt-5"}`}
+          onClick={() => handleAddButton()}
+        >
+          <AddDashedButton/>
+        </button>
 
         <EditModal
           isOpen={isModalOpen}

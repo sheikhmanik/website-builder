@@ -21,6 +21,7 @@ import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
+import AddDashedButton from "../../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -189,7 +190,7 @@ export default function LayoutTwo({
           <div className="flex rounded z-30">
             {[
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("layout2"),
               },
@@ -212,11 +213,6 @@ export default function LayoutTwo({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("layout2"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -299,6 +295,12 @@ export default function LayoutTwo({
           </div>
         ))}
       </div>
+      <button
+        className={`${buttons.length > 0 && "mt-5"}`}
+        onClick={() => handleAddButton()}
+      >
+        <AddDashedButton/>
+      </button>
 
       <EditModal
         isOpen={isModalOpen}

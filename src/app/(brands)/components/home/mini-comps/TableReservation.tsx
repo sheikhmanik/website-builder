@@ -115,7 +115,7 @@ export default function TableReservation() {
               className="bg-[#417f79] font-medium px-6 py-3 rounded-lg w-full"
             >
               {finalDateTime
-                ? `Selected: ${finalDateTime.toLocaleString()}`
+                ? `${finalDateTime.toLocaleString()}`
                 : "Select Date & Time"}
             </button>
   

@@ -21,6 +21,7 @@ import EditWithAIModal from "../../../ui/EditWithAIModal";
 import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
+import AddDashedButton from "../../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -143,7 +144,7 @@ export default function LayoutEight({
           <div className="flex rounded z-30 mr-5">
             {[
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("layout8"),
               },
@@ -165,11 +166,6 @@ export default function LayoutEight({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("layout8"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: handleAddButton,
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -253,6 +249,12 @@ export default function LayoutEight({
           </div>
         ))}
       </div>
+      <button
+        className={`${buttons.length > 0 && "mt-5"}`}
+        onClick={() => handleAddButton()}
+      >
+        <AddDashedButton/>
+      </button>
 
       {/* Modals */}
       <EditModal

@@ -21,6 +21,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import EditButtonModal from "../../ui/EditButtonModal";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -176,7 +177,7 @@ export default function Commitment({
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("commitment"),
               },
@@ -199,11 +200,6 @@ export default function Commitment({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("commitment"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -257,6 +253,32 @@ export default function Commitment({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
+
+              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+                {buttons.map((button) => (
+                  <div key={button.id} className="relative">
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div className="absolute inset-0 bg-[var(--card)] rounded-2xl" />
           </div>
@@ -297,6 +319,32 @@ export default function Commitment({
                   onClick={() => handleEditClick("subHeader")}
                 />
               </div>
+
+              <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+                {buttons.map((button) => (
+                  <div key={button.id} className="relative">
+                    <a
+                      style={{
+                        backgroundColor: button.bgColor,
+                        color: button.textColor,
+                      }}
+                      className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                      onClick={() => {
+                        setIsButtonModification(true);
+                        setEditingButtonId(button.id);
+                      }}
+                    >
+                      {button.text}
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div
               className="absolute inset-0 bg-black/40 rounded-2xl group"
@@ -343,6 +391,31 @@ export default function Commitment({
                     onClick={() => handleEditClick("subHeader")}
                   />
                 </div>
+                <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-3`}>
+                  {buttons.map((button) => (
+                    <div key={button.id} className="relative">
+                      <a
+                        style={{
+                          backgroundColor: button.bgColor,
+                          color: button.textColor,
+                        }}
+                        className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                        onClick={() => {
+                          setIsButtonModification(true);
+                          setEditingButtonId(button.id);
+                        }}
+                      >
+                        {button.text}
+                      </a>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  className={`${buttons.length > 0 && "mt-5"}`}
+                  onClick={() => handleAddButton()}
+                >
+                  <AddDashedButton/>
+                </button>
               </div>
             </div>
             <div className="w-full flex-1 relative overflow-hidden">
@@ -467,6 +540,12 @@ export default function Commitment({
                     </div>
                   ))}
                 </div>
+                <button
+                  className={`${buttons.length > 0 && "mt-5"}`}
+                  onClick={() => handleAddButton()}
+                >
+                  <AddDashedButton/>
+                </button>
               </div>
             </div>
           </div>

@@ -29,6 +29,7 @@ import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import { useUser } from "@/context/customer_auth_context";
 import { getShareUrl } from "@/api";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -278,7 +279,7 @@ export default function Referral({
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("referral"),
               },
@@ -301,11 +302,6 @@ export default function Referral({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("referral"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -392,6 +388,12 @@ export default function Referral({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
 
               <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
                 {/* Textbox */}
@@ -488,6 +490,12 @@ export default function Referral({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
               <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
                 {/* Textbox */}
                 <input
@@ -587,6 +595,12 @@ export default function Referral({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
               <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
                 {/* Textbox */}
                 <input
@@ -680,6 +694,12 @@ export default function Referral({
                   </div>
                 ))}
               </div>
+              <button
+                className={`${buttons.length > 0 && "mt-5"}`}
+                onClick={() => handleAddButton()}
+              >
+                <AddDashedButton/>
+              </button>
             </div>
             <div className="w-full max-w-[500px] flex flex-col sm:flex-row items-center gap-3 bg-gray-50 border border-gray-200 p-4 rounded-lg shadow-sm mt-8">
               {/* Textbox */}

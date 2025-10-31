@@ -13,6 +13,7 @@ type CustomButton = {
 };
 
 export default function Hero() {
+
   const { secondaryFont } = useFont();
 
   const fallbackHeroData = {
@@ -155,7 +156,7 @@ export default function Hero() {
       )}
 
       {layout === 3 && (
-        <div className="relative w-full h-[450px] flex items-center justify-center">
+        <div className="relative w-full h-[550px] flex items-center justify-center">
           <Image
             fill
             src={image}

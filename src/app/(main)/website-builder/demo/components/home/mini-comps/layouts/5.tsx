@@ -22,6 +22,7 @@ import axios from "axios";
 import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
+import AddDashedButton from "../../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -184,7 +185,7 @@ export default function LayoutFive({
           <div className="flex rounded z-30">
             {[
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("layout5"),
               },
@@ -207,11 +208,6 @@ export default function LayoutFive({
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("layout5"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -313,6 +309,12 @@ export default function LayoutFive({
           </div>
         ))}
       </div>
+      <button
+        className={`${buttons.length > 0 && "mt-5"}`}
+        onClick={() => handleAddButton()}
+      >
+        <AddDashedButton/>
+      </button>
 
       <div className="mt-5 flex items-center justify-center">
         <button onClick={() => addItem()}>

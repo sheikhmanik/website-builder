@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
-  FilePlus2,
   Mail,
   MapPin,
   Phone,
@@ -15,12 +14,22 @@ import {
   Trash,
   WandSparkles,
 } from "lucide-react";
-import axios from "axios";
 import { useTheme } from "../../theme/ThemeContext";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
+import CustomButton from "../../ui/CustomButton";
+import EditButtonModal from "../../ui/EditButtonModal";
+import AddDashedButton from "../../ui/AddDashedButton";
+
+type CustomButton = {
+  id: number;
+  text: string;
+  bgColor: string;
+  textColor: string;
+  url: string;
+};
 
 export default function MiniContactDetails({
   openModalButton,
@@ -36,8 +45,8 @@ export default function MiniContactDetails({
     email: "info@restaurant.com",
     address: "123, ABC Street, Surat, India",
     number: "+91 1234567890",
-    image:
-      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+    buttons: [] as CustomButton[],
   };
 
   const { theme } = useTheme();
@@ -60,6 +69,10 @@ export default function MiniContactDetails({
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg"
   );
+  const [isButtonModification, setIsButtonModification] = useState(false);
+  const [buttons, setButtons] = useState<CustomButton[]>([]);
+  const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
+
   const [editingField, setEditingField] = useState<
     "header" | "subHeader" | "email" | "address" | "number" | null
   >(null);
@@ -87,24 +100,42 @@ export default function MiniContactDetails({
     setIsModalOpen(false);
   }
 
-  useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+  function handleAddButton() {
+    const newButton: CustomButton = {
+      id: Date.now(),
+      text: "New Button",
+      bgColor: "#3B82F6",
+      textColor: "#FFFFFF",
+      url: "#",
+    };
+    setButtons((prevButtons) => [...prevButtons, newButton]);
+  }
+
+  function handleDeleteButton(id: number | null) {
+    if (id === null) return;
+    setButtons((prevButtons) => prevButtons.filter((btn) => btn.id !== id));
+    setIsButtonModification(false);
+    setEditingButtonId(null);
+  }
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !homepageData) return;
   
-    const sectionData = homepageData.data?.contactus;
+  //   const sectionData = homepageData.data?.contactus;
   
-    const data = { ...fallbackData, ...sectionData };
+  //   const data = { ...fallbackData, ...sectionData };
   
-    setLayout(data.layout);
-    setHeader(data.header);
-    setSubHeader(data.subHeader);
-    setEmail(data.email);
-    setAddress(data.address);
-    setNumber(data.number);
-    setImage(data.image);
-  }, [homepageDataFetched, homepageData]);
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setSubHeader(data.subHeader);
+  //   setEmail(data.email);
+  //   setAddress(data.address);
+  //   setNumber(data.number);
+  //   setImage(data.image);
+  // }, [homepageDataFetched, homepageData]);
 
   useEffect(() => {
-    if (!homepageDataFetched) return;
+    // if (!homepageDataFetched) return;
     updateSection("homepage", "contactus", {
       layout,
       header,
@@ -113,8 +144,9 @@ export default function MiniContactDetails({
       address,
       number,
       image,
+      buttons,
     });
-  }, [layout, header, subHeader, email, address, number, image]);
+  }, [layout, header, subHeader, email, address, number, image, buttons]);
 
   return (
     <div
@@ -132,7 +164,7 @@ export default function MiniContactDetails({
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("miniContact"),
               },
@@ -428,6 +460,32 @@ export default function MiniContactDetails({
         )}
       </div>
 
+      <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-5`}>
+        {buttons.map((button) => (
+          <div key={button.id} className="relative">
+            <a
+              style={{
+                backgroundColor: button.bgColor,
+                color: button.textColor,
+              }}
+              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+              onClick={() => {
+                setIsButtonModification(true);
+                setEditingButtonId(button.id);
+              }}
+            >
+              {button.text}
+            </a>
+          </div>
+        ))}
+      </div>
+      <button
+        className={`${buttons.length > 0 && "mt-5"}`}
+        onClick={() => handleAddButton()}
+      >
+        <AddDashedButton/>
+      </button>
+
       <EditModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -445,6 +503,15 @@ export default function MiniContactDetails({
             ? number
             : ""
         }
+      />
+
+      <EditButtonModal
+        isOpen={isButtonModification}
+        buttons={buttons}
+        editingButtonId={editingButtonId}
+        setButtons={setButtons}
+        setIsOpen={setIsButtonModification}
+        handleDeleteButton={handleDeleteButton}
       />
     </div>
   );

@@ -13,6 +13,7 @@ import EditModal from "../../ui/EditModal";
 import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
 import axios from "axios";
+import AddDashedButton from "../../ui/AddDashedButton";
 
 type CustomButton = {
   id: number;
@@ -133,7 +134,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
                 onClick: regenerate,
               },
               {
-                icon: <FilePlus2 size={15} />,
+                icon: <Plus size={15} />,
                 tooltip: "Add a new Section / Page",
                 onClick: () => openModalButton("tableReservation"),
               },
@@ -156,11 +157,6 @@ export default function TableReservation({  openModalButton, movePosition, delet
                 icon: <Trash size={15} />,
                 tooltip: "Delete",
                 onClick: () => deleteComponent("tableReservation"),
-              },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add Button",
-                onClick: () => handleAddButton(),
               },
             ].map(({ icon, tooltip, onClick }, idx) => (
               <button
@@ -295,6 +291,12 @@ export default function TableReservation({  openModalButton, movePosition, delet
           </div>
         ))}
       </div>
+      <button
+        className={`${buttons.length > 0 && "mt-5"}`}
+        onClick={() => handleAddButton()}
+      >
+        <AddDashedButton/>
+      </button>
 
       <EditModal
         isOpen={isModalOpen}
