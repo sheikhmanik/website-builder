@@ -296,43 +296,43 @@ export default function Home() {
           <div className="grid grid-cols-3 lg:grid-cols-7 gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-14">
             {[
               {
-                img: "/images/retention_agent.png",
+                img: "/images/retention_agent_icon.png",
                 label: "Retention Agent",
                 w: "w-full",
                 link: "/ai-agents/retention-agent",
               },
               {
-                img: "/images/visibility_agent.png",
+                img: "/images/visibility_agent_icon.png",
                 label: "Visibility Agent",
                 w: "w-full",
                 link: "/ai-agents/visibility-agent",
               },
               {
-                img: "/images/website_builder.png",
-                label: "AI Website Builder+ AI Chatbot Agent",
+                img: "/images/ai_website_icon.png",
+                label: "AI Website + Chatbot Agent",
                 w: "w-full",
                 link: "/ai-agents/website-builder-agent",
               },
               {
-                img: "/images/gbp_agent.png",
+                img: "/images/gbp_agent_icon.png",
                 label: "GBP Agent",
                 w: "w-full",
                 link: "/ai-agents/gbp-agent",
               },
               {
-                img: "/images/review_boost_agent.png",
+                img: "/images/review_boost_agent_icon.png",
                 label: "Review Boost Agent",
                 w: "w-full",
                 link: "/ai-agents/review-boost-agent",
               },
               {
-                img: "/images/social_agent.png",
+                img: "/images/social_reach_agent_icon.png",
                 label: "Social Reach Agent",
                 w: "w-full",
                 link: "/ai-agents/social-reach-agent",
               },
               {
-                img: "/images/upsell_agent.png",
+                img: "/images/upsell_agent_icon.png",
                 label: "Upsell Agent",
                 w: "w-full",
                 link: "/ai-agents/upsell-agent",

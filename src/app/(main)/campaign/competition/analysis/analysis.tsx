@@ -4,6 +4,7 @@ import { useUser } from "@/context/user_context";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { IoCheckmark } from "react-icons/io5";
 
 export default function KeywordAnalisysForPlace() {
   const [loading, setLoading] = useState(true);
@@ -174,49 +175,103 @@ export default function KeywordAnalisysForPlace() {
                 signup.
               </strong>
             </p>
-            <div className="flex flex-wrap gap-3 mt-5">
+            <div className="flex flex-wrap gap-4 mt-5">
               {!showAllKeywords &&
-                result.keywords.slice(0, 6).map((kw, idx) => (
+                Object.keys(competition).map((kw, idx) => (
                   <button
                     key={idx}
-                    className={`border-solid border-[1px] border-[#bbb] rounded-md text-sm font-medium text-left ${
-                      competition[kw] && "bg-fuviigreen text-white"
+                    className={`relative flex flex-row items-center gap-2 border-solid border-[1px] px-4 rounded-md text-sm font-medium text-left ${
+                      competition[kw] ? "border-fuviigreen" : "border-[#bbb]"
                     }`}
                   >
-                    <span className={`inline-block px-5 py-2`}>{kw}</span>
+                    <IoCheckmark size={18} className="text-fuviigreen" />
+                    <span className={`inline-block py-2 text-fuviigreen`}>
+                      {kw}
+                    </span>
+                    <span className="text-xs absolute left-2.5 -top-2.5 text-black/70 bg-white px-1.5 font-normal">
+                      This keyword is analysed
+                    </span>
                   </button>
                 ))}
               {showAllKeywords &&
                 result.keywords.map((kw, idx) => (
+                  <>
+                    {competition[kw] ? (
+                      <button
+                        key={idx}
+                        className={`relative flex flex-row items-center gap-2 border-solid border-[1px] px-4 rounded-md text-sm font-medium text-left ${
+                          competition[kw]
+                            ? "border-fuviigreen"
+                            : "border-[#bbb]"
+                        }`}
+                      >
+                        <IoCheckmark size={18} className="text-fuviigreen" />
+                        <span className={`inline-block py-2 text-fuviigreen`}>
+                          {kw}
+                        </span>
+                        <span className="text-xs absolute left-2.5 -top-2.5 text-black/70 bg-white px-1.5 font-normal">
+                          This keyword is analysed
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        key={idx}
+                        className={`border-solid border-[1px] border-[#bbb] rounded-md text-sm font-medium text-left flex flex-row items-center`}
+                      >
+                        <span
+                          className={`inline-block px-5 ${
+                            competition[kw] && "py-2"
+                          }`}
+                        >
+                          {kw}
+                        </span>
+                        {!competition[kw] && (
+                          <span
+                            className="bg-fuviiblue inline-block text-sm text-white px-2 py-2"
+                            onClick={() => {
+                              if (!userId) {
+                                setShowSignup(true);
+                              } else {
+                                if (Object.keys(competition).length >= 10) {
+                                  alert(
+                                    "Please upgrade your plan to analyse more keywords"
+                                  );
+                                  return;
+                                }
+                                setProcessKeywordText(
+                                  "Analysing your keyword..."
+                                );
+                                setKeywordsToProcess([kw]);
+                              }
+                            }}
+                          >
+                            Analyse
+                          </span>
+                        )}
+                      </button>
+                    )}
+                  </>
+                ))}
+              {customKeywords
+                .filter((kw) => !competition[kw])
+                .map((kw, idx) => (
                   <button
                     key={idx}
-                    className={`border-solid border-[1px] border-[#bbb] rounded-md text-sm font-medium text-left flex flex-row items-center ${
-                      competition[kw] && "bg-fuviigreen text-white"
-                    }`}
+                    className={`border-solid border-[1px] border-[#bbb] rounded-md text-sm font-medium text-left flex flex-row items-center`}
                   >
-                    <span
-                      className={`inline-block px-5 ${
-                        competition[kw] && "py-2"
-                      }`}
-                    >
-                      {kw}
-                    </span>
+                    <span className="inline-block px-5">{kw}</span>
                     {!competition[kw] && (
                       <span
                         className="bg-fuviiblue inline-block text-sm text-white px-2 py-2"
                         onClick={() => {
-                          if (!userId) {
-                            setShowSignup(true);
-                          } else {
-                            if (Object.keys(competition).length >= 6) {
-                              alert(
-                                "Please upgrade your plan to analyse more keywords"
-                              );
-                              return;
-                            }
-                            setProcessKeywordText("Analysing your keyword...");
-                            setKeywordsToProcess([kw]);
+                          if (Object.keys(competition).length >= 10) {
+                            alert(
+                              "Please upgrade your plan to analyse more keywords"
+                            );
+                            return;
                           }
+                          setProcessKeywordText("Analysing your keyword...");
+                          setKeywordsToProcess([kw]);
                         }}
                       >
                         Analyse
@@ -224,31 +279,6 @@ export default function KeywordAnalisysForPlace() {
                     )}
                   </button>
                 ))}
-              {customKeywords.map((kw, idx) => (
-                <button
-                  key={idx}
-                  className={`border-solid border-[1px] border-[#bbb] rounded-md text-sm font-medium text-left flex flex-row items-center`}
-                >
-                  <span className="inline-block px-5">{kw}</span>
-                  {!competition[kw] && (
-                    <span
-                      className="bg-fuviiblue inline-block text-sm text-white px-2 py-2"
-                      onClick={() => {
-                        if (Object.keys(competition).length >= 6) {
-                          alert(
-                            "Please upgrade your plan to analyse more keywords"
-                          );
-                          return;
-                        }
-                        setProcessKeywordText("Analysing your keyword...");
-                        setKeywordsToProcess([kw]);
-                      }}
-                    >
-                      Analyse
-                    </span>
-                  )}
-                </button>
-              ))}
             </div>
             <div className="flex flex-row mt-6 w-full gap-4 border-solid border-t-[1px] border-t-fuviigreen pt-5">
               <div>
@@ -309,7 +339,9 @@ export default function KeywordAnalisysForPlace() {
                 <h2 className="text-xl font-medium">{keyword}</h2>
                 <p className="text-sm">
                   Your Rank for this keyword:{" "}
-                  <strong>{competition[keyword]?.my_rank}</strong>
+                  <strong className="bg-fuviiblue text-white px-3 rounded-md">
+                    {competition[keyword]?.my_rank}
+                  </strong>
                 </p>
                 {/* <p className="text-base font-medium mt-2">
                   Revenue Opportunities: <strong>+$2.1K</strong>
@@ -317,22 +349,30 @@ export default function KeywordAnalisysForPlace() {
                 <p className="text-xs">
                   If you are on top in search for this keywword
                 </p>
-                {competition[keyword]?.competitors.map((item, idx) => (
-                  <div key={idx} className="py-2 text-black font-bold">
-                    <h4 className="text-base font-bold underline">
-                      Competitor #{idx + 1}
-                    </h4>
-                    <p className="text-base font-medium">
-                      {item.name}{" "}
-                      {competition[keyword]?.my_rank == idx + 1 && (
+                <div className="mt-3 flex flex-col gap-4">
+                  {competition[keyword]?.competitors.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className={` text-black font-bold ${
+                        competition[keyword]?.my_rank == idx + 1 &&
+                        "bg-fuviigreen text-white rounded-md px-3 py-2"
+                      }`}
+                    >
+                      <h4 className="text-sm font-bold underline">
+                        Competitor #{idx + 1}
+                      </h4>
+                      <p className="text-base font-medium">
+                        {item.name}{" "}
+                        {/* {competition[keyword]?.my_rank == idx + 1 && (
                         <span className="bg-fuviigreen text-white font-normal px-3 py-0.5 rounded-md">
                           You
                         </span>
-                      )}
-                    </p>
-                    <p className="font-normal text-xs">{item.address}</p>
-                  </div>
-                ))}
+                      )} */}
+                      </p>
+                      <p className="font-normal text-xs">{item.address}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>

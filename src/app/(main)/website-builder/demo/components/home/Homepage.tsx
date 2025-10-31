@@ -30,7 +30,7 @@ import LayoutSix from "./mini-comps/layouts/6";
 import LayoutSeven from "./mini-comps/layouts/7";
 import LayoutEight from "./mini-comps/layouts/8";
 import LayoutNine from "./mini-comps/layouts/9";
-import CardOne from "./mini-comps/layouts/Card1";
+import CardOne from "./mini-comps/layouts/card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
@@ -62,8 +62,7 @@ export type Comp =
   | "card1"
   | "card2"
   | "card3"
-  | "card4"
-;
+  | "card4";
 
 export type SectionProps = {
   // sectionId?: string;
@@ -108,7 +107,8 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, homepageSections } = usePageContent();
+  const { homepageDataFetched, updateSection, homepageSections } =
+    usePageContent();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -275,7 +275,7 @@ export default function Homepage() {
   if (!homepageDataFetched || !ready) {
     return null;
   }
-  
+
   return (
     <div
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
@@ -298,7 +298,9 @@ export default function Homepage() {
                 <Component
                   // sectionId={section.id}
                   openModalButton={() => handleButtonModalClick(section.type)}
-                  movePosition={(id, dir) => handleMovePosition(section.id, dir)}
+                  movePosition={(id, dir) =>
+                    handleMovePosition(section.id, dir)
+                  }
                   deleteComponent={() => handleDeleteComponent(section.id)}
                 />
               </div>
@@ -314,5 +316,5 @@ export default function Homepage() {
         onGenerate={handleAddComponent}
       />
     </div>
-  )
+  );
 }
