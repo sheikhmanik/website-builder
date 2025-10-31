@@ -179,7 +179,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
       </div>
 
       <div className="pt-15">
-        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="bg-[#2A514E] flex flex-col items-center justify-center py-10 px-5  xl:px-15 text-white gap-5">
             <p className="font-bold text-white text-xl sm:text-2xl md:text-3xl">Make a Reservation</p>
             <div className="flex flex-col items-start justify-start w-full gap-1 pt-5">
@@ -216,13 +216,13 @@ export default function TableReservation({  openModalButton, movePosition, delet
               </button>
               {isDateTimeOpen && (
                 <div className="absolute z-10 flex flex-col top-13 w-full gap-3 bg-[#417f79] p-5 rounded-lg">
-                  <div className="flex flex-col lg:flex-row justify-around w-full gap-5">
-                    <div className="w-full lg:w-[50%]">
+                  <div className="flex flex-col sm:flex-row items-start justify-between w-full gap-2">
+                    <div className="w-auto sm:h-[270px]">
                       <DatePicker
                         inline // shows the calendar inline instead of a popup
                       />
                     </div>
-                    <div className="w-full lg:w-[35%] overflow-y-auto bg-white max-h-[238px] rounded-sm">
+                    <div className="w-full overflow-y-auto bg-white h-[270px] rounded-sm self-center">
                       {hourlyTimes.map((time) => (
                         <button
                           key={time}
