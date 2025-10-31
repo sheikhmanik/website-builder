@@ -160,70 +160,6 @@ export default function KeywordAnalisysReport() {
           For, <span className="font-medium">{place?.description}</span>
         </p>
 
-        <h2 className="text-2xl font-semibold mt-7">
-          You Could Be Serving the Best Food in Town — But If People Can't Find
-          You, They'll Eat <span className="underline">Somewhere</span> Else.
-        </h2>
-        <p className="text-base italic mt-2">
-          7 AI Agents Work 24/7 as Your Invisible Marketing Team — Growing
-          Customers, Filling Tables, and Boosting Profits Automatically.
-          <br />
-          No Hiring. No Training. No Drama. Just results.
-        </p>
-        <p className="text-base italic mt-2">
-          (Special November Offer for the First 20 Restaurants!)
-        </p>
-
-        <div className="border-solid border-t-[1px] border-b-[1px] border-t-[#ccc] border-b-[#ccc] mt-5 text-base py-5 flex flex-col gap-3">
-          <p className="font-medium">Dear Restaurant Owner,</p>
-          <p>
-            Let me ask you something painful. When people nearby search{" "}
-            <span className="font-semibold">
-              “{Object.keys(competition)[0]},”
-            </span>{" "}
-            <span className="font-semibold">
-              “{Object.keys(competition)[1]},”
-            </span>{" "}
-            or{" "}
-            <span className="font-semibold">
-              “{Object.keys(competition)[2]},”
-            </span>{" "}
-            — does your restaurant appear in the top 3 results on Google for
-            your relevant keywords?
-          </p>
-          <p>
-            If not, here's the harsh truth:
-            <br />
-            <strong>
-              Those top 3 spots grab 70% of all clicks — and 100% of new
-              customers.
-            </strong>
-            <br />
-            <span className="italic">
-              (Source: BrightLocal 2024 - Local Consumer Behavior Report)
-            </span>
-          </p>
-          <p>
-            So while you're serving amazing food, those spots are feeding your{" "}
-            <strong>competitors</strong> with all the traffic, phone calls, and
-            table bookings that should've been yours.
-          </p>
-          <p>
-            Yo've spent years perfecting your menu, hiring the best chefs, and
-            creating a dining experience your customers rave about.
-            <br />
-            And yet... on a weekday night, tables are empty.
-            <br />
-            Not because your food isn't great — but because{" "}
-            <strong>nobody can find you online.</strong>
-          </p>
-          <p>
-            Meanwhile, your competitors show up first.
-            <br />
-            And they take every customer who shoul've been yours
-          </p>
-        </div>
-
         <h2 className="text-2xl font-semibold mt-5">
           Here's Your Free Local Google Ranking Audit
         </h2>
@@ -594,6 +530,82 @@ export default function KeywordAnalisysReport() {
           </div> */}
         </div>
 
+        {Object.keys(competition).length > 0 && (
+          <div className="w-full mx-auto bg-black/20 rounded-xl py-10 px-2">
+            <h3 className="text-2xl text-black text-center font-bold">
+              To analyse more keywords & improve your Google rankings,
+              <br />
+              please provide your details below.
+            </h3>
+            <div className="mt-7">
+              <Auth inlineWindow={true} onClose={() => setShowSignup(false)} />
+            </div>
+          </div>
+        )}
+
+        <h2 className="text-2xl font-semibold mt-7">
+          You Could Be Serving the Best Food in Town — But If People Can't Find
+          You, They'll Eat <span className="underline">Somewhere</span> Else.
+        </h2>
+        <p className="text-base italic mt-2">
+          7 AI Agents Work 24/7 as Your Invisible Marketing Team — Growing
+          Customers, Filling Tables, and Boosting Profits Automatically.
+          <br />
+          No Hiring. No Training. No Drama. Just results.
+        </p>
+        <p className="text-base italic mt-2">
+          (Special November Offer for the First 20 Restaurants!)
+        </p>
+
+        <div className="border-solid border-t-[1px] border-b-[1px] border-t-[#ccc] border-b-[#ccc] mt-5 text-base py-5 flex flex-col gap-3">
+          <p className="font-medium">Dear Restaurant Owner,</p>
+          <p>
+            Let me ask you something painful. When people nearby search{" "}
+            <span className="font-semibold">
+              “{Object.keys(competition)[0]},”
+            </span>{" "}
+            <span className="font-semibold">
+              “{Object.keys(competition)[1]},”
+            </span>{" "}
+            or{" "}
+            <span className="font-semibold">
+              “{Object.keys(competition)[2]},”
+            </span>{" "}
+            — does your restaurant appear in the top 3 results on Google for
+            your relevant keywords?
+          </p>
+          <p>
+            If not, here's the harsh truth:
+            <br />
+            <strong>
+              Those top 3 spots grab 70% of all clicks — and 100% of new
+              customers.
+            </strong>
+            <br />
+            <span className="italic">
+              (Source: BrightLocal 2024 - Local Consumer Behavior Report)
+            </span>
+          </p>
+          <p>
+            So while you're serving amazing food, those spots are feeding your{" "}
+            <strong>competitors</strong> with all the traffic, phone calls, and
+            table bookings that should've been yours.
+          </p>
+          <p>
+            Yo've spent years perfecting your menu, hiring the best chefs, and
+            creating a dining experience your customers rave about.
+            <br />
+            And yet... on a weekday night, tables are empty.
+            <br />
+            Not because your food isn't great — but because{" "}
+            <strong>nobody can find you online.</strong>
+          </p>
+          <p>
+            Meanwhile, your competitors show up first.
+            <br />
+            And they take every customer who shoul've been yours
+          </p>
+        </div>
         <div className="border-solid border-t-[1px] border-b-[1px] border-t-[#ccc] border-b-[#ccc] mt-5 text-base py-5 flex flex-col gap-3">
           <h3 className="font-bold text-xl">It's Not Your Fault</h3>
           <p>
@@ -964,19 +976,6 @@ export default function KeywordAnalisysReport() {
             </Link>
           </p>
         </div>
-
-        {Object.keys(competition).length > 0 && (
-          <div className="w-full mx-auto bg-black/20 rounded-xl py-10 px-2">
-            <h3 className="text-2xl text-black text-center font-bold">
-              To analyse more keywords & improve your Google rankings,
-              <br />
-              please provide your details below.
-            </h3>
-            <div className="mt-7">
-              <Auth inlineWindow={true} onClose={() => setShowSignup(false)} />
-            </div>
-          </div>
-        )}
       </div>
       {showSignup && <Auth onClose={() => setShowSignup(false)} />}
     </div>

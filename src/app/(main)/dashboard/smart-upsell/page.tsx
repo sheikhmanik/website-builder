@@ -5,6 +5,7 @@ import { BillBoostUpsellData, OfferData, RestaurantMenu } from "../types";
 import { getRestaurantMenu, listOffers } from "../api";
 import BillBoostUpsellItem from "./bill_boost_upsell_item";
 import Loading from "../components/loading";
+import LocationCard from "../components/location_card";
 
 export default function SmartUpsellModule() {
   const [loading, setLoading] = useState(false);
@@ -37,6 +38,16 @@ export default function SmartUpsellModule() {
 
     if (resp.item?.offers) {
       setOffers(resp.item.offers);
+    } else {
+      setSetupItems([
+        ...setupItems,
+        {
+          guestCount: 1,
+          minOrderValue: 0,
+          isOn: true,
+          items: [],
+        },
+      ]);
     }
     setLoading(false);
   };
@@ -45,25 +56,36 @@ export default function SmartUpsellModule() {
     if (offers.length > 0) {
       const existingOffers: BillBoostUpsellData[] = [];
       offers.forEach((offer) => {
-        if (offer.offer.groupDiscount == true) {
-          if (offer.offer.offerType == "itemBasedDiscount") {
-            const item = offer.offer.itemBasedDiscount?.[0];
-            existingOffers.push({
-              offerId: offer.offer.id,
-              id: item?.id,
-              isOn: offer.offer.isOn,
-              guestCount: item?.AmountBasedGroupDiscount?.[0]?.guestCount || 0,
-              minOrderValue:
-                item?.AmountBasedGroupDiscount?.[0]?.minOrderValue || 0,
-              discountType: item?.discountType,
-              discountValue: item?.discountValue,
-              capping: item?.capping,
-              items: item?.baseItems?.map((mi) => mi.item!) || [],
-            });
-          }
+        //if (offer.offer.groupDiscount == true) {
+        if (offer.offer.offerType == "itemBasedDiscount") {
+          const item = offer.offer.itemBasedDiscount?.[0];
+          existingOffers.push({
+            offerId: offer.offer.id,
+            id: item?.id,
+            isOn: offer.offer.isOn,
+            guestCount: item?.AmountBasedGroupDiscount?.[0]?.guestCount || 0,
+            minOrderValue:
+              item?.AmountBasedGroupDiscount?.[0]?.minOrderValue || 0,
+            discountType: item?.discountType,
+            discountValue: item?.discountValue,
+            capping: item?.capping,
+            items: item?.baseItems?.map((mi) => mi.item!) || [],
+          });
         }
+        //}
       });
       setSetupItems(existingOffers);
+      if (existingOffers.length == 0) {
+        setSetupItems([
+          ...setupItems,
+          {
+            guestCount: 1,
+            minOrderValue: 0,
+            isOn: true,
+            items: [],
+          },
+        ]);
+      }
     }
   }, [offers]);
 
@@ -74,6 +96,10 @@ export default function SmartUpsellModule() {
           <h1 className="text-[25px] text-black font-bold">
             Setup Smart Upsell
           </h1>
+          <p className="font-normal text-base mt-1">
+            Setup upsell items with flat or percentage discounts based on guest
+            count and order value.
+          </p>
           <button
             onClick={() =>
               setSetupItems([
@@ -92,7 +118,8 @@ export default function SmartUpsellModule() {
           </button>
         </div>
         <div>
-          <div className="flex flex-row items-center gap-3">
+          <LocationCard />
+          {/* <div className="flex flex-row items-center gap-3">
             <p className="text-xs flex-1">Current Location:</p>
             <button
               onClick={() => setRestaurant(null)}
@@ -103,7 +130,7 @@ export default function SmartUpsellModule() {
           </div>
           <p className="text-sm font-medium">
             {restaurant?.name}, {restaurant?.area}{" "}
-          </p>
+          </p> */}
         </div>
       </div>
       <div className="mt-5">

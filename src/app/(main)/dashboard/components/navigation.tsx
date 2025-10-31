@@ -238,6 +238,15 @@ export default function AdminNavigation() {
         </div>
         <div className="flex flex-col">
           <Link
+            href={"/dashboard/smart-upsell"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-black font-medium hover:underline"
+          >
+            Smart Upsell
+          </Link>
+        </div>
+        <div className="flex flex-col">
+          <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
             className="text-base text-black font-medium hover:underline"
