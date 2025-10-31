@@ -56,8 +56,11 @@ export default function TableReservation({  openModalButton, movePosition, delet
   });
 
   function handleAddButton() {
+    const id = Date.now();
+    setEditingButtonId(id);
+    setIsButtonModification(true);
     const newButton: CustomButton = {
-      id: Date.now(),
+      id,
       text: "New Button",
       bgColor: "#3B82F6",
       textColor: "#FFFFFF",

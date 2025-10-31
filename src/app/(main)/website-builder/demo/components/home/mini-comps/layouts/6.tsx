@@ -144,8 +144,11 @@ export default function LayoutSix({
   }
 
   function handleAddButton() {
+    const id = Date.now();
+    setEditingButtonId(id);
+    setIsButtonModification(true);
     const newButton: CustomButton = {
-      id: Date.now(),
+      id,
       text: "New Button",
       bgColor: "#3B82F6", // default blue background
       textColor: "#FFFFFF", // default white text

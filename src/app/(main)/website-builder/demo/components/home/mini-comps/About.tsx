@@ -5,13 +5,11 @@ import { useEffect, useState } from "react";
 import {
   RotateCw,
   SquarePen,
-  Save,
   Upload,
   Plus,
   ArrowUp,
   ArrowDown,
   Trash,
-  FilePlus2,
   WandSparkles,
 } from "lucide-react";
 import axios from "axios";
@@ -110,11 +108,14 @@ export default function AboutUs({
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
 
   function handleAddButton() {
+    const id = Date.now();
+    setEditingButtonId(id);
+    setIsButtonModification(true);
     const newButton: CustomButton = {
-      id: Date.now(),
+      id,
       text: "New Button",
-      bgColor: "#3B82F6", // default blue background
-      textColor: "#FFFFFF", // default white text
+      bgColor: "#3B82F6",
+      textColor: "#FFFFFF",
       url: "#",
     };
     setButtons((prevButtons) => [...prevButtons, newButton]);
