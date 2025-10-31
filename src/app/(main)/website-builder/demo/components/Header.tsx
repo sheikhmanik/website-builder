@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Palette, PlusCircle, Triangle, X } from "lucide-react";
+import { Palette, PlusCircle, Redo2, Triangle, Undo2, X } from "lucide-react";
 import ColorTheme from "./theme/ColorTheme";
 import Brand from "./theme/Brand";
 import { useModalContext } from "./store/Modal";
@@ -11,8 +11,13 @@ import Signup from "@/components/signup";
 import { useRestaurant } from "@/context/restaurant_context";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { useWebsiteHistory } from "./store/websiteHistory";
+
 
 export default function Header() {
+  
+  const { undo, redo } = useWebsiteHistory();
+  
   const { setIsModalFromOutside } = useModalContext();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -135,7 +140,23 @@ export default function Header() {
   return (
     <>
       <header className="p-2 sticky top-0 bg-white z-40">
+        <div className="flex sm:hidden items-end justify-end gap-2 p-2 text-blue-500">
+          <button onClick={undo}>
+            <Undo2 size={21} />
+          </button>
+          <button onClick={redo}>
+            <Redo2 size={21} />
+          </button>
+        </div>
         <div className="container mx-auto flex items-center justify-end gap-3 sm:gap-5">
+          <div className="hidden sm:flex items-end justify-end gap-2 p-2 text-blue-500">
+            <button onClick={undo}>
+              <Undo2 size={23} />
+            </button>
+            <button onClick={redo}>
+              <Redo2 size={23} />
+            </button>
+          </div>
           <div
             className="flex items-center justify-center cursor-pointer gap-1 text-blue-500"
             onClick={() => setIsModalFromOutside(true)}

@@ -23,6 +23,7 @@ import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -60,6 +61,8 @@ export default function AboutUs({
     buttons: [] as CustomButton[],
   };
   
+  const { current } = useWebsiteHistory();
+  console.log(current);
   const { theme } = useTheme();
   const { secondary } = useFont();
   const { homepageDataFetched, homepageData, updateSection } = usePageContent();
@@ -119,7 +122,7 @@ export default function AboutUs({
       url: "#",
     };
     setButtons((prevButtons) => [...prevButtons, newButton]);
-  }
+  };
 
   function handleDeleteButton(id: number | null) {
     if (id === null) return;

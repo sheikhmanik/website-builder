@@ -8,6 +8,7 @@ import React, {
   ReactNode,
 } from "react";
 import axios from "axios";
+import { useWebsiteHistory } from "./websiteHistory";
 
 type HomepageSections = {
   blogs?: any[];
@@ -53,6 +54,8 @@ const PageContentContext = createContext<PageContentContextType | undefined>(
 );
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
+
+  const { setSnapshot } = useWebsiteHistory();
   
   const [content, setContent] = useState<PageContentType>({});
   const [homepageData, setHomePageData] = useState();
@@ -107,6 +110,8 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
           headers: { "Content-Type": "application/json" },
         }
       );
+
+      setSnapshot(res.data);
 
       const homepageDataFromDB = res.data?.find( (section: any) => section.sectionName === "homepage" );
       if (homepageDataFromDB) {setHomePageData(homepageDataFromDB)}
@@ -175,6 +180,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         },
       },
     }));
+    setSnapshot(content);
   };
 
   return (

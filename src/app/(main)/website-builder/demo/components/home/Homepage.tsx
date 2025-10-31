@@ -139,10 +139,6 @@ export default function Homepage() {
     { id: randomString(10), type: "faq" },
   ]);
 
-  useEffect(() => {
-    console.log(sections);
-  }, [sections]);
-
   const [selectedComponent, setSelectedComponent] = useState<Comp | null>(null);
   const [insertAfter, setInsertAfter] = useState<Comp | null>(null);
 

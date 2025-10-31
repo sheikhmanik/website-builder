@@ -249,7 +249,7 @@ export default function Navbar() {
             color: theme["--navbar-text"],
             borderColor: theme["--border"],
           }}
-          className={`px-4 py-3 shadow-md sticky top-14 z-40`}
+          className={`px-4 py-3 shadow-md sticky top-23 sm:top-14 z-40`}
         >
           <nav className="container mx-auto mt-2 w-full">
             
@@ -522,7 +522,7 @@ export default function Navbar() {
             backgroundColor: "transparent",
             borderColor: theme["--border"],
           }}
-          className="sticky top-14 z-40"
+          className="sticky top-23 sm:top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
 
@@ -809,7 +809,7 @@ export default function Navbar() {
       {layout === 3 && (
         <header
           style={{ backgroundColor: "transparent" }}
-          className="sticky top-14 z-40"
+          className="sticky top-23 sm:top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
 
@@ -1138,7 +1138,7 @@ export default function Navbar() {
           style={{
             backgroundColor: isScrolled ? theme["--navbar-bg"] : "transparent",
           }}
-          className="fixed top-16 sm:top-14 w-full mx-auto z-40 transition-all duration-500"
+          className="fixed top-23 sm:top-14 w-full mx-auto z-40 transition-all duration-500"
         >
           <nav className="w-full mx-auto sticky top-0">
             

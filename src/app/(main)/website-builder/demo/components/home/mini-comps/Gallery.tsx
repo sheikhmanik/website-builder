@@ -179,7 +179,6 @@ export default function HomepageGallery({
     const galleryData = homepageData?.data?.gallery;
   
     const data = { ...fallbackHomepageGalleryData, ...galleryData };
-    console.log(data);
   
     setLayout(data.layout);
     setHeader(data.header);
