@@ -175,7 +175,7 @@ export default function GrowthMeasurement() {
           </div>
         </div>
       </div>
-      <div className="mt-10 flex flex-row">
+      <div className="mt-10 flex flex-row border-solid border-[1px] border-[#ccc] rounded-xl p-5">
         <div className="flex-1">
           <div className="flex flex-row">
             <div className="flex-1">
@@ -239,7 +239,7 @@ export default function GrowthMeasurement() {
       </div>
       <div className="mt-10 flex flex-col">
         <h2 className="text-2xl font-normal">Visibility & Reach</h2>
-        <div className="flex flex-row w-full mt-5">
+        <div className="flex flex-row w-full mt-5  border-[1px] border-[#ccc] rounded-xl p-5">
           <div className="flex-1">
             <div className="flex flex-row">
               <div className="flex-1">
@@ -286,7 +286,7 @@ export default function GrowthMeasurement() {
           </div>
         </div>
       </div>
-      <div className="mt-10 flex flex-col">
+      <div className="mt-10 flex flex-col  border-[1px] border-[#ccc] rounded-xl p-5">
         <div className="flex flex-row w-full mt-5">
           <div className="flex-1">
             <div className="w-full h-[250px] sm:h-[350px] lg:h-[400px] flex items-center justify-center">
@@ -323,7 +323,7 @@ export default function GrowthMeasurement() {
       </div>
       <div className="mt-10 flex flex-col">
         <h2 className="text-2xl font-normal">Loyalty & Retention</h2>
-        <div className="flex flex-row w-full mt-5">
+        <div className="flex flex-row w-full mt-5  border-[1px] border-[#ccc] rounded-xl p-5">
           <div className="flex-[2]">
             <div className="w-[50%] mx-auto aspect-square border-solid border-[10px] border-fuviiblue rounded-full flex flex-col justify-center">
               <p className="text-sm font-medium text-center w-[80%] mx-auto">
@@ -360,7 +360,7 @@ export default function GrowthMeasurement() {
       </div>
       <div className="mt-10 flex flex-col">
         <h2 className="text-2xl font-normal">Reviews & Reputation</h2>
-        <div className="flex flex-row w-full mt-5">
+        <div className="flex flex-row w-full mt-5  border-[1px] border-[#ccc] rounded-xl p-5">
           <div className="flex-1">
             <div className="w-[30%] mx-auto aspect-square border-solid border-[18px] border-fuviiblue rounded-full flex flex-col justify-center">
               <p className="text-4xl font-medium text-center">0%</p>
@@ -395,7 +395,7 @@ export default function GrowthMeasurement() {
       </div>
       <div className="mt-10 flex flex-col">
         <h2 className="text-2xl font-normal">Marketing Automation</h2>
-        <div className="flex flex-row w-full mt-5">
+        <div className="flex flex-row w-full mt-5  border-[1px] border-[#ccc] rounded-xl p-5">
           <div className="flex-1">
             <div className="w-full h-[250px] sm:h-[350px] lg:h-[400px] flex items-center justify-center">
               {

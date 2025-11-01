@@ -926,7 +926,7 @@ export const listFeedbackRewards = async (payload: {
 
 // List availble offers
 export const updateFeedbackRewards = async (payload: FeedbackRewardData) => {
-  const { data } = await API.post("/referralprogram/upsert", payload);
+  const { data } = await API.post("/feedback/rewards/upsert", payload);
   return data;
 };
 

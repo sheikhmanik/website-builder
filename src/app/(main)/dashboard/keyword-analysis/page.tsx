@@ -6,6 +6,7 @@ import ModalWindow from "../components/modal_window";
 import { useRestaurant } from "../context/restaurant_context";
 import {
   getKeywordAnalysis,
+  removeTargetKeyword,
   saveKeywordAnalysis,
   saveTargetKeyword,
 } from "../api";
@@ -36,6 +37,31 @@ export default function KeywordAnalysisDashboard() {
     }
   };
 
+  const doRemoveKeyword = async (
+    keyword: string,
+    keywordAnalysisId: string
+  ) => {
+    if (!restaurant) return;
+    const resp = confirm("Do you want to remove this keyword?");
+    if (resp) {
+      setLoading(true);
+      try {
+        // Save keyword
+        await removeTargetKeyword({
+          businessId: restaurant.brand.businessId,
+          id: keywordAnalysisId,
+          keyword,
+        });
+        loadSavedKeywordAnalysis();
+        //loadSavedKeywordAnalysis();
+      } catch (e) {
+        console.log(e);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
   return (
     <div>
       <div className="flex flex-row gap-3 items-center">
@@ -46,7 +72,7 @@ export default function KeywordAnalysisDashboard() {
           className="text-base text-fuviiblue border-solid border-[1px] border-fuviiblue px-5 py-2 rounded-md"
           href={"/dashboard/keyword-analysis/create"}
         >
-          Add New Keyword Analysis
+          Add New Location / Business
         </Link>
       </div>
       <div className="mt-5 flex flex-col gap-8">
@@ -80,6 +106,12 @@ export default function KeywordAnalysisDashboard() {
                   >
                     <p className="text-xs">Keyword:</p>
                     <p className="font-medium text-lg">{t.keyword}</p>
+                    <button
+                      className="text-xs text-fuviiblue underline cursor-pointer"
+                      onClick={() => doRemoveKeyword(t.keyword, item.id)}
+                    >
+                      Delete this keyword
+                    </button>
                     <div className="flex flex-row mt-2 gap-5">
                       <div className="border-solid border-[1px] border-fuviiblue rounded-md p-5">
                         <h4 className="text-sm">

@@ -195,7 +195,7 @@ export default function AdminNavigation() {
               onClick={() => setShowMenu(false)}
               className="text-sm text-black hover:font-semibold hover:underline"
             >
-              Interacive Orders
+              Interactive Orders
             </Link>
             <Link
               href={"/dashboard/interactive-dining/staff"}

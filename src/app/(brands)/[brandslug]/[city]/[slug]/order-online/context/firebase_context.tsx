@@ -109,6 +109,9 @@ const FirebaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const updateIAmountBasedDiscount = useStateProvider(
     (state) => state.setAmountBasedDiscount
   );
+  const updateItemBasedDiscount = useStateProvider(
+    (state) => state.setItemBasedDiscount
+  );
   const reserCart = useStateProvider((state) => state.reset);
   // Dine-in related states
   const guestCount = useStateProvider((state) => state.guestCount);
@@ -446,6 +449,7 @@ const FirebaseContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
           updateGroupOrderItems(groupItems);
         }
         updateIAmountBasedDiscount(resp.offers?.amountBasedDiscount || {});
+        updateItemBasedDiscount(resp.offers?.itemBasedDiscount || []);
       }
     }
   };

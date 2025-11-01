@@ -4,6 +4,7 @@ import AiAgent1 from "./comps/AiAgent1";
 import AiAgent2 from "./comps/AiAgent2";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
+import BounceLoading from "../bounce_loading";
 
 export default function AiAgent() {
   const [loading, setLoading] = useState(false);
@@ -173,7 +174,8 @@ export default function AiAgent() {
         <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
             <p className="text-lg font-semibold">{loadText}</p>
-            <div className="loader mt-4"></div>
+            <BounceLoading loading={loading} />
+            {/* <div className="loader mt-4"></div> */}
           </div>
         </div>
       )}

@@ -28,7 +28,7 @@ import {
   sendOrderToMerchant,
 } from "@/api";
 import moment from "moment-timezone";
-import { IoCloseSharp } from "react-icons/io5";
+import { IoClose, IoCloseSharp } from "react-icons/io5";
 import Link from "next/link";
 import MenuItemCard from "./menu_item_card";
 import useStateProvider from "@/store/state_provider";
@@ -41,6 +41,7 @@ import CartItemCard from "./cart_item_card";
 import Login from "@/components/customer_login";
 import { usePathname } from "next/navigation";
 import StarRating from "@/components/star_rating";
+import UpsellItemCard from "./upsell_item_card";
 
 export default function Chatbot() {
   const pathname = usePathname();
@@ -125,6 +126,19 @@ export default function Chatbot() {
   const [postText, setPostText] = useState("");
   const [googleReviewText, setGoogleReviewText] = useState("");
 
+  const restaurantOffers = useStateProvider((state) => state.restaurantOffers);
+  const setRestaurantOffers = useStateProvider(
+    (state) => state.setRestaurantOffers
+  );
+  const [showUpsell, setShowUpsell] = useState(false);
+  const [upsellItems, setUpsellItems] = useState<
+    (RestaurantMenu["items"][0] & {
+      offerId?: string;
+      discountType: string;
+      discountValue: number;
+      minOrderValue: number;
+    })[]
+  >([]);
   const { data, loading } = useWebsiteData();
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const chatWindow = useRef<HTMLDivElement | null>(null);
@@ -291,6 +305,64 @@ export default function Chatbot() {
       }
     }
   }, [groupId, cartDate]);
+
+  useEffect(() => {
+    if (cartTotal > 0 && restaurantOffers.length > 0) {
+      restaurantOffers.forEach((off) => {
+        if (off.offer.offerType == "itemBasedDiscount" && off.offer.isOn) {
+          // Upsell offer found
+          if (
+            (off.offer.itemBasedDiscount?.[0]?.AmountBasedGroupDiscount?.[0]
+              ?.minOrderValue ?? 99999999) <= cartTotal
+          ) {
+            // time to apply offer
+            const offerItems: (RestaurantMenu["items"][0] & {
+              offerId?: string;
+              discountType: string;
+              discountValue: number;
+              minOrderValue: number;
+            })[] = [];
+            off.offer.itemBasedDiscount?.[0]?.baseItems?.forEach((bi) => {
+              items.forEach((cat) => {
+                cat.items.forEach((mi) => {
+                  if (mi.id == bi.itemId) {
+                    const idx = Object.values(cartItems).findIndex(
+                      (ci) => ci.item.id == mi.id && !ci.offerId
+                    );
+
+                    if (idx < 0) {
+                      offerItems.push({
+                        ...mi,
+                        offerId: off.offer.id,
+                        minOrderValue:
+                          off.offer.itemBasedDiscount?.[0]
+                            ?.AmountBasedGroupDiscount?.[0]?.minOrderValue ?? 0,
+                        discountType:
+                          off.offer.itemBasedDiscount?.[0]?.discountType ??
+                          "percentage",
+                        discountValue:
+                          off.offer.itemBasedDiscount?.[0]?.discountValue ?? 0,
+                      });
+                    }
+                  }
+                });
+              });
+            });
+
+            // Is offer already applied
+            const offerIdx = Object.values(cartItems).findIndex(
+              (ci) => ci.offerId == off.offer.id
+            );
+
+            if (offerItems.length > 0 && offerIdx < 0) {
+              setUpsellItems(offerItems);
+              setShowUpsell(true);
+            }
+          }
+        }
+      });
+    }
+  }, [cartTotal]);
 
   const isToday = useMemo(() => {
     return (
@@ -781,6 +853,7 @@ export default function Chatbot() {
       const resp = await getRestaurantMenu(restaurantId, brandId);
       setItems(resp.items);
       setRestaurant(resp.restaurant);
+      setRestaurantOffers(resp.restaurant.offers);
 
       if (selectedType == "delivery") {
         setHistory((h) => [
@@ -1178,7 +1251,7 @@ export default function Chatbot() {
             ...h,
             {
               from: "bot",
-              message: `Thank you for ordering with us. Your payment of ₹${finaltotal} has been received.`,
+              message: `Thank you for ordering with us. Your payment of ₹${finaltotal} has been received. Your food is being prepared.`,
               time: new Date(),
             },
           ]);
@@ -1210,7 +1283,7 @@ export default function Chatbot() {
 
   return (
     <div className="fixed w-[97%] sm:max-w-[400px] right-2 sm:right-5 bottom-2 sm:bottom-5 z-50">
-      <div className="rounded-lg overflow-hidden border-solid border-[1px] border-black/30">
+      <div className="relative rounded-lg overflow-hidden border-solid border-[1px] border-black/30">
         <div className="bg-[#2A514E] px-3 py-2.5 flex flex-row items-center gap-3">
           <img src="/images/chatbot-icon.png" className="w-10 h-10" />
           <div className="flex-1">
@@ -1902,7 +1975,17 @@ export default function Chatbot() {
                   )}
                 </div>
               )}
-              {h.ui_type == "timepicker" && (
+              {h.ui_type == "timepicker" && timeSlots.length > 0 && (
+                <div className="flex flex-col gap-2.5 mt-3">
+                  <div className="border-solid border-[1px] border-black/20 rounded-md p-3.5">
+                    <p className="text-sm">
+                      All booking slots for today are closed. Please select a
+                      different time or date.
+                    </p>
+                  </div>
+                </div>
+              )}
+              {h.ui_type == "timepicker" && timeSlots.length > 0 && (
                 <div>
                   <div className="flex flex-col gap-2.5 mt-3">
                     {timeSlots.map((item, idx) => (
@@ -2113,6 +2196,39 @@ export default function Chatbot() {
             <img src="/images/fuvii.png" className="w-auto h-4" />
           </Link>
         </div>
+        {showUpsell && (
+          <div className="w-full h-[60%] overflow-auto absolute left-0 bottom-0 p-5 bg-white border-solid border-t-[2px] border-t-[#ccc]">
+            <div className="flex flex-row items-start">
+              <h1 className="text-base font-semibold flex-1">
+                Special Offer! Only for You!
+              </h1>
+              <IoClose
+                onClick={() => setShowUpsell(false)}
+                size={25}
+                className="text-black"
+              />
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-10">
+              {upsellItems.map((mi) => (
+                <UpsellItemCard
+                  key={mi.id}
+                  {...{
+                    item: mi,
+                    restaurantId: restaurant?.id ?? "",
+                    restaurantName: restaurant?.name ?? "",
+                    brandId: restaurant?.brandId ?? "",
+                    location: restaurant?.location ?? "",
+                    onChooseOrderType: () => {
+                      //setShowOrderTypeCard(true);
+                      //setOrderTypeError(true);
+                      alert("Please choose an order type");
+                    },
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {chooseDeliveryLocation && (

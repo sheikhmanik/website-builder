@@ -16,6 +16,7 @@ type Props = {
     tableId?: string
   ) => void;
   onClose: () => void;
+  liveMode?: boolean;
 };
 
 const DineinScanQR: FC<Props> = ({
@@ -24,6 +25,7 @@ const DineinScanQR: FC<Props> = ({
   onConnectToWaiter,
   onBookTable,
   onDetectScanData,
+  liveMode,
 }) => {
   const [scannerActive, setScannerActive] = useState(true);
   const [showQr, setShowQr] = useState(false);
@@ -155,7 +157,9 @@ const DineinScanQR: FC<Props> = ({
   return (
     <div className="w-full sm:max-w-4xl mx-auto bg-white p-5 flex flex-col overflow-auto">
       <div className="flex flex-row items-center">
-        <h2 className="flex-1 text-lg font-semibold">Scan Fuvii QR</h2>
+        <h2 className="flex-1 text-lg font-semibold">
+          {liveMode ? "Scan QR code on the table" : "Scan Fuvii QR"}
+        </h2>
         <IoClose
           size={20}
           color="#000"
@@ -165,12 +169,14 @@ const DineinScanQR: FC<Props> = ({
           }}
         />
       </div>
-      <button
-        onClick={() => setShowQr((prev) => !prev)}
-        className="text-left text-xs text-fuviiblue underline"
-      >
-        {showQr ? "Hide" : "View"} Sample QR Code
-      </button>
+      {!liveMode && (
+        <button
+          onClick={() => setShowQr((prev) => !prev)}
+          className="text-left text-xs text-fuviiblue underline"
+        >
+          {showQr ? "Hide" : "View"} Sample QR Code
+        </button>
+      )}
       {showQr && (
         <div className="mt-2 sm:mt-0">
           <img

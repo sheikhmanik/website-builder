@@ -49,6 +49,27 @@ export default function GoogleReviewRewards() {
           });
         }
       });
+
+      const idx1 = tmpOffers.findIndex((t) => t.loyaltyFor == "feedback");
+      if (idx1 < 0) {
+        tmpOffers.push({
+          loyaltyFor: "feedback",
+          discountType: "percentage",
+          loyaltyPoints: 0,
+          rewardType: null,
+          showItems: false,
+        });
+      }
+      const idx2 = tmpOffers.findIndex((t) => t.loyaltyFor == "googlereview");
+      if (idx2 < 0) {
+        tmpOffers.push({
+          loyaltyFor: "googlereview",
+          discountType: "percentage",
+          loyaltyPoints: 0,
+          rewardType: null,
+          showItems: false,
+        });
+      }
       setReferRewards(tmpOffers);
     } else {
       // Add default one

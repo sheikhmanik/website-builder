@@ -844,3 +844,33 @@ export type HashtagSearchItem = {
   type: "item" | "restaurant";
   location?: string;
 };
+
+export type BookingHistoryItem = {
+  id: string;
+  restaurantId: string;
+  status: string;
+  pax: number;
+  bookTime: string;
+  createdAt: string;
+  restaurant: {
+    id: string;
+    name: string;
+    slug: string;
+    address: string;
+    location: string;
+  };
+};
+
+export type AvailableLoyalty = {
+  id: string;
+  cashback: number;
+  points: number;
+  spent: number;
+  restaurantId: string;
+  restaurant: {
+    id: string;
+    location: string;
+    area: string;
+    name: string;
+  };
+};

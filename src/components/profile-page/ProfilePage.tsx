@@ -1,15 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
 import Profile from "./comps/Profile";
 import LoyaltyPoints from "./comps/Loyalty";
 import OrderHistory from "./comps/Order";
 import Bookings from "./comps/Bookings";
+import { useUser } from "@/app/(brands)/[brandslug]/[city]/[slug]/order-online/context/user_context";
+import axios from "axios";
+import BookingHistory from "./comps/Bookings";
 
-export default function ProfilePage() {
+export default function ProfilePage({
+  params,
+}: {
+  params: Promise<{ brandslug: string }>;
+}) {
   const tabs = ["Profile", "LoyaltyPoints", "OrderHistory", "Bookings"];
   const [activeTab, setActiveTab] = useState("Profile");
+  const [restaurants, setRestaurants] = useState<
+    {
+      id: string;
+      name: string;
+      area: string;
+      city: string;
+      slug: string;
+      brandId: string;
+    }[]
+  >([]);
+  const { logout } = useUser();
+  const payload = use(params);
+
+  useEffect(() => {
+    loadRestaurants();
+  }, []);
+
+  const loadRestaurants = async () => {
+    const { data } = await axios.post(
+      "https://api.fuvii.com/brand/slug/restaurants",
+      {
+        slug: payload.brandslug.includes("demo-")
+          ? "zwarma-brand"
+          : payload.brandslug,
+      }
+    );
+    setRestaurants(data);
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto px-5 bg-white rounded-md border-solid border-[1px] border-[#ccc] py-5">
@@ -33,17 +68,34 @@ export default function ProfilePage() {
                   : tab}
               </button>
             ))}
-            <button className="w-full py-4 rounded-lg text-start px-5 font-medium cursor-pointer text-[#24242D]">
-              Log Out
+            <button
+              onClick={() => {
+                const resp = confirm("Do you want to logout?");
+                if (resp) {
+                  logout(() => {
+                    const loc = document.location.href;
+                    document.location.href = loc.replace("/profile", "");
+                  });
+                }
+              }}
+              className="w-full py-4 rounded-lg text-start px-5 font-medium cursor-pointer text-[#24242D]"
+            >
+              Logout
             </button>
           </div>
         </div>
 
         <div className="md:col-span-5 mt-5">
           {activeTab === "Profile" && <Profile />}
-          {activeTab === "LoyaltyPoints" && <LoyaltyPoints />}
-          {activeTab === "OrderHistory" && <OrderHistory />}
-          {activeTab === "Bookings" && <Bookings />}
+          {activeTab === "LoyaltyPoints" && (
+            <LoyaltyPoints brandId={restaurants?.[0]?.brandId} />
+          )}
+          {activeTab === "OrderHistory" && (
+            <OrderHistory brandId={restaurants?.[0]?.brandId} />
+          )}
+          {activeTab === "Bookings" && (
+            <BookingHistory brandId={restaurants?.[0]?.brandId} />
+          )}
         </div>
       </div>
     </div>

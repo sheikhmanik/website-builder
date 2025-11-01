@@ -349,3 +349,26 @@ export const getRestaurantBySlug = async (slug: string) => {
   });
   return data;
 };
+
+// get user profile
+export const getOrderHistory = async (userId: string, brandId: string) => {
+  const { data } = await API.post("/orders/list", { userId, brandId });
+  return data;
+};
+
+// get user profile
+export const getBookingHistory = async (userId: string, brandId: string) => {
+  const { data } = await API.post("/bookings/list", { userId, brandId });
+  return data;
+};
+
+export const getAvailablePoints = async (userId: string, brandId: string) => {
+  const { data } = await API.post("/user/rewards/get", { userId, brandId });
+  return data;
+};
+
+// get user profile
+export const getUserProfile = async (id: string) => {
+  const { data } = await API.post("/user/get", { id });
+  return data;
+};

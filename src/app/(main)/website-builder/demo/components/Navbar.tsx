@@ -25,11 +25,16 @@ import ColorThief from "color-thief-browser";
 import axios from "axios";
 
 export default function Navbar() {
-
   const baseUrlPath = "/website-builder/demo";
   const pathname = usePathname();
   const { theme, setTheme, setThemeName } = useTheme();
-  const { homepageDataFetched, updateSection, navbarData, logoSize, setLogoSize } = usePageContent();
+  const {
+    homepageDataFetched,
+    updateSection,
+    navbarData,
+    logoSize,
+    setLogoSize,
+  } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
@@ -53,8 +58,20 @@ export default function Navbar() {
   };
   const [navbarItems, setNavbarItems] = useState<NavbarItem[]>([
     { href: "/", label: "Home", title: "", description: "", keywords: "" },
-    { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
-    { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
+    {
+      href: "/order-online",
+      label: "Order Online",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/reserve-table",
+      label: "Book a Table",
+      title: "",
+      description: "",
+      keywords: "",
+    },
     { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
     { href: "/map", label: "Map", title: "", description: "", keywords: "" },
   ]);
@@ -72,15 +89,52 @@ export default function Navbar() {
   const normalize = (path: string) => path.replace(/\/+$/, "");
 
   const [deletedItems, setDeletedItems] = useState<NavbarItem[]>([
-    { href: "/gallery", label: "Gallery", title: "", description: "", keywords: "" },
-    { href: "/blogs", label: "Blogs", title: "", description: "", keywords: "" },
-    { href: "/about", label: "About", title: "", description: "", keywords: "" },
-    { href: "/contact", label: "Contact", title: "", description: "", keywords: "" },
-    { href: "/testimonials", label: "Testimonials", title: "", description: "", keywords: "" },
+    {
+      href: "/gallery",
+      label: "Gallery",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/blogs",
+      label: "Blogs",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/about",
+      label: "About",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/contact",
+      label: "Contact",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/testimonials",
+      label: "Testimonials",
+      title: "",
+      description: "",
+      keywords: "",
+    },
+    {
+      href: "/interactive-dining",
+      label: "Interactive Dining",
+      title: "",
+      description: "",
+      keywords: "",
+    },
   ]);
   const [editingField, setEditingField] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
     const handleScroll = () => {
@@ -89,7 +143,7 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  
+
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
@@ -134,14 +188,30 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !navbarData ) return;
+    if (!homepageDataFetched || !navbarData) return;
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
     setLogoSize(navbarData.logoSize);
     setCompanyName(navbarData.companyName ?? "Title");
     setIsCompanyName(navbarData.isCompanyName);
+    // let navItems = navbarData.navbarItems ?? [];
+    // navbarItems.forEach((nav, idx) => {
+    //   const indx = navItems.findIndex((n: any) => n.href == nav.href);
+    //   if (indx < 0) {
+    //     navItems.push(nav);
+    //   }
+    // });
     setNavbarItems(navbarData.navbarItems ?? []);
-    setDeletedItems(navbarData.deletedItems ?? []);
+    let delItems = navbarData.deletedItems ?? [];
+    deletedItems.forEach((nav, idx) => {
+      const indx = delItems.findIndex((n: any) => n.href == nav.href);
+      if (indx < 0) {
+        delItems.push(nav);
+      }
+    });
+    setDeletedItems([
+      ...new Map(delItems.map((item: any) => [item.href, item])).values(),
+    ] as any);
     setCallUs(navbarData.callUs);
   }, [homepageDataFetched, navbarData]);
 
@@ -157,11 +227,20 @@ export default function Navbar() {
       deletedItems,
       callUs,
     });
-  }, [layout, logo, logoSize, companyName, isCompanyName, navbarItems, deletedItems, callUs, homepageDataFetched]);  
-  
-  
+  }, [
+    layout,
+    logo,
+    logoSize,
+    companyName,
+    isCompanyName,
+    navbarItems,
+    deletedItems,
+    callUs,
+    homepageDataFetched,
+  ]);
+
   // ======================= CONVERTING IMAGE TO THEME =========================
-  
+
   const [showModalForTheme, setShowModalForTheme] = useState(false);
   const [applyImageTheme, setApplyImageTheme] = useState(false);
   const [extractedColors, setExtractedColors] = useState<{}>({});
@@ -178,10 +257,8 @@ export default function Navbar() {
         if (!palette || palette.length === 0) return;
 
         const rgbToHex = (r: number, g: number, b: number) =>
-          "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("")
-        ;
-
-        const colors = palette.map(c => rgbToHex(c[0], c[1], c[2]));
+          "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
+        const colors = palette.map((c) => rgbToHex(c[0], c[1], c[2]));
 
         const newThemeVars = {
           "--background": colors[3] || "#FFFFFF",
@@ -210,7 +287,6 @@ export default function Navbar() {
     setThemeName("custom");
 
     (async () => {
-
       const mergedTheme = { ...theme, ...extractedColors };
       setTheme(mergedTheme);
 
@@ -241,7 +317,6 @@ export default function Navbar() {
 
   return (
     <>
-
       {layout === 1 && (
         <header
           style={{
@@ -252,7 +327,6 @@ export default function Navbar() {
           className={`px-4 py-3 shadow-md sticky top-23 sm:top-14 z-40`}
         >
           <nav className="container mx-auto mt-2 w-full">
-            
             {/* ================= Mobile Navbar ================= */}
             <div className="relative flex lg:hidden items-center justify-between">
               <div className="relative group cursor-pointer">
@@ -262,13 +336,14 @@ export default function Navbar() {
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
@@ -352,20 +427,21 @@ export default function Navbar() {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -424,13 +500,14 @@ export default function Navbar() {
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
@@ -525,7 +602,6 @@ export default function Navbar() {
           className="sticky top-23 sm:top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
-
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3"
@@ -579,13 +655,14 @@ export default function Navbar() {
                     width={150}
                     height={60}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
@@ -632,20 +709,21 @@ export default function Navbar() {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -712,13 +790,14 @@ export default function Navbar() {
                   width={150}
                   height={60}
                   className={`
-                    ${logoSize === 2 
-                      ? "w-24" 
-                      : logoSize === 4 
-                      ? "w-28"
-                      : logoSize === 6
-                      ? "w-32"
-                      : "w-20"
+                    ${
+                      logoSize === 2
+                        ? "w-24"
+                        : logoSize === 4
+                        ? "w-28"
+                        : logoSize === 6
+                        ? "w-32"
+                        : "w-20"
                     } 
                   object-contain`}
                   onClick={() => setIsImageModalOpen(true)}
@@ -812,7 +891,6 @@ export default function Navbar() {
           className="sticky top-23 sm:top-14 z-40"
         >
           <nav className="w-[95%] mx-auto">
-
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-3 rounded-full"
@@ -866,13 +944,14 @@ export default function Navbar() {
                     width={150}
                     height={60}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
@@ -919,20 +998,21 @@ export default function Navbar() {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -1019,13 +1099,14 @@ export default function Navbar() {
                     width={150}
                     height={60}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
@@ -1128,7 +1209,6 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-
           </nav>
         </header>
       )}
@@ -1141,7 +1221,6 @@ export default function Navbar() {
           className="fixed top-23 sm:top-14 w-full mx-auto z-40 transition-all duration-500"
         >
           <nav className="w-full mx-auto sticky top-0">
-            
             {/* ================= Mobile Navbar ================= */}
             <div
               className="relative flex lg:hidden items-center justify-between py-5"
@@ -1195,13 +1274,14 @@ export default function Navbar() {
                     width={150}
                     height={60}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
@@ -1248,20 +1328,21 @@ export default function Navbar() {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -1329,13 +1410,14 @@ export default function Navbar() {
                     width={150}
                     height={60}
                     className={`
-                      ${logoSize === 2 
-                        ? "w-24" 
-                        : logoSize === 4 
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
                       } 
                     object-contain`}
                     onClick={() => setIsImageModalOpen(true)}
@@ -1359,13 +1441,17 @@ export default function Navbar() {
                 {navbarItems.map((item) => {
                   const fullPath = normalize(baseUrlPath + item.href);
                   const currentPath = normalize(pathname);
-                  const isActive = currentPath === fullPath || (item.href === "/" && currentPath === "");
+                  const isActive =
+                    currentPath === fullPath ||
+                    (item.href === "/" && currentPath === "");
                   return (
                     <li key={item.href}>
                       <Link
                         href={fullPath || "/"}
                         className={`py-2 rounded-full transition flex items-center justify-center ${
-                          isActive ? "px-6 bg-white text-black rounded-full" : "hover:text-white/50"
+                          isActive
+                            ? "px-6 bg-white text-black rounded-full"
+                            : "hover:text-white/50"
                         }`}
                       >
                         {item.label}
@@ -1417,7 +1503,6 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-
           </nav>
         </header>
       )}
@@ -1532,23 +1617,28 @@ export default function Navbar() {
 
           {deletedItems?.length > 0 && (
             <div className="px-2 pb-3">
-              {deletedItems.map((item, index) => (
-                <div
-                  key={item.href}
-                  className="flex justify-between items-center bg-red-100 text-black p-2 rounded m-3"
-                >
-                  <span className="font-semibold">{item.label}</span>
-                  <div className="flex gap-3">
-                    <button
-                      onClick={() => restoreItem(index)}
-                      className="text-green-500 font-semibold flex items-center justify-center"
-                    >
-                      <p>Add</p>
-                      <Plus size={16} />
-                    </button>
+              {deletedItems
+                .filter(
+                  (item) =>
+                    navbarItems.findIndex((n) => n.href == item.href) < 0
+                )
+                .map((item, index) => (
+                  <div
+                    key={item.href}
+                    className="flex justify-between items-center bg-red-100 text-black p-2 rounded m-3"
+                  >
+                    <span className="font-semibold">{item.label}</span>
+                    <div className="flex gap-3">
+                      <button
+                        onClick={() => restoreItem(index)}
+                        className="text-green-500 font-semibold flex items-center justify-center"
+                      >
+                        <p>Add</p>
+                        <Plus size={16} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           )}
 
@@ -1594,7 +1684,9 @@ export default function Navbar() {
                       className="w-7 h-7 sm:w-10 sm:h-10 rounded-full border shadow-sm hover:scale-105 transition-transform"
                       style={{ backgroundColor: value as string }}
                       title={`${label}: ${value}`}
-                      onClick={() => navigator.clipboard.writeText(value as string)} // copy hex
+                      onClick={() =>
+                        navigator.clipboard.writeText(value as string)
+                      } // copy hex
                     />
                   </div>
                 );
@@ -1629,7 +1721,13 @@ export default function Navbar() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSave}
-        value={editingField === "phone" ? phone : editingField === "companyName" ? companyName : ""}
+        value={
+          editingField === "phone"
+            ? phone
+            : editingField === "companyName"
+            ? companyName
+            : ""
+        }
       />
 
       <ImageBoard

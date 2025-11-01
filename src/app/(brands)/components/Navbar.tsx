@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useWebsiteData } from "./store/WebsiteDataContext";
+import { useUser } from "../[brandslug]/[city]/[slug]/order-online/context/user_context";
 
 export default function Navbar(payload: { slug: string }) {
   const fallbackNavbarData = {
@@ -62,6 +63,7 @@ export default function Navbar(payload: { slug: string }) {
   const normalize = (path: string) => path.replace(/\/+$/, "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { userId, setPopupLogin } = useUser();
 
   const headerNotRequired = pathname.indexOf("/chatbot") >= 0;
 
@@ -152,20 +154,21 @@ export default function Navbar(payload: { slug: string }) {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -189,6 +192,27 @@ export default function Navbar(payload: { slug: string }) {
                       {item.label}
                     </Link>
                   ))}
+                  {userId ? (
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Profile
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Login
+                    </button>
+                  )}
                 </div>
               </div>
               {/* {mobileOpen && (
@@ -244,6 +268,35 @@ export default function Navbar(payload: { slug: string }) {
                     </Link>
                   </li>
                 ))}
+                {userId ? (
+                  <li>
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className={`hover:underline ${
+                        pathname === `/${payload.slug}/profil`
+                          ? "font-bold text-[var(--navbar-active-text)] "
+                          : "font-semibold"
+                      }`}
+                    >
+                      Profile
+                    </Link>
+                  </li>
+                ) : (
+                  <li>
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className={`hover:underline font-semibold`}
+                    >
+                      Login
+                    </button>
+                  </li>
+                )}
               </ul>
 
               <div className="flex items-center justify-center gap-2 border">
@@ -317,20 +370,21 @@ export default function Navbar(payload: { slug: string }) {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -354,6 +408,27 @@ export default function Navbar(payload: { slug: string }) {
                       {item.label}
                     </Link>
                   ))}
+                  {userId ? (
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Profile
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Login
+                    </button>
+                  )}
                 </div>
               </div>
               {/* {mobileOpen && (
@@ -411,6 +486,35 @@ export default function Navbar(payload: { slug: string }) {
                     </Link>
                   </li>
                 ))}
+                {userId ? (
+                  <li>
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className={`px-2 py-1 rounded-md transition ${
+                        pathname === `/${payload.slug}/profil`
+                          ? "bg-orange-500 shadow-md font-bold text-[var(--navbar-active-text)]"
+                          : "hover:text-orange-600 font-semibold text-[var(--navbar-text)] "
+                      }`}
+                    >
+                      Profile
+                    </Link>
+                  </li>
+                ) : (
+                  <li>
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className={`px-2 py-1 rounded-md transition "hover:text-orange-600 font-semibold text-[var(--navbar-text)]`}
+                    >
+                      Login
+                    </button>
+                  </li>
+                )}
               </ul>
 
               {/* Call button */}
@@ -484,20 +588,21 @@ export default function Navbar(payload: { slug: string }) {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -521,6 +626,27 @@ export default function Navbar(payload: { slug: string }) {
                       {item.label}
                     </Link>
                   ))}
+                  {userId ? (
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Profile
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Login
+                    </button>
+                  )}
                 </div>
               </div>
               {/* {mobileOpen && (
@@ -587,6 +713,35 @@ export default function Navbar(payload: { slug: string }) {
                     </Link>
                   </li>
                 ))}
+                {userId ? (
+                  <li>
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className={`py-1 rounded-md transition ${
+                        pathname === `/${payload.slug}/profil`
+                          ? "bg-orange-500 shadow-md font-bold text-[var(--navbar-active-text)]"
+                          : "hover:text-orange-600 font-semibold text-[var(--navbar-text)] "
+                      }`}
+                    >
+                      Profile
+                    </Link>
+                  </li>
+                ) : (
+                  <li>
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className={`py-1 rounded-md transition hover:text-orange-600 font-semibold text-[var(--navbar-text)] `}
+                    >
+                      Login
+                    </button>
+                  </li>
+                )}
               </ul>
 
               {/* Call button */}
@@ -664,20 +819,21 @@ export default function Navbar(payload: { slug: string }) {
                   onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
                 >
                   <div className="flex items-center justify-between p-3 w-full border-b">
-                    <Link href="/" >
+                    <Link href="/">
                       <Image
                         src={logo}
                         alt="Logo"
                         width={150}
                         height={60}
                         className={`
-                          ${logoSize === 2 
-                            ? "w-24" 
-                            : logoSize === 4 
-                            ? "w-28"
-                            : logoSize === 6
-                            ? "w-32"
-                            : "w-20"
+                          ${
+                            logoSize === 2
+                              ? "w-24"
+                              : logoSize === 4
+                              ? "w-28"
+                              : logoSize === 6
+                              ? "w-32"
+                              : "w-20"
                           } 
                         object-contain`}
                       />
@@ -701,6 +857,27 @@ export default function Navbar(payload: { slug: string }) {
                       {item.label}
                     </Link>
                   ))}
+                  {userId ? (
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Profile
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className="hover:underline text-lg font-semibold transition-all hover:translate-x-1 text-[var(--card-text)]"
+                    >
+                      Login
+                    </button>
+                  )}
                 </div>
               </div>
               {/* {mobileOpen && (
@@ -772,6 +949,31 @@ export default function Navbar(payload: { slug: string }) {
                     </li>
                   );
                 })}
+                {userId ? (
+                  <li>
+                    <Link
+                      href={baseUrlPath + "/profile"}
+                      onClick={() => setMobileOpen(false)}
+                      className={`py-2 rounded-full transition flex items-center justify-center hover:text-white/50`}
+                    >
+                      Profile
+                    </Link>
+                  </li>
+                ) : (
+                  <li>
+                    <button
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setPopupLogin({
+                          popLogin: true,
+                        });
+                      }}
+                      className={`py-2 rounded-full transition flex items-center justify-center hover:text-white/50`}
+                    >
+                      Login
+                    </button>
+                  </li>
+                )}
               </ul>
 
               {/* Call button */}

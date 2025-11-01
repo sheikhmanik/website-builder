@@ -16,6 +16,7 @@ type Props = {
     tableId?: string
   ) => void;
   onClose: () => void;
+  liveMode?: boolean;
 };
 
 const DineinScanQR: FC<Props> = ({
@@ -24,6 +25,7 @@ const DineinScanQR: FC<Props> = ({
   onConnectToWaiter,
   onBookTable,
   onDetectScanData,
+  liveMode,
 }) => {
   const [scannerActive, setScannerActive] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -152,9 +154,11 @@ const DineinScanQR: FC<Props> = ({
   }, []);
 
   return (
-    <div className="fixed w-full h-dvh left-0 top-0 bg-white z-50 p-5 flex flex-col overflow-auto">
+    <div className="w-full sm:max-w-4xl mx-auto bg-white p-5 flex flex-col overflow-auto">
       <div className="flex flex-row items-center">
-        <h2 className="flex-1 text-lg font-semibold">Scan Fuvii QR</h2>
+        <h2 className="flex-1 text-lg font-semibold">
+          Scan QR code on the table
+        </h2>
         <IoClose
           size={20}
           color="#000"
