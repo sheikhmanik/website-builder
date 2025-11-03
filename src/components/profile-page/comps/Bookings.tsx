@@ -1,73 +1,82 @@
 "use client";
 
+import {
+  getBookingHistory,
+  getOrderHistory,
+} from "@/app/(brands)/[brandslug]/[city]/[slug]/order-online/api";
+import Loading from "@/app/(brands)/[brandslug]/[city]/[slug]/order-online/components/loading";
+import { useUser } from "@/app/(brands)/[brandslug]/[city]/[slug]/order-online/context/user_context";
+import { BookingHistoryItem, OrderHistoryItem } from "@/types";
+import { format } from "date-fns";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
-export default function Bookings() {
+export default function BookingHistory({ brandId }: { brandId: string }) {
+  const [items, setItems] = useState<BookingHistoryItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const { userId, setPopupLogin } = useUser();
+
+  useEffect(() => {
+    if (userId) {
+      // Get user profile details
+      (async () => {
+        setLoading(true);
+        const resp = await getBookingHistory(userId, brandId);
+        if (resp && resp.items) {
+          setItems(resp.items);
+        }
+        setLoading(false);
+      })();
+    }
+  }, [userId]);
+
   return (
-    <div className="flex items-center justify-center md:items-start md:justify-start">
-      <div className="flex flex-col items-start justify-center max-w-lg gap-5">
-        <p className="font-semibold text-2xl">Your Loyalty Points</p>
+    <>
+      {loading ? (
+        <Loading />
+      ) : (
+        <div className="flex items-center justify-center md:items-start md:justify-start">
+          <div className="flex flex-col items-start justify-center max-w-lg gap-5">
+            <p className="font-semibold text-2xl">Booking History</p>
+            {items.length == 0 && (
+              <p className="text-base">No items found at this moment.</p>
+            )}
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="grid grid-cols-5 gap-5 border border-black/30 p-5 rounded-xl w-full"
+              >
+                <div className="col-span-4 w-full flex flex-col items-start gap-3">
+                  <div className="text-gray-600 text-sm">
+                    Restaurant Name:{" "}
+                    <span className="font-semibold text-[#444444]">
+                      {item.restaurant.name}, {item.restaurant.location}
+                    </span>
+                  </div>
 
-        <div className="grid grid-cols-5 gap-5 border border-gray-200 p-5 rounded-xl w-full">
-          {/* <div className="col-span-1 bg-[#EAEAEA] w-12 h-12 sm:w-15 sm:h-15 rounded-full flex items-center justify-center">
-            <Image alt="" width={72} height={72} src="/images/haven-logo.png" className="w-7 sm:w-10" />
-          </div> */}
-          <div className="col-span-4 w-full flex flex-col items-start gap-3">
-            <div className="text-gray-600 text-sm">
-              Restaurant Name:{" "}
-              <span className="font-semibold text-[#444444]">
-                Haven Sampoorna
-              </span>
-            </div>
+                  <div className="text-gray-600 text-sm">
+                    Booking Date & Time:{" "}
+                    <span className="font-semibold text-[#444444]">
+                      {format(item.bookTime, "dd-MM-yyyy hh:mm a")}
+                    </span>
+                  </div>
 
-            <div className="text-gray-600 text-sm">
-              Booking Date & Time:{" "}
-              <span className="font-semibold text-[#444444]">
-                Oct 12, 2025, 8:00 PM
-              </span>
-            </div>
+                  <div className="text-gray-600 text-sm">
+                    Guest(s):{" "}
+                    <span className="font-semibold text-[#444444]">
+                      {item.pax} Guest(s)
+                    </span>
+                  </div>
 
-            <div className="text-gray-600 text-sm">
-              Guests:{" "}
-              <span className="font-semibold text-[#444444]">4 People</span>
-            </div>
-
-            <button className="w-full border bg-[#7061F0] text-white rounded-lg py-2 mt-2">
-              Confirmed
-            </button>
+                  <button className="w-full border text-[#7061F0] bg-white rounded-lg py-2 mt-2">
+                    {item.status.toUpperCase()}
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="grid grid-cols-5 gap-5 border border-gray-200 p-5 rounded-xl w-full">
-          {/* <div className="col-span-1 bg-[#EAEAEA] w-12 h-12 sm:w-15 sm:h-15 rounded-full flex items-center justify-center">
-            <Image alt="" width={72} height={72} src="/images/haven-logo.png" className="w-7 sm:w-10" />
-          </div> */}
-          <div className="col-span-4 w-full flex flex-col items-start gap-3">
-            <div className="text-gray-600 text-sm">
-              Restaurant Name:{" "}
-              <span className="font-semibold text-[#444444]">
-                Haven Sampoorna
-              </span>
-            </div>
-
-            <div className="text-gray-600 text-sm">
-              Booking Date & Time:{" "}
-              <span className="font-semibold text-[#444444]">
-                Oct 12, 2025, 8:00 PM
-              </span>
-            </div>
-
-            <div className="text-gray-600 text-sm">
-              Guests:{" "}
-              <span className="font-semibold text-[#444444]">4 People</span>
-            </div>
-
-            <button className="w-full border text-[#7061F0] bg-white rounded-lg py-2 mt-2">
-              Cancelled
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }

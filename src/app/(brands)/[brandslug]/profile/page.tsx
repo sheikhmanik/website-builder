@@ -13,7 +13,7 @@ export default function LoginPage({
   return (
     <div className="bg-[var(--background)]">
       <div className="w-full sm:max-w-[80%] mx-auto py-8">
-        <ProfilePage />
+        <ProfilePage params={params} />
       </div>
     </div>
   );

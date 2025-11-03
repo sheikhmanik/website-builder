@@ -15,6 +15,8 @@ import { IoClose } from "react-icons/io5";
 import { MdOutlineRestaurantMenu } from "react-icons/md";
 //import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
+import ModalWindow from "@/app/(main)/dashboard/components/modal_window";
+import UpsellItemCard from "./upsell_item_card";
 
 type Props = {
   restaurantId: string;
@@ -33,6 +35,16 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
   const [showOrderTypeCard, setShowOrderTypeCard] = useState(false);
   const [orderTypeError, setOrderTypeError] = useState(false);
   const [query, setQuery] = useState("");
+  const [showUpsell, setShowUpsell] = useState(false);
+  const [upsellItems, setUpsellItems] = useState<
+    (RestaurantMenu["items"][0] & {
+      offerId?: string;
+      discountType: string;
+      discountValue: number;
+      minOrderValue: number;
+    })[]
+  >([]);
+  const cartItems = useStateProvider((state) => state.items);
   const cartTotal = useStateProvider((state) => state.total);
   const cartItemCount = useStateProvider((state) => state.itemCount);
   const [takeoutEnabled, setTakeoutEnabled] = useState(false);
@@ -43,6 +55,7 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
   const isHostUser = useStateProvider((state) => state.isHostUser);
   const kotQueue = useStateProvider((state) => state.kotQueue);
   const setOrderType = useStateProvider((state) => state.setOrderType);
+  const restaurantOffers = useStateProvider((state) => state.restaurantOffers);
   const setRestaurantOffers = useStateProvider(
     (state) => state.setRestaurantOffers
   );
@@ -147,6 +160,64 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (cartTotal > 0 && restaurantOffers.length > 0) {
+      restaurantOffers.forEach((off) => {
+        if (off.offer.offerType == "itemBasedDiscount" && off.offer.isOn) {
+          // Upsell offer found
+          if (
+            (off.offer.itemBasedDiscount?.[0]?.AmountBasedGroupDiscount?.[0]
+              ?.minOrderValue ?? 99999999) <= cartTotal
+          ) {
+            // time to apply offer
+            const offerItems: (RestaurantMenu["items"][0] & {
+              offerId?: string;
+              discountType: string;
+              discountValue: number;
+              minOrderValue: number;
+            })[] = [];
+            off.offer.itemBasedDiscount?.[0]?.baseItems?.forEach((bi) => {
+              items.forEach((cat) => {
+                cat.items.forEach((mi) => {
+                  if (mi.id == bi.itemId) {
+                    const idx = Object.values(cartItems).findIndex(
+                      (ci) => ci.item.id == mi.id && !ci.offerId
+                    );
+
+                    if (idx < 0) {
+                      offerItems.push({
+                        ...mi,
+                        offerId: off.offer.id,
+                        minOrderValue:
+                          off.offer.itemBasedDiscount?.[0]
+                            ?.AmountBasedGroupDiscount?.[0]?.minOrderValue ?? 0,
+                        discountType:
+                          off.offer.itemBasedDiscount?.[0]?.discountType ??
+                          "percentage",
+                        discountValue:
+                          off.offer.itemBasedDiscount?.[0]?.discountValue ?? 0,
+                      });
+                    }
+                  }
+                });
+              });
+            });
+
+            // Is offer already applied
+            const offerIdx = Object.values(cartItems).findIndex(
+              (ci) => ci.offerId == off.offer.id
+            );
+
+            if (offerItems.length > 0 && offerIdx < 0) {
+              setUpsellItems(offerItems);
+              setShowUpsell(true);
+            }
+          }
+        }
+      });
+    }
+  }, [cartTotal]);
 
   if (loading) {
     return <Loading />;
@@ -288,6 +359,39 @@ const HomePage: FC<Props> = ({ restaurantId, brandId, orderTypeId }) => {
             </div>
           </div>
         )}
+
+        <ModalWindow
+          showWindow={showUpsell}
+          onCloseWindow={() => setShowUpsell(false)}
+        >
+          <div>
+            <h1 className="text-lg font-semibold">
+              Special Offer! Only for you!
+            </h1>
+            <p className="text-base">
+              Get menu items at discounted price. Grab the offer now!
+            </p>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-10">
+              {upsellItems.map((mi) => (
+                <UpsellItemCard
+                  key={mi.id}
+                  {...{
+                    item: mi,
+                    restaurantId: restaurant?.id ?? "",
+                    restaurantName: restaurant?.name ?? "",
+                    brandId: restaurant?.brandId ?? "",
+                    location: restaurant?.location ?? "",
+                    onChooseOrderType: () => {
+                      //setShowOrderTypeCard(true);
+                      setOrderTypeError(true);
+                      alert("Please choose an order type");
+                    },
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </ModalWindow>
 
         {/* {showOrderTypeCard && restaurant && (
           <div className="fixed w-full h-dvh left-0 bottom-0 bg-black/50">

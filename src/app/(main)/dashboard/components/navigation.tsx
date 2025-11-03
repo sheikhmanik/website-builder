@@ -195,7 +195,7 @@ export default function AdminNavigation() {
               onClick={() => setShowMenu(false)}
               className="text-sm text-black hover:font-semibold hover:underline"
             >
-              Interacive Orders
+              Interactive Orders
             </Link>
             <Link
               href={"/dashboard/interactive-dining/staff"}
@@ -234,6 +234,15 @@ export default function AdminNavigation() {
             className="text-base text-black font-medium hover:underline"
           >
             Email, SMS & Whatsapp Marketing
+          </Link>
+        </div>
+        <div className="flex flex-col">
+          <Link
+            href={"/dashboard/smart-upsell"}
+            onClick={() => setShowMenu(false)}
+            className="text-base text-black font-medium hover:underline"
+          >
+            Smart Upsell
           </Link>
         </div>
         <div className="flex flex-col">

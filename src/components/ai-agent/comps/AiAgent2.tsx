@@ -1,4 +1,5 @@
 import Auth from "@/components/auth";
+import BounceLoading from "@/components/bounce_loading";
 import Signup from "@/components/signup";
 import { useUser } from "@/context/user_context";
 import axios from "axios";
@@ -706,7 +707,8 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
         <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
             <p className="text-lg font-semibold">{processKeywordText}</p>
-            <div className="loader mt-4"></div>
+            {/* <div className="loader mt-4"></div> */}
+            <BounceLoading loading={loading} />
           </div>
         </div>
       )}

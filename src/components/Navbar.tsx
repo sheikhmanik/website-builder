@@ -11,7 +11,7 @@ export default function Navbar() {
     { href: "/sms-whatsapp-marketing", label: "Marketing" },
     { href: "/pricing", label: "Pricing" },
     { href: "/online-ordering", label: "Online Ordering" },
-    { href: "/interactive-dining", label: "Dine In" },
+    { href: "/interactive-dining", label: "Interactive Dining" },
     { href: "/table-reservation", label: "Table Reservation" },
     { href: "/loyalty-program", label: "Loyalty Program" },
     { href: "/ai-smart-upsell-and-bill-boost", label: "Bill Upsell" },

@@ -205,6 +205,11 @@ const stateProvider = (set: any, get: any) => ({
       amountBasedDiscount: discount,
     }));
   },
+  setItemBasedDiscount: (discount: any) => {
+    set(() => ({
+      itemBasedDiscount: discount,
+    }));
+  },
   resetAmountBasedDiscount: () => {
     set(() => ({
       amountBasedDiscount: {

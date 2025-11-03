@@ -185,7 +185,18 @@ const CartItemCard: FC<Props> = ({
         <h3 className="text-xs font-medium capitalize text-black">
           {item.item.name.toLowerCase()}
         </h3>
-        <p className="text-base text-fuviigreen">₹{item.price}</p>
+        {item.offerId ? (
+          <div className="flex flex-row items-center w-full gap-3">
+            <p className="text-base text-fuviigreen">₹{item.price}</p>
+            <p className="bg-black text-white text-sm px-2 rounded-md py-1">
+              {item.discountType == "flat" ? "₹" : ""}
+              {item.discountValue}
+              {item.discountType == "percentage" ? "%" : ""} Off
+            </p>
+          </div>
+        ) : (
+          <p className="text-base text-fuviigreen">₹{item.price}</p>
+        )}
         {/* {(item.addedBy?.length ?? 0) > 0 && (
           <div className="flex flex-col gap-0.5">
             {item.addedBy?.map((ab, idx) => (

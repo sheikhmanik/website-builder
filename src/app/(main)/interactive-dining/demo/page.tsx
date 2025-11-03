@@ -195,7 +195,7 @@ export default function InteractiveOrderDemo() {
             onComplete: async () => {
               window.localStorage.setItem("startOrder", "yes");
               push(
-                `/interactive-dining/demo/order/?restaurantId=${restaurant.id}&brandId=${restaurant.brandId}&orderTypeId=dinein`
+                `order/?restaurantId=${restaurant.id}&brandId=${restaurant.brandId}&orderTypeId=dinein`
               );
             },
           });
