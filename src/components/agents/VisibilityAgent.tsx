@@ -8,17 +8,10 @@ export default function VisibilityAgent() {
             Visibility Agent
           </p>
           <p className="text-lg sm:text-xl font-medium">
-            Make Sure Hungry Customers Find You First.
+            They're Searching For You Right Now... But Finding Your Competition Instead
           </p>
           <p>
-            In today’s world, people don’t look for restaurants — they search
-            "best biryani near me." If your restaurant doesn’t show up, someone
-            else takes your customer. The Fuvii Visibility Agent ensures that
-            your restaurant is always visible, discoverable, and ranked higher
-            in Google Maps, Google Search, and “near me” queries. It
-            automatically analyzes your data, generates high-performing SEO
-            keywords, and monitors competitors — so you dominate local search
-            results while focusing on your food.
+            Right this second, someone within 2 miles of your restaurant just typed "best biryani near me" into their phone. And guess what? Your competitor's name popped up. Not yours. That customer who would have LOVED your food just walked into someone else's restaurant. Ordered someone else's biryani. Paid someone else's bill. Gone. Just like that. Here's the cold, hard truth: In the restaurant business today, if you're not showing up in the top 3 results on Google Maps and local search... you're invisible. And invisible restaurants don't fill tables. Period. The Fuvii Visibility Agent makes sure that when hungry customers search for what you cook best - YOU'RE THE ONE THEY FIND.
           </p>
         </div>
         <div className="flex items-center justify-end w-full">
@@ -35,26 +28,24 @@ export default function VisibilityAgent() {
         <div className="flex flex-col items-start justify-start gap-3">
           <p className="text-2xl sm:text-3xl font-bold">Why It Matters</p>
           <p className="font-semibold">
-            Over 80% of restaurant discovery happens online, mostly through
-            Google Maps and mobile search. If your business isn't ranking, your
-            tables stay empty.
+            Listen... 82 out of every 100 people who eat at restaurants find them through Google. Not word of mouth. Not driving by. Google. If you're not ranking at the top of those searches, you're literally giving away paying customers to restaurants that might not even cook as well as you do.
           </p>
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <p className="font-semibold text-xl sm:text-2xl">
-              The Visibility Agent ensures:
+              The Visibility Agent is your unfair advantage. It:
             </p>
             <div className="flex flex-col items-start justify-start gap-3 sm:gap-4">
               {[
-                "You appear in top Google search results for your cuisine and area",
-                "Your Google Business Profile stays optimized automatically",
-                "Competitors never outrank you unnoticed",
-                "You understand exactly why your ranking changes",
-                "Discover what dishes people search for most",
-                "Get actionable insights to grow footfall and orders",
-                "Saves 5-10 hours each week",
+                "Puts you at the top of Google searches for your cuisine and neighborhood",
+                "Optimizes your Google Business Profile 24/7 - while you sleep",
+                "Watches your competitors like a hawk - you'll know the instant they try to outrank you",
+                "Shows you EXACTLY why your ranking goes up or down",
+                "Reveals what dishes people are craving most in your area",
+                "Delivers concrete actions you can take today to pack more tables",
+                "Saves you 5-10 hours every single week",
               ].map((text, i) => (
                 <div key={i} className="flex items-start sm:items-center gap-2">
                   <img
@@ -78,47 +69,40 @@ export default function VisibilityAgent() {
           </div>
         </div>
 
-        <p className="flex items-center justify-center w-full text-center text-xl sm:text-2xl">
-          It’s like having an AI-powered SEO manager — always awake, always
-          improving your local visibility.
+        <p className="flex items-center justify-center w-full text-center text-xl sm:text-2xl max-w-5xl self-center">
+          Think of it as your personal SEO assassin - working around the clock to make sure every hungry person in your area sees YOUR name first.
         </p>
       </div>
 
       {/* Section 3 */}
       <div className="flex flex-col gap-7 sm:gap-10">
-        <p className="text-2xl sm:text-3xl font-bold">How It Works</p>
+        <p className="text-2xl sm:text-3xl font-bold">Here's How Your New Secret Weapon Works</p>
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <ol className="list-decimal pl-3 sm:pl-5 space-y-3 sm:space-y-4 grid gap-y-3 sm:gap-y-4">
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
-                <span className="font-semibold">1.</span>
-                <p>Analyzes Your Restaurant from social presence perspective</p>
+                <span className="font-semibold">Step 1:</span>
+                <p>Scans your entire social presence</p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
-                <span className="font-semibold">2.</span>
-                <p>
-                  Extracts Key Insights from your restaurant  - localities,
-                  dishes, and customer sentiment.
-                </p>
+                <span className="font-semibold">Step 2:</span>
+                <p>Extracts the gold - your best localities, most popular dishes, what customers really think</p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
-                <span className="font-semibold">3.</span>
-                <p>Generates SEO Keywords based on real local search intent.</p>
+                <span className="font-semibold">Step 3:</span>
+                <p>Creates laser-targeted SEO keywords based on what peopleACTUALLY search for</p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
-                <span className="font-semibold">4.</span>
-                <p>Tests Competitor Rankings across all nearby restaurants.</p>
+                <span className="font-semibold">Step 4:</span>
+                <p>Spies on your competitors - tracks every restaurant within striking distance</p>
               </li>
               <li className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 items-start">
-                <span className="font-semibold">5.</span>
-                <p>
-                  Produces Data-Driven Reports on visibility, ranking position,
-                  and keyword effectiveness.
-                </p>
+                <span className="font-semibold">Step 5:</span>
+                <p>Hands you crystal-clear reports showing exactly where you rank and how to climb higher</p>
               </li>
             </ol>
             <p className="font-bold pl-5">
-              All done automatically - updated as your restaurant evolves.
+              Everything happens automatically. No tech skills required. No "SEO expert" needed.
             </p>
           </div>
           <div className="flex items-center justify-center">
@@ -134,27 +118,18 @@ export default function VisibilityAgent() {
       {/* Section 4 */}
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="flex flex-col items-start justify-start gap-3">
-          <p className="text-2xl sm:text-3xl font-bold">
-            Data + Intelligence = Local SEO Mastery
-          </p>
-          <p>
-            {" "}
-            The Visibility Agent combines restaurant review data, menu analysis,
-            and Google Maps intelligence to uncover:
-          </p>
+          <p className="text-2xl sm:text-3xl font-bold">The Unfair Advantage: Data That Makes Competitors Jealous</p>
+          <p>Your Visibility Agent doesn't guess. It doesn't "hope." It knows. It combines review data, menu intelligence, and Google Maps secrets to reveal:</p>
         </div>
         <div className="flex flex-col gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-5">
             <ul className="list-disc list-inside pl-5 sm:pl-7 space-y-3">
-              <li>Which dishes drive the most local searches</li>
-              <li>Which neighborhoods you should target</li>
-              <li>How customers describe your restaurant online</li>
-              <li>What keywords are helping (or hurting) your ranking</li>
+              <li>Which specific dishes are driving the most searches in your area</li>
+              <li>Which neighborhoods are goldmines you should dominate</li>
+              <li>The exact words customers use to describe your restaurant (good and bad)</li>
+              <li>Which keywords are making you money and which are costing you customers</li>
             </ul>
-            <p className="font-medium">
-              No guessing. No manual SEO audits. Just live, AI-powered
-              optimization that speaks your restaurant’s language.
-            </p>
+            <p className="font-medium">No more throwing spaghetti at the wall. No more paying "experts" for vague advice. Just raw intelligence that tells you exactly what works.</p>
           </div>
         </div>
       </div>
@@ -162,29 +137,25 @@ export default function VisibilityAgent() {
       {/* Section 5 */}
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="flex flex-col items-start justify-start gap-3">
-          <p className="text-2xl sm:text-3xl font-bold">Insights & Reporting</p>
-          <p>
-            Your agent doesn’t stop at optimization - it delivers data-backed
-            insights that guide your growth
-          </p>
+          <p className="text-2xl sm:text-3xl font-bold">Intelligence Reports That Actually Make You Money</p>
+          <p>Your agent doesn't just optimize - it arms you with battle-tested data:</p>
         </div>
         <div className="flex flex-col gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-5">
             <p className="text-xl">You’ll get reports showing:</p>
             <ul className="list-disc list-inside pl-5 sm:pl-7 space-y-3">
-              <li>Your current Google rank per keyword</li>
-              <li>Nearby competitors and their positions</li>
-              <li>Most searched dishes & cuisines in your area</li>
-              <li>Positive vs. negative sentiment across reviews</li>
-              <li>High-performing localities and search phrases</li>
+              <li>Your exact Google ranking for every keyword that matters</li>
+              <li>Every nearby competitor and where they rank (know thy enemy)</li>
+              <li>The most-searched dishes in your area (maybe you should add that to your menu?)</li>
+              <li>What customers love vs. hate in their reviews</li>
+              <li>Which localities and search terms are pure gold</li>
             </ul>
-            <p className="font-medium">
-              Use these insights to update menus, refine campaigns, and outsmart
-              competitors - with zero manual work.
-            </p>
           </div>
         </div>
       </div>
+      <p className="font-medium max-w-3xl self-center text-center">
+        Use this intelligence to crush the competition, update your menu, and run campaigns that actually fill seats. Zero manual work. Maximum results. The bottom line? While your competitors wonder why their tables are empty, you'll know exactly why yours are full.
+      </p>
     </div>
   );
 }

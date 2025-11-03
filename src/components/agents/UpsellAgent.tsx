@@ -8,19 +8,10 @@ export default function UpsellAgent() {
             Upsell Agent
           </p>
           <p className="text-lg sm:text-xl font-medium">
-            Boost your average order value - naturally, automatically, and
-            effortlessly.
+            You're Leaving Money On The Table With Every Single Order. Here's How To Stop. Boost Your Average Order Value - Naturally, Automatically, and Effortlessly. Turn Every Order Into A Bigger One.
           </p>
           <p>
-            Turn Every Order into a Bigger One. The best restaurants don’t just
-            serve food they anticipate what guests want next. The Fuvii Upsell
-            Agent helps you do exactly that. The Fuvii Upsell Agent helps your
-            restaurant earn more from every customer without changing your menu,
-            pricing, or service. It works silently behind the scenes of your
-            website, ordering system, and WhatsApp orders - suggesting relevant
-            add-ons, drinks, and desserts that customers actually want. No
-            pressure. No pushy sales. Just smart, well-timed recommendations
-            that feel like great service.
+            Let me ask you something that might sting a little: When a customer orders a pasta dish... do they get garlic bread with it? When someone orders biryani... do they add a refreshing drink? When they're checking out... do they grab that dessert they were eyeing? Probably not. And here's the painful truth: Every time a customer completes an order without the perfect add-on, you just left ₹50, ₹100, or ₹200 on the table. Multiply that by every order, every day, every week... You're bleeding thousands - maybe lakhs - in revenue you SHOULD be making. Not because your food isn't good enough. Not because customers don't want more. Simply because nobody suggested it at the right moment. The Fuvii Upsell Agent fixes that - forever. It works silently behind the scenes of your website, ordering system, and WhatsApp - suggesting perfect add-ons, drinks, and desserts at exactly the right moment with suggestions so natural, customers think, "Oh yeah, that sounds perfect." No awkward upselling. No pushy sales tactics. Just smart recommendations that feel like great service.
           </p>
         </div>
         <div className="flex items-center justify-end w-full">
@@ -35,18 +26,18 @@ export default function UpsellAgent() {
       {/* Section 2 */}
       <div className="flex flex-col gap-7 sm:gap-10">
         <p className="text-2xl sm:text-3xl font-bold">
-          What the Upsell Agent Does
+          What This Revenue-Boosting Machine Does (While You Focus On Food)
         </p>
         <div className="flex flex-col items-start justify-start gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <p className="font-semibold text-xl sm:text-2xl">
-              1. Suggests Relevant Add-Ons
+              1. Suggests Exactly What They Want (Before They Even Think Of It)
             </p>
             <div className="flex flex-col items-start justify-start gap-3 sm:gap-4">
               {[
                 "Offers sides, drinks, or desserts at checkout automatically",
-                "“Would you like garlic bread with that pasta?” - subtle and effective",
-                "Works across online ordering, dine-in kiosks, and WhatsApp",
+                "Subtle, effective prompts like 'Would you like garlic bread with that pasta?'",
+                "Smart suggestions across online ordering, dine-in kiosks, and WhatsApp",
               ].map((text, i) => (
                 <div key={i} className="flex items-start sm:items-center gap-2">
                   <img
@@ -63,7 +54,7 @@ export default function UpsellAgent() {
           </div>
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <p className="font-semibold text-xl sm:text-2xl">
-              2. Learns from Real Orders
+              2. Learns What Each Customer Actually Wants
             </p>
             <div className="flex flex-col items-start justify-start gap-3 sm:gap-4">
               {[
@@ -113,23 +104,21 @@ export default function UpsellAgent() {
       {/* Section 3 */}
       <div className="flex flex-col gap-7 sm:gap-10">
         <div className="flex flex-col items-start justify-start gap-3">
-          <p className="text-2xl sm:text-3xl font-bold">Why It Works</p>
+          <p className="text-2xl sm:text-3xl font-bold">Why This Works Like Magic</p>
           <p className="font-semibold">
-            Upselling isn’t about selling more - it’s about helping customers
-            complete their meal.
+            Upselling isn’t about selling more - it’s about helping customers complete their meal.
           </p>
         </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <p className="font-semibold text-xl sm:text-2xl">
-              The Upsell Agent understands your customers’ behavior and uses it
-              to:
+              The Upsell Agent understands your customers' behavior and uses it to:
             </p>
             <div className="flex flex-col items-start justify-start gap-3 sm:gap-4">
               {[
-                "Increase order value by 20–40%",
+                "Increase average order value by 20-40% (that's HUGE)",
                 "Improve satisfaction with thoughtful suggestions",
-                "Run 24/7 without staff involvement",
+                "Work 24/7 without needing staff to remember to upsell",
                 "Adapt to what works best for your menu and audience",
               ].map((text, i) => (
                 <div key={i} className="flex items-start sm:items-center gap-2">
@@ -160,21 +149,21 @@ export default function UpsellAgent() {
 
       {/* Section 4 */}
       <div className="flex flex-col gap-7 sm:gap-10">
-        <p className="text-2xl sm:text-3xl font-bold">How It Works</p>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-7">
+        <p className="text-2xl sm:text-3xl font-bold">How This Silent Money-Maker Works</p>
+        <div className="flex items-center justify-between gap-5 md:gap-7">
           <div className="flex flex-col items-start justify-start gap-4 sm:gap-5">
             <div className="flex flex-col gap-2">
               <p className="text-xl font-semibold">
                 1. Understands Every Order
               </p>
               <p className="pl-5">
-                Detects what’s being ordered and when (e.g., lunch vs dinner).
+                Detects what's being ordered and when (lunch orders get different suggestions than dinner orders).
               </p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-xl font-semibold">2. Finds Perfect Pairings</p>
               <p className="pl-5">
-                Matches main dishes with the best sides, drinks, or desserts.
+                Matches main dishes with the best sides, drinks, or desserts based on what actually sells together
               </p>
             </div>
             <div className="flex flex-col gap-2">
@@ -182,29 +171,43 @@ export default function UpsellAgent() {
                 3. Personalizes the Suggestion
               </p>
               <p className="pl-5">
-                Uses order history and preferences to make it feel individual.
+                Uses order history and preferences to make each recommendation feel individually crafted.
               </p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-xl font-semibold">4. Delivers Seamlessly</p>
               <p className="pl-5">
-                Appears at checkout or through WhatsApp/Email re-engagement.
+                Appears at checkout or through WhatsApp/Email re-engagement - right when customers are ready to say yes
               </p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-xl font-semibold">5. Learns Continuously</p>
               <p className="pl-5">
-                Tracks what customers accept and fine-tunes future suggestions.
+                Tracks what customers accept (and ignore) and fine-tunes future suggestions to get even better results
               </p>
             </div>
           </div>
-          <div className="flex items-center justify-center">
-            <img
-              src="/images/upsell-2.png"
-              alt=""
-              className="w-full object-contain md:max-h-[400px]"
-            />
-          </div>
+        </div>
+      </div>
+      <div className="flex flex-col md:flex-row gap-4">
+        <div className="flex items-center justify-center">
+          <img
+            src="/images/upsell-2.png"
+            alt=""
+            className="w-full object-contain"
+          />
+        </div>
+        <div className="flex flex-col w-full gap-1 font-light text-lg">
+          <p>The Bottom Line?</p>
+          <p>Right now, you're probably converting about 60-70% of the revenue potential in every order.</p>
+          <p>The other 30-40%? Walking out the door. Every single time.</p>
+          <p>Your competitors who figure this out first? They'll crush it.</p>
+          <p>Those who don't? They'll keep wondering why their revenue stays flat while costs keep climbing.</p>
+          <p>The Upsell Agent ensures YOU'RE the one crushing it.</p>
+          <p>It increases your average order value by 20-40% - without hiring more staff, without awkward sales tactics, without changing a single thing about your menu.</p>
+          <p>Just smart, AI-powered suggestions that feel helpful, increase satisfaction, and pad your bank account.</p>
+          <p>While you're cooking...</p>
+          <p>Your Upsell Agent is quietly turning every order into a bigger one.</p>
         </div>
       </div>
     </div>
