@@ -14,8 +14,10 @@ export default function Navbar(payload: { slug: string }) {
     layout: 4,
     logo: "/images/demo_logo.png",
     logoSize: 0,
-    companyName: "Title",
-    isCompanyName: false,
+    businessName: {
+      title: "Business Name",
+      visibility: true,
+    },
     navbarItems: [
       { href: "/", label: "Home", title: "", description: "", keywords: "" },
       {
@@ -88,6 +90,7 @@ export default function Navbar(payload: { slug: string }) {
     layout,
     logo,
     logoSize,
+    businessName,
     callUs,
     navbarItems = [],
   } = { ...fallbackNavbarData, ...navbarSection };
@@ -237,25 +240,33 @@ export default function Navbar(payload: { slug: string }) {
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
-              <Link href={`/${payload.slug}`}>
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={120}
-                  height={50}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                />
-              </Link>
+              <div className="flex items-center justify-center gap-4">
+                <Link href={`/${payload.slug}`}>
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={120}
+                    height={50}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
+                  />
+                </Link>
+                {businessName.visibility && (
+                  <h1
+                    className="text-xl lg:text-2xl font-bold uppercase text-[var(--navbar-text)]"
+                    dangerouslySetInnerHTML={{ __html: businessName.title }}
+                  />
+                )}
+              </div>
 
               <ul className="flex gap-5">
                 {navbarItems.map((item: any) => (
@@ -458,25 +469,33 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between backdrop-blur-md shadow-lg px-6 py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
               {/* Logo left */}
-              <Link href={`/${payload.slug}`}>
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={150}
-                  height={60}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                />
-              </Link>
+              <div className="flex items-center justify-center gap-4">
+                <Link href={`/${payload.slug}`}>
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={120}
+                    height={50}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
+                  />
+                </Link>
+                {businessName.visibility && (
+                  <h1
+                    className="text-xl lg:text-2xl font-bold uppercase text-[var(--navbar-text)]"
+                    dangerouslySetInnerHTML={{ __html: businessName.title }}
+                  />
+                )}
+              </div>
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
@@ -680,34 +699,33 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between backdrop-blur-md rounded-full shadow-lg px-6 py-3 bg-[var(--navbar-bg)] text-[var(--navbar-text)]">
               {/* Logo left */}
-              <Link
-                href={`/${payload.slug}`}
-                className="focus:outline-none flex items-center justify-center gap-3"
-              >
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={150}
-                  height={60}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                />
-                {/* {isCompanyName && (
-                  <p
-                    className="text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
-                    dangerouslySetInnerHTML={{ __html: companyName }}
+              <div className="flex items-center justify-center gap-4">
+                <Link href={`/${payload.slug}`}>
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={120}
+                    height={50}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
                   />
-                )} */}
-              </Link>
+                </Link>
+                {businessName.visibility && (
+                  <h1
+                    className="text-xl lg:text-2xl font-bold uppercase text-[var(--navbar-text)]"
+                    dangerouslySetInnerHTML={{ __html: businessName.title }}
+                  />
+                )}
+              </div>
 
               {/* Centered nav links */}
               <ul className="flex gap-3 xl:gap-5 text-lg font-medium">
@@ -915,28 +933,33 @@ export default function Navbar(payload: { slug: string }) {
             {/* ================= Desktop Navbar ================= */}
             <div className="hidden lg:flex items-center justify-between p-5">
               {/* Logo left */}
-              <Link
-                href={`/${payload.slug}`}
-                className="focus:outline-none flex items-center justify-center gap-3"
-              >
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={150}
-                  height={60}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                />
-              </Link>
+              <div className="flex items-center justify-center gap-4">
+                <Link href={`/${payload.slug}`}>
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={120}
+                    height={50}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
+                  />
+                </Link>
+                {businessName.visibility && (
+                  <h1
+                    className="text-xl lg:text-2xl font-bold uppercase text-[var(--navbar-text)]"
+                    dangerouslySetInnerHTML={{ __html: businessName.title }}
+                  />
+                )}
+              </div>
 
               {/* Centered nav links */}
               <ul

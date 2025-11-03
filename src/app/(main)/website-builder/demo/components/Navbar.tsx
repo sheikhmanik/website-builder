@@ -43,20 +43,40 @@ export default function Navbar() {
   const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
-  const [companyName, setCompanyName] = useState("Title");
-  const [isCompanyName, setIsCompanyName] = useState(false);
+  const [businessName, setBusinessName] = useState({
+    title: "Business Name",
+    visibility: true,
+  });
   const [layout, setLayout] = useState<number>(4);
   const [callUs, setCallUs] = useState({
     title: "Call Us",
     number: "+1234567890",
     visibility: true,
   });
-  const handleToggle = () => {
+  
+  const [tempTitle, setTempTitle] = useState(callUs.title);
+  const [tempNumber, setTempNumber] = useState(callUs.number);
+  const handleCallUsToggle = () => {
     setCallUs((prev) => ({
       ...prev,
       visibility: !prev.visibility,
     }));
   };
+  const handleCallUsSave = () => {
+    setCallUs((prev) => ({
+      ...prev,
+      title: tempTitle,
+      number: tempNumber,
+    }));
+    setNavbarEdit(false)
+  };
+  
+  const handleBusinessNameToggle = () => {
+    setBusinessName((prev) => ({
+      ...prev,
+      visibility: !prev.visibility,
+    }));
+  }
 
   type NavbarItem = {
     href: string;
@@ -190,8 +210,8 @@ export default function Navbar() {
     if (editingField === "phone") {
       const rawText = newValue.replace(/<[^>]+>/g, ""); // strip HTML
       setPhone(rawText);
-    } else if (editingField === "companyName") {
-      setCompanyName(newValue);
+    } else if (editingField === "businessName") {
+      setBusinessName({ ...businessName, title: newValue });
     }
     setIsModalOpen(false);
   }
@@ -201,15 +221,8 @@ export default function Navbar() {
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
     setLogoSize(navbarData.logoSize);
-    setCompanyName(navbarData.companyName ?? "Title");
-    setIsCompanyName(navbarData.isCompanyName);
-    // let navItems = navbarData.navbarItems ?? [];
-    // navbarItems.forEach((nav, idx) => {
-    //   const indx = navItems.findIndex((n: any) => n.href == nav.href);
-    //   if (indx < 0) {
-    //     navItems.push(nav);
-    //   }
-    // });
+    setBusinessName(navbarData.businessName ?? {});
+    console.log(businessName);
     setNavbarItems(navbarData.navbarItems ?? []);
     let delItems = navbarData.deletedItems ?? [];
     deletedItems.forEach((nav, idx) => {
@@ -230,8 +243,7 @@ export default function Navbar() {
       layout,
       logo,
       logoSize,
-      companyName,
-      isCompanyName,
+      businessName,
       navbarItems,
       deletedItems,
       callUs,
@@ -240,8 +252,7 @@ export default function Navbar() {
     layout,
     logo,
     logoSize,
-    companyName,
-    isCompanyName,
+    businessName,
     navbarItems,
     deletedItems,
     callUs,
@@ -505,36 +516,52 @@ export default function Navbar() {
 
             {/* ================= Desktop Navbar ================= */}
             <div className="lg:flex hidden items-center justify-between">
-              <div className="relative group cursor-pointer">
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={150}
-                  height={60}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                  onClick={() => setIsImageModalOpen(true)}
-                />
-                {/* Hover overlay */}
-                <div
-                  className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
-                  onClick={() => setIsImageModalOpen(true)}
-                >
-                  <img
-                    src="/images/upload-icon.png"
-                    alt="Upload"
-                    className="w-10"
+              <div className="flex items-center justify-center gap-3">
+                <div className="relative group cursor-pointer">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={150}
+                    height={60}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
+                    onClick={() => setIsImageModalOpen(true)}
                   />
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
                 </div>
+                {businessName.visibility && (
+                  <div className="relative group">
+                    <p
+                      className="text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("businessName")}
+                      dangerouslySetInnerHTML={{ __html: businessName.title }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("businessName")}
+                    />
+                  </div>
+                )}
               </div>
 
               <ul className="flex gap-5">
@@ -802,36 +829,52 @@ export default function Navbar() {
               }}
             >
               {/* Logo left */}
-              <div className="relative group cursor-pointer">
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  width={150}
-                  height={60}
-                  className={`
-                    ${
-                      logoSize === 2
-                        ? "w-24"
-                        : logoSize === 4
-                        ? "w-28"
-                        : logoSize === 6
-                        ? "w-32"
-                        : "w-20"
-                    } 
-                  object-contain`}
-                  onClick={() => setIsImageModalOpen(true)}
-                />
-                {/* Hover overlay */}
-                <div
-                  className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
-                  onClick={() => setIsImageModalOpen(true)}
-                >
-                  <img
-                    src="/images/upload-icon.png"
-                    alt="Upload"
-                    className="w-10"
+              <div className="flex items-center justify-center gap-4">
+                <div className="relative group cursor-pointer">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    width={150}
+                    height={60}
+                    className={`
+                      ${
+                        logoSize === 2
+                          ? "w-24"
+                          : logoSize === 4
+                          ? "w-28"
+                          : logoSize === 6
+                          ? "w-32"
+                          : "w-20"
+                      } 
+                    object-contain`}
+                    onClick={() => setIsImageModalOpen(true)}
                   />
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
+                    onClick={() => setIsImageModalOpen(true)}
+                  >
+                    <img
+                      src="/images/upload-icon.png"
+                      alt="Upload"
+                      className="w-10"
+                    />
+                  </div>
                 </div>
+                {businessName.visibility && (
+                  <div className="relative group">
+                    <p
+                      className="text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("businessName")}
+                      dangerouslySetInnerHTML={{ __html: businessName.title }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("businessName")}
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Centered nav links */}
@@ -1076,19 +1119,19 @@ export default function Navbar() {
                   <div className="pt-5 flex items-center justify-center gap-3">
                     <div className="relative group">
                       <p
-                        className={`${!isCompanyName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
-                        onClick={() => isCompanyName && handleEditClick("companyName")}
-                        dangerouslySetInnerHTML={{ __html: companyName }}
+                        className={`${!isbusinessName && "line-through text-gray-400"} text-2xl lg:text-3xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
+                        onClick={() => isbusinessName && handleEditClick("businessName")}
+                        dangerouslySetInnerHTML={{ __html: businessName }}
                       />
                       <SquarePen
                         size={24}
                         className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                        onClick={() => handleEditClick("companyName")}
+                        onClick={() => handleEditClick("businessName")}
                       />
                     </div>
                     <div
                       className="flex items-center justify-center cursor-pointer bg-red-500 p-1 rounded-md text-white"
-                      onClick={() => setIsCompanyName(!isCompanyName)}
+                      onClick={() => setIsbusinessName(!isbusinessName)}
                     >
                       <Trash2 size={16} />
                     </div>
@@ -1148,24 +1191,20 @@ export default function Navbar() {
                     />
                   </div>
                 </div>
-                {/* <div className="relative group">
-                  <p
-                    className={`${!isCompanyName && "line-through text-gray-400"} text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white`}
-                    onClick={() => isCompanyName && handleEditClick("companyName")}
-                    dangerouslySetInnerHTML={{ __html: companyName }}
-                  />
-                  <SquarePen
-                    size={24}
-                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
-                    onClick={() => handleEditClick("companyName")}
-                  />
-                </div>
-                <div
-                  className="flex items-center justify-center cursor-pointer"
-                  onClick={() => setIsCompanyName(!isCompanyName)}
-                >
-                  <Trash2 size={16} />
-                </div> */}
+                {businessName.visibility && (
+                  <div className="relative group">
+                    <p
+                      className="text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("businessName")}
+                      dangerouslySetInnerHTML={{ __html: businessName.title }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("businessName")}
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Centered nav links */}
@@ -1466,6 +1505,20 @@ export default function Navbar() {
                     />
                   </div>
                 </div>
+                {businessName.visibility && (
+                  <div className="relative group">
+                    <p
+                      className="text-xl lg:text-2xl font-bold uppercase border border-transparent hover:border-dashed group-hover:border-white"
+                      onClick={() => handleEditClick("businessName")}
+                      dangerouslySetInnerHTML={{ __html: businessName.title }}
+                    />
+                    <SquarePen
+                      size={24}
+                      className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                      onClick={() => handleEditClick("businessName")}
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Centered nav links */}
@@ -1678,18 +1731,66 @@ export default function Navbar() {
             </div>
           )}
 
+          <div className="px-5">
+            <div className="flex flex-col gap-3 p-3 rounded-xl shadow-sm w-full max-w-md border border-gray-400">
+              <div className="flex items-center justify-between w-full">
+                <span className="font-semibold text-gray-800">Enable Call Us</span>
+                <button
+                  onClick={handleCallUsToggle}
+                  className={`w-12 h-7 rounded-full transition-colors duration-300 ${
+                    callUs.visibility ? "bg-fuviiblue" : "bg-gray-400"
+                  }`}
+                >
+                  <div
+                    className={`h-5 w-5 bg-white rounded-full transition-transform duration-300 transform ${
+                      callUs.visibility ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-600">Title</label>
+                <input
+                  type="text"
+                  value={tempTitle}
+                  onChange={(e) => setTempTitle(e.target.value)}
+                  className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuviiblue"
+                  placeholder="Enter title (e.g., Call Us)"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-600">Phone Number</label>
+                <input
+                  type="text"
+                  value={tempNumber}
+                  onChange={(e) => setTempNumber(e.target.value)}
+                  className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuviiblue"
+                  placeholder="Enter phone number"
+                />
+              </div>
+              <div className="w-full flex justify-end mt-2">
+                <button
+                  onClick={handleCallUsSave}
+                  className="bg-fuviiblue hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition-colors"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+          
           <div className="px-5 flex items-center justify-between w-full gap-1 mt-3">
-            <span className="font-semibold">Enable Call Us</span>
+            <span className="font-semibold">Show Business Name</span>
             <div className="flex items-center gap-2 mt-2">
               <button
-                onClick={handleToggle}
+                onClick={handleBusinessNameToggle}
                 className={`w-12 h-7 rounded-full transition-colors duration-300 ${
-                  callUs.visibility ? "bg-fuviiblue" : "bg-gray-400"
+                  businessName.visibility ? "bg-fuviiblue" : "bg-gray-400"
                 }`}
               >
                 <div
                   className={`h-5 w-5 bg-white rounded-full transition-transform duration-300 transform ${
-                    callUs.visibility ? "translate-x-6" : "translate-x-1"
+                    businessName.visibility ? "translate-x-6" : "translate-x-1"
                   }`}
                 />
               </button>
@@ -1822,8 +1923,8 @@ export default function Navbar() {
         value={
           editingField === "phone"
             ? phone
-            : editingField === "companyName"
-            ? companyName
+            : editingField === "businessName"
+            ? businessName.title
             : ""
         }
       />
