@@ -269,7 +269,7 @@ export default function Referral({
   }, [layout, header, subHeader, image, images, buttons, referralLink]);
 
   return (
-    <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>
+    <div className="relative px-5 pt-15 mt-5" style={{ color: theme["--text"] }}>
       
       <div className="relative container mx-auto pb-5">
         <div className="absolute right-0 bg-fuviiblue flex flex-col">
@@ -281,16 +281,16 @@ export default function Referral({
                 tooltip: "Regenerate new design",
                 onClick: regenerate,
               },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add a new Section / Page",
-                onClick: () => openModalButton("referral"),
-              },
-              {
-                icon: <WandSparkles size={15} />,
-                tooltip: "Edit content with Ai",
-                onClick: () => setShowEditWithAI(true),
-              },
+              // {
+              //   icon: <Plus size={15} />,
+              //   tooltip: "Add a new Section / Page",
+              //   onClick: () => openModalButton("referral"),
+              // },
+              // {
+              //   icon: <WandSparkles size={15} />,
+              //   tooltip: "Edit content with Ai",
+              //   onClick: () => setShowEditWithAI(true),
+              // },
               {
                 icon: <ArrowUp size={15} />,
                 tooltip: "Move Up",
@@ -318,6 +318,27 @@ export default function Referral({
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
+        <div className="flex items-center justify-center w-full">
+          <div className="bg-fuviiblue text-white rounded-md flex items-center">
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-l-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              onClick={() => openModalButton("referral")}
+            >
+              <Plus size={16} />
+              <p>Add Section</p>
+            </button>
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-r-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              onClick={() => setShowEditWithAI(true)}
+            >
+              <WandSparkles size={16} />
+              <p>Edit With Ai</p>
+            </button>
           </div>
         </div>
       </div>

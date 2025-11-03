@@ -281,9 +281,9 @@ export default function Testimonials({
   }, [headline, layout, testimonialsData, buttons]);
 
   return (
-    <div className="relative container mx-auto my-10 px-4">
+    <div className="relative container mx-auto my-10 mt-5 px-4">
       
-      <div className="relative container mx-auto pb-5">
+      <div className="relative container mx-auto pb-5 pt-15">
         <div className="absolute right-0 bg-fuviiblue flex flex-col">
           <p className="text-white font-medium px-2 pt-1 text-sm">Manage Testimonials</p>
           <div className="flex rounded z-30">
@@ -330,6 +330,27 @@ export default function Testimonials({
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
+        <div className="flex items-center justify-center w-full">
+          <div className="bg-fuviiblue text-white rounded-md flex items-center">
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-l-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              onClick={() => openModalButton("testimonials")}
+            >
+              <Plus size={16} />
+              <p>Add Section</p>
+            </button>
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-r-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              // onClick={() => setShowEditWithAI(true)}
+            >
+              <WandSparkles size={16} />
+              <p>Edit With Ai</p>
+            </button>
           </div>
         </div>
       </div>

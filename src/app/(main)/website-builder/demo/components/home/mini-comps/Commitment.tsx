@@ -167,7 +167,7 @@ export default function Commitment({
   }, [layout, header, subHeader, image, images, buttons]);
 
   return (
-    <div className="text-[var(--text)] px-5 pt-15">
+    <div className="relative text-[var(--text)] px-5 pt-15 mt-5">
       
       <div className="relative container mx-auto pb-5">
         <div className="absolute right-0 bg-fuviiblue flex flex-col">
@@ -179,16 +179,15 @@ export default function Commitment({
                 tooltip: "Regenerate new design",
                 onClick: regenerate,
               },
-              {
-                icon: <Plus size={15} />,
-                tooltip: "Add a new Section / Page",
-                onClick: () => openModalButton("commitment"),
-              },
-              {
-                icon: <WandSparkles size={15} />,
-                tooltip: "Edit content with Ai",
-                onClick: () => console.log("This button is for Ai"),
-              },
+              // {
+              //   icon: <Plus size={15} />,
+              //   tooltip: "Add a new Section / Page",
+              //   onClick: () => openModalButton("commitment"),
+              // },
+              // {
+              //   icon: <WandSparkles size={15} />,
+              //   tooltip: "Edit content with Ai",
+              // },
               {
                 icon: <ArrowUp size={15} />,
                 tooltip: "Move Up",
@@ -216,6 +215,27 @@ export default function Commitment({
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
+        <div className="flex items-center justify-center w-full">
+          <div className="bg-fuviiblue text-white rounded-md flex items-center">
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-l-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              onClick={() => openModalButton("commitment")}
+            >
+              <Plus size={16} />
+              <p>Add Section</p>
+            </button>
+            <button
+              className="flex items-center hover:bg-blue-700 hover:rounded-r-md md:px-4 py-2 gap-1 text-sm md:text-base"
+              // onClick={() => setShowEditWithAI(true)}
+            >
+              <WandSparkles size={16} />
+              <p>Edit With Ai</p>
+            </button>
           </div>
         </div>
       </div>
