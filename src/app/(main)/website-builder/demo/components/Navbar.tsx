@@ -14,7 +14,6 @@ import {
   RotateCw,
   Phone,
   Settings,
-  Trash,
 } from "lucide-react";
 import Image from "next/image";
 import EditModal from "./ui/EditModal";
@@ -71,11 +70,19 @@ export default function Navbar() {
     setNavbarEdit(false)
   };
   
+  const [tempBusinessName, setTempBusinessName] = useState(businessName.title);
   const handleBusinessNameToggle = () => {
     setBusinessName((prev) => ({
       ...prev,
       visibility: !prev.visibility,
     }));
+  }
+  const handleBusinessNameSave = () => {
+    setBusinessName((prev) => ({
+      ...prev,
+      title: tempBusinessName,
+    }));
+    setNavbarEdit(false)
   }
 
   type NavbarItem = {
@@ -1779,23 +1786,53 @@ export default function Navbar() {
             </div>
           </div>
           
-          <div className="px-5 flex items-center justify-between w-full gap-1 mt-3">
-            <span className="font-semibold">Show Business Name</span>
-            <div className="flex items-center gap-2 mt-2">
-              <button
-                onClick={handleBusinessNameToggle}
-                className={`w-12 h-7 rounded-full transition-colors duration-300 ${
-                  businessName.visibility ? "bg-fuviiblue" : "bg-gray-400"
-                }`}
-              >
-                <div
-                  className={`h-5 w-5 bg-white rounded-full transition-transform duration-300 transform ${
-                    businessName.visibility ? "translate-x-6" : "translate-x-1"
-                  }`}
+          <div className="px-5 mt-6">
+            <div className="flex flex-col gap-3 p-3 rounded-xl shadow-sm w-full max-w-md border border-gray-400">
+              <div className="flex items-center justify-between w-full gap-1 mt-3">
+                <span className="font-semibold">Show Business Name</span>
+                <div className="flex items-center gap-2 mt-2">
+                  <button
+                    onClick={handleBusinessNameToggle}
+                    className={`w-12 h-7 rounded-full transition-colors duration-300 ${
+                      businessName.visibility ? "bg-fuviiblue" : "bg-gray-400"
+                    }`}
+                  >
+                    <div
+                      className={`h-5 w-5 bg-white rounded-full transition-transform duration-300 transform ${
+                        businessName.visibility ? "translate-x-6" : "translate-x-1"
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-600">Title</label>
+                <input
+                  type="text"
+                  value={tempBusinessName}
+                  onChange={(e) => setTempBusinessName(e.target.value)}
+                  className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuviiblue"
+                  placeholder="Enter title (e.g., Call Us)"
                 />
-              </button>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-600">Logo</label>
+                <div
+                  className="p-2 border border-gray-400 rounded-2xl cursor-pointer"
+                  onClick={() => setIsImageModalOpen(true)}
+                >Upload logo..</div>
+              </div>
+              <div className="w-full flex justify-end mt-2">
+                <button
+                  onClick={handleBusinessNameSave}
+                  className="bg-fuviiblue hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition-colors"
+                >
+                  Save
+                </button>
+              </div>
             </div>
           </div>
+
         </div>
       </>
 
