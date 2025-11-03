@@ -1623,6 +1623,29 @@ export default function Navbar() {
             </button>
           </div>
 
+          <div className="px-5 mt-6">
+            <div className="flex flex-col gap-3 p-3 rounded-xl shadow-sm w-full max-w-md border border-gray-400">
+              <div className="flex items-center justify-between w-full gap-1 mt-3">
+                <span className="font-semibold">Change Business Logo</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-600">Logo</label>
+                <div
+                  className="p-2 border border-gray-400 rounded-2xl cursor-pointer text-sm"
+                  onClick={() => setIsImageModalOpen(true)}
+                >Upload logo..</div>
+              </div>
+              <div className="w-full flex justify-end mt-2">
+                <button
+                  onClick={handleBusinessNameSave}
+                  className="bg-fuviiblue hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition-colors"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div className="flex flex-col gap-2 p-5">
             {navbarItems.map((item, index) => (
               <div
@@ -1814,13 +1837,6 @@ export default function Navbar() {
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuviiblue"
                   placeholder="Enter title (e.g., Call Us)"
                 />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-medium text-gray-600">Logo</label>
-                <div
-                  className="p-2 border border-gray-400 rounded-2xl cursor-pointer"
-                  onClick={() => setIsImageModalOpen(true)}
-                >Upload logo..</div>
               </div>
               <div className="w-full flex justify-end mt-2">
                 <button
