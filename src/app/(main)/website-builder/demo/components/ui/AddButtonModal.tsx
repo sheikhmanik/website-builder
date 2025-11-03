@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3, CalendarClock, UserPlus } from "lucide-react";
 import { Comp } from "../home/Homepage";
 

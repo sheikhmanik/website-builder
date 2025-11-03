@@ -38,6 +38,8 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
+  const [isCallUsModalOpen, setIsCallUsModalOpen] = useState(false);
+
   const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [phone, setPhone] = useState("+1234567890");
@@ -47,7 +49,14 @@ export default function Navbar() {
   const [callUs, setCallUs] = useState({
     title: "Call Us",
     number: "+1234567890",
+    visibility: true,
   });
+  const handleToggle = () => {
+    setCallUs((prev) => ({
+      ...prev,
+      visibility: !prev.visibility,
+    }));
+  };
 
   type NavbarItem = {
     href: string;
@@ -362,16 +371,19 @@ export default function Navbar() {
               </div>
               <div className="flex items-center gap-3">
                 {/* Call Button */}
-                <button
-                  className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg shadow-md transition border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                  <span className="font-semibold">{callUs.title}</span>
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg shadow-md transition border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                    <span className="font-semibold">{callUs.title}</span>
+                  </button>
+                )}
 
                 {/* Mobile Menu Toggle */}
                 <button
@@ -549,17 +561,21 @@ export default function Navbar() {
               </ul>
 
               <div className="flex items-center justify-center gap-2">
+                
                 {/* Call Button */}
-                <button
-                  className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                  <span className="font-semibold">{callUs.title}</span>
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                    <span className="font-semibold">{callUs.title}</span>
+                  </button>
+                )}
 
                 {/* Controls */}
                 <div className="flex items-center justify-center">
@@ -681,15 +697,18 @@ export default function Navbar() {
                 </div>
 
                 {/* Call button on right */}
-                <button
-                  className="p-2 shadow-lg transition border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="p-2 shadow-lg transition border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                  </button>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -842,16 +861,19 @@ export default function Navbar() {
               {/* Right controls */}
               <div className="flex items-center gap-3">
                 {/* Call button */}
-                <button
-                  className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </button>
+                )}
 
                 {/* Controls */}
                 <div className="bg-fuviiblue flex">
@@ -970,15 +992,18 @@ export default function Navbar() {
                 </div>
 
                 {/* Call button on right */}
-                <button
-                  className="p-2 rounded-full shadow-lg transition border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="p-2 rounded-full shadow-lg transition border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                  </button>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -1169,17 +1194,21 @@ export default function Navbar() {
 
               {/* Right controls */}
               <div className="flex items-center gap-3">
+                
                 {/* Call button */}
-                <button
-                  className="flex items-center gap-2 px-3 py-2 rounded-full shadow-md transition font-semibold border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="flex items-center gap-2 px-3 py-2 rounded-full shadow-md transition font-semibold border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </button>
+                )}
 
                 {/* Controls */}
                 <div className="bg-fuviiblue flex">
@@ -1300,15 +1329,18 @@ export default function Navbar() {
                 </div>
 
                 {/* Call button on right */}
-                <button
-                  className="p-2 rounded-full shadow-lg transition border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="p-2 rounded-full shadow-lg transition border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                  </button>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -1463,17 +1495,21 @@ export default function Navbar() {
 
               {/* Right controls */}
               <div className="flex items-center gap-3">
+                
                 {/* Call button */}
-                <button
-                  className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold border"
-                  style={{
-                    backgroundColor: theme["--button-bg"],
-                    color: theme["--button-text"],
-                  }}
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </button>
+                {callUs.visibility && (
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 rounded-full shadow-md transition font-semibold border"
+                    style={{
+                      backgroundColor: theme["--button-bg"],
+                      color: theme["--button-text"],
+                    }}
+                    onClick={() => setIsCallUsModalOpen(true)}
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </button>
+                )}
 
                 {/* Controls */}
                 <div className="bg-fuviiblue flex">
@@ -1516,7 +1552,7 @@ export default function Navbar() {
           onClick={() => setNavbarEdit(false)}
         />
         <div
-          className={`fixed top-0 right-0 h-full overflow-y-auto bg-white shadow-xl transform transition-transform duration-300 ease-in-out z-50 w-64 sm:w-96 rounded-l-xl ${
+          className={`fixed top-0 right-0 h-full overflow-y-auto bg-white shadow-xl transform transition-transform duration-300 ease-in-out z-50 w-64 sm:w-96 rounded-l-xl pb-10 ${
             navbarEdit ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -1642,15 +1678,22 @@ export default function Navbar() {
             </div>
           )}
 
-          <div className="px-5 flex flex-col gap-1 mt-3">
-            <span className="font-semibold">Phone Number:</span>
-            <input
-              type="text"
-              value={callUs?.number}
-              onChange={(e) => setCallUs({ ...callUs, number: e.target.value })}
-              className="w-full border px-3 py-2 rounded mb-3"
-              placeholder="Phone Number"
-            />
+          <div className="px-5 flex items-center justify-between w-full gap-1 mt-3">
+            <span className="font-semibold">Enable Call Us</span>
+            <div className="flex items-center gap-2 mt-2">
+              <button
+                onClick={handleToggle}
+                className={`w-12 h-7 rounded-full transition-colors duration-300 ${
+                  callUs.visibility ? "bg-fuviiblue" : "bg-gray-400"
+                }`}
+              >
+                <div
+                  className={`h-5 w-5 bg-white rounded-full transition-transform duration-300 transform ${
+                    callUs.visibility ? "translate-x-6" : "translate-x-1"
+                  }`}
+                />
+              </button>
+            </div>
           </div>
         </div>
       </>
@@ -1712,6 +1755,61 @@ export default function Navbar() {
               >
                 Apply This Theme
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isCallUsModalOpen && (
+        <div className="flex flex-col gap-7">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="bg-white p-10 rounded-xl shadow-2xl w-80 sm:w-96 max-h-[80vh] overflow-hidden transition-transform transform">
+              <h2 className="text-lg font-semibold mb-4 text-center">
+                Edit Call Us Button
+              </h2>
+
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="font-semibold">Button Title:</label>
+                  <input
+                    type="text"
+                    value={callUs.title}
+                    onChange={(e) =>
+                      setCallUs({ ...callUs, title: e.target.value })
+                    }
+                    className="w-full border px-3 py-2 rounded"
+                    placeholder="Enter button title"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="font-semibold">Phone Number:</label>
+                  <input
+                    type="text"
+                    value={callUs.number}
+                    onChange={(e) =>
+                      setCallUs({ ...callUs, number: e.target.value })
+                    }
+                    className="w-full border px-3 py-2 rounded"
+                    placeholder="Enter phone number"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 mt-6">
+                <button
+                  onClick={() => setIsCallUsModalOpen(false)}
+                  className="px-3 py-2 rounded-md text-sm font-semibold bg-gray-300 hover:bg-gray-400 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => setIsCallUsModalOpen(false)}
+                  className="px-3 py-2 rounded-md text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                >
+                  Save
+                </button>
+              </div>
             </div>
           </div>
         </div>

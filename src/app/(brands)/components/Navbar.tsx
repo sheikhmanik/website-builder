@@ -55,6 +55,7 @@ export default function Navbar(payload: { slug: string }) {
     callUs: {
       title: "Call Us",
       number: "+1234567890",
+      visibility: true,
     },
   };
 
@@ -124,14 +125,17 @@ export default function Navbar(payload: { slug: string }) {
                 />
               </Link>
               <div className="flex items-center gap-3">
+                
                 {/* Call Button */}
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg border shadow-md transition bg-[var(--button-bg)] text-[var(--button-text)] "
-                >
-                  <Phone size={18} />
-                  <span className="font-semibold">{callUs.title}</span>
-                </a>
+                {callUs.visibility && (
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="flex items-center justify-center px-3 py-2 gap-1 rounded-lg border shadow-md transition bg-[var(--button-bg)] text-[var(--button-text)] "
+                  >
+                    <Phone size={18} />
+                    <span className="font-semibold">{callUs.title}</span>
+                  </a>
+                )}
 
                 {/* Mobile Menu Toggle */}
                 <button
@@ -299,16 +303,18 @@ export default function Navbar(payload: { slug: string }) {
                 )}
               </ul>
 
-              <div className="flex items-center justify-center gap-2 border">
-                {/* Call Button */}
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="flex items-center px-4 py-2 gap-2 rounded-lg shadow-md transition bg-[var(--button-bg)] text-[var(--button-text)] "
-                >
-                  <Phone size={18} />
-                  <span className="font-semibold">{callUs.title}</span>
-                </a>
-              </div>
+              {/* Call Button */}
+              {callUs.visibility && (
+                <div className="flex items-center justify-center gap-2 border">
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="flex items-center px-4 py-2 gap-2 rounded-lg shadow-md transition bg-[var(--button-bg)] text-[var(--button-text)] "
+                  >
+                    <Phone size={18} />
+                    <span className="font-semibold">{callUs.title}</span>
+                  </a>
+                </div>
+              )}
             </div>
           </nav>
         </header>
@@ -350,12 +356,14 @@ export default function Navbar(payload: { slug: string }) {
                 </Link>
 
                 {/* Call button on right */}
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="hover:bg-green-600 p-2 shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
-                >
-                  <Phone size={18} />
-                </a>
+                {callUs.visibility && (
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="hover:bg-green-600 p-2 shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
+                  >
+                    <Phone size={18} />
+                  </a>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -518,15 +526,17 @@ export default function Navbar(payload: { slug: string }) {
               </ul>
 
               {/* Call button */}
-              <div className="flex items-center gap-3 border">
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </a>
-              </div>
+              {callUs.visibility && (
+                <div className="flex items-center gap-3 border">
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="flex items-center gap-2 px-4 py-2 shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </a>
+                </div>
+              )}
             </div>
           </nav>
         </header>
@@ -568,12 +578,14 @@ export default function Navbar(payload: { slug: string }) {
                 </Link>
 
                 {/* Call button on right */}
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="hover:bg-green-600 p-2 rounded-full shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
-                >
-                  <Phone size={18} />
-                </a>
+                {callUs.visibility && (
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="hover:bg-green-600 p-2 rounded-full shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
+                  >
+                    <Phone size={18} />
+                  </a>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -745,15 +757,17 @@ export default function Navbar(payload: { slug: string }) {
               </ul>
 
               {/* Call button */}
-              <div className="flex items-center gap-3">
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="flex items-center gap-2 px-3 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </a>
-              </div>
+              {callUs.visibility && (
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="flex items-center gap-2 px-3 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </a>
+                </div>
+              )}
             </div>
           </nav>
         </header>
@@ -799,12 +813,14 @@ export default function Navbar(payload: { slug: string }) {
                 </Link>
 
                 {/* Call button on right */}
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="hover:bg-green-600 p-2 rounded-full shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
-                >
-                  <Phone size={18} />
-                </a>
+                {callUs.visibility && (
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="hover:bg-green-600 p-2 rounded-full shadow-lg transition bg-[var(--button-bg)] text-[var(--button-text)] border"
+                  >
+                    <Phone size={18} />
+                  </a>
+                )}
               </div>
               <div
                 className={`fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-sm lg:hidden transition-all duration-500 ease-in-out ${
@@ -977,15 +993,17 @@ export default function Navbar(payload: { slug: string }) {
               </ul>
 
               {/* Call button */}
-              <div className="flex items-center gap-3">
-                <a
-                  href={`tel:${callUs.number}`}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
-                >
-                  <Phone size={18} />
-                  <span>{callUs.title}</span>
-                </a>
-              </div>
+              {callUs.visibility && (
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`tel:${callUs.number}`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-full border shadow-md transition font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
+                  >
+                    <Phone size={18} />
+                    <span>{callUs.title}</span>
+                  </a>
+                </div>
+              )}
             </div>
           </nav>
         </header>
