@@ -7,6 +7,7 @@ type CustomButton = {
   bgColor: string;
   textColor: string;
   url: string;
+  buttonStyle: "filled" | "bordered";
 };
 
 type Props = {
@@ -33,7 +34,7 @@ export default function EditButtonModal({
 
   return (
     <div className="fixed inset-0 bg-black flex items-center justify-center z-50">
-      <div className="bg-white text-black rounded-lg shadow-lg p-6 w-96">
+      <div className="bg-white text-black rounded-lg shadow-lg p-6 w-96 max-h-[600px] overflow-y-auto">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold mb-4">Edit Button</h2>
           <button className="cursor-pointer" onClick={() => setIsOpen(false)}><X/></button>
@@ -104,6 +105,26 @@ export default function EditButtonModal({
               className="p-2 border rounded"
               placeholder="Button URL"
             />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <p className="font-semibold">Button Style:</p>
+            <select
+              value={button.buttonStyle}
+              onChange={(e) =>
+                setButtons((prev) =>
+                  prev.map((b) =>
+                    b.id === button.id
+                      ? { ...b, buttonStyle: e.target.value as "filled" | "bordered" }
+                      : b
+                  )
+                )
+              }
+              className="p-2 border rounded"
+            >
+              <option value="filled">Filled</option>
+              <option value="bordered">Bordered</option>
+            </select>
           </div>
         </div>
 

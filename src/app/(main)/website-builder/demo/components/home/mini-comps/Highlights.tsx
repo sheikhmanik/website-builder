@@ -36,6 +36,7 @@ type CustomButton = {
   bgColor: string;
   textColor: string;
   url: string;
+  buttonStyle: "filled" | "bordered";
 };
 
 export default function Highlights({
@@ -143,8 +144,9 @@ export default function Highlights({
       id,
       text: "New Button",
       bgColor: "#3B82F6", // default blue background
-      textColor: "#FFFFFF", // default white text
+      textColor: "#000000", // default white text
       url: "#",
+      buttonStyle: "filled",
     };
     setButtons((prevButtons) => [...prevButtons, newButton]);
   }
@@ -562,10 +564,11 @@ export default function Highlights({
             <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
               <a
                 style={{
-                  backgroundColor: button.bgColor,
+                  backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
                   color: button.textColor,
+                  border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
                 }}
-                className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+                className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                 onClick={() => {
                   setIsButtonModification(true);
                   setEditingButtonId(button.id);

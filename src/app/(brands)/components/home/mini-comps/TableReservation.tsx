@@ -13,6 +13,7 @@ type CustomButton = {
   bgColor: string;
   textColor: string;
   url: string;
+  buttonStyle: "filled" | "bordered";
 };
 
 export default function TableReservation() {
@@ -214,10 +215,11 @@ export default function TableReservation() {
           <div key={button.id} className={`${secondaryFont.className} relative`}>
             <a
               style={{
-                backgroundColor: button.bgColor,
+                backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
                 color: button.textColor,
+                border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
               }}
-              className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
+              className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
               href={
                 button.url.startsWith("http://") ||
                 button.url.startsWith("https://")

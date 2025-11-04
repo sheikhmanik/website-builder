@@ -10,6 +10,7 @@ type CustomButton = {
   bgColor: string;
   textColor: string;
   url: string;
+  buttonStyle: "filled" | "bordered";
 };
 
 export default function LayoutNine() {
@@ -79,8 +80,9 @@ export default function LayoutNine() {
             <div key={button.id}>
               <a
                 style={{
-                  backgroundColor: button.bgColor,
+                  backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
                   color: button.textColor,
+                  border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
                 }}
                 className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                 href={
