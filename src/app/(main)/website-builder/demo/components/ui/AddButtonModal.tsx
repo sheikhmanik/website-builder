@@ -59,7 +59,7 @@ export default function AddButtonModal({
 
         <div className="flex items-center justify-between">
           <p className="text-xl font-semibold text-gray-800 text-center flex items-center justify-center rounded-l-md">
-            Add Section
+            Add a New Page/Section
           </p>
           <button
             onClick={onClose}
@@ -77,10 +77,16 @@ export default function AddButtonModal({
             By Name
           </button>
           <button
-            className={`${addSection === "layout" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer rounded-r-md`}
+            className={`${addSection === "layout" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer`}
             onClick={() => {setAddSection("layout"); setSelectedName(null)}}
           >
             By Layout
+          </button>
+          <button
+            className={`${addSection === "page" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer rounded-r-md`}
+            onClick={() => {setAddSection("layout"); setSelectedName(null)}}
+          >
+            + Pages
           </button>
         </div>
 

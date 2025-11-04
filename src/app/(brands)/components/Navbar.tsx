@@ -16,7 +16,7 @@ export default function Navbar(payload: { slug: string }) {
     logoSize: 0,
     businessName: {
       title: "Business Name",
-      visibility: true,
+      visibility: false,
     },
     navbarItems: [
       { href: "/", label: "Home", title: "", description: "", keywords: "" },

@@ -44,7 +44,7 @@ export default function Navbar() {
   const [phone, setPhone] = useState("+1234567890");
   const [businessName, setBusinessName] = useState({
     title: "Business Name",
-    visibility: true,
+    visibility: false,
   });
   const [layout, setLayout] = useState<number>(4);
   const [callUs, setCallUs] = useState({
