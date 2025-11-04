@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import AddItemButton from "../../ui/AddItemButton";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";

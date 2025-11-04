@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { SectionProps } from "../Homepage";
 import axios from "axios";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";

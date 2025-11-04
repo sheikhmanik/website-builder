@@ -13,7 +13,7 @@ import {
   Upload,
   WandSparkles,
 } from "lucide-react";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";

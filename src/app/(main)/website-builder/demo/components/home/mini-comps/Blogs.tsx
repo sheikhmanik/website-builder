@@ -16,7 +16,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import Image from "next/image";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
 import AddItemButton from "../../ui/AddItemButton";
 import ImageBoard from "../../ui/ImageBoard";

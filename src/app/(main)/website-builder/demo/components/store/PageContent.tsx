@@ -125,7 +125,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       if (navbarInfo) { setNavbarData(navbarInfo) }
       console.log(navbarInfo);
       
-      const footer = res.data.find((section: any) => section.sectionName === "footer");
+      const footer = res.data?.find((section: any) => section.sectionName === "footer");
       const footerInfo = footer?.data?.footerData;
       if (footerInfo) { setFooterData(footerInfo) }
 

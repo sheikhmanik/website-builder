@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import Maps from "./address.json";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import { usePageContent } from "../store/PageContent";
 import { mapMetadata } from "../metadata/map";
 import { useFont, availableFonts } from "../store/FontContext";

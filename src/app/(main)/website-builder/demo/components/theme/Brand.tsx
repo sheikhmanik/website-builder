@@ -1,7 +1,7 @@
 "use client";
 
 import { ALargeSmall } from "lucide-react";
-import { useTheme } from "./ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import { useEffect, useState } from "react";
 import { ChromePicker, ColorResult } from "react-color";
 import { createPortal } from "react-dom";

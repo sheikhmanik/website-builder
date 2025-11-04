@@ -2,7 +2,7 @@
 
 import Hero from "./Hero";
 import PhotoGallery from "./PhotoGallery";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 
 export default function Gallery() {
 

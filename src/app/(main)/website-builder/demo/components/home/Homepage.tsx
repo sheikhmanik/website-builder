@@ -2,7 +2,7 @@
 
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import Highlights from "./mini-comps/Highlights";
 import FAQ from "./mini-comps/FAQ";
 import HomepageGallery from "./mini-comps/Gallery";
@@ -271,6 +271,18 @@ export default function Homepage() {
   if (!homepageDataFetched || !ready) {
     return null;
   }
+
+  (async function fetchDBData() {
+    const slug = window.localStorage.getItem("website_slug");
+    const res = await axios.post(
+      "https://api.fuvii.com/website/draft/get",
+      { slug },
+      {
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+    console.log("Complete dataset: ", res.data);
+  })();
 
   return (
     <div

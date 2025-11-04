@@ -14,7 +14,7 @@ import {
   Trash,
   WandSparkles,
 } from "lucide-react";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
 import { usePageContent } from "../../store/PageContent";

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import axios from "axios";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { contactMetadata } from "../metadata/contact";

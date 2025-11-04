@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import axios from "axios";
-import { useTheme } from "./theme/ThemeContext";
+import { useTheme } from "./store/ThemeContext";
 import { usePageContent } from "./store/PageContent";
 import { useFont, availableFonts } from "./store/FontContext";
 

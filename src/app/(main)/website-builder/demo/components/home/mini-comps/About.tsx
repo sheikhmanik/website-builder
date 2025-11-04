@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import EditModal from "../../ui/EditModal";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import CustomButton from "../../ui/CustomButton";

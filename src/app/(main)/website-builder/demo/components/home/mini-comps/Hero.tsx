@@ -27,7 +27,7 @@ type CustomButton = {
 
 import { homepageMetadata } from "../../metadata/homepage";
 import { useFont, availableFonts } from "../../store/FontContext";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 
 export default function Hero({ openModalButton }: { openModalButton: () => void; }) {

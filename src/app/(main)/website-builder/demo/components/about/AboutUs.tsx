@@ -14,7 +14,7 @@ import {
   Trash,
 } from "lucide-react";
 import axios from "axios";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { aboutUsMetadata } from "../metadata/about";

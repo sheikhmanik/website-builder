@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useTheme } from "./theme/ThemeContext";
+import { useTheme } from "./store/ThemeContext";
 import {
   Menu,
   SquarePen,

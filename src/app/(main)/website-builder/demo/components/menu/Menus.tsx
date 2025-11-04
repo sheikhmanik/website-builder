@@ -12,7 +12,7 @@ import EditModal from "../ui/EditModal";
 import menu from "./menu.json";
 import axios from "axios";
 import AddItemButton from "../ui/AddItemButton";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { menuMetadata } from "../metadata/menu";

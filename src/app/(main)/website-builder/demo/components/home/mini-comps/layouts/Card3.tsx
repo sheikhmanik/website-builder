@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useTheme } from "../../../theme/ThemeContext";
+import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
   ArrowUp,

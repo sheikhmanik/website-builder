@@ -15,7 +15,7 @@ import {
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
 import ImageBoard from "../../ui/ImageBoard";
 import EditButtonModal from "../../ui/EditButtonModal";

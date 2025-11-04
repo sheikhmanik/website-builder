@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import Hero from "./Hero";
 import Reviews from "./Reviews";
 import Testimonials from "./Testimonials";

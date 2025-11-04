@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { debounce } from "lodash";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import EditModal from "../ui/EditModal";
 import AddItemButton from "../ui/AddItemButton";
 import { usePageContent } from "../store/PageContent";

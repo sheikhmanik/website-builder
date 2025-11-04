@@ -9,7 +9,7 @@ import AddItemButton from "../ui/AddItemButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw, Trash2 } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "../store/ThemeContext";
 import axios from "axios";
 import { useFont, availableFonts } from "../store/FontContext";
 

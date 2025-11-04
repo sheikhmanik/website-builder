@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { ArrowDown, ArrowUp, FilePlus2, Plus, RotateCw, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { availableFonts, useFont } from "../../store/FontContext";
 import { SectionProps } from "../Homepage";
 import EditButtonModal from "../../ui/EditButtonModal";

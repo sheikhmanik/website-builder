@@ -14,7 +14,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import Maps from "../../map/address.json";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
 import EditModal from "../../ui/EditModal";
 import EditButtonModal from "../../ui/EditButtonModal";

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import EditModal from "../../ui/EditModal";
 import { SectionProps } from "../Homepage";
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "../../store/ThemeContext";
 import AddItemButton from "../../ui/AddItemButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";

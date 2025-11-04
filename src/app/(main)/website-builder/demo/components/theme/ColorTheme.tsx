@@ -1,4 +1,4 @@
-import { useTheme, ThemeName } from "./ThemeContext";
+import { useTheme, ThemeName } from "../store/ThemeContext";
 
 const themes: { name: ThemeName; colors: [string, string, string] }[] = [
   { name: "theme1", colors: ["#FFF9EF", "#2A514E", "#FFFFFF"] },
