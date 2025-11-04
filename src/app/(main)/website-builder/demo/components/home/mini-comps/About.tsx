@@ -199,7 +199,7 @@ export default function AboutUs({
   }, [layout, header, subHeader, image, images, buttons]);
 
   return (
-    <div className="relative px-5 pt-15 mt-5" style={{ color: theme["--text"] }}>
+    <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>
       
       <div className="relative container mx-auto pb-5">
         <div className="absolute right-0 bg-fuviiblue flex flex-col">
@@ -211,16 +211,16 @@ export default function AboutUs({
                 tooltip: "Regenerate new design",
                 onClick: regenerate,
               },
-              // {
-              //   icon: <Plus size={15} />,
-              //   tooltip: "Add a new Section / Page",
-              //   onClick: () => openModalButton("aboutus"),
-              // },
-              // {
-              //   icon: <WandSparkles size={15} />,
-              //   tooltip: "Edit content with Ai",
-              //   onClick: () => setShowEditWithAI(true),
-              // },
+              {
+                icon: <Plus size={15} />,
+                tooltip: "Add a new Section / Page",
+                onClick: () => openModalButton("aboutus"),
+              },
+              {
+                icon: <WandSparkles size={15} />,
+                tooltip: "Edit content with Ai",
+                onClick: () => setShowEditWithAI(true),
+              },
               {
                 icon: <ArrowUp size={15} />,
                 tooltip: "Move Up",
@@ -252,7 +252,7 @@ export default function AboutUs({
         </div>
       </div>
 
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
+      {/* <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
         <div className="flex items-center justify-center w-full">
           <div className="bg-fuviiblue text-white rounded-md flex items-center">
             <button
@@ -271,7 +271,7 @@ export default function AboutUs({
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {layout === 1 && (
         <div className="container mx-auto pt-15 flex flex-col lg:flex-row items-center gap-5 lg:gap-10">
