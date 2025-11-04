@@ -94,20 +94,8 @@ export default function Navbar() {
   };
   const [navbarItems, setNavbarItems] = useState<NavbarItem[]>([
     { href: "/", label: "Home", title: "", description: "", keywords: "" },
-    {
-      href: "/order-online",
-      label: "Order Online",
-      title: "",
-      description: "",
-      keywords: "",
-    },
-    {
-      href: "/reserve-table",
-      label: "Book a Table",
-      title: "",
-      description: "",
-      keywords: "",
-    },
+    { href: "/order-online", label: "Order Online", title: "", description: "", keywords: "" },
+    { href: "/reserve-table", label: "Book a Table", title: "", description: "", keywords: "" },
     { href: "/menu", label: "Menu", title: "", description: "", keywords: "" },
     { href: "/map", label: "Map", title: "", description: "", keywords: "" },
   ]);

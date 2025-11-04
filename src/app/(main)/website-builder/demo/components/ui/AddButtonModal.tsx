@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3, CalendarClock, UserPlus } from "lucide-react";
 import { Comp } from "../home/Homepage";
+import { usePages } from "../store/usePages";
+import { useRouter } from "next/navigation";
+import axios from "axios";
 
 interface ButtonModalProps {
   isOpen: boolean;
@@ -36,8 +39,19 @@ export default function AddButtonModal({
 }: ButtonModalProps) {
 
   const [selectedName, setSelectedName] = useState<Comp | null>(null);
-  const [addSection, setAddSection] = useState<"name" | "layout">("name");
+  const [addSection, setAddSection] = useState<"name" | "layout" | "page">("name");
   const [selectedLayout, setSelectedLayout] = useState<Comp | null>(null);
+  
+  const { addPage } = usePages();
+  const router = useRouter();
+  const [isCreated, setIsCreated] = useState(false);
+  const [pageData, setPageData] = useState({
+    name: "",
+    label: "",
+    title: "",
+    description: "",
+    keywords: "",
+  });
 
   if (!isOpen) return null;
 
@@ -50,8 +64,96 @@ export default function AddButtonModal({
     onGenerate();
     setSelectedName(null);
     setSelectedLayout(null);
-    console.log("layout selected:", selectedLayout, ";", "Comp selected:", selectedName);
   }
+
+  const handleCreatePage = () => {
+    if (!pageData.name.trim()) return alert("Please enter a page name.");
+    addPage(pageData.name);
+    setIsCreated(true);
+  };
+
+  const handleChange = (key: string, value: string) => {
+    setPageData((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleBuildPage = async () => {
+    try {
+      const pageSlug = pageData.name.toLowerCase().replace(/\s+/g, "-");
+  
+      // 1) Ensure website slug exists in localStorage
+      let websiteSlug = window.localStorage.getItem("website_slug");
+  
+      // 2) Fetch existing draft for this website (your endpoint)
+      const getRes = await axios.post(
+        "https://api.fuvii.com/website/draft/get",
+        { websiteSlug },
+        { headers: { "Content-Type": "application/json" } }
+      );
+  
+      // 3) read existing content — adapt if your API wraps differently
+      // According to you, res.data contains the data object described earlier.
+      const existingContent = getRes?.data?.content ?? [];
+  
+      // 4) find or make the "pages" section
+      const pagesIndex = existingContent.findIndex(
+        (s: any) => s.sectionName === "pages"
+      );
+  
+      // ensure pagesSection reference exists
+      let pagesSection;
+      if (pagesIndex !== -1) {
+        pagesSection = existingContent[pagesIndex];
+      } else {
+        pagesSection = { sectionName: "pages", data: [] };
+        existingContent.push(pagesSection);
+      }
+  
+      // 5) avoid duplicate page slugs
+      const alreadyExists = pagesSection.data.some(
+        (p: any) => p.page === pageSlug
+      );
+      if (alreadyExists) {
+        // If page already exists, just navigate to it — or you can alert instead
+        alert(`Page "${pageData.name}" already exists. Opening it now.`);
+        router.push(`/website-builder/demo/${pageSlug}`);
+        return;
+      }
+  
+      // 6) create new page object in the required shape
+      const newPage = {
+        page: pageSlug,
+        data: {
+          name: pageData.name,
+          slug: pageSlug,
+          label: pageData.label || "",
+          title: pageData.title || "",
+          description: pageData.description || "",
+          keywords: pageData.keywords || "",
+          createdAt: new Date().toISOString(),
+        },
+      };
+  
+      // 7) push into pagesSection.data
+      pagesSection.data.push(newPage);
+  
+      // 8) send updated content array back to your update endpoint
+      await axios.post(
+        "https://api.fuvii.com/website/content/update",
+        { content: existingContent, slug: websiteSlug },
+        { headers: { "Content-Type": "application/json" } }
+      );
+  
+      // 9) navigate to new page
+      router.push(`/website-builder/demo/${pageSlug}`);
+    } catch (error) {
+      console.error("Failed to create page:", error);
+      alert("Something went wrong while building the page.");
+    } finally {
+      setSelectedName(null);
+      setSelectedLayout(null);
+      isOpen = false;
+    }
+  };
 
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 px-3">
@@ -84,7 +186,7 @@ export default function AddButtonModal({
           </button>
           <button
             className={`${addSection === "page" ? "bg-blue-500 text-white" : "bg-white text-blue-500"} text-lg font-semibold text-center tracking-wide w-full py-2 cursor-pointer rounded-r-md`}
-            onClick={() => {setAddSection("layout"); setSelectedName(null)}}
+            onClick={() => {setAddSection("page"); setSelectedName(null)}}
           >
             + Pages
           </button>
@@ -521,6 +623,86 @@ export default function AddButtonModal({
               </div>
             </div>
           
+          </div>
+        )}
+
+        {addSection === "page" && (
+          <div className="w-full space-y-5 max-h-[60vh] overflow-y-auto p-2 text-black">
+            <div className="w-full space-y-5 max-h-[60vh] overflow-y-auto p-2 text-black">
+              {!isCreated ? (
+                // ===== BEFORE PAGE CREATION =====
+                <div className="flex flex-col gap-3 bg-white border p-3 rounded shadow-sm">
+                  <h3 className="font-semibold text-lg">Create a new page</h3>
+                  <input
+                    type="text"
+                    value={pageData.name}
+                    onChange={(e) => handleChange("name", e.target.value)}
+                    placeholder="Enter new page name"
+                    className="border px-3 py-2 rounded"
+                  />
+                  <button
+                    onClick={handleCreatePage}
+                    className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                  >
+                    + Create Page
+                  </button>
+                </div>
+              ) : (
+                // ===== AFTER PAGE CREATION =====
+                <div className="space-y-4">
+                  <div className="mt-2 flex flex-col gap-2 bg-white border p-3 rounded shadow-sm w-full">
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Menu Display Name</p>
+                      <input
+                        type="text"
+                        value={pageData.label}
+                        onChange={(e) => handleChange("label", e.target.value)}
+                        className="border px-2 py-1 rounded"
+                        placeholder="Enter menu display name"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Page Title</p>
+                      <input
+                        type="text"
+                        value={pageData.title}
+                        onChange={(e) => handleChange("title", e.target.value)}
+                        className="border px-2 py-1 rounded"
+                        placeholder="Enter page title"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Meta / Page Description (optional)</p>
+                      <textarea
+                        value={pageData.description}
+                        onChange={(e) => handleChange("description", e.target.value)}
+                        className="border px-2 py-1 rounded min-h-[80px] resize-y"
+                        placeholder="Enter page description"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm">Meta / Page Keywords (optional)</p>
+                      <textarea
+                        value={pageData.keywords}
+                        onChange={(e) => handleChange("keywords", e.target.value)}
+                        className="border px-2 py-1 rounded min-h-[60px] resize-y"
+                        placeholder="Enter keywords (comma separated)"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleBuildPage}
+                    className="w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                  >
+                    🚀 Build Page
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
