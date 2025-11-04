@@ -518,17 +518,21 @@ export default function Pricing() {
                   <div className="flex flex-col gap-2">
                     <div>
                       <p className="text-sm sm:text-lg font-semibold">
-                        {/* <span className="line-through text-black/50 inline-block mr-2">
-                          ₹4,900
-                        </span> */}
-                        ₹5,000
+                        <span className="line-through text-black/30 inline-block mr-2">
+                          ₹5,000
+                        </span>
+                        ₹2,000
                       </p>
                       <p className="text-gray-500 font-semibold text-sm sm:text-base">
                         {" "}
                         per month/location
                       </p>
                     </div>
-                    <p className="text-gray-600">Billed annually (₹60,000)</p>
+                    <p className="text-gray-600">Billed annually (₹24,000)</p>
+                    <p className="text-gray-600">
+                      <strong>November Signup Offer!</strong> Restaurants get
+                      special rates — only till November 30, 2025.
+                    </p>
                     <p className="text-xs">including GST</p>
                   </div>
                 </div>
@@ -1162,7 +1166,7 @@ export default function Pricing() {
         </div> */}
 
         <div className="flex flex-col items-center justify-center">
-          <div className="flex flex-col items-center justify-center text-center gap-4 px-4 py-8">
+          <div className="flex flex-col items-center justify-center text-center gap-4 px-4 py-4">
             <p className="font-semibold text-2xl sm:text-3xl md:text-4xl">
               Transparent Pricing
             </p>
@@ -1172,16 +1176,25 @@ export default function Pricing() {
           </div>
           <div className="grid grid-cols-1 gap-5">
             <div className="flex flex-col items-center justify-center gap-5 shadow-xl p-5 rounded-2xl w-full max-w-md">
-              <div className="flex flex-wrap items-end justify-center text-center gap-1">
-                <p className="font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
-                  {/* <span className="line-through text-black/50 inline-block mr-2">
-                    ₹4,900
-                  </span> */}
-                  ₹5,000
+              <div>
+                <div className="flex flex-wrap items-center justify-center text-center gap-1">
+                  <p className="font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
+                    <span className="line-through text-black/30 inline-block mr-2">
+                      ₹5,000
+                    </span>
+                    ₹2,000
+                  </p>
+                  <span className="font-semibold text-sm sm:text-base md:text-lg">
+                    per month / location
+                  </span>
+                </div>
+                <p className="text-gray-600 text-sm mt-2 text-center">
+                  Billed annually (₹24,000)
                 </p>
-                <span className="font-semibold text-sm sm:text-base md:text-lg">
-                  per month / location
-                </span>
+                <p className="text-gray-600 text-sm text-center w-full sm:w-[80%] mx-auto mt-2">
+                  <strong>November Signup Offer!</strong> Restaurants get
+                  special rates — only till November 30, 2025.
+                </p>
               </div>
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
