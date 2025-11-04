@@ -136,3 +136,39 @@
 .animate-bounceUpDown {
   animation: bounceUpDown 1.4s infinite ease-in-out both;
 }
+
+/* === Quill text alignment fix === */
+.ql-align-left {
+  text-align: left;
+}
+
+.ql-align-center {
+  text-align: center;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+/* === Quill font size fix === */
+.ql-size-small {
+  font-size: 0.75rem; /* 12px */
+}
+
+.ql-size-large {
+  font-size: 1.5rem; /* 24px */
+}
+
+.ql-size-huge {
+  font-size: 2.25rem; /* 36px */
+}
+
+/* Optional — reset default paragraph text size */
+.ql-editor {
+  font-size: 1rem; /* 16px base text */
+  line-height: 1.6;
+}

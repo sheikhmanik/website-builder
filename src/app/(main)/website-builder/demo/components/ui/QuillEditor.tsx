@@ -16,7 +16,9 @@ export default function QuillEditor({ value, onChange }: QuillEditorProps) {
       [{ header: [1, 2, false] }],
       ["bold", "italic", "underline"],
       [{ color: [] }],
+      [{ align: [] }],
       ["link", "image"],
+      ["clean"],
     ],
   };
 
@@ -26,6 +28,7 @@ export default function QuillEditor({ value, onChange }: QuillEditorProps) {
     "italic",
     "underline",
     "color",
+    "align",
     "link",
     "image",
   ];

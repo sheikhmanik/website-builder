@@ -155,14 +155,14 @@ export default function Hero() {
 
           <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
 
-          <div className="absolute container mx-auto inset-0 flex flex-col items-start justify-center text-white gap-2 sm:gap-3 px-5">
+          <div className="absolute container mx-auto inset-0 flex flex-col items-start justify-center text-white gap-2 sm:gap-3 px-5 w-full">
             <h1
-              className={`${availableFonts[primary].className} text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
+              className={`${availableFonts[primary].className} w-full text-orange-400 text-md border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("header")}
               dangerouslySetInnerHTML={{ __html: header }}
             />
             <h2
-              className={`${availableFonts[secondary].className} text-2xl sm:text-3xl font-bold max-w-sm border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
+              className={`${availableFonts[secondary].className} w-full text-2xl sm:text-3xl font-bold border border-transparent hover:border-dashed hover:border-gray-300 p-1`}
               onClick={() => handleEditClick("subHeader")}
               dangerouslySetInnerHTML={{ __html: subHeader }}
             />

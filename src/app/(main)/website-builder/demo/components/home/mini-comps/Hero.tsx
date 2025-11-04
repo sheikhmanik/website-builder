@@ -670,8 +670,8 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
           <div className="absolute inset-0 sm:pt-10 md:pt-15 flex flex-col items-center justify-center gap-5">
             <div className="z-10 flex flex-col items-center justify-center text-white gap-3 w-full">
-              <div className="relative group px-8">
-                <div className="border-b-2 pb-3">
+              <div className="relative group px-8 w-full">
+                <div className="pb-3 w-full">
                   <h1
                     className={`${availableFonts[primary].className} text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center`}
                     onClick={() => handleEditClick("header")}
