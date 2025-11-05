@@ -34,6 +34,7 @@ import CardOne from "./mini-comps/layouts/Card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
+import { useWebsiteHistory } from "../store/websiteHistory";
 
 export type Comp =
   | "aboutus"
@@ -107,8 +108,19 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme, setThemeByName } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, homepageSections } =
-    usePageContent();
+  const { homepageDataFetched, updateSection, homepageSections } = usePageContent();
+
+  const { history, current, future } = useWebsiteHistory();
+
+  useEffect(() => {
+    console.log("History:", history);
+    console.log("Current:", current);
+    console.log("Future:", future);
+  }, [
+    history,
+    current,
+    future,
+  ]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -271,18 +283,6 @@ export default function Homepage() {
   if (!homepageDataFetched || !ready) {
     return null;
   }
-
-  (async function fetchDBData() {
-    const slug = window.localStorage.getItem("website_slug");
-    const res = await axios.post(
-      "https://api.fuvii.com/website/draft/get",
-      { slug },
-      {
-        headers: { "Content-Type": "application/json" },
-      }
-    );
-    console.log("Complete dataset: ", res.data);
-  })();
 
   return (
     <div

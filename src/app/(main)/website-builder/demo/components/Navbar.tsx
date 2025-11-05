@@ -217,7 +217,6 @@ export default function Navbar() {
     setLogo(navbarData.logo);
     setLogoSize(navbarData.logoSize);
     setBusinessName(navbarData.businessName ?? {});
-    console.log(businessName);
     setNavbarItems(navbarData.navbarItems ?? []);
     let delItems = navbarData.deletedItems ?? [];
     deletedItems.forEach((nav, idx) => {

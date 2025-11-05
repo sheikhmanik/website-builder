@@ -55,14 +55,13 @@ const PageContentContext = createContext<PageContentContextType | undefined>(
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
-  const { setSnapshot } = useWebsiteHistory();
-  
   const [content, setContent] = useState<PageContentType>({});
   const [homepageData, setHomePageData] = useState();
   const [homepageSections, setHomepageSections] = useState();
   const [navbarData, setNavbarData] = useState();
   const [logoSize, setLogoSize] = useState<number>(0);
   const [footerData, setFooterData] = useState();
+  const { current, setSnapshot } = useWebsiteHistory();
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
@@ -111,8 +110,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         }
       );
 
-      setSnapshot(res.data);
-
       const homepageDataFromDB = res.data?.find( (section: any) => section.sectionName === "homepage" );
       if (homepageDataFromDB) {setHomePageData(homepageDataFromDB)}
 
@@ -123,11 +120,14 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       const navbar = res.data?.find((section: any) => section.sectionName === "navbar");
       const navbarInfo = navbar?.data?.navbarData;
       if (navbarInfo) { setNavbarData(navbarInfo) }
-      console.log(navbarInfo);
       
       const footer = res.data?.find((section: any) => section.sectionName === "footer");
       const footerInfo = footer?.data?.footerData;
       if (footerInfo) { setFooterData(footerInfo) }
+
+      const dataFromDB = res.data ?? [];
+
+      setContent(dataFromDB);
 
     } catch (error: any) {
       if (error.response) {
@@ -148,43 +148,116 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     fetchHomepageData();
   }, [])
 
-  // const updateSection = (
-  //   page: keyof PageContentType,
-  //   section: string,
-  //   data: any
-  // ) => {
-  //   setContent((prev) => {
-  //     const updated = {
-  //       ...prev,
-  //       [page]: {
-  //         ...prev[page],
-  //         [section]: data,
-  //       },
-  //     };
-  //     return updated;
-  //   });
-  // };
+  useEffect(() => {
+    if (homepageDataFetched) {
+      setSnapshot(content);
+    }
+  }, []);
 
   const updateSection = (
     page: keyof PageContentType,
     section: string,
     data: any
   ) => {
-    setContent((prev) => ({
-      ...prev,
-      [page]: {
-        ...prev[page],
-        [section]: {
-          ...prev[page]?.[section],
-          ...data, // merge instead of replace
+    setContent((prev) => {
+      const updated = {
+        ...prev,
+        [page]: {
+          ...prev[page],
+          [section]: {
+            ...prev[page]?.[section],
+            ...data,
+          },
         },
-      },
-    }));
-    setSnapshot(content);
+      };
+      console.log("Updated content:", updated);
+      return updated;
+    });
   };
 
+  // const updateSection = (
+  //   page: keyof PageContentType,
+  //   section: string,
+  //   data: any
+  // ) => {
+  //   setContent((prevArray: any[]) => {
+  //     // Convert to array if it's still an object (for safety)
+  //     const prev = Array.isArray(prevArray)
+  //       ? [...prevArray]
+  //       : Object.entries(prevArray || {}).map(([key, value]) => ({
+  //           sectionName: key,
+  //           data: value,
+  //         }));
+  
+  //     // Find existing section (like "homepage")
+  //     const pageIndex = prev.findIndex((s) => s.sectionName === page);
+  
+  //     let updatedArray = [...prev];
+  
+  //     if (pageIndex !== -1) {
+  //       // Update existing section
+  //       const pageData = { ...updatedArray[pageIndex].data };
+  
+  //       updatedArray[pageIndex] = {
+  //         ...updatedArray[pageIndex],
+  //         data: {
+  //           ...pageData,
+  //           [section]: {
+  //             ...pageData?.[section],
+  //             ...data,
+  //           },
+  //         },
+  //       };
+  //     } else {
+  //       // Add new section if it doesn't exist
+  //       updatedArray.push({
+  //         sectionName: page,
+  //         data: { [section]: data },
+  //       });
+  //     }
+  
+  //     // Save the full array dataset to history (undo/redo)
+  //     setSnapshot(updatedArray);
+  
+  //     return updatedArray;
+  //   });
+  // };
+  
+  // const HomepageSections = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
+  // const sectionOrder = HomepageSections?.data?.sections;
+  
+  // const Navbar = current?.find((section: any) => section.sectionName === "navbar");
+  // const navbarInfo = Navbar?.data?.navbarData;
+
+  // const Footer = current?.find((section: any) => section.sectionName === "footer");
+  // const footerInfo = Footer?.data?.footerData;
+  
+  // useEffect(() => {
+  //   if (sectionOrder) {setHomepageSections(sectionOrder.sections ?? [])}
+  // }, [sectionOrder]);
+  
+  // useEffect(() => {
+  //   if (navbarInfo) { setNavbarData(navbarInfo) }
+  // }, [navbarInfo]);
+  
+  // useEffect(() => {
+  //   if (footerInfo) { setFooterData(footerInfo) }
+  // }, [footerInfo]);
+
   return (
-    <PageContentContext.Provider value={{ content, updateSection, homepageData, homepageDataFetched, homepageSections, navbarData, logoSize, setLogoSize, footerData }}>
+    <PageContentContext.Provider
+      value={{
+        content,
+        updateSection,
+        homepageData,
+        homepageDataFetched,
+        homepageSections,
+        navbarData,
+        logoSize,
+        setLogoSize,
+        footerData,
+      }}
+    >
       {children}
     </PageContentContext.Provider>
   );

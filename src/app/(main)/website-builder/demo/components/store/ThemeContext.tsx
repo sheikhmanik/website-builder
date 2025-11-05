@@ -352,8 +352,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         (s: any) => s.sectionName === "activeTheme"
       );
 
-      console.log(res.data);
-
       if (activeThemeData?.activeTheme) {
         const dbTheme = activeThemeData.activeTheme as ThemeName;
 
