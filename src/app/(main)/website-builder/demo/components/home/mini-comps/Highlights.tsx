@@ -23,6 +23,7 @@ import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 interface Component {
   header: string;
@@ -39,39 +40,43 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  header: "Why us?",
+  component1: {
+    header: "Savor Our Signature Dishes",
+    subHeader:
+      "Experience a gastronomic journey like never before with our delectable signature dishes that are crafted with meticulous care and finest ingredients. From classic favorites to innovative creations, our restaurant offers a diverse menu to tantalize your taste buds.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+  },
+  component2: {
+    header: "Unwind in a Stylish Ambiance",
+    subHeader:
+      "Relish your dining experience in a stylish and welcoming ambiance that exudes charm and elegance. Whether you are dining alone, with friends, or hosting a special event, our restaurant provides the perfect setting to create lasting memories.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+  },
+  component3: {
+    header: "Exceptional Service with a Smile",
+    subHeader:
+      "Our dedicated team of professionals is committed to providing exceptional service with a warm smile. We prioritize customer satisfaction and aim to cater to your needs with efficiency and hospitality, making your visit truly memorable.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
+  },
+  buttons: [],
+};
+
 export default function Highlights({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    layout: 1,
-    header: "Why us?",
-    component1: {
-      header: "Savor Our Signature Dishes",
-      subHeader:
-        "Experience a gastronomic journey like never before with our delectable signature dishes that are crafted with meticulous care and finest ingredients. From classic favorites to innovative creations, our restaurant offers a diverse menu to tantalize your taste buds.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
-    },
-    component2: {
-      header: "Unwind in a Stylish Ambiance",
-      subHeader:
-        "Relish your dining experience in a stylish and welcoming ambiance that exudes charm and elegance. Whether you are dining alone, with friends, or hosting a special event, our restaurant provides the perfect setting to create lasting memories.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
-    },
-    component3: {
-      header: "Exceptional Service with a Smile",
-      subHeader:
-        "Our dedicated team of professionals is committed to providing exceptional service with a warm smile. We prioritize customer satisfaction and aim to cater to your needs with efficiency and hospitality, making your visit truly memorable.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/5eef88dc893a46ef85756f96e9a79c72.jpg",
-    },
-    buttons: [],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Highlights = Homepage?.data?.highlights;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -248,11 +253,9 @@ export default function Highlights({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Highlights) return;
   
-    const sectionData = homepageData.data?.highlights;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Highlights };
   
     setLayout(data.layout);
     setHeader(data.header);
@@ -260,7 +263,7 @@ export default function Highlights({
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Highlights]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

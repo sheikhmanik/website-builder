@@ -113,11 +113,11 @@ export default function Homepage() {
   const Homepage = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
   const sectionOrder = Homepage?.data?.sections.sections;
 
-  useEffect(() => {
-    console.log("History:", history);
-    console.log("Current:", current);
-    console.log("Future:", future);
-  }, [history, current, future]);
+  // useEffect(() => {
+  //   console.log("History:", history);
+  //   console.log("Current:", current);
+  //   console.log("Future:", future);
+  // }, [history, current, future]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 

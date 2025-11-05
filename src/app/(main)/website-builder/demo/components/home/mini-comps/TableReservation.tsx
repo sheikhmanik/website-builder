@@ -14,6 +14,7 @@ import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
 import axios from "axios";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -24,17 +25,21 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  address: "97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040",
+  image: "/images/haven-map.png"
+}
+
 export default function TableReservation({  openModalButton, movePosition, deleteComponent }: SectionProps) {
 
-  const fallbackData = {
-    layout: 1,
-    address: "97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040",
-    image: "/images/haven-map.png"
-  }
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const TableReservation = Homepage?.data?.tableReservation;
 
   const [layout, setLayout] = useState<number>(1);
   const [address, setAddress] = useState("97, 3rd Ave, Block Q, Anna Nagar, Chennai, Tamil Nadu 600040");
@@ -103,17 +108,15 @@ export default function TableReservation({  openModalButton, movePosition, delet
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !TableReservation) return;
   
-    const sectionData = homepageData.data?.tableReservation;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...TableReservation };
   
     setLayout(data.layout);
     setAddress(data.address);
     setImage(data.image);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, TableReservation]);
   
   useEffect(() => {
     if (!homepageDataFetched) return;

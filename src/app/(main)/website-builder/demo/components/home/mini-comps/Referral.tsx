@@ -17,7 +17,6 @@ import {
   Share2,
   Copy,
 } from "lucide-react";
-import axios from "axios";
 import EditModal from "../../ui/EditModal";
 import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
@@ -30,6 +29,7 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import { useUser } from "@/context/customer_auth_context";
 import { getShareUrl } from "@/api";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -40,39 +40,43 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 2,
+  header: "Refer a friend and get rewarded",
+  subHeader: "Share the joy with your friends and unlock exclusive rewards. Our referral program is designed to make it easy and rewarding to invite others, helping your friends discover our services while you enjoy special perks and benefits along the way.",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+  images: [
+      {
+        id: 1,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
+      },
+      {
+        id: 2,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
+      },
+      {
+        id: 3,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
+      },
+  ],
+  buttons: [] as CustomButton[],
+  referralLink: "https://yourapp.com/referral/dummy",
+};
+
 export default function Referral({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    layout: 2,
-    header: "Refer a friend and get rewarded",
-    subHeader: "Share the joy with your friends and unlock exclusive rewards. Our referral program is designed to make it easy and rewarding to invite others, helping your friends discover our services while you enjoy special perks and benefits along the way.",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
-    images: [
-        {
-          id: 1,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
-        },
-        {
-          id: 2,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
-        },
-        {
-          id: 3,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
-        },
-    ],
-    buttons: [] as CustomButton[],
-    referralLink: "https://yourapp.com/referral/dummy",
-  };
-
   const { theme } = useTheme();
   const { secondary } = useFont();
   const { userId, setPopupLogin } = useUser();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Referral = Homepage?.data?.referral;
   
   const [layout, setLayout] = useState<number>(2);
   function regenerate() {
@@ -242,11 +246,9 @@ export default function Referral({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Referral) return;
   
-    const sectionData = homepageData.data?.contactus;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Referral };
   
     setLayout(data.layout);
     setHeader(data.header);
@@ -255,7 +257,7 @@ export default function Referral({
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
     setReferralLink(data.referralLink);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Referral]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

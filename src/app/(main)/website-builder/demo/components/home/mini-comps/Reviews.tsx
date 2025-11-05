@@ -27,6 +27,7 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import Image from "next/image";
 import ImageBoard from "../../ui/ImageBoard";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -134,7 +135,11 @@ export default function Reviews({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Reviews = Homepage?.data?.reviews;
 
   const [layout, setLayout] = useState<number>(4);
 
@@ -279,18 +284,16 @@ export default function Reviews({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Reviews) return;
   
-    const sectionData = homepageData.data?.reviews;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Reviews };
   
     setLayout(data.layout);
     setHeadline(data.headline);
     setSubHeader(data.subHeader);
     setReviewsData(data.reviewsData || []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Reviews]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

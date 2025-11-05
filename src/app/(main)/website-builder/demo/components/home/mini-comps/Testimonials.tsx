@@ -29,6 +29,7 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 interface Testimonials {
   id: number;
@@ -47,65 +48,69 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  headline: "What Our Customers Say",
+  testimonialsData: [
+    {
+      id: 1,
+      name: "John Doe",
+      role: "CEO, ExampleCorp",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+      testimonial:
+        "Fuvii transformed our online presence! The service was outstanding and the results speak for themselves.",
+    },
+    {
+      id: 2,
+      name: "Jane Smith",
+      role: "Marketing Head, BrandX",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+      testimonial:
+        "Absolutely amazing experience. The team was professional, attentive, and delivered beyond expectations.",
+    },
+    {
+      id: 3,
+      name: "Alice Johnson",
+      role: "Freelancer",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
+      testimonial:
+        "I love how intuitive and user-friendly everything is. Highly recommend Fuvii for anyone looking to level up their website.",
+    },
+  ],
+  buttons: [
+    {
+      id: 101,
+      text: "Read More",
+      bgColor: "#3B82F6",
+      textColor: "#FFFFFF",
+      url: "#",
+    },
+    {
+      id: 102,
+      text: "Contact Us",
+      bgColor: "#F97316",
+      textColor: "#FFFFFF",
+      url: "#",
+    },
+  ],
+};
+
 export default function Testimonials({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
-  
-  const fallbackData = {
-    layout: 1,
-    headline: "What Our Customers Say",
-    testimonialsData: [
-      {
-        id: 1,
-        name: "John Doe",
-        role: "CEO, ExampleCorp",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
-        testimonial:
-          "Fuvii transformed our online presence! The service was outstanding and the results speak for themselves.",
-      },
-      {
-        id: 2,
-        name: "Jane Smith",
-        role: "Marketing Head, BrandX",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
-        testimonial:
-          "Absolutely amazing experience. The team was professional, attentive, and delivered beyond expectations.",
-      },
-      {
-        id: 3,
-        name: "Alice Johnson",
-        role: "Freelancer",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/453f6d7255994d52a9db01789c8414dd.jpg",
-        testimonial:
-          "I love how intuitive and user-friendly everything is. Highly recommend Fuvii for anyone looking to level up their website.",
-      },
-    ],
-    buttons: [
-      {
-        id: 101,
-        text: "Read More",
-        bgColor: "#3B82F6",
-        textColor: "#FFFFFF",
-        url: "#",
-      },
-      {
-        id: 102,
-        text: "Contact Us",
-        bgColor: "#F97316",
-        textColor: "#FFFFFF",
-        url: "#",
-      },
-    ],
-  };
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Testimonials = Homepage?.data?.testimonials;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -260,17 +265,15 @@ export default function Testimonials({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Testimonials) return;
   
-    const sectionData = homepageData.data?.testimonials;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Testimonials };
   
     setLayout(data.layout);
     setHeadline(data.headline);
     setTestimonialsData(data.testimonialsData || []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Testimonials]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

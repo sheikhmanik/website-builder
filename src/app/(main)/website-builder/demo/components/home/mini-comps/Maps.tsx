@@ -21,6 +21,7 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -31,65 +32,69 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  header: "Where to Find Us",
+  addressData: [
+    {
+      "id": 1,
+      "street": "123 Food Street",
+      "location": "Bhilai, Chhattisgarh, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.8831059005!2d81.640!3d21.230!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x2f2!2sBhilai!5e0!3m2!1sen!2sin!4v1698234567890"
+    },
+    {
+      "id": 2,
+      "street": "456 Spice Avenue",
+      "location": "Raipur, Chhattisgarh, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.123456!2d81.633!3d21.250!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x3f3!2sRaipur!5e0!3m2!1sen!2sin!4v1698234567891"
+    },
+    {
+      "id": 3,
+      "street": "789 River Road",
+      "location": "Durg, Chhattisgarh, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3678.567890!2d81.320!3d21.190!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x4a4!2sDurg!5e0!3m2!1sen!2sin!4v1698234567892"
+    },
+    {
+      "id": 4,
+      "street": "12 Park Street",
+      "location": "Kolkata, West Bengal, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.123456!2d88.363!3d22.572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027d5e1f4e4b8d%3A0x5b5!2sKolkata!5e0!3m2!1sen!2sin!4v1698234567893"
+    },
+    {
+      "id": 5,
+      "street": "34 Connaught Place",
+      "location": "Delhi, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.987654!2d77.216!3d28.635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1e4f4e4b8d%3A0x6c6!2sDelhi!5e0!3m2!1sen!2sin!4v1698234567894"
+    },
+    {
+      "id": 6,
+      "street": "56 Lake View Road",
+      "location": "Bangalore, Karnataka, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.123456!2d77.594!3d12.971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae123456789abc%3A0x7d7!2sBangalore!5e0!3m2!1sen!2sin!4v1698234567895"
+    },
+    {
+      "id": 7,
+      "street": "78 Ocean Drive",
+      "location": "Mumbai, Maharashtra, India",
+      "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.123456!2d72.877!3d19.076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be123456789abc%3A0x8e8!2sMumbai!5e0!3m2!1sen!2sin!4v1698234567896"
+    }
+  ],
+  buttons: [],
+};
+
 export default function HomeMap({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    layout: 1,
-    header: "Where to Find Us",
-    addressData: [
-      {
-        "id": 1,
-        "street": "123 Food Street",
-        "location": "Bhilai, Chhattisgarh, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.8831059005!2d81.640!3d21.230!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x2f2!2sBhilai!5e0!3m2!1sen!2sin!4v1698234567890"
-      },
-      {
-        "id": 2,
-        "street": "456 Spice Avenue",
-        "location": "Raipur, Chhattisgarh, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.123456!2d81.633!3d21.250!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x3f3!2sRaipur!5e0!3m2!1sen!2sin!4v1698234567891"
-      },
-      {
-        "id": 3,
-        "street": "789 River Road",
-        "location": "Durg, Chhattisgarh, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3678.567890!2d81.320!3d21.190!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2922b12d4e4b8d%3A0x4a4!2sDurg!5e0!3m2!1sen!2sin!4v1698234567892"
-      },
-      {
-        "id": 4,
-        "street": "12 Park Street",
-        "location": "Kolkata, West Bengal, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.123456!2d88.363!3d22.572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027d5e1f4e4b8d%3A0x5b5!2sKolkata!5e0!3m2!1sen!2sin!4v1698234567893"
-      },
-      {
-        "id": 5,
-        "street": "34 Connaught Place",
-        "location": "Delhi, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.987654!2d77.216!3d28.635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1e4f4e4b8d%3A0x6c6!2sDelhi!5e0!3m2!1sen!2sin!4v1698234567894"
-      },
-      {
-        "id": 6,
-        "street": "56 Lake View Road",
-        "location": "Bangalore, Karnataka, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.123456!2d77.594!3d12.971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae123456789abc%3A0x7d7!2sBangalore!5e0!3m2!1sen!2sin!4v1698234567895"
-      },
-      {
-        "id": 7,
-        "street": "78 Ocean Drive",
-        "location": "Mumbai, Maharashtra, India",
-        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.123456!2d72.877!3d19.076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be123456789abc%3A0x8e8!2sMumbai!5e0!3m2!1sen!2sin!4v1698234567896"
-      }
-    ],
-    buttons: [],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Map = Homepage?.data?.map;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -235,17 +240,15 @@ export default function HomeMap({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Map) return;
   
-    const sectionData = homepageData.data?.map;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Map };
   
     setLayout(data.layout);
     setHeader(data.header);
     setAddressData(data.addressData);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Map]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

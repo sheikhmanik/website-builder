@@ -1,13 +1,10 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
   ArrowUp,
-  FilePlus2,
   Plus,
   RotateCw,
-  Save,
   SquarePen,
   Trash,
   Upload,
@@ -22,6 +19,7 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 interface Component {
   header: string;
@@ -38,39 +36,43 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  header: "Our Services",
+  component1: {
+    header: "Fine Dining Experience",
+    subHeader:
+      "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
+  },
+  component2: {
+    header: "Event & Catering Services",
+    subHeader:
+      "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
+  },
+  component3: {
+    header: "Dedicated Customer Care",
+    subHeader:
+      "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
+    src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
+  },
+  buttons: [],
+};
+
 export default function Services({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
-
-  const fallbackData = {
-    layout: 1,
-    header: "Our Services",
-    component1: {
-      header: "Fine Dining Experience",
-      subHeader:
-        "Enjoy a premium fine dining service where every meal is served with elegance and care. From carefully curated menus to personalized recommendations, we ensure a dining experience beyond expectations.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/74559184854d4a19b45ff6a681ede1a5.jpg",
-    },
-    component2: {
-      header: "Event & Catering Services",
-      subHeader:
-        "Host your special occasions with us or let us bring the flavors to you with our professional catering services. From birthdays to corporate events, we tailor everything to suit your needs.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9b8ed3f82bd94d9d870352fa26907506.jpg",
-    },
-    component3: {
-      header: "Dedicated Customer Care",
-      subHeader:
-        "Our service goes beyond the table. With a friendly and attentive team, we prioritize your comfort and satisfaction, ensuring every visit leaves you delighted.",
-      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1eb0d2d36f324a819c298f2123b3f789.jpg",
-    },
-    buttons: [],
-  };
   
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Services = Homepage?.data?.services;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -184,11 +186,9 @@ export default function Services({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Services) return;
   
-    const sectionData = homepageData.data?.contactus;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Services };
   
     setLayout(data.layout);
     setHeader(data.header);
@@ -196,7 +196,7 @@ export default function Services({
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Services]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
