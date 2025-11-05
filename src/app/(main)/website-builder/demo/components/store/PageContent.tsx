@@ -92,13 +92,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      sendContentToAPI(content);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [content]);
-
   async function fetchHomepageData() {
     try {
 
@@ -123,11 +116,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       const footer = res.data?.find((section: any) => section.sectionName === "footer");
       const footerInfo = footer?.data?.footerData;
       if (footerInfo) { setFooterData(footerInfo) }
-
-      // const dataFromDB = res.data ?? [];
-
-      // setContent(dataFromDB);
-      // console.log("Fetched homepage data:", dataFromDB);
 
     } catch (error: any) {
       if (error.response) {
@@ -154,74 +142,74 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
-  const updateSection = (
-    page: keyof PageContentType,
-    section: string,
-    data: any
-  ) => {
-    setContent((prev) => {
-      const updated = {
-        ...prev,
-        [page]: {
-          ...prev[page],
-          [section]: {
-            ...prev[page]?.[section],
-            ...data,
-          },
-        },
-      };
-      console.log("Updated content:", updated);
-      return updated;
-    });
-  };
-
   // const updateSection = (
   //   page: keyof PageContentType,
   //   section: string,
   //   data: any
   // ) => {
-  //   if (JSON.stringify(current) !== JSON.stringify(data)) {
-  //     setCurrentDirectly((prevArray: any[]) => {
-  //       const prev = Array.isArray(prevArray)
-  //         ? [...prevArray]
-  //         : Object.entries(prevArray || {}).map(([key, value]) => ({
-  //             sectionName: key,
-  //             data: value,
-  //           }));
-    
-  //       const pageIndex = prev.findIndex((s) => s.sectionName === page);
-  //       let updatedArray = [...prev];
-    
-  //       if (pageIndex !== -1) {
-  //         const pageData = { ...updatedArray[pageIndex].data };
-  //         updatedArray[pageIndex] = {
-  //           ...updatedArray[pageIndex],
-  //           data: {
-  //             ...pageData,
-  //             [section]: {
-  //               ...pageData?.[section],
-  //               ...data,
-  //             },
-  //           },
-  //         };
-  //       } else {
-  //         updatedArray.push({
-  //           sectionName: page,
-  //           data: { [section]: data },
-  //         });
-  //       }
-
-  //       return updatedArray;
-  //     });
-  //   }
+  //   setContent((prev) => {
+  //     const updated = {
+  //       ...prev,
+  //       [page]: {
+  //         ...prev[page],
+  //         [section]: {
+  //           ...prev[page]?.[section],
+  //           ...data,
+  //         },
+  //       },
+  //     };
+  //     console.log("Updated content:", updated);
+  //     return updated;
+  //   });
   // };
 
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     sendContentToAPI(current);
-  //   }, 1000);
-  //   return () => clearTimeout(timer);
-  // }, [current]);
+  const updateSection = (
+    page: keyof PageContentType,
+    section: string,
+    data: any
+  ) => {
+    if (JSON.stringify(current) !== JSON.stringify(data)) {
+      setCurrentDirectly((prevArray: any[]) => {
+        const prev = Array.isArray(prevArray)
+          ? [...prevArray]
+          : Object.entries(prevArray || {}).map(([key, value]) => ({
+              sectionName: key,
+              data: value,
+            }));
+    
+        const pageIndex = prev.findIndex((s) => s.sectionName === page);
+        let updatedArray = [...prev];
+    
+        if (pageIndex !== -1) {
+          const pageData = { ...updatedArray[pageIndex].data };
+          updatedArray[pageIndex] = {
+            ...updatedArray[pageIndex],
+            data: {
+              ...pageData,
+              [section]: {
+                ...pageData?.[section],
+                ...data,
+              },
+            },
+          };
+        } else {
+          updatedArray.push({
+            sectionName: page,
+            data: { [section]: data },
+          });
+        }
+
+        return updatedArray;
+      });
+    }
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      sendContentToAPI(current);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [current]);
   
   // const HomepageSections = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
   // const sectionOrder = HomepageSections?.data?.sections;
