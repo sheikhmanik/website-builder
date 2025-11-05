@@ -6,6 +6,7 @@ interface WebsiteHistoryState {
   current: any[];
 
   setSnapshot: (data: any) => void;
+  setCurrentDirectly: (data: any) => void;
   undo: () => void;
   redo: () => void;
   clearHistory: () => void;
@@ -27,6 +28,15 @@ export const useWebsiteHistory = create<WebsiteHistoryState>((set, get) => ({
         current: data,
       });
     }
+  },
+
+  setCurrentDirectly: (updater) => {
+    set((state) => {
+      const newCurrent =
+        typeof updater === "function" ? updater(state.current) : updater;
+
+      return { current: newCurrent };
+    });
   },
 
   undo: () => {

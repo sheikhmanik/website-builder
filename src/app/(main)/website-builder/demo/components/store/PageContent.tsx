@@ -61,7 +61,8 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   const [navbarData, setNavbarData] = useState();
   const [logoSize, setLogoSize] = useState<number>(0);
   const [footerData, setFooterData] = useState();
-  const { current, setSnapshot } = useWebsiteHistory();
+  const { current, setSnapshot, setCurrentDirectly } = useWebsiteHistory();
+  const [homepageDataFetched, setHomepageDataFetched] = useState(false);
 
   const sendContentToAPI = async (payload: PageContentType) => {
     try {
@@ -98,8 +99,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     return () => clearTimeout(timer);
   }, [content]);
 
-  const [homepageDataFetched, setHomepageDataFetched] = useState(false);
-
   async function fetchHomepageData() {
     try {
 
@@ -125,9 +124,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       const footerInfo = footer?.data?.footerData;
       if (footerInfo) { setFooterData(footerInfo) }
 
-      const dataFromDB = res.data ?? [];
+      // const dataFromDB = res.data ?? [];
 
-      setContent(dataFromDB);
+      // setContent(dataFromDB);
+      // console.log("Fetched homepage data:", dataFromDB);
 
     } catch (error: any) {
       if (error.response) {
@@ -180,48 +180,48 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   //   section: string,
   //   data: any
   // ) => {
-  //   setContent((prevArray: any[]) => {
-  //     // Convert to array if it's still an object (for safety)
-  //     const prev = Array.isArray(prevArray)
-  //       ? [...prevArray]
-  //       : Object.entries(prevArray || {}).map(([key, value]) => ({
-  //           sectionName: key,
-  //           data: value,
-  //         }));
-  
-  //     // Find existing section (like "homepage")
-  //     const pageIndex = prev.findIndex((s) => s.sectionName === page);
-  
-  //     let updatedArray = [...prev];
-  
-  //     if (pageIndex !== -1) {
-  //       // Update existing section
-  //       const pageData = { ...updatedArray[pageIndex].data };
-  
-  //       updatedArray[pageIndex] = {
-  //         ...updatedArray[pageIndex],
-  //         data: {
-  //           ...pageData,
-  //           [section]: {
-  //             ...pageData?.[section],
-  //             ...data,
+  //   if (JSON.stringify(current) !== JSON.stringify(data)) {
+  //     setCurrentDirectly((prevArray: any[]) => {
+  //       const prev = Array.isArray(prevArray)
+  //         ? [...prevArray]
+  //         : Object.entries(prevArray || {}).map(([key, value]) => ({
+  //             sectionName: key,
+  //             data: value,
+  //           }));
+    
+  //       const pageIndex = prev.findIndex((s) => s.sectionName === page);
+  //       let updatedArray = [...prev];
+    
+  //       if (pageIndex !== -1) {
+  //         const pageData = { ...updatedArray[pageIndex].data };
+  //         updatedArray[pageIndex] = {
+  //           ...updatedArray[pageIndex],
+  //           data: {
+  //             ...pageData,
+  //             [section]: {
+  //               ...pageData?.[section],
+  //               ...data,
+  //             },
   //           },
-  //         },
-  //       };
-  //     } else {
-  //       // Add new section if it doesn't exist
-  //       updatedArray.push({
-  //         sectionName: page,
-  //         data: { [section]: data },
-  //       });
-  //     }
-  
-  //     // Save the full array dataset to history (undo/redo)
-  //     setSnapshot(updatedArray);
-  
-  //     return updatedArray;
-  //   });
+  //         };
+  //       } else {
+  //         updatedArray.push({
+  //           sectionName: page,
+  //           data: { [section]: data },
+  //         });
+  //       }
+
+  //       return updatedArray;
+  //     });
+  //   }
   // };
+
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     sendContentToAPI(current);
+  //   }, 1000);
+  //   return () => clearTimeout(timer);
+  // }, [current]);
   
   // const HomepageSections = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
   // const sectionOrder = HomepageSections?.data?.sections;

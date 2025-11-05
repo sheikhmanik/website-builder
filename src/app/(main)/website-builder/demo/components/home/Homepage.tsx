@@ -116,11 +116,7 @@ export default function Homepage() {
     console.log("History:", history);
     console.log("Current:", current);
     console.log("Future:", future);
-  }, [
-    history,
-    current,
-    future,
-  ]);
+  }, [history, current, future]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
