@@ -945,3 +945,30 @@ export const uploadExcelData = async (
   );
   return data;
 };
+
+export const getS3UploadUrl = async (ext: string) => {
+  const { data } = await API.get("/s3/presignedurl", {
+    params: {
+      ext,
+    },
+  });
+  return data;
+};
+
+export const uploadFileToS3 = async (
+  s3Url: string,
+  filename: string,
+  file: File | null
+) => {
+  if (file) {
+    const photoUrl = `https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/${filename}`;
+    // Upload to S3 target
+    await axios.put(s3Url, file, {
+      headers: {
+        "Content-Type": file.type,
+      },
+    });
+    return photoUrl;
+  }
+  return "";
+};

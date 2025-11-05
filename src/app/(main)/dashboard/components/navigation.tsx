@@ -50,49 +50,49 @@ export default function AdminNavigation() {
         <Link
           href={"/dashboard/"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Dashboard
         </Link>
         <Link
           href={"/dashboard/setup"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Setup Your Restaurant
         </Link>
         <Link
           href={"/dashboard/business"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Manage Business
         </Link>
         <Link
           href={"/dashboard/keyword-analysis"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Keywords & Competition Analysis
         </Link>
         <Link
           href={"/dashboard/gbp"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Google Business Profile
         </Link>
         <Link
           href={"/dashboard/growth-measurement"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Growth Measurement
         </Link>
         <Link
           href={"/dashboard/website-builder"}
           onClick={() => setShowMenu(false)}
-          className="text-base text-black font-medium hover:underline"
+          className="text-[15px] text-black font-medium hover:underline"
         >
           Website Builder
         </Link>
@@ -100,7 +100,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Online Ordering
           </Link>
@@ -153,7 +153,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Table Booking
           </Link>
@@ -185,7 +185,7 @@ export default function AdminNavigation() {
           <Link
             href={"/dashboard/interactive-dining"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Interactive Dining
           </Link>
@@ -231,16 +231,55 @@ export default function AdminNavigation() {
           <Link
             href={"/dashboard/marketing-automation"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Email, SMS & Whatsapp Marketing
           </Link>
         </div>
         <div className="flex flex-col">
           <Link
+            href={"#"}
+            onClick={() => setShowMenu(false)}
+            className="text-[15px] text-black font-medium hover:underline"
+          >
+            Offer & Discounts
+          </Link>
+          <div className="flex flex-col ml-3 mt-3 gap-3">
+            <Link
+              href={"/dashboard/offers/amount-based-discount"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Order value based discounts
+            </Link>
+            <Link
+              href={"/dashboard/offers/amount-based-complimentary"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Order value based complimentary
+            </Link>
+            <Link
+              href={"/dashboard/offers/item-based-discount"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Menu item based discounts
+            </Link>
+            <Link
+              href={"/dashboard/offers/item-based-complimentary"}
+              onClick={() => setShowMenu(false)}
+              className="text-sm text-black hover:font-semibold hover:underline"
+            >
+              Menu item based complimentary
+            </Link>
+          </div>
+        </div>
+        <div className="flex flex-col">
+          <Link
             href={"/dashboard/smart-upsell"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Smart Upsell
           </Link>
@@ -249,7 +288,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Loyalty Program
           </Link>
@@ -281,7 +320,7 @@ export default function AdminNavigation() {
           <Link
             href={"/dashboard/referral-rewards"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Referral & Rewards
           </Link>
@@ -290,7 +329,7 @@ export default function AdminNavigation() {
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
-            className="text-base text-black font-medium hover:underline"
+            className="text-[15px] text-black font-medium hover:underline"
           >
             Reviews & Feedback
           </Link>
@@ -335,7 +374,7 @@ export default function AdminNavigation() {
               });
             }
           }}
-          className="text-base text-black font-medium hover:underline text-left cursor-pointer"
+          className="text-[15px] text-black font-medium hover:underline text-left cursor-pointer"
         >
           Logout
         </button>
