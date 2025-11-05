@@ -517,12 +517,14 @@ async function getThemeFromBackend(slug: string) {
     if (themeData.activeTheme !== "custom") {
       const themeName = themeData.activeTheme;
       const selectedTheme = themes[themeName];
+      console.log(selectedTheme);
       return selectedTheme;
     } else {
       const customThemeObj = res.data.find(
         (section: any) => section.sectionName === "customTheme"
       );
       const selectedTheme = customThemeObj.customTheme;
+      console.log(selectedTheme);
       return selectedTheme;
     }
   } catch (error: any) {

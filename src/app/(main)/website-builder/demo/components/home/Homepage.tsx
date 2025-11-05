@@ -247,6 +247,8 @@ export default function Homepage() {
         }
       );
 
+      console.log("Fetched theme data from DB:", res.data);
+
       const activeThemeData = res.data.find(
         (s: any) => s.sectionName === "activeTheme"
       );
@@ -258,6 +260,7 @@ export default function Homepage() {
       if (!activeThemeData && !customThemeData) {
         setThemeByName("theme1");
       }
+      console.log("Theme sent to DB");
     } catch (error) {
       console.error(error);
     }
