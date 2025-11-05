@@ -474,6 +474,72 @@ export default function GoogleProfilePage() {
     loadGooglePosts();
   };
 
+  const doCreateSchedulePost = async () => {
+    // if (postContent.length < 80) {
+    //   toast.error("Post content should contain atleast 80 characters.");
+    //   return;
+    // }
+    if (!restaurant || !accountId || !locationId || drafts.length == 0) return;
+
+    const resp = confirm(
+      "Do you want schedule all these posts to your Google Business Profile?"
+    );
+
+    if (!resp || !gbpContent) return;
+
+    setLoading(true);
+    for (let i = 0; i < drafts.length; i++) {
+      const postItem = drafts[i];
+      const data = await createGbpPost({
+        businessId: restaurant?.brand.businessId,
+        accountId,
+        locationId,
+        summary: postItem.summary,
+        topicType:
+          postType == "update"
+            ? "STANDARD"
+            : postType == "events"
+            ? "EVENT"
+            : "OFFER",
+        callToAction: {
+          actionType: "LEARN_MORE",
+          url: "https://fuvii.com",
+        },
+      });
+
+      if (data?.name) {
+        await axios.post("https://api.fuvii.com/gbp/post/create", {
+          businessId: restaurant?.brand.businessId,
+          postType:
+            postType == "update"
+              ? "update"
+              : postType == "events"
+              ? "event"
+              : "offer",
+          postContent: postItem.summary,
+          accountId,
+          accountName,
+          locationId,
+          locationName: locations.find((l) => l.name == locationId)?.title,
+          accessToken: "",
+          postId: data.name,
+          status: "posted",
+          postTime: new Date(
+            postItem.postDate + postItem.postTime * 1000
+          ).toISOString(),
+        });
+      }
+    }
+
+    //console.log(data);
+    setLoading(false);
+    setPostContent("");
+    setGbpContent(null);
+    setPostType(null);
+    toast.success("Post successfully created");
+    loadGooglePosts();
+  };
+
   // const doUpdateProfile = async () => {
   //   if (description.length < 80) {
   //     toast.error("Description should contain atleast 80 characters.");
@@ -1068,7 +1134,7 @@ export default function GoogleProfilePage() {
                       <div className="flex items-center justify-end mt-3">
                         <div className="flex gap-3 text-sm md:text-lg">
                           <button
-                            onClick={() => doCreatePost()}
+                            onClick={() => doCreateSchedulePost()}
                             className="py-2 px-10 rounded-lg bg-[#7061F0] text-white font-semibold cursor-pointer"
                           >
                             Schedule Posts
