@@ -63,6 +63,7 @@ const RestaurantContextProvider: FC<{ children: ReactNode }> = ({
             phone: r.phone,
             gstin: r.gstin,
             location: r.location,
+            createdAt: r.createdAt,
             city: r.city,
             tools: r.growthTools,
             brandId: r.brandId,

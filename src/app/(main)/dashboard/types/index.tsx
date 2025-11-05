@@ -17,6 +17,7 @@ export type Restaurant = {
   location?: string;
   area?: string;
   city: string;
+  createdAt?: string;
   brandId: string;
   gstin?: string;
   phone?: string;
@@ -46,6 +47,7 @@ export type Business = {
       city: string;
       growthTools: string[];
       brandId: string;
+      createdAt?: string;
       gstin?: string;
       phone?: string;
     }[];
