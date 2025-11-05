@@ -14,7 +14,7 @@ import { AlertProvider } from "@/context/alert_context";
 import { FirebaseContextProvider } from "@/context/firebase_context";
 import { LocationContextProvider } from "@/context/location_context";
 import { DineinContextProvider } from "@/context/dinein_order";
-import { ThemeProvider } from "./website-builder/demo/components/store/ThemeContext";
+// import { ThemeProvider } from "./website-builder/demo/components/store/ThemeContext";
 import { ModalProvider } from "./website-builder/demo/components/store/Modal";
 import { RestaurantContextProvider } from "@/context/restaurant_context";
 import { CustomerContextProvider } from "@/context/customer_auth_context";
@@ -69,11 +69,11 @@ export default function RootLayout({
                     <FirebaseContextProvider>
                       <DineinContextProvider>
                         <ModalProvider>
-                          <ThemeProvider>
+                          {/* <ThemeProvider> */}
                             {!isSiteBuildeDemo && <WebsiteHeader />}
                             <div className="w-full">{children}</div>
                             {!isSiteBuildeDemo && <WebsiteFooter />}
-                          </ThemeProvider>
+                          {/* </ThemeProvider> */}
                         </ModalProvider>
                       </DineinContextProvider>
                     </FirebaseContextProvider>

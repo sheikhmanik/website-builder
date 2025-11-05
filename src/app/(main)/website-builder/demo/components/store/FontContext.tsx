@@ -31,6 +31,7 @@ import {
 } from "next/font/google";
 import { usePageContent } from "./PageContent";
 import axios from "axios";
+import { useWebsiteHistory } from "./websiteHistory";
 
 const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
 const lato = Lato({ subsets: ["latin"], weight: ["400","700"], variable: "--font-lato" });
@@ -107,7 +108,9 @@ export function FontProvider({ children }: { children: ReactNode }) {
   const [primary, setPrimary] = useState<keyof typeof availableFonts>("PlayfairDisplay");
   const [secondary, setSecondary] = useState<keyof typeof availableFonts>("Lato");
   const [dataFetched, setDataFetched] = useState(false);
-  const { updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+  const { current } = useWebsiteHistory();
+  const Fonts = current?.find((section: any) => section.sectionName === "fonts")?.data?.fontsData;
 
   useEffect(() => {
     async function fetchFontsData() {
@@ -132,6 +135,13 @@ export function FontProvider({ children }: { children: ReactNode }) {
     if (!dataFetched) return;
     updateSection("fonts", "fontsData", { primary, secondary });
   }, [primary, secondary, dataFetched]);
+
+  useEffect(() => {
+    if (homepageDataFetched && Fonts) {
+      setPrimary(Fonts.primary);
+      setSecondary(Fonts.secondary);
+    }
+  }, [homepageDataFetched, Fonts]);
 
   return (
     <FontContext.Provider value={{ primary, secondary, setPrimary, setSecondary }}>

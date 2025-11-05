@@ -29,35 +29,40 @@ import { homepageMetadata } from "../../metadata/homepage";
 import { useFont, availableFonts } from "../../store/FontContext";
 import { useTheme } from "../../store/ThemeContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
+
+const fallbackHeroData = {
+  layout: 7,
+  header: "Welcome to your restaurant!",
+  subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
+  images: [
+    {
+      id: 1,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6369fce945434448a23f013a979dc6a9.jpg",
+    },
+    {
+      id: 2,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/528e508d467d49b5bfc8c63fa8e4a3be.jpg",
+    },
+    {
+      id: 3,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/4b77ad6dde634993a4f41f2deb5414eb.jpg",
+    },
+  ],
+  buttons: [],
+};
 
 export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
 
-  const fallbackHeroData = {
-    layout: 7,
-    header: "Welcome to your restaurant!",
-    subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
-    images: [
-      {
-        id: 1,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6369fce945434448a23f013a979dc6a9.jpg",
-      },
-      {
-        id: 2,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/528e508d467d49b5bfc8c63fa8e4a3be.jpg",
-      },
-      {
-        id: 3,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/4b77ad6dde634993a4f41f2deb5414eb.jpg",
-      },
-    ],
-    buttons: [],
-  };
-
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const HeroData = Homepage?.data?.hero;
 
   // Metadata is editable here, hero section will decide metadata for the homepage
   const [metadata, setMetadata] = useState(homepageMetadata);
@@ -139,21 +144,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
-  
-    const heroData = homepageData?.data?.hero;
-  
-    const data = { ...fallbackHeroData, ...heroData };
-  
-    setLayout(data.layout);
-    setHeader(data.header);
-    setSubHeader(data.subHeader);
-    setImage(data.image);
-    setImages(data.images ?? []);
-    setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
-
-  useEffect(() => {
     if (!homepageDataFetched) return;
     updateSection("homepage", "hero", {
       layout,
@@ -164,6 +154,17 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       buttons,
     });
   }, [layout, header, subHeader, image, images, buttons]);
+
+  useEffect(() => {
+    if (homepageDataFetched && HeroData) {
+      setLayout(HeroData?.layout || fallbackHeroData.layout);
+      setHeader(HeroData?.header || fallbackHeroData.header);
+      setSubHeader(HeroData?.subHeader || fallbackHeroData.subHeader);
+      setImage(HeroData?.image || fallbackHeroData.image);
+      setImages(HeroData?.images || fallbackHeroData.images);
+      setButtons(HeroData?.buttons || fallbackHeroData.buttons);
+    }
+  }, [homepageDataFetched, HeroData]);
 
   const [ready, setReady] = useState(false);
 

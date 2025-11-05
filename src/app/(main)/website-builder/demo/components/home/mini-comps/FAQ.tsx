@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   RotateCw,
@@ -11,7 +11,6 @@ import {
   ArrowUp,
   ArrowDown,
   Trash,
-  FilePlus2,
   WandSparkles,
 } from "lucide-react";
 
@@ -24,6 +23,7 @@ import { usePageContent } from "../../store/PageContent";
 import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 interface FAQItem {
   question: string;
@@ -39,51 +39,55 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 4,
+  header: "Frequently Asked Questions",
+  faqs: [
+    {
+      question: "What is Haven Sampoorna famous for?",
+      answer: "The restaurant is renowned for its authentic blending global flavours in an elegant and comfortable setting.",
+    },
+    {
+      question: "Do you offer vegetarian and vegan options?",
+      answer: "Absolutely! We have an extensive vegetarian menu and can customize select dishes to be vegan-friendly upon request.",
+    },
+    {
+      question: "What are your operating hours?",
+      answer: "We are open daily from 12PM - 3:30PM, 7PM - 10:30PM",
+    },
+    {
+      question: "Is there parking available?",
+      answer: "Yes, we have parking facilities for both cars and two-wheelers.",
+    },
+    {
+      question: "Is the restaurant family-friendly?",
+      answer: "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
+    },
+    {
+      question: "Do you have outdoor seating?",
+      answer: "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
+    },
+    {
+      question: "Do you host private parties or events?",
+      answer: "We do! Haven provides customized arrangements for birthday celebrations, corporate events, family gatherings, and private dining.",
+    },
+  ],
+  buttons: [],
+};
+
 export default function FAQ({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    layout: 4,
-    header: "Frequently Asked Questions",
-    faqs: [
-      {
-        question: "What is Haven Sampoorna famous for?",
-        answer: "The restaurant is renowned for its authentic blending global flavours in an elegant and comfortable setting.",
-      },
-      {
-        question: "Do you offer vegetarian and vegan options?",
-        answer: "Absolutely! We have an extensive vegetarian menu and can customize select dishes to be vegan-friendly upon request.",
-      },
-      {
-        question: "What are your operating hours?",
-        answer: "We are open daily from 12PM - 3:30PM, 7PM - 10:30PM",
-      },
-      {
-        question: "Is there parking available?",
-        answer: "Yes, we have parking facilities for both cars and two-wheelers.",
-      },
-      {
-        question: "Is the restaurant family-friendly?",
-        answer: "Absolutely, the ambience is warm, comfortable, and suitable for families and groups.",
-      },
-      {
-        question: "Do you have outdoor seating?",
-        answer: "Currently, we have indoor seating only, with a traditional decor and cozy environment.",
-      },
-      {
-        question: "Do you host private parties or events?",
-        answer: "We do! Haven provides customized arrangements for birthday celebrations, corporate events, family gatherings, and private dining.",
-      },
-    ],
-    buttons: [],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const FAQ = Homepage?.data?.faq;
 
   const [layout, setLayout] = useState<number>(4);
 
@@ -245,17 +249,15 @@ export default function FAQ({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !FAQ) return;
   
-    const sectionData = homepageData.data?.faq;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...FAQ };
   
     setLayout(data.layout);
     setHeader(data.header);
     setFaqs(data.faqs || []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, FAQ]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

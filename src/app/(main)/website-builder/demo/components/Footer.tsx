@@ -14,10 +14,10 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import axios from "axios";
 import { useTheme } from "./store/ThemeContext";
 import { usePageContent } from "./store/PageContent";
 import { useFont, availableFonts } from "./store/FontContext";
+import { useWebsiteHistory } from "./store/websiteHistory";
 
 type fields =
   | "header"
@@ -52,7 +52,10 @@ export default function Footer() {
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection, footerData } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const footerData = current?.find((section: any) => section.sectionName === "footer")?.data?.footerData;
 
   function regenerate() {
     setLayout((prevLayout) => (prevLayout % 3) + 1);

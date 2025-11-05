@@ -41,26 +41,16 @@ type PageContentContextType = {
     data: any
   ) => void;
   homepageDataFetched: boolean;
-  homepageData: any;
-  homepageSections: any;
-  navbarData: any;
   logoSize: number;
   setLogoSize: any;
-  footerData: any;
 };
 
-const PageContentContext = createContext<PageContentContextType | undefined>(
-  undefined
-);
+const PageContentContext = createContext<PageContentContextType | undefined>(undefined);
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
   const [content, setContent] = useState<PageContentType>({});
-  const [homepageData, setHomePageData] = useState();
-  const [homepageSections, setHomepageSections] = useState();
-  const [navbarData, setNavbarData] = useState();
   const [logoSize, setLogoSize] = useState<number>(0);
-  const [footerData, setFooterData] = useState();
   const { current, setSnapshot, setCurrentDirectly } = useWebsiteHistory();
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
 
@@ -88,8 +78,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         { content: formattedPayload, slug },
         { headers: { "Content-Type": "application/json" } }
       );
-  
-      console.log("✅ Content successfully sent to API:", res.data);
     } catch (error: any) {
       console.error(
         "❌ Error updating content:",
@@ -107,21 +95,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
           headers: { "Content-Type": "application/json" },
         }
       );
-
-      const homepageDataFromDB = res.data?.find( (section: any) => section.sectionName === "homepage" );
-      if (homepageDataFromDB) {setHomePageData(homepageDataFromDB)}
-
-      const homepageSections = res.data?.find((section: any) => section.sectionName === "homepageSectionsOrder");
-      const sectionOrder = homepageSections?.data?.sections;
-      if (sectionOrder) {setHomepageSections(sectionOrder.sections)}
-
-      const navbar = res.data?.find((section: any) => section.sectionName === "navbar");
-      const navbarInfo = navbar?.data?.navbarData;
-      if (navbarInfo) { setNavbarData(navbarInfo) }
-      
-      const footer = res.data?.find((section: any) => section.sectionName === "footer");
-      const footerInfo = footer?.data?.footerData;
-      if (footerInfo) { setFooterData(footerInfo) }
 
       const Data = res.data;
       if(Array.isArray(Data)) setContent(Data);
@@ -203,46 +176,20 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     const timer = setTimeout(() => {
       if (homepageDataFetched && Array.isArray(current) && current.length > 0) {
         sendContentToAPI(current);
-        console.log("Content sent to API:", current);
       }
     }, 1000);
-  
+
     return () => clearTimeout(timer);
   }, [current, homepageDataFetched]);
-  
-  const HomepageSections = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
-  const sectionOrder = HomepageSections?.data?.sections;
-  
-  const Navbar = current?.find((section: any) => section.sectionName === "navbar");
-  const navbarInfo = Navbar?.data?.navbarData;
-
-  const Footer = current?.find((section: any) => section.sectionName === "footer");
-  const footerInfo = Footer?.data?.footerData;
-  
-  useEffect(() => {
-    if (sectionOrder) {setHomepageSections(sectionOrder.sections ?? [])}
-  }, [sectionOrder]);
-  
-  useEffect(() => {
-    if (navbarInfo) { setNavbarData(navbarInfo) }
-  }, [navbarInfo]);
-  
-  useEffect(() => {
-    if (footerInfo) { setFooterData(footerInfo) }
-  }, [footerInfo]);
 
   return (
     <PageContentContext.Provider
       value={{
         content,
         updateSection,
-        homepageData,
         homepageDataFetched,
-        homepageSections,
-        navbarData,
         logoSize,
         setLogoSize,
-        footerData,
       }}
     >
       {children}

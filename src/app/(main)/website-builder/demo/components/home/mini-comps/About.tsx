@@ -34,38 +34,41 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 4,
+  header: "About Us",
+  subHeader: "Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
+  images: [
+    {
+      id: 1,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
+    },
+    {
+      id: 2,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
+    },
+    {
+      id: 3,
+      src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function AboutUs({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
-
-  const fallbackData = {
-    layout: 4,
-    header: "About Us",
-    subHeader: "Haven offers a delightful vegetarian dining experience, blending global flavours in an elegant and comfortable setting We began our journey in 2007 with corporate catering and opened our first restaurant in Velachery in 2009.",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/16848d539b724b2bb71100f0523eeb04.jpg",
-    images: [
-      {
-        id: 1,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1ecbcfd289df4c07bfc395cb88e8fda6.jpg",
-      },
-      {
-        id: 2,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f9443dccd5d42869a87ae1e2e1622b0.jpg",
-      },
-      {
-        id: 3,
-        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/50c236a2d4ae4a5792bd82ae62ada2f8.jpg",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
   
-  const { current } = useWebsiteHistory();
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const AboutData = Homepage?.data?.about;
   
   const [layout, setLayout] = useState<number>(4);
   const [header, setHeader] = useState("About Us");
@@ -174,11 +177,9 @@ export default function AboutUs({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !AboutData) return;
   
-    const aboutData = homepageData?.data?.about;
-  
-    const data = { ...fallbackData, ...aboutData };
+    const data = AboutData || fallbackData;
   
     setLayout(data.layout);
     setHeader(data.header);
@@ -186,7 +187,7 @@ export default function AboutUs({
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, AboutData]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

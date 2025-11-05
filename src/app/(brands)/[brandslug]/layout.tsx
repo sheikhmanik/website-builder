@@ -506,27 +506,20 @@ async function getThemeFromBackend(slug: string) {
       }
     );
 
-    const themeData = res.data.find(
-      (section: any) => section.sectionName === "activeTheme"
-    );
+    const themeData = res.data.find((section: any) => section.sectionName === "theme");
 
-    if (!themeData) {
-      return themes.theme1;
-    }
+    if (!themeData) return themes.theme1;
 
-    if (themeData.activeTheme !== "custom") {
-      const themeName = themeData.activeTheme;
-      const selectedTheme = themes[themeName];
-      console.log(selectedTheme);
-      return selectedTheme;
+    const activeTheme = themeData?.data?.activeTheme?.activeTheme;
+    const customTheme = themeData?.data?.customTheme?.customTheme;
+
+    if (activeTheme === "custom" && customTheme) {
+      return customTheme;
     } else {
-      const customThemeObj = res.data.find(
-        (section: any) => section.sectionName === "customTheme"
-      );
-      const selectedTheme = customThemeObj.customTheme;
-      console.log(selectedTheme);
+      const selectedTheme = themes[activeTheme] || themes.theme1;
       return selectedTheme;
     }
+
   } catch (error: any) {
     if (error.response) {
       console.error(

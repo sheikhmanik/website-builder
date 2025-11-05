@@ -1,6 +1,5 @@
 "use client";
 
-import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../store/ThemeContext";
 import Highlights from "./mini-comps/Highlights";
@@ -106,11 +105,13 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
 type SectionItem = { id: string; type: Comp };
 
 export default function Homepage() {
-  const { theme, setThemeByName } = useTheme();
+  const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, homepageSections } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
 
   const { history, current, future } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
+  const sectionOrder = Homepage?.data?.sections.sections;
 
   useEffect(() => {
     console.log("History:", history);
@@ -223,9 +224,9 @@ export default function Homepage() {
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageSections) return;
-    setSections(homepageSections);
-  }, [homepageDataFetched, homepageSections]);
+    if (!homepageDataFetched || !sectionOrder) return;
+    setSections(sectionOrder ?? []);
+  }, [homepageDataFetched, sectionOrder]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
@@ -233,42 +234,6 @@ export default function Homepage() {
       sections,
     });
   }, [sections]);
-
-  async function sendThemeToDB() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      console.log("Fetched theme data from DB:", res.data);
-
-      const activeThemeData = res.data.find(
-        (s: any) => s.sectionName === "activeTheme"
-      );
-
-      const customThemeData = res.data.find(
-        (s: any) => s.sectionName === "activeTheme"
-      );
-
-      if (!activeThemeData && !customThemeData) {
-        setThemeByName("theme1");
-      }
-      console.log("Theme sent to DB");
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
-  useEffect(() => {
-    sendThemeToDB();
-  }, []);
 
   const [ready, setReady] = useState(false);
 
@@ -291,7 +256,7 @@ export default function Homepage() {
 
       <div className="flex flex-col items-center justify-center">
         <div className="pb-15 w-full xl:w-[75%]">
-          {sections.map((section) => {
+          {Array.isArray(sections) && sections?.map((section) => {
             const Component = componentMap[section.type];
             return (
               <div

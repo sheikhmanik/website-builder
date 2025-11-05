@@ -1,12 +1,10 @@
 "use client";
 
-import axios from "axios";
 import { useEffect, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
   ArrowUp,
-  FilePlus2,
   Plus,
   RotateCw,
   SquarePen,
@@ -25,6 +23,7 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 interface Blog {
   title: string;
@@ -41,44 +40,48 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackBlogsData = {
+  layout: 1,
+  header: "Latest Blogs",
+  blogs: [
+    {
+      title: "How to Enjoy Fine Dining",
+      excerpt:
+        "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+    },
+    {
+      title: "Catering Trends 2025",
+      excerpt:
+        "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9153542ab3684476a4ce0899eb9a6b45.jpg",
+    },
+    {
+      title: "The Future of Customer Care",
+      excerpt:
+        "A look at how businesses are evolving customer care for a more personalized and human touch.",
+      image:
+        "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/269cbaae5b71447087294d6f3df9d600.jpg",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function Blogs({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackBlogsData = {
-    layout: 1,
-    header: "Latest Blogs",
-    blogs: [
-      {
-        title: "How to Enjoy Fine Dining",
-        excerpt:
-          "Discover the art of fine dining and elevate your culinary experiences with our expert tips and insights.",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
-      },
-      {
-        title: "Catering Trends 2025",
-        excerpt:
-          "Explore the latest catering trends and how they’re reshaping events and celebrations worldwide.",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/9153542ab3684476a4ce0899eb9a6b45.jpg",
-      },
-      {
-        title: "The Future of Customer Care",
-        excerpt:
-          "A look at how businesses are evolving customer care for a more personalized and human touch.",
-        image:
-          "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/269cbaae5b71447087294d6f3df9d600.jpg",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Blogs = Homepage?.data?.blogs;
 
   const [layout, setLayout] = useState<number>(1);
   const [header, setHeader] = useState("Latest Blogs");
@@ -125,49 +128,6 @@ export default function Blogs({
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [buttons, setButtons] = useState<CustomButton[]>([]);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-
-  // async function fetchHomepageBlogsData() {
-  //   try {
-  //     const slug = window.localStorage.getItem("website_slug");
-  //     const res = await axios.post(
-  //       "https://api.fuvii.com/website/draft/get",
-  //       {
-  //         slug,
-  //       },
-  //       {
-  //         headers: { "Content-Type": "application/json" },
-  //       }
-  //     );
-
-  //     const homepage = res.data.find(
-  //       (section: any) => section.sectionName === "homepage"
-  //     );
-  //     const homepageBlogsData = homepage.data.blogs;
-
-  //     if (homepageBlogsData) {
-  //       setLayout(homepageBlogsData.layout);
-  //       setHeader(homepageBlogsData.header);
-  //       setBlogs(homepageBlogsData.blogs);
-  //       setButtons(homepageBlogsData.buttons || []);
-  //     }
-  //   } catch (error: any) {
-  //     if (error.response) {
-  //       console.error(
-  //         "Error fetching blogs data:",
-  //         `Status: ${error.response.status}, Response:`,
-  //         error.response.data
-  //       );
-  //     } else {
-  //       console.error("Error fetching blogs data:", error.message);
-  //     }
-  //   }
-
-  //   setDataFetched(true);
-  // }
-
-  // useEffect(() => {
-  //   fetchHomepageBlogsData();
-  // }, []);
 
   function handleAddButton() {
     const id = Date.now();
@@ -239,17 +199,15 @@ export default function Blogs({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
-  
-    const blogsData = homepageData?.data?.blogs;
-  
-    const data = { ...fallbackBlogsData, ...blogsData };
+    if (!homepageDataFetched || !Blogs) return;
+
+    const data = Blogs || fallbackBlogsData;
   
     setLayout(data.layout);
     setHeader(data.header);
     setBlogs(data.blogs);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Blogs]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

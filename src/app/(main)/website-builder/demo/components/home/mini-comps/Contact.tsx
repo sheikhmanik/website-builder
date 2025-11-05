@@ -22,6 +22,7 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -32,27 +33,31 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  layout: 1,
+  header: "Get in Touch With Us",
+  subHeader:
+    "Contact for a delightful dining experience. We are here to answer your queries.",
+  email: "info@restaurant.com",
+  address: "123, ABC Street, Surat, India",
+  number: "+91 1234567890",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
+  buttons: [] as CustomButton[],
+};
+
 export default function MiniContactDetails({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    layout: 1,
-    header: "Get in Touch With Us",
-    subHeader:
-      "Contact for a delightful dining experience. We are here to answer your queries.",
-    email: "info@restaurant.com",
-    address: "123, ABC Street, Surat, India",
-    number: "+91 1234567890",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/57031f6faef44a9891338cd175852808.jpg",
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Contact = Homepage?.data?.contactus;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -123,24 +128,22 @@ export default function MiniContactDetails({
     setEditingButtonId(null);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !homepageData) return;
+  useEffect(() => {
+    if (!homepageDataFetched || !Contact) return;
   
-  //   const sectionData = homepageData.data?.contactus;
+    const data = { ...fallbackData, ...Contact };
   
-  //   const data = { ...fallbackData, ...sectionData };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setEmail(data.email);
-  //   setAddress(data.address);
-  //   setNumber(data.number);
-  //   setImage(data.image);
-  // }, [homepageDataFetched, homepageData]);
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setEmail(data.email);
+    setAddress(data.address);
+    setNumber(data.number);
+    setImage(data.image);
+  }, [homepageDataFetched, Contact]);
 
   useEffect(() => {
-    // if (!homepageDataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("homepage", "contactus", {
       layout,
       header,

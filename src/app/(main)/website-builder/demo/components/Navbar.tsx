@@ -22,6 +22,7 @@ import Link from "next/link";
 import { usePageContent } from "./store/PageContent";
 import ColorThief from "color-thief-browser";
 import axios from "axios";
+import { useWebsiteHistory } from "./store/websiteHistory";
 
 export default function Navbar() {
   const baseUrlPath = "/website-builder/demo";
@@ -30,7 +31,6 @@ export default function Navbar() {
   const {
     homepageDataFetched,
     updateSection,
-    navbarData,
     logoSize,
     setLogoSize,
   } = usePageContent();
@@ -38,6 +38,9 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [isCallUsModalOpen, setIsCallUsModalOpen] = useState(false);
+
+  const { current } = useWebsiteHistory();
+  const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
 
   const [logo, setLogo] = useState("/images/demo_logo.png");
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);

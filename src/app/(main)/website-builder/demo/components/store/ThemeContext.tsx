@@ -7,7 +7,8 @@ import {
   useEffect,
   ReactNode,
 } from "react";
-import axios from "axios";
+import { usePageContent } from "./PageContent";
+import { useWebsiteHistory } from "./websiteHistory";
 
 export type ThemeName =
   | "theme1"
@@ -333,98 +334,46 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
+  const { updateSection } = usePageContent();
+  const { current } = useWebsiteHistory();
 
-  // Fetch active theme (predefined or custom)
-  const fetchActiveTheme = async () => {
-    try {      
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const activeThemeData = res.data.find(
-        (s: any) => s.sectionName === "activeTheme"
-      );
-
-      if (activeThemeData?.activeTheme) {
-        const dbTheme = activeThemeData.activeTheme as ThemeName;
-
-        if (dbTheme === "custom") {
-          const customData = res.data.find(
-            (s: any) => s.sectionName === "customTheme"
-          );
-          if (customData?.customTheme) {
-            setThemeName("custom");
-            setTheme(customData.customTheme);
-            return;
-          }
-        }
-
-        if (themes[dbTheme]) {
-          setThemeName(dbTheme);
-          setTheme(themes[dbTheme]);
-          return;
-        }
-      }
-    } catch (err) {
-      console.error("Error fetching active theme:", err);
+  useEffect(() => {
+    const themeData = current.find((section: any) => section.sectionName === "theme" );
+    if ( !themeData ) {
+      setThemeName("theme1");
+      setTheme(themes.theme1);
+      updateSection("theme", "activeTheme", { activeTheme: "theme1" });
+      return;
+    };
+    const activeTheme = themeData?.data?.activeTheme?.activeTheme as ThemeName;
+    const customTheme = themeData?.data?.customTheme?.customTheme;
+    if(activeTheme === "custom" && customTheme) {
+      setThemeName("custom");
+      setTheme(customTheme);
+    } else if (activeTheme && themes[activeTheme]) {
+      setThemeName(activeTheme);
+      setTheme(themes[activeTheme]);
     }
-  };
+  }, [current, themeName]);
 
-  // Switch between predefined themes
   const setThemeByName = async (name: ThemeName) => {
     if (name === "custom") {
-      // custom theme handled by Brand updates
       setThemeName("custom");
       return;
     }
-
     if (!themes[name]) return;
-
-    const slug = window.localStorage.getItem("website_slug");
     setThemeName(name);
     setTheme(themes[name]);
-
-    try {
-      await axios.post("https://api.fuvii.com/website/content/update", {
-        slug,
-        content: [{ sectionName: "activeTheme", activeTheme: name }],
-      });
-    } catch (err) {
-      console.error("Error saving theme:", err);
-    }
+    updateSection("theme", "activeTheme", { activeTheme: name });
   };
 
-  // Update custom theme variables
   const updateCustomTheme = async (variable: string, value: string) => {
     const updated = { ...theme, [variable]: value };
     setTheme(updated);
     setThemeName("custom");
-    const slug = window.localStorage.getItem("website_slug");
-
-    try {
-      await axios.post("https://api.fuvii.com/website/content/update", {
-        slug,
-        content: [{ sectionName: "customTheme", customTheme: updated }],
-      });
-      await axios.post("https://api.fuvii.com/website/content/update", {
-        slug,
-        content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
-      });
-    } catch (err) {
-      console.error("Error updating custom theme:", err);
-    }
+    updateSection("theme", "customTheme", { customTheme: updated });
+    updateSection("theme", "activeTheme", { activeTheme: "custom" });
   };
-
-  useEffect(() => {
-    fetchActiveTheme();
-  }, []);
 
   return (
     <ThemeContext.Provider

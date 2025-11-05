@@ -22,6 +22,7 @@ import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import EditButtonModal from "../../ui/EditButtonModal";
 import AddDashedButton from "../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -32,37 +33,41 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackCommitmentData = {
+  layout: 4,
+  header: "Our Story",
+  subHeader: "Our love for quality food led us to expand to Besant Nagar in 2016, and now, in 2024, we are excited to welcome you to our newest location in Anna Nagar. Thank you to our valued guests for being part of our journey. We deeply appreciate your continued patronage.",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
+  images: [
+    {
+        id: 1,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
+    },
+    {
+        id: 2,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
+    },
+    {
+        id: 3,
+        src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1298593a19c14f72a6eaa64b95947459.jpg",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function Commitment({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackCommitmentData = {
-    layout: 4,
-    header: "Our Story",
-    subHeader: "Our love for quality food led us to expand to Besant Nagar in 2016, and now, in 2024, we are excited to welcome you to our newest location in Anna Nagar. Thank you to our valued guests for being part of our journey. We deeply appreciate your continued patronage.",
-    image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/effe68a16a1b4daf85c39b5f592e9ab4.jpg",
-    images: [
-      {
-          id: 1,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
-      },
-      {
-          id: 2,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
-      },
-      {
-          id: 3,
-          src: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/1298593a19c14f72a6eaa64b95947459.jpg",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Commitment = Homepage?.data?.commitment;
 
   const [layout, setLayout] = useState<number>(4);
 
@@ -142,11 +147,9 @@ export default function Commitment({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Commitment) return;
   
-    const sectionData = homepageData?.data?.commitment;
-  
-    const data = { ...fallbackCommitmentData, ...sectionData };
+    const data = Commitment || fallbackCommitmentData;
   
     setLayout(data.layout);
     setHeader(data.header);
@@ -154,7 +157,7 @@ export default function Commitment({
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Commitment]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
