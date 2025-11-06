@@ -224,7 +224,7 @@ export default function Homepage() {
 
   useEffect(() => {
     if (sectionOrder) setSections(sectionOrder ?? []);
-  }, []);
+  }, [sectionOrder]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
