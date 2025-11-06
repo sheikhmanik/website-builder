@@ -157,7 +157,7 @@ export default function Commitment({
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Commitment]);
+  }, [Commitment]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

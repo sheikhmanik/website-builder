@@ -170,7 +170,7 @@ export default function Map() {
       setSubHeader(data.subHeader);
       setAddressData(data.addressData);
     };
-  }, [homepageDataFetched, Map]);
+  }, [Map]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

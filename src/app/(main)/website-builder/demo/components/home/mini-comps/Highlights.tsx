@@ -263,7 +263,7 @@ export default function Highlights({
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Highlights]);
+  }, [Highlights]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

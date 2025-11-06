@@ -116,7 +116,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setAddress(data.address);
     setImage(data.image);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, TableReservation]);
+  }, [TableReservation]);
   
   useEffect(() => {
     if (!homepageDataFetched) return;

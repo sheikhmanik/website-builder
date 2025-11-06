@@ -187,7 +187,7 @@ export default function AboutUs({
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, AboutData]);
+  }, [AboutData]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

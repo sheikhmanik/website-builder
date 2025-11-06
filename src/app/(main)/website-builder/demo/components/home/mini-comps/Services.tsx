@@ -196,7 +196,7 @@ export default function Services({
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Services]);
+  }, [Services]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

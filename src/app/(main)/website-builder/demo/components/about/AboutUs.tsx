@@ -92,7 +92,7 @@ export default function AboutUs() {
       setFoundingStory1(About.foundingStory1);
       setFoundingStory2(About.foundingStory2);
     }
-  }, [homepageDataFetched, About]);
+  }, [About]);
 
   useEffect(() => {
     if (homepageDataFetched) {

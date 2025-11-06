@@ -140,7 +140,7 @@ export default function MiniContactDetails({
     setAddress(data.address);
     setNumber(data.number);
     setImage(data.image);
-  }, [homepageDataFetched, Contact]);
+  }, [Contact]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

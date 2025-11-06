@@ -133,7 +133,7 @@ export default function PhotoGallery() {
       setSubHeader(data.subHeader);
       setPhotos(data.photos);
     }
-  }, [homepageDataFetched, GalleryPhotos]);
+  }, [GalleryPhotos]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

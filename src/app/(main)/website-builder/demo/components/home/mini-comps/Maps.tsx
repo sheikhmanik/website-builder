@@ -248,7 +248,7 @@ export default function HomeMap({
     setHeader(data.header);
     setAddressData(data.addressData);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Map]);
+  }, [Map]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

@@ -74,7 +74,7 @@ export default function Hero() {
       setSubHeader(data.subHeader);
       setImage(data.image);
     }
-  }, [homepageDataFetched, GalleryHero]);
+  }, [GalleryHero]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

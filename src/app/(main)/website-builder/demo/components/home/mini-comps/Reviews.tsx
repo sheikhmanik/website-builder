@@ -293,7 +293,7 @@ export default function Reviews({
     setSubHeader(data.subHeader);
     setReviewsData(data.reviewsData || []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Reviews]);
+  }, [Reviews]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

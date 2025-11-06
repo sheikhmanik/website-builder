@@ -207,7 +207,7 @@ export default function Blogs({
     setHeader(data.header);
     setBlogs(data.blogs);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Blogs]);
+  }, [Blogs]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

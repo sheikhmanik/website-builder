@@ -136,7 +136,7 @@ export default function Menus() {
       setMenuImg(data.menuImg);
       setMenusData(data.menusData);
     }
-  }, [homepageDataFetched, Menu]);
+  }, [Menu]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

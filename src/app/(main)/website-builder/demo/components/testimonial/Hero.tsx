@@ -70,7 +70,7 @@ export default function Hero() {
       setSubHeader(data.subHeader);
       setHeroImg(data.heroImg);
     }
-  }, [homepageDataFetched, TestimonialHero]);  
+  }, [TestimonialHero]);  
 
   useEffect(() => {
     if (!homepageDataFetched) return;

@@ -232,7 +232,7 @@ export default function Navbar() {
       ...new Map(delItems.map((item: any) => [item.href, item])).values(),
     ] as any);
     setCallUs(navbarData.callUs);
-  }, [homepageDataFetched, navbarData]);
+  }, [navbarData]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

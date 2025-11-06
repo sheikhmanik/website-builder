@@ -33,7 +33,7 @@ export default function Brand() {
   useEffect(() => {
     if (!homepageDataFetched || !navbarData) return;
     setLogoSize(navbarData?.logoSize ?? 0);
-  }, [homepageDataFetched, navbarData]);
+  }, [navbarData]);
 
   return (
     <div className="max-w-3xl mx-auto overflow-y-auto space-y-5">

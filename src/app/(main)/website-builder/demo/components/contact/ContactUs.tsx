@@ -87,7 +87,7 @@ export default function ContactUs() {
       setImage(Contact.image);
     }
 
-  }, [homepageDataFetched, Contact]);
+  }, [Contact]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

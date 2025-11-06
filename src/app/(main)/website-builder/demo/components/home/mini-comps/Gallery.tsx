@@ -190,7 +190,7 @@ export default function HomepageGallery({
     setSubHeader(data.subHeader);
     setPhotos(data.photos);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Gallery]);
+  }, [Gallery]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

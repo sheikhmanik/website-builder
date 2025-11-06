@@ -257,7 +257,7 @@ export default function Referral({
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
     setReferralLink(data.referralLink);
-  }, [homepageDataFetched, Referral]);
+  }, [Referral]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

@@ -202,7 +202,7 @@ export default function Footer() {
     setInstagram(footerData.instagram);
     setLinkedIn(footerData.linkedIn);
     setFooterItems(footerData.footerItems);
-  }, [homepageDataFetched, footerData]);
+  }, [footerData]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

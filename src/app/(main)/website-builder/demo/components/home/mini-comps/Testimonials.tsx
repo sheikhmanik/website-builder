@@ -273,7 +273,7 @@ export default function Testimonials({
     setHeadline(data.headline);
     setTestimonialsData(data.testimonialsData || []);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Testimonials]);
+  }, [Testimonials]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

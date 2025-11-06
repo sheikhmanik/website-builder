@@ -164,7 +164,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       setImages(HeroData?.images || fallbackHeroData.images);
       setButtons(HeroData?.buttons || fallbackHeroData.buttons);
     }
-  }, [homepageDataFetched, HeroData]);
+  }, [HeroData]);
 
   const [ready, setReady] = useState(false);
 

@@ -139,7 +139,7 @@ export default function Reviews() {
       setHeadline3(data.headline3);
       setReviewsData(data.reviewsData);
     }
-  }, [homepageDataFetched, Reviews]);
+  }, [Reviews]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

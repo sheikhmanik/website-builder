@@ -131,7 +131,7 @@ export default function Blogs() {
       setSubHeader(Blog.subHeader);
       setBlogs(Blog.blogs);
     }
-  }, [homepageDataFetched, Blog]);
+  }, [Blog]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
