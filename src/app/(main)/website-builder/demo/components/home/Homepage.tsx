@@ -34,6 +34,7 @@ import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
 import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 export type Comp =
   | "aboutus"
@@ -107,17 +108,15 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, content } = usePageContent();
 
   const { history, current, future } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
-  const sectionOrder = Homepage?.data?.sections.sections;
+  const sectionOrder = Homepage?.data?.sections?.sections;
 
-  // useEffect(() => {
-  //   console.log("History:", history);
-  //   console.log("Current:", current);
-  //   console.log("Future:", future);
-  // }, [history, current, future]);
+  useEffect(() => {
+    console.log("Current:", current);
+  }, [current, content]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -224,9 +223,8 @@ export default function Homepage() {
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !sectionOrder) return;
-    setSections(sectionOrder ?? []);
-  }, [homepageDataFetched, sectionOrder]);
+    if (sectionOrder) setSections(sectionOrder ?? []);
+  }, []);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import axios from "axios";
 import { useWebsiteHistory } from "./websiteHistory";
+import { isEqual } from "lodash";
 
 type HomepageSections = {
   blogs?: any[];
@@ -38,7 +39,7 @@ type PageContentContextType = {
   updateSection: (
     page: keyof PageContentType,
     section: string,
-    data: any
+    data: any,
   ) => void;
   homepageDataFetched: boolean;
   logoSize: number;
@@ -120,9 +121,11 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (homepageDataFetched && Array.isArray(content) && content.length > 0) {
-      setSnapshot(content);
+      if (!isEqual(current, content)) {
+        setSnapshot(content);
+      }
     }
-  }, [homepageDataFetched]);
+  }, []);
 
   const updateSection = (
     page: keyof PageContentType,
