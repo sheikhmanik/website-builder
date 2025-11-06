@@ -2,21 +2,40 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import {
-  Plus,
-  RotateCw,
-  Save,
-  SquarePen,
-  Trash,
-  Upload,
-} from "lucide-react";
+import { Plus, RotateCw, SquarePen, Trash, Upload } from "lucide-react";
 import EditModal from "../ui/EditModal";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
-import axios from "axios";
 import LargeImageModal from "../ui/LargeImageModal";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  header: "Delicious Highlights",
+  subHeader:
+    "Behold our mouth-watering collection of culinary masterpieces. Each image captures the essence of our outstanding cuisine.",
+  photos: [
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f306d3f08124bb3b04174253c9f1051.avif", // gallery-2.avif
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/cb255eceb6ec44a6a1bbc536d9a0b2c9.webp", // gallery-3.webp
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/8c69267f05324821974185c64bf920c2.jpg", // gallery-4.jpg
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/39c39e3273fb4d278664aa6fe351678e.webp", // gallery-5.webp
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/acc1d8c2f2184df4ba787fbfdc6a93c5.jpg", // gallery-6.jpg
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3f306d3f08124bb3b04174253c9f1051.avif", // gallery-2.avif (again)
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/cc175d0f92ff4315affd9018c70ca904.webp", // gallery-8.webp
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/e79baf8747cb42a3b43c0828e08d5b65.jpg", // gallery-9.jpg
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg", // gallery-10.jpg
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/39c39e3273fb4d278664aa6fe351678e.webp", // gallery-5.webp (again)
+  ],
+}
 
 export default function PhotoGallery() {
+
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const GalleryPage = current?.find((section: any) => section.sectionName === "gallery");
+  const GalleryPhotos = GalleryPage?.data?.gallerySection;
+
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
@@ -106,64 +125,25 @@ export default function PhotoGallery() {
     setIsImageModalOpen(true);
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchGalleryData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const gallerySection = res.data.find(
-        (section: any) => section.sectionName === "gallery"
-      );
-
-      const galleryData = gallerySection?.data.gallerySection;
-      console.log(galleryData);
-
-      if (galleryData) {
-        setLayout(galleryData.layout);
-        setHeader(galleryData.header);
-        setSubHeader(galleryData.subHeader);
-        setPhotos(galleryData.photos);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching gallery data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching gallery data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = { ...fallbackData, ...GalleryPhotos };
+      setLayout(data.layout);
+      setHeader(data.header);
+      setSubHeader(data.subHeader);
+      setPhotos(data.photos);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, GalleryPhotos]);
 
   useEffect(() => {
-    fetchGalleryData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("gallery", "gallerySection", {
       layout,
       header,
       subHeader,
       photos,
     });
-  }, [layout, header, subHeader, photos, dataFetched]);
+  }, [layout, header, subHeader, photos, homepageDataFetched]);
 
   return (
     <div className="container mx-auto px-4 pb-8 max-w-[1280px]">

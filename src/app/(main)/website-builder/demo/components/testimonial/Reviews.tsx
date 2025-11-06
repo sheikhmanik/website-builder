@@ -12,11 +12,26 @@ import { usePageContent } from "../store/PageContent";
 import { useTheme } from "../store/ThemeContext";
 import axios from "axios";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  headline1: "Reviews",
+  headline2: "Welcome to Your Ultimate Destination for Delectable Dining Experiences!",
+  headline3: "Creating Memorable Moments, One Bite at a Time",
+  reviewsData: reviews,
+}
 
 export default function Reviews() {
+
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
+  const Reviews = TestimonialPage?.data?.reviewsSection;
   
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -115,57 +130,19 @@ export default function Reviews() {
     setIsModalOpen(false);
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchTestimonialData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const testimonial = res.data.find(
-        (section: any) => section.sectionName === "testimonial"
-      );
-
-      const reviews = testimonial?.data?.reviewsSection;
-
-      if (reviews) {
-        setLayout(reviews.layout);
-        setHeadline1(reviews.headline1);
-        setHeadline2(reviews.headline2);
-        setHeadline3(reviews.headline3);
-        setReviewsData(reviews.reviewsData);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = { ...fallbackData, ...Reviews };
+      setLayout(data.layout);
+      setHeadline1(data.headline1);
+      setHeadline2(data.headline2);
+      setHeadline3(data.headline3);
+      setReviewsData(data.reviewsData);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, Reviews]);
 
   useEffect(() => {
-    fetchTestimonialData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("testimonial", "reviewsSection", {
       layout,
       headline1,
@@ -173,7 +150,7 @@ export default function Reviews() {
       headline3,
       reviewsData,
     });
-  }, [layout, headline1, headline2, headline3, reviewsData]);
+  }, [layout, headline1, headline2, headline3, reviewsData, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto py-10 px-4 mt-10">

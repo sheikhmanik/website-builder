@@ -15,11 +15,24 @@ import ImageBoard from "../ui/ImageBoard";
 import { useTheme } from "../store/ThemeContext";
 import axios from "axios";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  headline: "What Our Customers Say",
+  testimonialsData: testimonials,
+};
 
 export default function Testimonials() {
+
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
+  const Testimonials = TestimonialPage?.data?.testimonialsSection;
   
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -123,61 +136,23 @@ export default function Testimonials() {
     setIsModalOpen(false);
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchTestimonialData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const testimonial = res.data.find(
-        (section: any) => section.sectionName === "testimonial"
-      );
-
-      const testimonials = testimonial?.data?.testimonialsSection;
-
-      if (testimonials) {
-        setLayout(testimonials.layout);
-        setHeadline(testimonials.headline);
-        setTestimonialsData(testimonials.testimonialsData);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = { ...fallbackData, ...Testimonials };
+      setLayout(data.layout);
+      setHeadline(data.headline);
+      setTestimonialsData(data.testimonialsData);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, Testimonials]);
 
   useEffect(() => {
-    fetchTestimonialData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("testimonial", "testimonialsSection", {
       layout,
       headline,
       testimonialsData,
     });
-  }, [layout, headline, testimonialsData]);
+  }, [layout, headline, testimonialsData, homepageDataFetched]);
 
   return (
     <div

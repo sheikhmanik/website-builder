@@ -19,13 +19,18 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { contactMetadata } from "../metadata/contact";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
 
 export default function ContactUs() {
   const [metadata, setMetadata] = useState(contactMetadata);
 
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const ContactPage = current?.find((section: any) => section.sectionName === "contact");
+  const Contact = ContactPage?.data?.contactus;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -71,58 +76,21 @@ export default function ContactUs() {
     setIsModalOpen(false);
   }
 
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchContactData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const contactSection = res.data.find(
-        (section: any) => section.sectionName === "contact"
-      );
-
-      const contactData = contactSection?.data.contactus;
-      console.log(contactData);
-
-      if (contactData) {
-        setLayout(contactData.layout);
-        setHeader(contactData.header);
-        setSubHeader(contactData.subHeader);
-        setEmail(contactData.email);
-        setAddress(contactData.address);
-        setNumber(contactData.number);
-        setImage(contactData.image);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching contact data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching contact data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched && Contact) {
+      setLayout(Contact.layout);
+      setHeader(Contact.header);
+      setSubHeader(Contact.subHeader);
+      setEmail(Contact.email);
+      setAddress(Contact.address);
+      setNumber(Contact.number);
+      setImage(Contact.image);
     }
 
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, Contact]);
 
   useEffect(() => {
-    fetchContactData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("contact", "contactus", {
       layout,
       header,
@@ -132,7 +100,7 @@ export default function ContactUs() {
       number,
       image,
     });
-  }, [layout, header, subHeader, email, address, number, image]);
+  }, [layout, header, subHeader, email, address, number, image, homepageDataFetched]);
 
   return (
     <div

@@ -10,8 +10,23 @@ import { testimonialMetadata } from "../metadata/testimonial";
 import { useFont, availableFonts } from "../store/FontContext";
 import Image from "next/image";
 import ImageBoard from "../ui/ImageBoard";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  header: "Customer testimonials",
+  subHeader: "Happy Customer Speak",
+  heroImg:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg",
+}
 
 export default function Hero() {
+
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
+  const TestimonialHero = TestimonialPage?.data?.heroSection;
 
   const { primary, secondary } = useFont();
   const [metadata, setMetadata] = useState(testimonialMetadata);
@@ -47,63 +62,25 @@ export default function Hero() {
     }
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchReviewData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const testimonial = res.data.find(
-        (section: any) => section.sectionName === "testimonial"
-      );
-
-      const heroSection = testimonial?.data?.heroSection;
-
-      if (heroSection) {
-        setLayout(heroSection.layout);
-        setHeader(heroSection.header);
-        setSubHeader(heroSection.subHeader);
-        setHeroImg(heroSection.heroImg);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = { ...fallbackData, ...TestimonialHero };
+      setLayout(data.layout);
+      setHeader(data.header);
+      setSubHeader(data.subHeader);
+      setHeroImg(data.heroImg);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, TestimonialHero]);  
 
   useEffect(() => {
-    fetchReviewData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("testimonial", "heroSection", {
       layout,
       header,
       subHeader,
       heroImg,
     });
-  }, [layout, header, subHeader, heroImg]);
+  }, [layout, header, subHeader, heroImg, homepageDataFetched]);
 
   return (
     <div className="relative">

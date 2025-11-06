@@ -10,19 +10,35 @@ import {
 } from "lucide-react";
 import EditModal from "../ui/EditModal";
 import menu from "./menu.json";
-import axios from "axios";
 import AddItemButton from "../ui/AddItemButton";
 import { useTheme } from "../store/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { menuMetadata } from "../metadata/menu";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  header: "Menu",
+  subHeader: "Tantalizing Menu",
+  menuImg:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/6cd45e20265b43f7aca473fdaf655ff1.jpg",
+  menusData: menu,
+}
 
 export default function Menus() {
+
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const MenuPage = current?.find((section: any) => section.sectionName === "menu");
+  const Menu = MenuPage?.data?.menuData;
+
   const [metadata, setMetadata] = useState(menuMetadata);
 
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -51,7 +67,6 @@ export default function Menus() {
   );
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
   function handleEditClick(field: EditingField, id?: number) {
     if (id !== undefined) {
@@ -112,55 +127,19 @@ export default function Menus() {
     setMenusData([...menusData, newMenu]);
   }
 
-  async function fetchMenuData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const menu = res.data.find(
-        (section: any) => section.sectionName === "menu"
-      );
-
-      const menuData = menu.data.menuData;
-
-      if (menuData) {
-        setLayout(menuData.layout);
-        setHeader(menuData.header);
-        setSubHeader(menuData.subHeader);
-        setMenuImg(menuData.menuImg);
-        setMenusData(menuData.menusData);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = {...fallbackData, ...Menu};
+      setLayout(data.layout);
+      setHeader(data.header);
+      setSubHeader(data.subHeader);
+      setMenuImg(data.menuImg);
+      setMenusData(data.menusData);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, Menu]);
 
   useEffect(() => {
-    fetchMenuData();
-  }, []);
-
-  const { updateSection } = usePageContent();
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("menu", "menuData", {
       layout,
       header,
@@ -168,7 +147,7 @@ export default function Menus() {
       menuImg,
       menusData,
     });
-  }, [layout, header, subHeader, menuImg, menusData, dataFetched]);
+  }, [layout, header, subHeader, menuImg, menusData, homepageDataFetched]);
 
   return (
     <div

@@ -1,31 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../ui/EditModal";
-import {
-  RotateCw,
-  SquarePen,
-  Save,
-  Upload,
-  Plus,
-  ArrowUp,
-  ArrowDown,
-  Trash,
-} from "lucide-react";
-import axios from "axios";
+import { RotateCw, SquarePen, Upload } from "lucide-react";
 import { useTheme } from "../store/ThemeContext";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { aboutUsMetadata } from "../metadata/about";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
 
 export default function AboutUs() {
   const [metadata, setMetadata] = useState(aboutUsMetadata);
 
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const AboutPage = current?.find((section: any) => section.sectionName === "about");
+  const About = AboutPage?.data?.aboutus;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -57,56 +52,6 @@ export default function AboutUs() {
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchAboutUsData() {
-    try {
-      // Save to website contect
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      const about = res.data.find(
-        (section: any) => section.sectionName === "about"
-      );
-
-      const aboutUsSection = about?.data?.aboutus;
-
-      if (aboutUsSection) {
-        setLayout(aboutUsSection.layout);
-        setHeader(aboutUsSection.header);
-        setSubHeader(aboutUsSection.subHeader);
-        setImage(aboutUsSection.image);
-        setFoundingHeader(aboutUsSection.foundingHeader);
-        setFoundingStory1(aboutUsSection.foundingStory1);
-        setFoundingStory2(aboutUsSection.foundingStory2);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    }
-    setDataFetched(true);
-  }
-
-  useEffect(() => {
-    fetchAboutUsData();
-  }, []);
 
   function handleEditClick(
     field:
@@ -137,16 +82,30 @@ export default function AboutUs() {
   }
 
   useEffect(() => {
-    if (!dataFetched) return;
-    updateSection("about", "aboutus", {
-      layout,
-      header,
-      subHeader,
-      image,
-      foundingHeader,
-      foundingStory1,
-      foundingStory2,
-    });
+    if (homepageDataFetched && About) {
+
+      setLayout(About.layout);
+      setHeader(About.header);
+      setSubHeader(About.subHeader);
+      setImage(About.image);
+      setFoundingHeader(About.foundingHeader);
+      setFoundingStory1(About.foundingStory1);
+      setFoundingStory2(About.foundingStory2);
+    }
+  }, [homepageDataFetched, About]);
+
+  useEffect(() => {
+    if (homepageDataFetched) {
+      updateSection("about", "aboutus", {
+        layout,
+        header,
+        subHeader,
+        image,
+        foundingHeader,
+        foundingStory1,
+        foundingStory2,
+      });
+    }
   }, [
     layout,
     header,
@@ -155,6 +114,7 @@ export default function AboutUs() {
     foundingHeader,
     foundingStory1,
     foundingStory2,
+    homepageDataFetched
   ]);
 
   return (

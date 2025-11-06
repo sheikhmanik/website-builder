@@ -18,12 +18,27 @@ import { useTheme } from "../store/ThemeContext";
 import { usePageContent } from "../store/PageContent";
 import { mapMetadata } from "../metadata/map";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  header: "Where to Find Us",
+  subHeader:
+    "Discover our location on the map and let us welcome you in person. Your journey to authentic flavors begins right here.",
+  addressData: Maps,
+}
 
 export default function Map() {
+  
+  const { homepageDataFetched, updateSection } = usePageContent();
+  const { current } = useWebsiteHistory();
+  const MapPage = current?.find((section: any) => section.sectionName === "map");
+  const Map = MapPage?.data?.mapData;
+
   const [metadata, setMetadata] = useState(mapMetadata);
 
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -147,62 +162,20 @@ export default function Map() {
     setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchMapData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const mapSection = res.data.find(
-        (section: any) => section.sectionName === "map"
-      );
-
-      const mapData = mapSection?.data.mapData;
-      console.log(mapData);
-
-      if (mapData) {
-        setLayout(mapData.layout);
-        setHeader(mapData.header);
-        setSubHeader(mapData.subHeader);
-        setAddressData(mapData.addressData);
-        if (mapData.addressData?.length > 0) {
-          setSelectedMapUrl(mapData.addressData[0].mapUrl);
-        }
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching map data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching map data:", error.message);
-      }
-    }
-
-    setDataFetched(true);
-  }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = { ...fallbackData, ...Map };
+      setLayout(data.layout);
+      setHeader(data.header);
+      setSubHeader(data.subHeader);
+      setAddressData(data.addressData);
+    };
+  }, [homepageDataFetched, Map]);
 
   useEffect(() => {
-    fetchMapData();
-  }, []); // run once on mount
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("map", "mapData", { layout, header, subHeader, addressData });
-  }, [layout, header, subHeader, addressData, dataFetched]);
+  }, [layout, header, subHeader, addressData, homepageDataFetched]);
 
   return (
     <div

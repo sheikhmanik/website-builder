@@ -21,6 +21,7 @@ import { usePageContent } from "../store/PageContent";
 import { blogsMetadata } from "../metadata/blog";
 import { useFont, availableFonts } from "../store/FontContext";
 import ImageBoard from "../ui/ImageBoard";
+import { useWebsiteHistory } from "../store/websiteHistory";
 
 interface Blog {
   title: string;
@@ -32,8 +33,12 @@ export default function Blogs() {
   const [metadata, setMetadata] = useState(blogsMetadata);
 
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const BlogPage = current?.find((section: any) => section.sectionName === "blogs");
+  const Blog = BlogPage?.data?.blogData;
 
   const [layout, setLayout] = useState<number>(1);
   const [header, setHeader] = useState("Latest Blogs");
@@ -119,60 +124,24 @@ export default function Blogs() {
     setLayout((prevLayout) => (prevLayout % 2) + 1);
   }
 
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchBlogsData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const blogs = res.data.find(
-        (section: any) => section.sectionName === "blogs"
-      );
-
-      const blogData = blogs.data.blogData;
-
-      if (blogData) {
-        setLayout(blogData.layout);
-        setHeader(blogData.header);
-        setSubHeader(blogData.subHeader);
-        setBlogs(blogData.blogs);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched && Blog) {
+      setLayout(Blog.layout);
+      setHeader(Blog.header);
+      setSubHeader(Blog.subHeader);
+      setBlogs(Blog.blogs);
     }
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, Blog]);
 
   useEffect(() => {
-    fetchBlogsData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("blogs", "blogData", {
       layout,
       header,
       subHeader,
       blogs,
     });
-  }, [layout, header, subHeader, blogs]);
+  }, [layout, header, subHeader, blogs, homepageDataFetched]);
 
   return (
     <div

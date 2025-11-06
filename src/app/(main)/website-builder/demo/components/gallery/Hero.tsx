@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EditModal from "../ui/EditModal";
 import {
   ArrowDown,
@@ -18,10 +18,23 @@ import { usePageContent } from "../store/PageContent";
 import axios from "axios";
 import { galleryMetadata } from "../metadata/gallery";
 import { useFont, availableFonts } from "../store/FontContext";
+import { useWebsiteHistory } from "../store/websiteHistory";
+
+const fallbackData = {
+  layout: 1,
+  header: "culinary delights",
+  subHeader: "Explore Exquisite Cuisine",
+  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/c403455083d1429e8e3203cb7382dba9.jpg",
+}
 
 export default function Hero() {
   const [metadata, setMetadata] = useState(galleryMetadata);
-  const { primary, secondary } = useFont();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const GalleryPage = current?.find((section: any) => section.sectionName === "gallery");
+  const GalleryHero = GalleryPage?.data?.hero;
 
   const [layout, setLayout] = useState<number>(1);
 
@@ -53,64 +66,25 @@ export default function Hero() {
     }
   }
 
-  const { updateSection } = usePageContent();
-
-  const [dataFetched, setDataFetched] = useState(false);
-
-  async function fetchHeroData() {
-    try {
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        {
-          slug,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const gallery = res.data.find(
-        (section: any) => section.sectionName === "gallery"
-      );
-
-      const heroData = gallery?.data.hero;
-      console.log(heroData);
-
-      if (heroData) {
-        setLayout(heroData.layout);
-        setHeader(heroData.header);
-        setSubHeader(heroData.subHeader);
-        setImage(heroData.image);
-      }
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching hero data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching hero data:", error.message);
-      }
+  useEffect(() => {
+    if (homepageDataFetched) {
+      const data = {...fallbackData, ...GalleryHero};
+      setLayout(data.layout);
+      setHeader(data.header);
+      setSubHeader(data.subHeader);
+      setImage(data.image);
     }
-
-    setDataFetched(true);
-  }
+  }, [homepageDataFetched, GalleryHero]);
 
   useEffect(() => {
-    fetchHeroData();
-  }, []);
-
-  useEffect(() => {
-    if (!dataFetched) return;
+    if (!homepageDataFetched) return;
     updateSection("gallery", "hero", {
       layout,
       header,
       subHeader,
       image,
     });
-  }, [layout, header, subHeader, image]);
+  }, [layout, header, subHeader, image, homepageDataFetched]);
 
   return (
     <>
