@@ -19,6 +19,7 @@ import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -29,40 +30,44 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  header: "Delicious Indian Cuisine!",
+  objects: [
+    {
+      id: 1,
+      itemName: "Butter Chicken",
+      itemText:
+        "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
+    {
+      id: 2,
+      itemName: "Paneer Tikka Masala",
+      itemText:
+        "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
+    {
+      id: 3,
+      itemName: "Biriyani Feast",
+      itemText:
+        "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function LayoutSeven({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    header: "Delicious Indian Cuisine!",
-    objects: [
-      {
-        id: 1,
-        itemName: "Butter Chicken",
-        itemText:
-          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
-      },
-      {
-        id: 2,
-        itemName: "Paneer Tikka Masala",
-        itemText:
-          "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
-      },
-      {
-        id: 3,
-        itemName: "Biriyani Feast",
-        itemText:
-          "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Layout7 = Homepage?.data?.layout7;
 
   const [header, setHeader] = useState<string>("Delicious Indian Cuisine!");
   const [objects, setObjects] = useState([
@@ -170,16 +175,14 @@ export default function LayoutSeven({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Layout7) return;
   
-    const sectionData = homepageData.data?.layout7;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Layout7 };
   
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [Layout7]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

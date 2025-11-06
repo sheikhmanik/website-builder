@@ -66,9 +66,7 @@ export default function Hero({
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const { current } = useWebsiteHistory();
-  const Homepage = current?.find(
-    (section: any) => section.sectionName === "homepage"
-  );
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const HeroData = Homepage?.data?.hero;
 
   // Metadata is editable here, hero section will decide metadata for the homepage

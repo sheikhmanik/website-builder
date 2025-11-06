@@ -21,6 +21,7 @@ import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -31,31 +32,35 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  imageSrc:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
+  texts: [
+    {
+      id: 1,
+      text: "Discover a world of inspiration and creativity. Showcase your best work and let your visuals speak louder than words.",
+    },
+    {
+      id: 2,
+      text: "Your story deserves to be seen — display your talent with elegance and clarity.",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function LayoutEight({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    imageSrc:
-      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg",
-    texts: [
-      {
-        id: 1,
-        text: "Discover a world of inspiration and creativity. Showcase your best work and let your visuals speak louder than words.",
-      },
-      {
-        id: 2,
-        text: "Your story deserves to be seen — display your talent with elegance and clarity.",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Layout8 = Homepage?.data?.layout8;
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/dd7b0fd01d5f4ba3b8dfcb3f3f3a01fb.jpg"
@@ -119,16 +124,14 @@ export default function LayoutEight({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Layout8) return;
   
-    const sectionData = homepageData.data?.layout8;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Layout8 };
   
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [Layout8]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

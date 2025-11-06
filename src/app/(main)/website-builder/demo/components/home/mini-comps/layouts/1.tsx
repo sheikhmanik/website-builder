@@ -22,6 +22,7 @@ import { usePageContent } from "../../../store/PageContent";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -32,35 +33,39 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  imageSrc:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+  texts: [
+    {
+      id: 1,
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+    },
+    {
+      id: 2,
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+    },
+    {
+      id: 3,
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function LayoutOne({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    imageSrc:
-      "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
-    texts: [
-      {
-        id: 1,
-        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
-      },
-      {
-        id: 2,
-        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
-      },
-      {
-        id: 3,
-        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Layout1 = Homepage?.data?.layout1;
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -164,17 +169,15 @@ export default function LayoutOne({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Layout1) return;
   
-    const sectionData = homepageData.data?.layout1;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Layout1 };
   
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [Layout1]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

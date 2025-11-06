@@ -22,6 +22,7 @@ import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -32,42 +33,46 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  header: "Delicious cuisine meals!",
+  objects: [
+    {
+      id: 1,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
+    {
+      id: 2,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
+      text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
+    },
+    {
+      id: 3,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
+      text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
+    },
+    {
+      id: 4,
+      img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
+      text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+    },
+  ],
+  buttons: [] as CustomButton[],
+};
+
 export default function LayoutSix({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    header: "Delicious cuisine meals!",
-    objects: [
-      {
-        id: 1,
-        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/2b783b649a054ae2b04b90934f5d16ad.jpg",
-        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
-      },
-      {
-        id: 2,
-        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/17938dbe09e34af0977307ec9f8bce2e.jpg",
-        text: "Enjoy our cozy ambiance and friendly service, perfect for family dinners, romantic evenings, or casual hangouts with friends. Book your table today!",
-      },
-      {
-        id: 3,
-        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/64732e993d5a49558b20c93930fbb125.jpg",
-        text: "From mouth-watering appetizers to decadent desserts, our menu has something for every food lover. Join us for a culinary journey you won't forget.",
-      },
-      {
-        id: 4,
-        img: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/ef893c1c9b4d4f4980ae93d3d99212c9.jpg",
-        text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
-      },
-    ],
-    buttons: [] as CustomButton[],
-  };
-
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Layout6 = Homepage?.data?.layout6;
 
   const [header, setHeader] = useState<string>("Delicious cuisine meals!");
   const [objects, setObjects] = useState([
@@ -166,16 +171,14 @@ export default function LayoutSix({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Layout6) return;
   
-    const sectionData = homepageData.data?.layout6;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Layout6 };
   
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [homepageDataFetched, Layout6]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

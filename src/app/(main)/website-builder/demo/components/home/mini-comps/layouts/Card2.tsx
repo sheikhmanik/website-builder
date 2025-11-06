@@ -22,6 +22,7 @@ import { usePageContent } from "../../../store/PageContent";
 import EditWithAIModal from "../../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -32,20 +33,25 @@ type CustomButton = {
   buttonStyle: "filled" | "bordered";
 };
 
+const fallbackData = {
+  imageSrc: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
+  text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
+  buttons: [] as CustomButton[],
+};
+
 export default function CardTwo({
   openModalButton,
   movePosition,
   deleteComponent,
 }: SectionProps) {
 
-  const fallbackData = {
-    imageSrc: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg",
-    text: "Welcome to Gourmet Delight! Experience the finest dishes crafted from fresh, locally sourced ingredients. Our chefs bring passion and flavor to every plate.",
-    buttons: [] as CustomButton[],
-  };
   const { theme } = useTheme();
-  const { primary, secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { secondary } = useFont();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Card2 = Homepage?.data?.card2;
 
   const [imageSrc, setImageSrc] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/a3e2526c6ba74447a50a7bbb59f99d26.jpg"
@@ -123,16 +129,14 @@ export default function CardTwo({
   };
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Card2) return;
   
-    const sectionData = homepageData.data?.card2;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Card2 };
   
     setImageSrc(data.imageSrc);
     setText(data.text);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [Card2]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

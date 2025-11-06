@@ -22,6 +22,7 @@ import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
+import { useWebsiteHistory } from "../../../store/websiteHistory";
 
 type CustomButton = {
   id: number;
@@ -62,7 +63,11 @@ export default function LayoutFive({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, homepageData, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection } = usePageContent();
+
+  const { current } = useWebsiteHistory();
+  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const Layout5 = Homepage?.data?.layout5;
 
   const [header, setHeader] = useState<string>(
     "Welcome and enjoy our delicious meals!"
@@ -158,16 +163,14 @@ export default function LayoutFive({
   }
 
   useEffect(() => {
-    if (!homepageDataFetched || !homepageData) return;
+    if (!homepageDataFetched || !Layout5) return;
   
-    const sectionData = homepageData.data?.layout5;
-  
-    const data = { ...fallbackData, ...sectionData };
+    const data = { ...fallbackData, ...Layout5 };
   
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, homepageData]);
+  }, [Layout5]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
