@@ -34,8 +34,10 @@ import { useWebsiteHistory } from "../../store/websiteHistory";
 const fallbackHeroData = {
   layout: 7,
   header: "Welcome to your restaurant!",
-  subHeader: "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
-  image: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
+  subHeader:
+    "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.",
+  image:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg",
   images: [
     {
       id: 1,
@@ -53,15 +55,20 @@ const fallbackHeroData = {
   buttons: [],
 };
 
-export default function Hero({ openModalButton }: { openModalButton: () => void; }) {
-
+export default function Hero({
+  openModalButton,
+}: {
+  openModalButton: () => void;
+}) {
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
   const { homepageDataFetched, updateSection } = usePageContent();
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-  
+
   const { current } = useWebsiteHistory();
-  const Homepage = current?.find((section: any) => section.sectionName === "homepage");
+  const Homepage = current?.find(
+    (section: any) => section.sectionName === "homepage"
+  );
   const HeroData = Homepage?.data?.hero;
 
   // Metadata is editable here, hero section will decide metadata for the homepage
@@ -69,7 +76,9 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
   const [layout, setLayout] = useState<number>(7);
   const [header, setHeader] = useState("Welcome to your restaurant!");
-  const [subHeader, setSubHeader] = useState("Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine.");
+  const [subHeader, setSubHeader] = useState(
+    "Step into a world of natural bliss and culinary delight at Haven Sampoorna, where each dish tells a story of fusion flavors. Experience the harmony of nature-inspired cuisine."
+  );
   const [image, setImage] = useState<string>(
     "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/3a1a43c8a96d4d118e4fd9b37d595f33.jpg"
   );
@@ -181,10 +190,11 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
   return (
     <div className="">
-      
       <div className="relative container mx-auto">
         <div className="absolute top-24 sm:top-32 right-3 flex flex-col bg-fuviiblue rounded z-30">
-          <p className="text-white font-medium px-2 pt-1 text-sm">Manage Banner</p>
+          <p className="text-white font-medium px-2 pt-1 text-sm">
+            Manage Banner
+          </p>
           <div className="flex">
             {[
               {
@@ -219,7 +229,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       </div>
 
       {layout === 1 && (
-        <div className="relative w-full h-[calc(100vh+50px)]" >
+        <div className="relative w-full h-[calc(100vh+50px)]">
           <Image
             fill
             src={image}
@@ -255,12 +265,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
               {buttons.map((button) => (
-                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                <div
+                  key={button.id}
+                  className={`${availableFonts[secondary].className} relative`}
+                >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     onClick={() => {
@@ -277,7 +296,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               className={`${buttons.length > 0 && "mt-5"}`}
               onClick={() => handleAddButton()}
             >
-              <AddDashedButton/>
+              <AddDashedButton />
             </button>
           </div>
           <div className="absolute bottom-52 left-1/2 -translate-x-1/2 flex items-center justify-center">
@@ -334,9 +353,15 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     onClick={() => {
@@ -354,7 +379,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
           </div>
@@ -412,9 +437,15 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className={`${availableFonts[secondary].className} px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer`}
                     onClick={() => {
@@ -431,7 +462,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               className={`${buttons.length > 0 && "mt-5"}`}
               onClick={() => handleAddButton()}
             >
-              <AddDashedButton/>
+              <AddDashedButton />
             </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-5 sm:bottom-10 flex items-center justify-center">
@@ -487,12 +518,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
               {buttons.map((button) => (
-                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                <div
+                  key={button.id}
+                  className={`${availableFonts[secondary].className} relative`}
+                >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     onClick={() => {
@@ -509,7 +549,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               className={`${buttons.length > 0 && "mt-5"}`}
               onClick={() => handleAddButton()}
             >
-              <AddDashedButton/>
+              <AddDashedButton />
             </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
@@ -560,12 +600,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
               {buttons.map((button) => (
-                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                <div
+                  key={button.id}
+                  className={`${availableFonts[secondary].className} relative`}
+                >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     onClick={() => {
@@ -582,7 +631,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               className={`${buttons.length > 0 && "mt-5"}`}
               onClick={() => handleAddButton()}
             >
-              <AddDashedButton/>
+              <AddDashedButton />
             </button>
           </div>
           <div className="absolute right-1/2 left-1/2 bottom-20 flex items-center justify-center">
@@ -598,7 +647,6 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 6 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
           <div className="z-10 absolute inset-0 flex flex-col items-center justify-center text-white gap-3 w-full">
             <div className="relative group px-8">
               <div className="border-b pb-3">
@@ -629,12 +677,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
               {buttons.map((button) => (
-                <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                <div
+                  key={button.id}
+                  className={`${availableFonts[secondary].className} relative`}
+                >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     onClick={() => {
@@ -651,7 +708,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
               className={`${buttons.length > 0 && "mt-5"}`}
               onClick={() => handleAddButton()}
             >
-              <AddDashedButton/>
+              <AddDashedButton />
             </button>
           </div>
           {/* <div className="absolute inset-0" style={{ backgroundColor: theme["--button-bg"] }} ></div> */}
@@ -660,11 +717,11 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
       )}
 
       {layout === 7 && (
-        <div className="relative w-full h-[calc(100vh+50px)]">
-
+        <div className="relative w-full h-[calc(100vh+125px)]">
           <div
             style={{
-              background: "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
+              background:
+                "linear-gradient(to bottom, #2A514E 0%, #FFF9EF 100%)",
             }}
             className="absolute inset-0 group"
           ></div>
@@ -700,12 +757,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${availableFonts[secondary].className} relative`}
+                  >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       onClick={() => {
@@ -722,14 +788,18 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
             <div className="z-10 grid grid-cols-3 gap-2 sm:gap-3 md:gap-5 pt-5">
               {images.map((img, index) => {
-                
                 // Slightly tilt first and last image
-                const rotation = index === 0 ? "rotate-6" : index === images.length - 1 ? "-rotate-6" : "rotate-0";
+                const rotation =
+                  index === 0
+                    ? "rotate-6"
+                    : index === images.length - 1
+                    ? "-rotate-6"
+                    : "rotate-0";
 
                 return (
                   <div
@@ -752,7 +822,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                       </div>
                     </div>
                   </div>
-                )
+                );
               })}
             </div>
           </div>
@@ -761,8 +831,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 8 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
-          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+          <div
+            style={{ backgroundColor: theme["--card"] }}
+            className="absolute inset-0 bg-black/40 group"
+          ></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
             <div className="flex flex-col items-start justify-start text-white gap-3 md:w-1/2">
@@ -793,12 +865,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${availableFonts[secondary].className} relative`}
+                  >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       onClick={() => {
@@ -815,7 +896,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
             <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
@@ -842,12 +923,17 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 9 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
-          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+          <div
+            style={{ backgroundColor: theme["--card"] }}
+            className="absolute inset-0 bg-black/40 group"
+          ></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
             <div
-              style={{ backgroundColor: theme["--button-bg"], color: theme["button-text"] }}
+              style={{
+                backgroundColor: theme["--button-bg"],
+                color: theme["button-text"],
+              }}
               className="flex flex-col items-center justify-center text-white gap-3 md:w-1/2 py-15 px-10 rounded-2xl text-center"
             >
               <div className="relative group">
@@ -877,12 +963,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${availableFonts[secondary].className} relative`}
+                  >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       onClick={() => {
@@ -899,7 +994,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
           </div>
@@ -909,8 +1004,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 10 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
-          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+          <div
+            style={{ backgroundColor: theme["--card"] }}
+            className="absolute inset-0 bg-black/40 group"
+          ></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 gap-5">
             <div className="relative w-full h-[300px] md:w-1/2 md:h-7/10">
@@ -958,12 +1055,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-3">
                 {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${availableFonts[secondary].className} relative`}
+                  >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       onClick={() => {
@@ -980,7 +1086,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
           </div>
@@ -990,8 +1096,10 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
       {layout === 11 && (
         <div className="relative w-full h-[calc(100vh+50px)]">
-
-          <div style={{ backgroundColor: theme["--card"] }} className="absolute inset-0 bg-black/40 group"></div>
+          <div
+            style={{ backgroundColor: theme["--card"] }}
+            className="absolute inset-0 bg-black/40 group"
+          ></div>
 
           <div className="z-10 absolute inset-0 flex flex-col md:flex-row items-center justify-center px-5 sm:px-7 md:px-10 md:gap-10">
             <div className="flex flex-col items-center justify-center text-center md:text-start md:items-start md:justify-start text-white gap-3 md:w-1/2">
@@ -1022,12 +1130,21 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
 
               <div className="flex flex-wrap items-center justify-center gap-4">
                 {buttons.map((button) => (
-                  <div key={button.id} className={`${availableFonts[secondary].className} relative`}>
+                  <div
+                    key={button.id}
+                    className={`${availableFonts[secondary].className} relative`}
+                  >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       onClick={() => {
@@ -1044,7 +1161,7 @@ export default function Hero({ openModalButton }: { openModalButton: () => void;
                 className={`${buttons.length > 0 && "mt-5"}`}
                 onClick={() => handleAddButton()}
               >
-                <AddDashedButton/>
+                <AddDashedButton />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-x-1 sm:gap-x-2 w-full sm:w-auto pt-5 sm:pt-0">

@@ -14,7 +14,6 @@ type CustomButton = {
 };
 
 export default function Hero() {
-
   const { secondaryFont } = useFont();
 
   const fallbackHeroData = {
@@ -83,9 +82,15 @@ export default function Hero() {
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -135,9 +140,15 @@ export default function Hero() {
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -190,9 +201,15 @@ export default function Hero() {
                 >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md text-white font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -240,9 +257,15 @@ export default function Hero() {
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -290,9 +313,15 @@ export default function Hero() {
                 <div key={button.id} className="relative">
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -343,9 +372,15 @@ export default function Hero() {
                 >
                   <a
                     style={{
-                      backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                      backgroundColor:
+                        button.buttonStyle === "filled"
+                          ? button.bgColor
+                          : "transparent",
                       color: button.textColor,
-                      border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                      border:
+                        button.buttonStyle === "bordered"
+                          ? `2px solid ${button.textColor}`
+                          : "none",
                     }}
                     className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                     href={
@@ -368,7 +403,7 @@ export default function Hero() {
       )}
 
       {layout === 7 && (
-        <div className="relative w-full h-[calc(100vh+50px)]">
+        <div className="relative w-full h-[calc(100vh+125px)]">
           <div
             style={{
               background:
@@ -402,9 +437,15 @@ export default function Hero() {
                   >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       href={
@@ -479,9 +520,15 @@ export default function Hero() {
                   >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       href={
@@ -540,9 +587,15 @@ export default function Hero() {
                   >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       href={
@@ -601,9 +654,15 @@ export default function Hero() {
                   >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       href={
@@ -653,9 +712,15 @@ export default function Hero() {
                   >
                     <a
                       style={{
-                        backgroundColor: button.buttonStyle === "filled" ? button.bgColor : "transparent",
+                        backgroundColor:
+                          button.buttonStyle === "filled"
+                            ? button.bgColor
+                            : "transparent",
                         color: button.textColor,
-                        border: button.buttonStyle === "bordered" ? `2px solid ${button.textColor}` : "none",
+                        border:
+                          button.buttonStyle === "bordered"
+                            ? `2px solid ${button.textColor}`
+                            : "none",
                       }}
                       className="px-4 py-2 rounded-md font-medium shadow hover:opacity-90 transition cursor-pointer"
                       href={
