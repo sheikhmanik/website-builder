@@ -34,7 +34,6 @@ import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
 import { useWebsiteHistory } from "../store/websiteHistory";
-import { isEqual } from "lodash";
 
 export type Comp =
   | "aboutus"

@@ -5,7 +5,6 @@ import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw, Upload } from "lucide-react";
 import { usePageContent } from "../store/PageContent";
-import axios from "axios";
 import { testimonialMetadata } from "../metadata/testimonial";
 import { useFont, availableFonts } from "../store/FontContext";
 import Image from "next/image";
@@ -70,7 +69,7 @@ export default function Hero() {
       setSubHeader(data.subHeader);
       setHeroImg(data.heroImg);
     }
-  }, [TestimonialHero]);  
+  }, [TestimonialHero]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;

@@ -1,79 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Hero from "./comps/Hero";
+import { useWebsiteHistory } from "../components/store/websiteHistory";
 import axios from "axios";
+import { useEffect, useState } from "react";
+import CompOne from "./comps/Comp1";
 
 export default function DynamicPage() {
-  const { slug } = useParams();
-  const [pageData, setPageData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  
+  const { slug: pageSlug } = useParams();
+  const [pageData, setPageData] = useState<any>();
 
+  // const { current } = useWebsiteHistory();
+  // const Page = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug?.toLowerCase());
+  // const HERO = Page?.data?.data?.Hero;
+  // const COMP1 = Page?.data?.data?.Comp1;
+  
   useEffect(() => {
-    if (!slug) return;
-
-    const fetchPageData = async () => {
+    async function fetchPageData() {
       try {
-        const websiteSlug = window.localStorage.getItem("website_slug");
-        if (!websiteSlug) return;
-
-        // ✅ Correct API payload
+        const slug = window.localStorage.getItem("website_slug");
         const res = await axios.post(
-          "https://api.fuvii.com/website/draft/get",
-          { slug: websiteSlug },
-          { headers: { "Content-Type": "application/json" } }
+          "https://api.fuvii.com/website/draft/get", { slug }, {
+            headers: { "Content-Type": "application/json" },
+          }
         );
+        
+        const PAGE = res.data?.find((page: any) => page.sectionName.toLowerCase() === pageSlug?.toLowerCase())?.data?.data;
+        if (PAGE) setPageData(PAGE);
 
-        // Find the "pages" section
-        const pagesSection = res.data?.find(
-          (section: any) => section.sectionName === "pages"
-        );
-
-        // ✅ Match using page.name converted to slug
-        const foundPage = pagesSection?.data?.find(
-          (page: any) =>
-            page.page?.toLowerCase().replace(/\s+/g, "-") ===
-            slug.toLowerCase()
-        );
-
-        if (foundPage) {
-          setPageData(foundPage.data);
-        } else {
-          setPageData(null);
-        }
-      } catch (error) {
-        console.error("Failed to fetch page data:", error);
-      } finally {
-        setLoading(false);
+      } catch {
+        console.error("Error fetching page data.");
       }
-    };
-
+    }
     fetchPageData();
-  }, [slug]);
-
-  if (loading) return <div className="p-10 text-center">Loading...</div>;
+  }, [pageSlug]);
 
   if (!pageData) {
     return (
-      <div className="p-10 text-center text-red-600">
+      <div className="p-10 text-center self-center w-full py-20">
         Page not found or has been deleted.
       </div>
     );
   }
 
   return (
-    <div className="py-20 px-5 max-w-3xl container mx-auto">
-      <h1 className="text-3xl font-bold mb-2">{pageData.title}</h1>
-      <p className="text-gray-500 mb-4">{pageData.description}</p>
-
-      <div className="mt-10 border-t pt-4">
-        <p className="text-sm text-gray-400">
-          Keywords: {pageData.keywords || "None"}
-        </p>
-        <p className="text-xs text-gray-400 mt-1">
-          Created at: {new Date(pageData.createdAt).toLocaleString()}
-        </p>
-      </div>
+    <div>
+      <Hero PageName={pageSlug} HeroData={pageData.Hero} />
+      <CompOne PageName={pageSlug} Comp1={pageData.Comp1} />
     </div>
   );
 }

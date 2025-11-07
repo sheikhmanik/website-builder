@@ -147,6 +147,7 @@ export default function AboutUs() {
         </div>
 
         <div className="pt-20">
+          
           {layout === 1 && (
             <>
               <div className="relative  w-full min-h-[400px] flex items-center justify-center py-10">
@@ -459,6 +460,7 @@ export default function AboutUs() {
               </div>
             </>
           )}
+
         </div>
 
         <EditModal

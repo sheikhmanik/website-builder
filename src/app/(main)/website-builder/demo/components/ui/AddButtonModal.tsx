@@ -5,7 +5,8 @@ import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, Locate
 import { Comp } from "../home/Homepage";
 import { usePages } from "../store/usePages";
 import { useRouter } from "next/navigation";
-import axios from "axios";
+import { useWebsiteHistory } from "../store/websiteHistory";
+import { usePageContent } from "../store/PageContent";
 
 interface ButtonModalProps {
   isOpen: boolean;
@@ -37,6 +38,9 @@ export default function AddButtonModal({
   onSelectItem,
   onGenerate,
 }: ButtonModalProps) {
+
+  const { current } = useWebsiteHistory();
+  const { updateSection } = usePageContent();
 
   const [selectedName, setSelectedName] = useState<Comp | null>(null);
   const [addSection, setAddSection] = useState<"name" | "layout" | "page">("name");
@@ -78,76 +82,78 @@ export default function AddButtonModal({
 
   const handleBuildPage = async () => {
     try {
-      const pageSlug = pageData.name.toLowerCase().replace(/\s+/g, "-");
-  
-      // 1) Ensure website slug exists in localStorage
-      let websiteSlug = window.localStorage.getItem("website_slug");
-  
-      // 2) Fetch existing draft for this website (your endpoint)
-      const getRes = await axios.post(
-        "https://api.fuvii.com/website/draft/get",
-        { websiteSlug },
-        { headers: { "Content-Type": "application/json" } }
+      
+      const pageUrl = pageData.name.toLowerCase().replace(/\s+/g, "-");
+
+      const commonPages = [
+        "about",
+        "contact",
+        "home",
+        "services",
+        "blog",
+        "gallery",
+        "menu",
+        "testimonial",
+        "map",
+      ];
+
+      const existingPage = current?.find(
+        (sec: any) =>
+          sec.sectionName.toLowerCase() === pageUrl.toLowerCase() ||
+          commonPages.includes(sec.sectionName.toLowerCase())
       );
-  
-      // 3) read existing content — adapt if your API wraps differently
-      // According to you, res.data contains the data object described earlier.
-      const existingContent = getRes?.data?.content ?? [];
-  
-      // 4) find or make the "pages" section
-      const pagesIndex = existingContent.findIndex(
-        (s: any) => s.sectionName === "pages"
-      );
-  
-      // ensure pagesSection reference exists
-      let pagesSection;
-      if (pagesIndex !== -1) {
-        pagesSection = existingContent[pagesIndex];
-      } else {
-        pagesSection = { sectionName: "pages", data: [] };
-        existingContent.push(pagesSection);
-      }
-  
-      // 5) avoid duplicate page slugs
-      const alreadyExists = pagesSection.data.some(
-        (p: any) => p.page === pageSlug
-      );
-      if (alreadyExists) {
-        // If page already exists, just navigate to it — or you can alert instead
+
+      if (existingPage) {
         alert(`Page "${pageData.name}" already exists. Opening it now.`);
-        router.push(`/website-builder/demo/${pageSlug}`);
+        router.push(`/website-builder/demo/${pageUrl}`);
         return;
       }
-  
-      // 6) create new page object in the required shape
-      const newPage = {
-        page: pageSlug,
-        data: {
-          name: pageData.name,
-          slug: pageSlug,
-          label: pageData.label || "",
-          title: pageData.title || "",
-          description: pageData.description || "",
-          keywords: pageData.keywords || "",
-          createdAt: new Date().toISOString(),
+
+      updateSection(pageUrl, "data", {
+        name: pageData.name,
+        slug: pageUrl,
+        label: pageData.label || "",
+        title: pageData.title || "",
+        description: pageData.description || "",
+        keywords: pageData.keywords || "",
+        createdAt: new Date().toISOString(),
+        Hero: {
+          layout: 3,
+          header: "Welcome to " + pageData.name,
+          subHeader: "This is your new page.",
+          heroImg:
+            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/58bd0e556e7c491caf167e61881c2758.jpg",
         },
-      };
-  
-      // 7) push into pagesSection.data
-      pagesSection.data.push(newPage);
-  
-      // 8) send updated content array back to your update endpoint
-      await axios.post(
-        "https://api.fuvii.com/website/content/update",
-        { content: existingContent, slug: websiteSlug },
-        { headers: { "Content-Type": "application/json" } }
-      );
-  
-      // 9) navigate to new page
-      router.push(`/website-builder/demo/${pageSlug}`);
+        Comp1: {
+          layout: 1,
+          header: "Echoes Beyond the Horizon",
+          subHeader:
+            "No one remembers when the signal first appeared — faint, rhythmic, and older than language itself. Some say it’s a call, others think it’s a memory of something that never happened.",
+          image:
+            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
+          foundingHeader: "The Awakening of Dust",
+          foundingStory1:
+            "In the forgotten district of Vehlis, long after the skies turned copper, a handful of wanderers gathered around an obsidian monument humming with static. They claimed the monument responded to thought — bending faint echoes of time into visible strands of light. No record remains of their language, but the inscriptions left behind seem to describe a moment where silence itself began to pulse.",
+          foundingStory2:
+            "Centuries later, explorers rediscovered the monument buried beneath glass dunes. When they touched its surface, the surrounding air resonated with patterns identical to a heartbeat. Some believed it was the world’s memory rebooting — others, that something ancient was finally waking. Whatever it was, the story of Vehlis became the first known trace of the Resonant Age — an age where even shadows could dream.",
+        }
+      });
+      
+      router.push(`/website-builder/demo/${pageUrl}`);
+      // window.location.reload();      
+
+      setSelectedName(null);
+      setSelectedLayout(null);
+      isOpen = false;
+
     } catch (error) {
       console.error("Failed to create page:", error);
       alert("Something went wrong while building the page.");
+      
+      setSelectedName(null);
+      setSelectedLayout(null);
+      isOpen = false;
+
     } finally {
       setSelectedName(null);
       setSelectedLayout(null);
