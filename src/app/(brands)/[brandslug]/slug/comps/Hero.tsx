@@ -10,7 +10,7 @@ const fallbackData = {
   heroImg: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/115f7b0b3e794bee88ce5cb7afde54fe.jpg",
 }
 
-export default function Hero(PageName: string) {
+export default function Hero({ PageName }: { PageName: string }) {
 
   const { secondaryFont } = useFont();
   

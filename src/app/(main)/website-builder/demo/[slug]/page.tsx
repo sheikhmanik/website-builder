@@ -9,7 +9,9 @@ import CompOne from "./comps/Comp1";
 
 export default function DynamicPage() {
   
-  const { slug: pageSlug } = useParams();
+  const { slug } = useParams();
+  const pageSlug = Array.isArray(slug) ? slug[0] : slug ?? "";
+
   const [pageData, setPageData] = useState<any>();
 
   // const { current } = useWebsiteHistory();

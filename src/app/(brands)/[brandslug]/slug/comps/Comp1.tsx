@@ -18,7 +18,7 @@ const fallbackData = {
     "Centuries later, explorers rediscovered the monument buried beneath glass dunes. When they touched its surface, the surrounding air resonated with patterns identical to a heartbeat. Some believed it was the world’s memory rebooting — others, that something ancient was finally waking. Whatever it was, the story of Vehlis became the first known trace of the Resonant Age — an age where even shadows could dream.",
 };
 
-export default function AboutUsFetch(PageName: string) {
+export default function AboutUsFetch({ PageName }: { PageName: string }) {
 
     const { secondaryFont } = useFont();
 
