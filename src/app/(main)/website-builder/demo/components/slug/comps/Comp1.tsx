@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { RotateCw, SquarePen, Upload } from "lucide-react";
-import { useTheme } from "../../components/store/ThemeContext";
-import { availableFonts, useFont } from "../../components/store/FontContext";
-import { usePageContent } from "../../components/store/PageContent";
-import { useWebsiteHistory } from "../../components/store/websiteHistory";
-import EditModal from "../../components/ui/EditModal";
-import ImageBoard from "../../components/ui/ImageBoard";
+import { useTheme } from "../../store/ThemeContext";
+import { availableFonts, useFont } from "../../store/FontContext";
+import { usePageContent } from "../../store/PageContent";
+import { useWebsiteHistory } from "../../store/websiteHistory";
+import EditModal from "../../ui/EditModal";
+import ImageBoard from "../../ui/ImageBoard";
 
 const fallbackData = {
   layout: 1,

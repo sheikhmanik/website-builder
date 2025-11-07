@@ -1,11 +1,11 @@
 import { RotateCw, Upload } from "lucide-react";
-import { usePageContent } from "../../components/store/PageContent";
-import { useWebsiteHistory } from "../../components/store/websiteHistory";
-import { availableFonts, useFont } from "../../components/store/FontContext";
+import { usePageContent } from "../../store/PageContent";
+import { useWebsiteHistory } from "../../store/websiteHistory";
+import { availableFonts, useFont } from "../../store/FontContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import EditModal from "../../components/ui/EditModal";
-import ImageBoard from "../../components/ui/ImageBoard";
+import EditModal from "../../ui/EditModal";
+import ImageBoard from "../../ui/ImageBoard";
 
 const fallbackData = {
   layout: 3,
@@ -15,18 +15,17 @@ const fallbackData = {
 }
 
 interface HeroProps {
-  HeroData: any,
+  // HeroData: any,
   PageName: string,
 }
 
-export default function Hero({ HeroData, PageName }: HeroProps) {
+export default function Hero({PageName }: HeroProps) {
 
   const { homepageDataFetched, updateSection } = usePageContent();
     
   const { current } = useWebsiteHistory();
-  console.log("Website History - Current:", current);
-  // const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
-  // const TestimonialHero = TestimonialPage?.data?.heroSection;
+  const Page = current?.find((section: any) => section.sectionName === "testimonial");
+  const HeroData = Page?.data?.heroSection;
 
   const { primary, secondary } = useFont();
   

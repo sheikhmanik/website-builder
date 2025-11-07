@@ -138,9 +138,25 @@ export default function AddButtonModal({
             "Centuries later, explorers rediscovered the monument buried beneath glass dunes. When they touched its surface, the surrounding air resonated with patterns identical to a heartbeat. Some believed it was the world’s memory rebooting — others, that something ancient was finally waking. Whatever it was, the story of Vehlis became the first known trace of the Resonant Age — an age where even shadows could dream.",
         }
       });
+
+      const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
+      const existingNavItem = navbarData?.navbarItems;
+
+      updateSection("navbar", "navbarData", {
+        ...navbarData,
+        navbarItems: [
+          ...existingNavItem,
+          {
+            href: "/" + pageUrl,
+            label: pageData.label,
+            title: pageData.title,
+            description: pageData.description,
+            keywords: pageData.keywords
+          }
+        ]
+      });
       
       router.push(`/website-builder/demo/${pageUrl}`);
-      // window.location.reload();      
 
       setSelectedName(null);
       setSelectedLayout(null);
@@ -658,7 +674,7 @@ export default function AddButtonModal({
                 <div className="space-y-4">
                   <div className="mt-2 flex flex-col gap-2 bg-white border p-3 rounded shadow-sm w-full">
                     <div className="flex flex-col gap-1">
-                      <p className="text-sm">Menu Display Name</p>
+                      <p className="text-sm">Page Display Name</p>
                       <input
                         type="text"
                         value={pageData.label}
