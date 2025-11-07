@@ -55,6 +55,35 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   const { current, setSnapshot, setCurrentDirectly } = useWebsiteHistory();
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
 
+  async function fetchHomepageData() {
+    try {
+
+      const slug = window.localStorage.getItem("website_slug");
+      const res = await axios.post(
+        "https://api.fuvii.com/website/draft/get", { slug }, {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      const Data = res.data;
+      if(Array.isArray(Data)) setContent(Data);
+      console.log("✅ Fetched homepage data:", Data);
+
+    } catch (error: any) {
+      if (error.response) {
+        console.error(
+          "Error fetching data:",
+          `Status: ${error.response.status}, Response:`,
+          error.response.data
+        );
+      } else {
+        console.error("Error fetching data:", error.message);
+      }
+    } finally {
+      setHomepageDataFetched(true);
+    }
+  }
+
   const sendContentToAPI = async (payload: PageContentType | any[]) => {
     try {
       // Handle array or object input
@@ -86,46 +115,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       );
     }
   };
-
-  async function fetchHomepageData() {
-    try {
-
-      const slug = window.localStorage.getItem("website_slug");
-      const res = await axios.post(
-        "https://api.fuvii.com/website/draft/get", { slug }, {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const Data = res.data;
-      if(Array.isArray(Data)) setContent(Data);
-
-    } catch (error: any) {
-      if (error.response) {
-        console.error(
-          "Error fetching data:",
-          `Status: ${error.response.status}, Response:`,
-          error.response.data
-        );
-      } else {
-        console.error("Error fetching data:", error.message);
-      }
-    } finally {
-      setHomepageDataFetched(true);
-    }
-  }
-
-  useEffect(() => {
-    fetchHomepageData();
-  }, [])
-
-  useEffect(() => {
-    if (homepageDataFetched && Array.isArray(content) && content.length > 0) {
-      if (!isEqual(current, content)) {
-        setSnapshot(content);
-      }
-    }
-  }, []);
 
   const updateSection = (
     page: keyof PageContentType,
@@ -174,6 +163,18 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
       });
     }
   };
+
+  useEffect(() => {
+    fetchHomepageData();
+  }, []);
+
+  useEffect(() => {
+    if (homepageDataFetched && Array.isArray(content) && content.length > 0) {
+      if (!isEqual(current, content)) {
+        setSnapshot(content);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
