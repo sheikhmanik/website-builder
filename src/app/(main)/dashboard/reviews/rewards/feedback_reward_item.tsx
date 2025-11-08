@@ -69,14 +69,14 @@ const FeedbackRewardItem: FC<Props> = ({ item, menuItems, index }) => {
   return (
     <>
       <div className="flex flex-col bg-[#eee] border border-[#999] rounded-md p-5">
-        <p className="font-medium text-lg">
+        {/* <p className="font-medium text-lg">
           {item.loyaltyFor == "feedback"
             ? "Setup Rewards for Customer Feedback & Reviews"
             : "Setup Extra Rewards for Google Reviews"}
-        </p>
+        </p> */}
         <p className="font-normal text-sm">
           {item.loyaltyFor == "feedback"
-            ? "ncourage customers to share their experience by offering rewards when they provide feedback through a QR code on their bill or a feedback link sent via SMS, WhatsApp, or email."
+            ? "Encourage customers to share their experience by offering rewards when they provide feedback through a QR code on their bill or with a feedback link sent via SMS, WhatsApp, or email."
             : "Offer additional rewards to customers who post a Google review for your restaurant after sharing their feedback. Rewards will be granted only after the review verification process is completed."}
         </p>
         <p className="font-semibold text-sm mt-5">

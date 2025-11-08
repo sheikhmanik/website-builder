@@ -96,9 +96,9 @@ export default function KeywordAnalysisDashboard() {
             <p className="text-base">{item.placeTitle}</p>
             <div className="mt-5">
               <h4 className="text-sm font-medium underline">
-                Selected Keywords:
+                Selected / Target Keywords:
               </h4>
-              <div className="flex flex-col gap-3 mt-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                 {item.TargetKeywords.map((t) => (
                   <div
                     key={t.id}
@@ -112,7 +112,7 @@ export default function KeywordAnalysisDashboard() {
                     >
                       Delete this keyword
                     </button>
-                    <div className="flex flex-row mt-2 gap-5">
+                    {/* <div className="flex flex-row mt-2 gap-5">
                       <div className="border-solid border-[1px] border-fuviiblue rounded-md p-5">
                         <h4 className="text-sm">
                           Google rank on{" "}
@@ -130,7 +130,7 @@ export default function KeywordAnalysisDashboard() {
                           {t.currentRank == 0 ? "Not Available" : t.currentRank}
                         </p>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 ))}
               </div>

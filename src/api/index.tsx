@@ -590,10 +590,24 @@ export const getSavedGbpLocations = async (businessId: string) => {
   return data;
 };
 
+export const getGbpSummary = async (payload: {
+  businessId: string;
+  accountId: string;
+  locationId: string;
+  startDate: string;
+  endDate: string;
+}) => {
+  const { data } = await API.post("/gbp/reviews/summary", payload);
+  return data;
+};
+
 export const getGbpReviews = async (payload: {
   businessId: string;
   accountId: string;
   locationId: string;
+  startDate: string;
+  endDate: string;
+  reviewRating: number;
 }) => {
   const { data } = await API.post("/gbp/reviews/get", payload);
   return data;
@@ -702,6 +716,12 @@ export const getLastVisitForFeedback = async (
     brandId,
     userId,
   });
+
+  return data;
+};
+
+export const sendCampaignLinkClicked = async (token: string) => {
+  const { data } = await API.post("/merchant/campaign/clicked", { token });
 
   return data;
 };

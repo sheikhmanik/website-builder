@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import LocationCard from "../../components/location_card";
-import { FeedbackRewardData, RestaurantMenu } from "../../types";
-import { useRestaurant } from "../../context/restaurant_context";
-import { getRestaurantMenu, listFeedbackRewards } from "../../api";
-import FeedbackRewardItem from "./feedback_reward_item";
+import LocationCard from "../../../components/location_card";
+import { FeedbackRewardData, RestaurantMenu } from "../../../types";
+import { useRestaurant } from "../../../context/restaurant_context";
+import { getRestaurantMenu, listFeedbackRewards } from "../../../api";
+import FeedbackRewardItem from "../feedback_reward_item";
 
 export default function GoogleReviewRewards() {
   const [loading, setLoading] = useState(false);
@@ -97,18 +97,20 @@ export default function GoogleReviewRewards() {
       <div className="flex flex-row">
         <div className="flex-1">
           <h1 className="text-[25px] text-black font-bold">
-            Setup Rewards for Customer Feedback
+            Setup Rewards for Posting to Google Reviews
           </h1>
         </div>
         <LocationCard />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 mt-3">
-        {referRewards.map((item, idx) => (
-          <div key={item?.id ?? idx}>
-            {/* <h2 className="text-base font-bold mb-1">Slab {idx + 1}</h2> */}
-            <FeedbackRewardItem {...{ item: item, menuItems, index: idx }} />
-          </div>
-        ))}
+        {referRewards
+          .filter((item) => item.loyaltyFor == "googlereview")
+          .map((item, idx) => (
+            <div key={item?.id ?? idx}>
+              {/* <h2 className="text-base font-bold mb-1">Slab {idx + 1}</h2> */}
+              <FeedbackRewardItem {...{ item: item, menuItems, index: idx }} />
+            </div>
+          ))}
       </div>
     </div>
   );

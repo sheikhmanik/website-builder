@@ -173,9 +173,13 @@ export default function AiAgent() {
       {loading && (
         <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
-            <p className="text-lg font-semibold">{loadText}</p>
+            <p className="text-lg font-medium">{place?.description}</p>
+            <p className="text-sm font-normal mb-4 mt-1.5">{loadText}</p>
             <BounceLoading loading={loading} />
             {/* <div className="loader mt-4"></div> */}
+            <p className="text-lg font-medium mt-1.5">
+              This may take upto 2 minutes to complete.
+            </p>
           </div>
         </div>
       )}
