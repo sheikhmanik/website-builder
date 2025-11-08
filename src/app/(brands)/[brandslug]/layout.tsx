@@ -39,6 +39,7 @@ import ChatbotWindow from "../components/chatbot/chatbot_window";
 import { usePathname } from "next/navigation";
 import { Metadata } from "next";
 import { UserContextProvider } from "./[city]/[slug]/order-online/context/user_context";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Fuvii Consumer Website",
@@ -506,7 +507,9 @@ async function getThemeFromBackend(slug: string) {
       }
     );
 
-    const themeData = res.data.find((section: any) => section.sectionName === "theme");
+    const themeData = res.data.find(
+      (section: any) => section.sectionName === "theme"
+    );
 
     if (!themeData) return themes.theme1;
 
@@ -519,7 +522,6 @@ async function getThemeFromBackend(slug: string) {
       const selectedTheme = themes[activeTheme] || themes.theme1;
       return selectedTheme;
     }
-
   } catch (error: any) {
     if (error.response) {
       console.error(
@@ -599,6 +601,22 @@ export default async function RootLayout({
           </FontProvider>
         </UserContextProvider>
       </WebsiteDataProvider>
+
+      {process.env.NODE_ENV === "production" && (
+        <Script
+          id="microsoft-clarity"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "u2wg7xrvm8");
+            `,
+          }}
+        />
+      )}
     </Suspense>
   );
 }

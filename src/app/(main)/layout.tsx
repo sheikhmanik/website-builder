@@ -18,6 +18,7 @@ import { DineinContextProvider } from "@/context/dinein_order";
 import { ModalProvider } from "./website-builder/demo/components/store/Modal";
 import { RestaurantContextProvider } from "@/context/restaurant_context";
 import { CustomerContextProvider } from "@/context/customer_auth_context";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -70,9 +71,9 @@ export default function RootLayout({
                       <DineinContextProvider>
                         <ModalProvider>
                           {/* <ThemeProvider> */}
-                            {!isSiteBuildeDemo && <WebsiteHeader />}
-                            <div className="w-full">{children}</div>
-                            {!isSiteBuildeDemo && <WebsiteFooter />}
+                          {!isSiteBuildeDemo && <WebsiteHeader />}
+                          <div className="w-full">{children}</div>
+                          {!isSiteBuildeDemo && <WebsiteFooter />}
                           {/* </ThemeProvider> */}
                         </ModalProvider>
                       </DineinContextProvider>
@@ -84,6 +85,22 @@ export default function RootLayout({
           </AlertProvider>
         </SessionProvider>
         <ToastContainer />
+
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            id="microsoft-clarity"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+              (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "u2wg7xrvm8");
+            `,
+            }}
+          />
+        )}
       </body>
     </html>
   );

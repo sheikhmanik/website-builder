@@ -296,16 +296,16 @@ export default function Home() {
           <div className="grid grid-cols-3 lg:grid-cols-7 gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-14">
             {[
               {
-                img: "/images/retention_agent_icon.png",
-                label: "Retention Agent",
-                w: "w-full",
-                link: "/ai-agents/retention-agent",
-              },
-              {
                 img: "/images/visibility_agent_icon.png",
                 label: "Visibility Agent",
                 w: "w-full",
                 link: "/ai-agents/visibility-agent",
+              },
+              {
+                img: "/images/retention_agent_icon.png",
+                label: "Retention Agent",
+                w: "w-full",
+                link: "/ai-agents/retention-agent",
               },
               {
                 img: "/images/ai_website_icon.png",
@@ -391,91 +391,8 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Retention agent */}
-          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-7 gap-5">
-            <img
-              src="/images/retention-agent-big.png"
-              alt=""
-              className="w-full md:w-1/2"
-            />
-            <div className="w-full md:w-1/2 md:pt-5">
-              <div className="flex flex-col items-start justify-start">
-                {/* Reviews Agent Section */}
-                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
-                  <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
-                    Retention Agent
-                  </p>
-                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
-                    Keep your customers coming back automatically.
-                  </p>
-                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
-                    Every loyal customer means higher lifetime value, more
-                    word-of-mouth, and steadier revenue.
-                  </p>
-                  <p className="text-gray-900 text-base sm:text-lg">
-                    Fuvii&apos;s AI Retention Agent makes it effortless:
-                  </p>
-                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
-                    <div className="flex items-start gap-3">
-                      <span className="relative top-2.5">
-                        <img
-                          src="/images/simple-tick.png"
-                          alt=""
-                          className="w-6 h-auto"
-                        />
-                      </span>
-                      <span className="text-gray-900 text-base sm:text-lg">
-                        <strong>Brings back past diners</strong> with perfectly
-                        timed, personalized offers
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <span className="relative top-2.5">
-                        <img
-                          src="/images/simple-tick.png"
-                          alt=""
-                          className="w-6 h-auto"
-                        />
-                      </span>
-                      <span className="text-gray-900 text-base sm:text-lg">
-                        <strong>Celebrates birthdays & milestones</strong> to
-                        make every guest feel special
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <span className="relative top-2.5">
-                        <img
-                          src="/images/simple-tick.png"
-                          alt=""
-                          className="w-6 h-auto"
-                        />
-                      </span>
-                      <span className="text-gray-900 text-base sm:text-lg">
-                        <strong>Builds loyalty automatically</strong> through
-                        rewards, points, and exclusive perks
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <span className="relative top-2.5">
-                        <img
-                          src="/images/simple-tick.png"
-                          alt=""
-                          className="w-6 h-auto"
-                        />
-                      </span>
-                      <span className="text-gray-900 text-base sm:text-lg">
-                        <strong>Boosts repeat orders & revenue</strong> - all
-                        through WhatsApp, SMS, and Email
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Visibility agent */}
-          <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-18 gap-5">
+          <div className="flex flex-col-reverse sm:flex-row items-start justify-between w-full pt-18 gap-5">
             <img
               src="/images/visibility-agent-big.png"
               alt=""
@@ -552,6 +469,89 @@ export default function Home() {
                           Increase footfall, orders, and online engagement
                         </strong>{" "}
                         effortlessly
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Retention agent */}
+          <div className="flex flex-col-reverse sm:flex-row-reverse items-start justify-between w-full pt-7 gap-5">
+            <img
+              src="/images/retention-agent-big.png"
+              alt=""
+              className="w-full md:w-1/2"
+            />
+            <div className="w-full md:w-1/2 md:pt-5">
+              <div className="flex flex-col items-start justify-start">
+                {/* Reviews Agent Section */}
+                <div className="container mx-auto w-full flex flex-col items-start justify-start gap-2.5 px-4 sm:px-8 md:px-12 lg:px-20 pt-5">
+                  <p className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug max-w-2xl">
+                    Retention Agent
+                  </p>
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Keep your customers coming back automatically.
+                  </p>
+                  <p className="text-base text-[#999999] max-w-xl font-medium mb-1">
+                    Every loyal customer means higher lifetime value, more
+                    word-of-mouth, and steadier revenue.
+                  </p>
+                  <p className="text-gray-900 text-base sm:text-lg">
+                    Fuvii&apos;s AI Retention Agent makes it effortless:
+                  </p>
+                  <div className="flex flex-col gap-3 w-full max-w-lg mt-1">
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Brings back past diners</strong> with perfectly
+                        timed, personalized offers
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Celebrates birthdays & milestones</strong> to
+                        make every guest feel special
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Builds loyalty automatically</strong> through
+                        rewards, points, and exclusive perks
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="relative top-2.5">
+                        <img
+                          src="/images/simple-tick.png"
+                          alt=""
+                          className="w-6 h-auto"
+                        />
+                      </span>
+                      <span className="text-gray-900 text-base sm:text-lg">
+                        <strong>Boosts repeat orders & revenue</strong> - all
+                        through WhatsApp, SMS, and Email
                       </span>
                     </div>
                   </div>

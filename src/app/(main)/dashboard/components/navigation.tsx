@@ -50,14 +50,14 @@ export default function AdminNavigation() {
         <Link
           href={"/dashboard/"}
           onClick={() => setShowMenu(false)}
-          className="text-[14px] text-black font-medium hover:underline bg-[#ddd] px-2 py-1.5"
+          className="text-[14px] text-black font-medium hover:underline bg-[#eee] rounded-md px-2 py-1.5"
         >
           Dashboard
         </Link>
         <Link
           href={"/dashboard/setup"}
           onClick={() => setShowMenu(false)}
-          className="text-[14px] text-black font-medium hover:underline bg-[#ddd] px-2 py-1.5"
+          className="text-[14px] text-black font-medium hover:underline bg-[#eee] rounded-md px-2 py-1.5"
         >
           Setup Your Restaurant
         </Link>
@@ -68,7 +68,7 @@ export default function AdminNavigation() {
         >
           Manage Business
         </Link> */}
-        <div className="flex flex-col bg-[#ddd] px-2 py-1.5">
+        <div className="flex flex-col bg-[#eee] rounded-md px-2 py-1.5">
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
@@ -250,7 +250,14 @@ export default function AdminNavigation() {
             </div>
           </div>
         </div>
-        <div className="flex flex-col bg-[#ddd] px-2 py-1.5">
+        <Link
+          href={"/dashboard/growth-measurement"}
+          onClick={() => setShowMenu(false)}
+          className="text-[14px] text-black font-medium hover:underline bg-[#eee] rounded-md px-2 py-1.5"
+        >
+          Growth Measurement
+        </Link>
+        <div className="flex flex-col bg-[#eee] rounded-md px-2 py-1.5">
           <Link
             href={"#"}
             onClick={() => setShowMenu(false)}
@@ -463,13 +470,6 @@ export default function AdminNavigation() {
             </div>
           </div>
         </div>
-        <Link
-          href={"/dashboard/growth-measurement"}
-          onClick={() => setShowMenu(false)}
-          className="text-[14px] text-black font-medium hover:underline bg-[#ddd] px-2 py-1.5"
-        >
-          Growth Measurement
-        </Link>
         <button
           onClick={() => {
             setShowMenu(false);
@@ -480,7 +480,7 @@ export default function AdminNavigation() {
               });
             }
           }}
-          className="text-[14px] text-black font-medium hover:underline text-left cursor-pointer bg-[#ddd] px-2 py-1.5"
+          className="text-[14px] text-black font-medium hover:underline text-left cursor-pointer bg-[#eee] rounded-md px-2 py-1.5"
         >
           Logout
         </button>
