@@ -255,27 +255,6 @@ export default function AboutUs({
         </div>
       </div>
 
-      {/* <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full">
-        <div className="flex items-center justify-center w-full">
-          <div className="bg-fuviiblue text-white rounded-md flex items-center">
-            <button
-              className="flex items-center hover:bg-blue-700 hover:rounded-l-md px-2 md:px-4 py-2 gap-1 text-sm md:text-base"
-              onClick={() => openModalButton("aboutus")}
-            >
-              <Plus size={16} />
-              <p>Add Section</p>
-            </button>
-            <button
-              className="flex items-center hover:bg-blue-700 hover:rounded-r-md px-2 md:px-4 py-2 gap-1 text-sm md:text-base"
-              onClick={() => setShowEditWithAI(true)}
-            >
-              <WandSparkles size={16} />
-              <p>Edit With Ai</p>
-            </button>
-          </div>
-        </div>
-      </div> */}
-
       {layout === 1 && (
         <div className="container mx-auto pt-15 flex flex-col lg:flex-row items-center gap-5 lg:gap-10">
           <div className="flex-1 h-full">

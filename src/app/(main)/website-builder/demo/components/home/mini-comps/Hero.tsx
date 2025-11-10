@@ -235,7 +235,7 @@ export default function Hero({
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute top-40 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full max-w-4xl text-white">
+          <div className="absolute top-40 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-3 w-full text-white">
             <div className="relative group px-8">
               <h1
                 className="text-3xl sm:text-4xl xl:text-5xl font-bold border border-transparent hover:border-dashed hover:border-white p-1 text-center"
@@ -248,9 +248,9 @@ export default function Hero({
                 onClick={() => handleEditClick("header")}
               />
             </div>
-            <div className="relative group px-8">
+            <div className="relative group px-8 max-w-4xl">
               <h2
-                className={`${availableFonts[secondary].className} text-md sm:text-lg font-semibold border border-transparent hover:border-dashed hover:border-white text-center`}
+                className={`${availableFonts[secondary].className} text-md sm:text-xl font-semibold border border-transparent hover:border-dashed hover:border-white text-center`}
                 onClick={() => handleEditClick("subHeader")}
                 dangerouslySetInnerHTML={{ __html: subHeader }}
               />

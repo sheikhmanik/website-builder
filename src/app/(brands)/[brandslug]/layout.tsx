@@ -39,6 +39,7 @@ import ChatbotWindow from "../components/chatbot/chatbot_window";
 import { usePathname } from "next/navigation";
 import { Metadata } from "next";
 import { UserContextProvider } from "./[city]/[slug]/order-online/context/user_context";
+import ScrollToTopButton from "../components/ui/ScrollToTopButton";
 
 export const metadata: Metadata = {
   title: "Fuvii Consumer Website",
@@ -595,6 +596,7 @@ export default async function RootLayout({
             <Navbar slug={params.brandslug} />
             {children}
             <Footer slug={params.brandslug} />
+            <ScrollToTopButton/>
             <ChatbotWindow />
           </FontProvider>
         </UserContextProvider>

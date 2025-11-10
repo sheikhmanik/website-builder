@@ -316,7 +316,7 @@ export default function Navbar(payload: { slug: string }) {
 
               {/* Call Button */}
               {callUs.visibility && (
-                <div className="flex items-center justify-center gap-2 border">
+                <div className="flex items-center justify-center gap-2">
                   <a
                     href={`tel:${callUs.number}`}
                     className="flex items-center px-4 py-2 gap-2 rounded-lg shadow-md transition bg-[var(--button-bg)] text-[var(--button-text)] "

@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import { PageContentProvider } from "./components/store/PageContent";
 import { FontProvider } from "./components/store/FontContext";
 import { ThemeProvider } from "./components/store/ThemeContext";
+import ScrollToTopButton from "./components/ui/ScrollToTopButton";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Navbar />          
             {children}
             <Footer />
+            <ScrollToTopButton/>
           </div>
         </ThemeProvider>
       </FontProvider>

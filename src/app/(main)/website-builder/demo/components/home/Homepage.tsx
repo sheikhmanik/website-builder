@@ -222,7 +222,11 @@ export default function Homepage() {
   }
 
   useEffect(() => {
-    if (sectionOrder) setSections(sectionOrder ?? []);
+    if (sectionOrder) {
+      if (sectionOrder !== sections) {
+        setSections(sectionOrder ?? []);
+      }
+    }
   }, [sectionOrder]);
 
   useEffect(() => {

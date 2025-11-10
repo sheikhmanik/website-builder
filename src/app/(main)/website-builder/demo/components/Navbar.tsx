@@ -306,18 +306,10 @@ export default function Navbar() {
     (async () => {
       const mergedTheme = { ...theme, ...extractedColors };
       setTheme(mergedTheme);
-
-      const slug = window.localStorage.getItem("website_slug");
+      setThemeName("custom");
       try {
-        await axios.post("https://api.fuvii.com/website/content/update", {
-          slug,
-          content: [{ sectionName: "customTheme", customTheme: mergedTheme }],
-        });
-
-        await axios.post("https://api.fuvii.com/website/content/update", {
-          slug,
-          content: [{ sectionName: "activeTheme", activeTheme: "custom" }],
-        });
+        updateSection("theme", "customTheme", { customTheme: mergedTheme });
+        updateSection("theme", "activeTheme", { activeTheme: "custom" });
       } catch (err) {
         console.error("❌ Failed to update theme:", err);
       }
@@ -334,6 +326,7 @@ export default function Navbar() {
 
   return (
     <>
+
       {layout === 1 && (
         <header
           style={{
@@ -589,7 +582,7 @@ export default function Navbar() {
                 {/* Call Button */}
                 {callUs.visibility && (
                   <button
-                    className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition border"
+                    className="flex items-center text-white px-4 py-2 gap-2 rounded-lg shadow-md transition"
                     style={{
                       backgroundColor: theme["--button-bg"],
                       color: theme["--button-text"],
@@ -1593,7 +1586,7 @@ export default function Navbar() {
         </header>
       )}
 
-      {/* ================ Sidebar edit ================= */}
+      {/* === Sidebar edit === */}
       <>
         <div
           className={`fixed inset-0 transition-opacity z-50 bg-black/40 ${

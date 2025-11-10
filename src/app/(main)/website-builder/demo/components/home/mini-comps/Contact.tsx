@@ -62,7 +62,7 @@ export default function MiniContactDetails({
   const [layout, setLayout] = useState<number>(1);
 
   function regenerate() {
-    setLayout((prevLayout) => (prevLayout % 3) + 1);
+    setLayout((prevLayout) => (prevLayout % 4) + 1);
   }
 
   const [header, setHeader] = useState("Get in Touch With Us");
@@ -212,6 +212,7 @@ export default function MiniContactDetails({
       </div>
 
       <div className="pt-15">
+
         {layout === 1 && (
           <div
             className="flex flex-col items-center justify-center rounded-2xl py-10 shadow-lg"
@@ -302,7 +303,7 @@ export default function MiniContactDetails({
               backgroundColor: theme["--card"],
               color: theme["--card-text"],
             }}
-            className="flex items-center justify-center py-10 rounded-2xl shadow-lg"
+            className="flex items-center justify-center py-10 rounded-2xl shadow-lg px-5"
           >
             <div className="flex flex-col md:flex-row items-start gap-5 md:gap-10">
               <div>
@@ -465,6 +466,91 @@ export default function MiniContactDetails({
             </div>
           </div>
         )}
+        
+        {layout === 4 && (
+          <div className="flex flex-col py-10 px-3">
+            <div className="flex flex-col items-center justify-center gap-4">
+              <div className="relative group">
+                <p
+                  className="text-3xl sm:text-4xl border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center"
+                  onClick={() => handleEditClick("header")}
+                  dangerouslySetInnerHTML={{ __html: header }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("header")}
+                />
+              </div>
+              <div className={`${availableFonts[secondary].className} relative group`}>
+                <p
+                  className="text-lg sm:text-xl border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1 text-center max-w-md"
+                  onClick={() => handleEditClick("subHeader")}
+                  dangerouslySetInnerHTML={{ __html: subHeader }}
+                />
+                <SquarePen
+                  size={24}
+                  className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                  onClick={() => handleEditClick("subHeader")}
+                />
+              </div>
+            </div>
+            <div className={`${availableFonts[secondary].className} flex flex-col w-full gap-5 md:gap-10 pt-10`}>
+              <div className="flex items-center justify-start gap-3 sm:gap-5">
+                <div className="w-6 h-6">
+                  <MapPin className="w-6 h-6 text-orange-500" />
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-lg sm:text-xl max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                    onClick={() => handleEditClick("email")}
+                    dangerouslySetInnerHTML={{ __html: email }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("email")}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-start gap-3 sm:gap-5">
+                <div className="w-6 h-6">
+                  <MapPin className="w-6 h-6 text-orange-500" />
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-lg sm:text-xl max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                    onClick={() => handleEditClick("address")}
+                    dangerouslySetInnerHTML={{ __html: address }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("address")}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-start gap-3 sm:gap-5">
+                <div className="w-6 h-6">
+                  <MapPin className="w-6 h-6 text-orange-500" />
+                </div>
+                <div className="relative group">
+                  <p
+                    className="text-lg sm:text-xl max-w-md border border-transparent hover:border-dashed group-hover:border-[var(--text)] p-1"
+                    onClick={() => handleEditClick("number")}
+                    dangerouslySetInnerHTML={{ __html: number }}
+                  />
+                  <SquarePen
+                    size={24}
+                    className="absolute -top-5 text-orange-500 opacity-0 group-hover:block group-hover:opacity-100 cursor-pointer"
+                    onClick={() => handleEditClick("number")}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
 
       <div className={`${availableFonts[secondary].className} flex flex-wrap items-center justify-center gap-4 mt-5`}>
