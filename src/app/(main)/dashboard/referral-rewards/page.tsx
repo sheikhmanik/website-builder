@@ -84,7 +84,7 @@ export default function ReferralRewardSetup() {
 
   return (
     <div className="flex min-h-screen flex-col py-2">
-      <div className="flex flex-row">
+      <div className="flex flex-row items-start">
         <div className="flex-1">
           <h1 className="text-[25px] text-black font-bold">
             Setup Restaurant Referral Program

@@ -1,13 +1,15 @@
 import Auth from "@/components/auth";
+import BounceLoading from "@/components/bounce_loading";
 import Loading from "@/components/shimmer_loading";
 import { useUser } from "@/context/user_context";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoCheckmark } from "react-icons/io5";
 
 export default function KeywordAnalisysForPlace() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [loadText, setLoadText] = useState("Analyzing...");
   const [place, setPlace] = useState<{
     description: string;
     place_id: string;
@@ -68,8 +70,10 @@ export default function KeywordAnalisysForPlace() {
   const [keywordsToProcess, setKeywordsToProcess] = useState<string[]>([]);
   const [showSignup, setShowSignup] = useState(false);
   const { userId } = useUser();
+  const fetchStarted = useRef(false);
   const params = useSearchParams();
   const placeId = params.get("id");
+  const description = params.get("description");
 
   useEffect(() => {
     if (!placeId) return;
@@ -134,21 +138,134 @@ export default function KeywordAnalisysForPlace() {
       "https://api.fuvii.com/campaign/competition/analysis/get",
       { placeId }
     );
-    if (data && data?.placeId) {
+    if (
+      data &&
+      data?.placeId &&
+      (data?.placesInfo?.keywords?.length ?? 0) > 0
+    ) {
       setPlace({
         place_id: data.placeId,
         description: data.placeTitle,
       });
       setResult(data.placesInfo);
       setCompetition(data.placesInfo.competition);
+      setLoading(false);
+    } else {
+      if (placeId && description) {
+        setPlace({
+          place_id: placeId,
+          description: description,
+        });
+        doAnalysePlace();
+      }
     }
-    setLoading(false);
   };
 
-  if (loading) {
-    return <Loading />;
+  function mixArrays(
+    arr1: string[],
+    arr2: string[],
+    chunkSize = 3,
+    locality = []
+  ) {
+    const resultArr = [];
+    const location = locality[locality.length - 1];
+    let i = 0,
+      j = 0;
+
+    while (i < arr1.length || j < arr2.length) {
+      // take chunk from arr1
+      if (i < arr1.length) {
+        resultArr.push(...arr1.slice(i, i + chunkSize));
+        i += chunkSize;
+      }
+      // take chunk from arr2
+      if (j < arr2.length) {
+        resultArr.push(...arr2.slice(j, j + chunkSize));
+        j += chunkSize;
+      }
+    }
+
+    return resultArr.map((r) => {
+      if (r.includes("near me") && location) {
+        r = r.replace("near me", `in ${location}`);
+      }
+      return r;
+    });
   }
 
+  const doAnalysePlace = async () => {
+    if (!placeId || fetchStarted.current) return;
+    fetchStarted.current = true;
+    setLoading(true);
+    try {
+      setLoadText("Analyzing keywords. Please wait...");
+      const { data: competitorsData } = await axios.get(
+        //`https://aiagent.fuvii.com/key-competition?filename=${filename}&competitor_limit=5`,
+        `https://aiagent.fuvii.com/pipeline?place_id=${placeId}`
+      );
+      setLoadText("Analyzing results...");
+      setResult({
+        title: place?.description || "",
+        //keywords: competitorsData.primary_keywords,
+        llm_info: competitorsData.llm_info,
+        seo_keywords: {
+          positive_keywords: competitorsData.seo_keywords.positive_keywords,
+          negative_keywords: competitorsData.seo_keywords.negative_keywords,
+          primary_keywords: mixArrays(
+            competitorsData.seo_keywords.negative_keywords,
+            competitorsData.seo_keywords.positive_keywords,
+            3,
+            competitorsData.llm_info.locality
+          ),
+        },
+        extracted_data: competitorsData.extracted_data,
+        keywords: mixArrays(
+          competitorsData.seo_keywords.negative_keywords,
+          competitorsData.seo_keywords.positive_keywords,
+          3,
+          competitorsData.llm_info.locality
+        ),
+        competition: {},
+        //competition: competitorsData.competition,
+      });
+
+      const keywords = mixArrays(
+        competitorsData.seo_keywords.negative_keywords,
+        competitorsData.seo_keywords.positive_keywords,
+        3,
+        competitorsData.llm_info.locality
+      );
+      setKeywordsToProcess([keywords[0], keywords[1], keywords[2]]);
+      setLoadText("Analysing competitors for first 3 keywords for you...");
+    } catch (error) {
+      console.error("Error saving place:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const doShareReport = async () => {
+    if (navigator.share) {
+      const message = `Hey there, we checked how ${place?.description} ranks on Google — your competitors are showing up higher on key searches.
+
+Your free visibility report is ready: ${document.location.href}
+
+Fuvii AI helps restaurants rank higher and get more customers automatically.`;
+
+      navigator
+        .share({
+          text: message,
+        })
+        .then(() => console.log("Share successful"))
+        .catch((error) => console.error("Share failed:", error));
+    } else {
+      console.log("Web Share API not supported in this browser.");
+    }
+  };
+
+  // if (loading) {
+  //   return <Loading />;
+  // }
   return (
     <div className="flex flex-col w-full">
       <div className="w-[90%] mx-auto flex flex-col mt-3">
@@ -175,7 +292,24 @@ export default function KeywordAnalisysForPlace() {
                 signup.
               </strong>
             </p>
-            <div className="flex flex-wrap gap-4 mt-5">
+            <div className="bg-[#ddd] rounded-md px-5 py-2.5 border-solid border-[1px] border-[#ccc] mt-5 flex flex-col sm:flex-row items-center gap-3">
+              <p className="flex-1 text-lg font-medium">
+                Download your keyword analysis report in PDF format.
+              </p>
+              <button
+                className="text-base font-medium text-white bg-orange-500 px-5 py-2.5 rounded-md"
+                onClick={() => setShowSignup(true)}
+              >
+                Download as PDF
+              </button>
+              <button
+                className="text-base font-medium text-orange-500 border-orange-500 border-solid border-[2px] bg-white px-5 py-2.5 rounded-md"
+                onClick={() => doShareReport()}
+              >
+                Share Report
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-4 mt-7">
               {!showAllKeywords &&
                 Object.keys(competition).map((kw, idx) => (
                   <button
@@ -345,10 +479,10 @@ export default function KeywordAnalisysForPlace() {
                 </p>
                 {/* <p className="text-base font-medium mt-2">
                   Revenue Opportunities: <strong>+$2.1K</strong>
-                </p> */}
+                </p> 
                 <p className="text-xs">
                   If you are on top in search for this keywword
-                </p>
+                </p>*/}
                 <div className="mt-3 flex flex-col gap-4">
                   {competition[keyword]?.competitors.map((item, idx) => (
                     <div
@@ -535,6 +669,20 @@ export default function KeywordAnalisysForPlace() {
         )}
       </div>
       {showSignup && <Auth onClose={() => setShowSignup(false)} />}
+
+      {loading && (
+        <div className="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-12 rounded-lg shadow-lg flex flex-col items-center">
+            <p className="text-lg font-medium">{place?.description}</p>
+            <p className="text-sm font-normal mb-4 mt-1.5">{loadText}</p>
+            <BounceLoading loading={loading} />
+            {/* <div className="loader mt-4"></div> */}
+            <p className="text-lg font-medium mt-1.5">
+              This may take upto 2 minutes to complete.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

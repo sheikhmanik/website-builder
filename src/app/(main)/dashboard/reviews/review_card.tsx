@@ -165,7 +165,7 @@ const GoogleReviewCard: FC<Props> = ({
         <StarRating value={getRatingNumber(review.starRating)} size={20} />
       </div>
       <p className="text-base mt-4">{review.comment}</p>
-      {review.reviewReply && (
+      {review.reviewReply && review.reviewReply?.comment && (
         <div className="bg-fuviiblue/30 p-4 rounded-md mt-2">
           <p className="text-xs text-black/50">
             {format(
@@ -210,7 +210,7 @@ const GoogleReviewCard: FC<Props> = ({
           </div>
         </div>
       )}
-      {!review.reviewReply && (
+      {!review.reviewReply?.comment && (
         <button
           onClick={() => doGenerateReply()}
           className="w-full bg-fuviiblue text-base font-medium text-white py-2.5 rounded-md mt-3"

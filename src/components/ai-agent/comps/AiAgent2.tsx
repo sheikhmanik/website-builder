@@ -219,7 +219,7 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col ">
       {/* Ai Agent 1 */}
       <div className="flex flex-col gap-5">
         <p className="text-2xl font-semibold text-center sm:text-left">
@@ -266,9 +266,9 @@ const AiAgent2: FC<Props> = ({ result, place }) => {
       {/* Ai Agent 2 */}
       <div className="flex flex-col gap-5">
         <div className="flex gap-3">
-          <button className="bg-[#329552] border border-[#329552] text-white px-4 py-2 rounded-md font-semibold">
+          {/* <button className="bg-[#329552] border border-[#329552] text-white px-4 py-2 rounded-md font-semibold">
             Keywords & Competitors
-          </button>
+          </button> */}
           {/* <button className="text-[#329552] border border-[#329552] bg-white px-4 py-2 rounded-md font-semibold">
             Competitors
           </button> */}
