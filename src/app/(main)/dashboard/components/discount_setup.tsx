@@ -40,6 +40,8 @@ const DiscountSetup: FC<Props> = ({
   const [discountStatus, setDiscountStatus] = useState(false);
   const [isForNewCustomers, setIsForNewCustomers] = useState(false);
   const [isForRepeatedCustomers, setIsForRepeatedCustomers] = useState(true);
+  const [isForInactiveCustomers, setIsForInactiveCustomers] = useState(false);
+  const [inactiveFor, setInactiveFor] = useState(0);
   const [allowReferral, setAllowReferral] = useState(false);
   const [referralType, setReferralType] = useState<"default" | "custom">(
     "default"
@@ -144,6 +146,8 @@ const DiscountSetup: FC<Props> = ({
       setDiscountStatus(initValues.discountStatus);
       setIsForNewCustomers(initValues.isForNewCustomers);
       setIsForRepeatedCustomers(initValues.isForRepeatedCustomers);
+      setIsForInactiveCustomers(initValues.isForInactiveCustomers ?? false);
+      setInactiveFor(initValues.inactiveFor ?? 0);
       setSelectedWeekDays(initValues.selectedWeekDays);
       setSelectedOrderTypes(initValues.selectedOrderTypes);
       setAllowReferral(initValues.allowReferral ?? false);
@@ -170,6 +174,8 @@ const DiscountSetup: FC<Props> = ({
       discountStatus,
       isForNewCustomers,
       isForRepeatedCustomers,
+      isForInactiveCustomers,
+      inactiveFor,
       fromDate,
       toDate,
       fromTime,
@@ -664,6 +670,7 @@ const DiscountSetup: FC<Props> = ({
           onChange={(status) => {
             setIsForNewCustomers(status);
             setIsForRepeatedCustomers(!status);
+            setIsForInactiveCustomers(!status);
           }}
         />
       </div>
@@ -676,9 +683,37 @@ const DiscountSetup: FC<Props> = ({
           onChange={(status) => {
             setIsForRepeatedCustomers(status);
             setIsForNewCustomers(!status);
+            setIsForInactiveCustomers(!status);
           }}
         />
       </div>
+      <div className="flex flex-row gap-5">
+        <p className="font-semibold text-sm flex-1">
+          Apply this discount for inactive customers
+        </p>
+        <Switch
+          value={isForInactiveCustomers}
+          onChange={(status) => {
+            setIsForInactiveCustomers(status);
+            setIsForNewCustomers(!status);
+            setIsForRepeatedCustomers(!status);
+          }}
+        />
+      </div>
+      {isForInactiveCustomers && (
+        <div className="flex flex-row">
+          <p className="font-semibold text-sm flex-1">
+            Apply this discount if customer inactive for (days)
+          </p>
+          <input
+            type="number"
+            value={inactiveFor || ""}
+            onChange={(e) => setInactiveFor(+e.target.value)}
+            placeholder="Set Inactive Days"
+            className="border border-[#999] rounded-md p-3 text-sm mt-1"
+          />
+        </div>
+      )}
       {/* <div className="flex flex-row gap-5 bg-[#bad341]/30 p-3 border-solid border-[1px] border-[#bad341] rounded-md">
         <div className="flex-1">
           <p className="font-semibold text-sm flex-1">

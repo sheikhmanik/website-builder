@@ -98,15 +98,19 @@ export default function ManageGoogleReviewsAutoReply() {
               </p>
             </div>
             <div className="flex-1">
-              <input
-                type="text"
-                placeholder="Past Reviews to Reply"
+              <select
                 value={pastReplyCount}
                 onChange={(e) => {
                   setPastReplyCount(Number(e.target.value));
                 }}
                 className="w-full border-solid border-[1px] border-[#999] rounded-md text-xl font-medium p-3"
-              />
+              >
+                {[25, 50, 75, 100].map((key) => (
+                  <option value={key} key={key}>
+                    {key}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
           <button

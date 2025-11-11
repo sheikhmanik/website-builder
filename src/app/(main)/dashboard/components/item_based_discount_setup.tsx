@@ -1,0 +1,171 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useRestaurant } from "../context/restaurant_context";
+import Loading from "../components/loading";
+import LocationCard from "../components/location_card";
+import { OfferData } from "../types";
+import AmountBasedDiscountTemplate from "./amount_based_discount_template";
+import AmountBasedComplimentaryTemplate from "./amount_based_complimentary_template";
+import ItemBasedDiscountTemplate from "./item_based_discount_template";
+import ItemBasedComplimentaryTemplate from "./item_based_complimentary_template";
+
+export default function SetupItemBasedOffers() {
+  const { restaurant } = useRestaurant();
+  const [offers, setOffers] = useState<OfferData[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (restaurant) {
+      setOffers([
+        {
+          offer: {
+            id: "",
+            offerId: "",
+            isOn: true,
+            name: "Get 15% Flat discount on Menu Items",
+            description: "Get 15% Flat discount on Menu Items",
+            offerType: "itemBasedDiscount",
+            allDays: true,
+            allowMultiDiscount: false,
+            groupDiscount: false,
+            isForNewCustomers: false,
+            isForRepeatedCustomers: false,
+            restaurants: [
+              {
+                restaurantId: restaurant.id,
+              },
+            ],
+            brandId: restaurant?.brandId,
+            neverExpire: true,
+            orderTypes: [],
+            maxOrderLimit: 0,
+            itemBasedDiscount: [
+              {
+                id: "",
+                discountType: "percentage",
+                discountValue: 15,
+                applyOnQty: 1,
+                baseItems: [],
+              },
+            ],
+          },
+        },
+        {
+          offer: {
+            id: "",
+            offerId: "",
+            isOn: true,
+            name: "Buy One Get One Offer",
+            description: "Buy One Get One Offer",
+            offerType: "itemBasedComplimentary",
+            allDays: true,
+            allowMultiDiscount: false,
+            groupDiscount: false,
+            isForNewCustomers: false,
+            isForRepeatedCustomers: false,
+            restaurants: [
+              {
+                restaurantId: restaurant.id,
+              },
+            ],
+            brandId: restaurant?.brandId,
+            neverExpire: true,
+            orderTypes: [],
+            maxOrderLimit: 0,
+            itemBasedComplimentary: [
+              {
+                id: "",
+                complimentaryItems: [],
+                complimentType: "buy_one_get_one",
+                applyOnQty: 1,
+                baseItems: [],
+                complimentQty: 1,
+                maxComplimentsQuantity: 1,
+              },
+            ],
+          },
+        },
+      ]);
+    }
+  }, [restaurant]);
+
+  return (
+    <div>
+      <div className="flex flex-row gap-3 items-center">
+        <div className="flex-1">
+          <h2 className="text-xl font-bold">Setup Menu Item based Offers</h2>
+        </div>
+        <LocationCard />
+      </div>
+      <div className="mt-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-7">
+          {offers.map((offer, idx) => (
+            <div key={idx}>
+              {offer.offer.offerType == "amountBasedDiscount" && (
+                <AmountBasedDiscountTemplate
+                  item={offer}
+                  index={idx}
+                  onDuplicateOffer={(index: number) => {
+                    setOffers([
+                      ...offers,
+                      {
+                        ...offers[index],
+                        offer: { ...offers[index].offer, id: "" },
+                      },
+                    ]);
+                  }}
+                />
+              )}
+              {offer.offer.offerType == "amountBasedComplimentary" && (
+                <AmountBasedComplimentaryTemplate
+                  item={offer}
+                  index={idx}
+                  onDuplicateOffer={(index: number) => {
+                    setOffers([
+                      ...offers,
+                      {
+                        ...offers[index],
+                        offer: { ...offers[index].offer, id: "" },
+                      },
+                    ]);
+                  }}
+                />
+              )}
+              {offer.offer.offerType == "itemBasedDiscount" && (
+                <ItemBasedDiscountTemplate
+                  item={offer}
+                  index={idx}
+                  onDuplicateOffer={(index: number) => {
+                    setOffers([
+                      ...offers,
+                      {
+                        ...offers[index],
+                        offer: { ...offers[index].offer, id: "" },
+                      },
+                    ]);
+                  }}
+                />
+              )}
+              {offer.offer.offerType == "itemBasedComplimentary" && (
+                <ItemBasedComplimentaryTemplate
+                  item={offer}
+                  index={idx}
+                  onDuplicateOffer={(index: number) => {
+                    setOffers([
+                      ...offers,
+                      {
+                        ...offers[index],
+                        offer: { ...offers[index].offer, id: "" },
+                      },
+                    ]);
+                  }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <Loading loading={loading} />
+    </div>
+  );
+}
