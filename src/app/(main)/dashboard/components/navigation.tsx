@@ -20,19 +20,19 @@ export default function AdminNavigation() {
           <IoClose
             size={30}
             color="#000"
-            className="block"
+            className="block sm:hidden"
             onClick={() => setShowMenu((prev) => !prev)}
           />
         ) : (
           <IoIosMenu
             size={30}
             color="#000"
-            className="block"
+            className="block sm:hidden"
             onClick={() => setShowMenu((prev) => !prev)}
           />
         )}
 
-        <Link href={"/"}>
+        <Link href={"/dashboard"}>
           <img
             src="/images/fuvii.png"
             alt="Fuvii"

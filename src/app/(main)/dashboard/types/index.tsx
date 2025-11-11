@@ -339,6 +339,8 @@ export type OfferData = {
     isOn: boolean;
     isForNewCustomers: boolean;
     isForRepeatedCustomers: boolean;
+    isForInactiveCustomers?: boolean;
+    inactiveFor?: number;
     groupDiscount: boolean;
     allDays: boolean;
     allowMultiDiscount: boolean;
@@ -624,6 +626,8 @@ export type DiscountSetupData = {
   discountStatus: boolean;
   isForNewCustomers: boolean;
   isForRepeatedCustomers: boolean;
+  isForInactiveCustomers?: boolean;
+  inactiveFor?: number;
   allowReferral?: boolean;
   referralType?: "default" | "custom";
   ReferralLoyalty?: LoyaltyData;

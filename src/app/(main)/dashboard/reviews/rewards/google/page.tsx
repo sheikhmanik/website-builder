@@ -6,7 +6,7 @@ import { useRestaurant } from "../../../context/restaurant_context";
 import { getRestaurantMenu, listFeedbackRewards } from "../../../api";
 import FeedbackRewardItem from "../feedback_reward_item";
 
-export default function GoogleReviewRewards() {
+export default function ExtraGoogleReviewRewards() {
   const [loading, setLoading] = useState(false);
   const [referRewards, setReferRewards] = useState<FeedbackRewardData[]>([]);
   const [menuItems, setMenuItems] = useState<RestaurantMenu[]>([]);

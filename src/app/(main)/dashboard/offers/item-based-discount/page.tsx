@@ -116,7 +116,7 @@ export default function ItemBasedDiscount() {
                         .join(", ")}
                     </strong>
                   </p>
-                  <p className="text-xs font-normal">
+                  <p className="text-sm font-normal">
                     Discount Value:{" "}
                     <strong>
                       {item.offer.itemBasedDiscount?.[0]?.discountType ==
