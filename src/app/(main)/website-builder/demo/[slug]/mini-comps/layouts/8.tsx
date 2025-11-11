@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../components/store/ThemeContext";
 import {
   ArrowDown,
@@ -22,6 +22,7 @@ import EditButtonModal from "../../../components/ui/EditButtonModal";
 import { useFont, availableFonts } from "../../../components/store/FontContext";
 import AddDashedButton from "../../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -52,14 +53,13 @@ export default function LayoutEight({
   openModalButton,
   movePosition,
   deleteComponent,
+  pageSlug,
 }: SectionProps) {
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
-  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const { homepageDataFetched, updateSection, current } = usePageContent();
+  const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Layout8 = Homepage?.data?.layout8;
 
   const [imageSrc, setImageSrc] = useState<string>(
@@ -123,24 +123,35 @@ export default function LayoutEight({
     setEditingButtonId(null);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout8) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout8 };
-  
+
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons ?? []);
-  }, [Layout8]);
+  }, [homepageDataFetched, Layout8]);
 
+  // ✅ Sync Local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout8", {
-      imageSrc,
-      texts,
-      buttons,
-    });
-  }, [imageSrc, texts, buttons]);
+
+    const newData = { imageSrc, texts, buttons };
+
+    if (!isEqual(Layout8, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "layout8", newData);
+    }
+  }, [imageSrc, texts, buttons, homepageDataFetched]);
 
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>

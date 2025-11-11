@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import reviews from "../../testimonial/data/review.json";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -28,6 +28,7 @@ import Image from "next/image";
 import ImageBoard from "../../ui/ImageBoard";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -135,9 +136,8 @@ export default function Reviews({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Reviews = Homepage?.data?.reviews;
 
@@ -283,28 +283,67 @@ export default function Reviews({
     setEditingId(reviewId);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Reviews) return;
+  
+  //   const data = { ...fallbackData, ...Reviews };
+  
+  //   setLayout(data.layout);
+  //   setHeadline(data.headline);
+  //   setSubHeader(data.subHeader);
+  //   setReviewsData(data.reviewsData || []);
+  //   setButtons(data.buttons ?? []);
+  // }, [Reviews]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "reviews", {
+  //     layout,
+  //     headline,
+  //     subHeader,
+  //     reviewsData,
+  //     buttons,
+  //   });
+  // }, [layout, headline, reviewsData, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Reviews) return;
-  
+
+    // Prevent running immediately after local→DB sync
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Reviews };
-  
+
     setLayout(data.layout);
     setHeadline(data.headline);
     setSubHeader(data.subHeader);
     setReviewsData(data.reviewsData || []);
     setButtons(data.buttons ?? []);
-  }, [Reviews]);
+  }, [Reviews, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "reviews", {
+
+    const newData = {
       layout,
       headline,
       subHeader,
       reviewsData,
       buttons,
-    });
-  }, [layout, headline, reviewsData, buttons]);
+    };
+
+    if (!isEqual(Reviews, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "reviews", newData);
+    }
+  }, [layout, headline, subHeader, reviewsData, buttons, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto px-4 py-10 pt-15">

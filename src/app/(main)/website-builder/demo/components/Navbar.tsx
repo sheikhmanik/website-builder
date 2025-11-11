@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "./store/ThemeContext";
 import {
   Menu,
@@ -23,6 +23,7 @@ import { usePageContent } from "./store/PageContent";
 import ColorThief from "color-thief-browser";
 import axios from "axios";
 import { useWebsiteHistory } from "./store/websiteHistory";
+import { isEqual } from "lodash";
 
 export default function Navbar() {
   const baseUrlPath = "/website-builder/demo";
@@ -33,13 +34,14 @@ export default function Navbar() {
     updateSection,
     logoSize,
     setLogoSize,
+    current
   } = usePageContent();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [isCallUsModalOpen, setIsCallUsModalOpen] = useState(false);
 
-  const { current } = useWebsiteHistory();
+
   const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
 
   const [logo, setLogo] = useState("/images/demo_logo.png");
@@ -214,29 +216,83 @@ export default function Navbar() {
     setIsModalOpen(false);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !navbarData) return;
+  //   setLayout(navbarData.layout);
+  //   setLogo(navbarData.logo);
+  //   setLogoSize(navbarData.logoSize);
+  //   setBusinessName(navbarData.businessName ?? {});
+  //   setNavbarItems(navbarData.navbarItems ?? []);
+  //   let delItems = navbarData.deletedItems ?? [];
+  //   deletedItems.forEach((nav, idx) => {
+  //     const indx = delItems.findIndex((n: any) => n.href == nav.href);
+  //     if (indx < 0) {
+  //       delItems.push(nav);
+  //     }
+  //   });
+  //   setDeletedItems([
+  //     ...new Map(delItems.map((item: any) => [item.href, item])).values(),
+  //   ] as any);
+  //   setCallUs(navbarData.callUs);
+  // }, [navbarData]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("navbar", "navbarData", {
+  //     layout,
+  //     logo,
+  //     logoSize,
+  //     businessName,
+  //     navbarItems,
+  //     deletedItems,
+  //     callUs,
+  //   });
+  // }, [
+  //   layout,
+  //   logo,
+  //   logoSize,
+  //   businessName,
+  //   navbarItems,
+  //   deletedItems,
+  //   callUs,
+  //   homepageDataFetched,
+  // ]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !navbarData) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const delItems = [...(navbarData.deletedItems ?? [])];
+    deletedItems.forEach((nav) => {
+      const indx = delItems.findIndex((n: any) => n.href === nav.href);
+      if (indx < 0) delItems.push(nav);
+    });
+
+    const mergedDeletedItems = [
+      ...new Map(delItems.map((item: any) => [item.href, item])).values(),
+    ];
+
     setLayout(navbarData.layout);
     setLogo(navbarData.logo);
     setLogoSize(navbarData.logoSize);
     setBusinessName(navbarData.businessName ?? {});
     setNavbarItems(navbarData.navbarItems ?? []);
-    let delItems = navbarData.deletedItems ?? [];
-    deletedItems.forEach((nav, idx) => {
-      const indx = delItems.findIndex((n: any) => n.href == nav.href);
-      if (indx < 0) {
-        delItems.push(nav);
-      }
-    });
-    setDeletedItems([
-      ...new Map(delItems.map((item: any) => [item.href, item])).values(),
-    ] as any);
+    setDeletedItems(mergedDeletedItems as any);
     setCallUs(navbarData.callUs);
-  }, [navbarData]);
+  }, [navbarData, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("navbar", "navbarData", {
+
+    const newData = {
       layout,
       logo,
       logoSize,
@@ -244,7 +300,13 @@ export default function Navbar() {
       navbarItems,
       deletedItems,
       callUs,
-    });
+    };
+
+    // Compare to navbarData to prevent unnecessary re-push
+    if (!isEqual(navbarData, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("navbar", "navbarData", newData);
+    }
   }, [
     layout,
     logo,
@@ -255,6 +317,7 @@ export default function Navbar() {
     callUs,
     homepageDataFetched,
   ]);
+
 
   // ======================= CONVERTING IMAGE TO THEME =========================
 

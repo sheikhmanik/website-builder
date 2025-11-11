@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
@@ -24,6 +24,7 @@ import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Blog {
   title: string;
@@ -77,9 +78,9 @@ export default function Blogs({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
+  const isUpdatingRef = useRef(false);
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Blogs = Homepage?.data?.blogs;
 
@@ -198,26 +199,59 @@ export default function Blogs({
     }
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Blogs) return;
+
+  //   const data = Blogs || fallbackBlogsData;
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setBlogs(data.blogs);
+  //   setButtons(data.buttons ?? []);
+  // }, [Blogs]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "blogs", {
+  //     layout,
+  //     header,
+  //     blogs,
+  //     buttons,
+  //   });
+  // }, [layout, header, blogs, buttons]);
+
   useEffect(() => {
     if (!homepageDataFetched || !Blogs) return;
 
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = Blogs || fallbackBlogsData;
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setBlogs(data.blogs);
     setButtons(data.buttons ?? []);
-  }, [Blogs]);
+  }, [Blogs, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "blogs", {
+
+    const newData = {
       layout,
       header,
       blogs,
       buttons,
-    });
-  }, [layout, header, blogs, buttons]);
+    };
+
+    if (!isEqual(Blogs, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "blogs", newData);
+    }
+  }, [layout, header, blogs, buttons, homepageDataFetched]);
 
   return (
     <div

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -23,6 +23,7 @@ import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -142,9 +143,8 @@ export default function Homemenu({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Menu = Homepage?.data?.menu;
 
@@ -542,8 +542,44 @@ export default function Homemenu({
     setMenusData([...menusData, newMenu]);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Menu) return;
+  
+  //   const data = { ...fallbackData, ...Menu };
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setSubHeader(data.subHeader);
+  //   setMenuImg(data.menuImg);
+  //   setMenusData(data.menusData ?? []);
+  //   setCompleteMenu(data.completeMenu ?? []);
+  //   setButtons(data.buttons ?? []);
+  // }, [Menu]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "menu", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     menuImg,
+  //     menusData,
+  //     completeMenu,
+  //     buttons,
+  //   });
+  // }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Menu) return;
+  
+    // Prevent immediate re-update loop
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
   
     const data = { ...fallbackData, ...Menu };
   
@@ -554,11 +590,13 @@ export default function Homemenu({
     setMenusData(data.menusData ?? []);
     setCompleteMenu(data.completeMenu ?? []);
     setButtons(data.buttons ?? []);
-  }, [Menu]);
-
+  }, [Menu, homepageDataFetched]);
+  
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "menu", {
+  
+    const newData = {
       layout,
       header,
       subHeader,
@@ -566,8 +604,22 @@ export default function Homemenu({
       menusData,
       completeMenu,
       buttons,
-    });
-  }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons]);
+    };
+  
+    if (!isEqual(Menu, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "menu", newData);
+    }
+  }, [
+    layout,
+    header,
+    subHeader,
+    menuImg,
+    menusData,
+    completeMenu,
+    buttons,
+    homepageDataFetched,
+  ]);  
 
   return (
     <div

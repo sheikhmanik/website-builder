@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   ArrowDown,
@@ -24,6 +24,7 @@ import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Component {
   header: string;
@@ -72,9 +73,8 @@ export default function Highlights({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Highlights = Homepage?.data?.highlights;
 
@@ -252,29 +252,76 @@ export default function Highlights({
     setLoading(false);
   };
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Highlights) return;
+  
+  //   const data = { ...fallbackData, ...Highlights };
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setComponent1(data.component1);
+  //   setComponent2(data.component2);
+  //   setComponent3(data.component3);
+  //   setButtons(data.buttons ?? []);
+  // }, [Highlights]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "highlights", {
+  //     layout,
+  //     header,
+  //     component1,
+  //     component2,
+  //     component3,
+  //     buttons,
+  //   });
+  // }, [
+  //   layout,
+  //   header,
+  //   component1,
+  //   component2,
+  //   component3,
+  //   buttons,
+  // ]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Highlights) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Highlights };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setComponent1(data.component1);
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [Highlights]);
+  }, [Highlights, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "highlights", {
+
+    const newData = {
       layout,
       header,
       component1,
       component2,
       component3,
       buttons,
-    });
+    };
+
+    if (!isEqual(Highlights, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "highlights", newData);
+    }
   }, [
     layout,
     header,
@@ -282,7 +329,9 @@ export default function Highlights({
     component2,
     component3,
     buttons,
+    homepageDataFetched,
   ]);
+
 
   return (
     <div

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "./ui/EditModal";
 import {
   RotateCw,
@@ -18,6 +18,7 @@ import { useTheme } from "./store/ThemeContext";
 import { usePageContent } from "./store/PageContent";
 import { useFont, availableFonts } from "./store/FontContext";
 import { useWebsiteHistory } from "./store/websiteHistory";
+import { isEqual } from "lodash";
 
 type fields =
   | "header"
@@ -52,9 +53,9 @@ export default function Footer() {
   const [layout, setLayout] = useState<number>(1);
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
+  const isUpdatingRef = useRef(false);
   const footerData = current?.find((section: any) => section.sectionName === "footer")?.data?.footerData;
 
   function regenerate() {
@@ -185,8 +186,71 @@ export default function Footer() {
     setIsModalOpen(false);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !footerData) return;
+  //   setLayout(footerData.layout);
+  //   setHeader(footerData.header);
+  //   setSubHeader(footerData.subHeader);
+  //   setLinks(footerData.links);
+  //   setAbout(footerData.about);
+  //   setFeatures(footerData.features);
+  //   setPricing(footerData.pricing);
+  //   setContact(footerData.contact);
+  //   setFollow(footerData.follow);
+  //   setBottomText(footerData.bottmomText);
+  //   setMore(footerData.more);
+  //   setFacebook(footerData.facebook);
+  //   setInstagram(footerData.instagram);
+  //   setLinkedIn(footerData.linkedIn);
+  //   setFooterItems(footerData.footerItems);
+  // }, [footerData]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("footer", "footerData", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     links,
+  //     about,
+  //     features,
+  //     pricing,
+  //     contact,
+  //     follow,
+  //     bottmomText,
+  //     more,
+  //     facebook,
+  //     instagram,
+  //     linkedIn,
+  //     footerItems,
+  //   });
+  // }, [
+  //   layout,
+  //   header,
+  //   subHeader,
+  //   links,
+  //   about,
+  //   features,
+  //   pricing,
+  //   contact,
+  //   follow,
+  //   bottmomText,
+  //   more,
+  //   facebook,
+  //   instagram,
+  //   linkedIn,
+  //   footerItems,
+  // ]);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !footerData) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     setLayout(footerData.layout);
     setHeader(footerData.header);
     setSubHeader(footerData.subHeader);
@@ -196,17 +260,19 @@ export default function Footer() {
     setPricing(footerData.pricing);
     setContact(footerData.contact);
     setFollow(footerData.follow);
-    setBottomText(footerData.bottmomText);
+    setBottomText(footerData.bottmomText); // note spelling
     setMore(footerData.more);
     setFacebook(footerData.facebook);
     setInstagram(footerData.instagram);
     setLinkedIn(footerData.linkedIn);
     setFooterItems(footerData.footerItems);
-  }, [footerData]);
+  }, [footerData, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("footer", "footerData", {
+
+    const newData = {
       layout,
       header,
       subHeader,
@@ -222,7 +288,12 @@ export default function Footer() {
       instagram,
       linkedIn,
       footerItems,
-    });
+    };
+
+    if (!isEqual(footerData, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("footer", "footerData", newData);
+    }
   }, [
     layout,
     header,
@@ -239,6 +310,7 @@ export default function Footer() {
     instagram,
     linkedIn,
     footerItems,
+    homepageDataFetched,
   ]);
 
   if(!homepageDataFetched) {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { ArrowDown, ArrowUp, FilePlus2, Plus, RotateCw, SquarePen, Trash, Upload, WandSparkles } from "lucide-react";
@@ -15,6 +15,7 @@ import { usePageContent } from "../../store/PageContent";
 import axios from "axios";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -35,9 +36,8 @@ export default function TableReservation({  openModalButton, movePosition, delet
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const TableReservation = Homepage?.data?.tableReservation;
 
@@ -107,8 +107,38 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setIsModalOpen(false);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !TableReservation) return;
+  
+  //   const data = { ...fallbackData, ...TableReservation };
+  
+  //   setLayout(data.layout);
+  //   setAddress(data.address);
+  //   setImage(data.image);
+  //   setButtons(data.buttons ?? []);
+  // }, [TableReservation]);
+  
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "tableReservation", {
+  //     layout,
+  //     address,
+  //     image,
+  //     buttons,
+  //   });
+  // }, [layout, address, image, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !TableReservation) return;
+  
+    // Skip re-sync if we just did a local → DB update
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
   
     const data = { ...fallbackData, ...TableReservation };
   
@@ -116,17 +146,24 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setAddress(data.address);
     setImage(data.image);
     setButtons(data.buttons ?? []);
-  }, [TableReservation]);
+  }, [TableReservation, homepageDataFetched]);
   
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "tableReservation", {
+  
+    const newData = {
       layout,
       address,
       image,
       buttons,
-    });
-  }, [layout, address, image, buttons]);
+    };
+  
+    if (!isEqual(TableReservation, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "tableReservation", newData);
+    }
+  }, [layout, address, image, buttons, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto pt-15 px-5">

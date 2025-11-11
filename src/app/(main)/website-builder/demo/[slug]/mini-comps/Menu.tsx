@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -23,6 +23,7 @@ import { usePageContent } from "../../components/store/PageContent";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -143,9 +144,8 @@ export default function Homemenu({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Menu = Homepage?.data?.menu;
 
@@ -543,11 +543,20 @@ export default function Homemenu({
     setMenusData([...menusData, newMenu]);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Menu) return;
-  
+
+    // prevent overwriting local edits right after updateSection
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Menu };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
@@ -555,11 +564,13 @@ export default function Homemenu({
     setMenusData(data.menusData ?? []);
     setCompleteMenu(data.completeMenu ?? []);
     setButtons(data.buttons ?? []);
-  }, [Menu]);
+  }, [Menu, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "menu", {
+
+    const newData = {
       layout,
       header,
       subHeader,
@@ -567,8 +578,23 @@ export default function Homemenu({
       menusData,
       completeMenu,
       buttons,
-    });
-  }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons]);
+    };
+
+    // prevent infinite loop
+    if (!isEqual(Menu, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "menu", newData);
+    }
+  }, [
+    layout,
+    header,
+    subHeader,
+    menuImg,
+    menusData,
+    completeMenu,
+    buttons,
+    homepageDataFetched,
+  ]);
 
   return (
     <div

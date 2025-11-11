@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, ReactNode, useState, useEffect } from "react";
+import { createContext, useContext, ReactNode, useState, useEffect, useRef } from "react";
 import {
   Noto_Sans,
   Lobster,
@@ -32,6 +32,7 @@ import {
 import { usePageContent } from "./PageContent";
 import axios from "axios";
 import { useWebsiteHistory } from "./websiteHistory";
+import { isEqual } from "lodash";
 
 const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });
 const lato = Lato({ subsets: ["latin"], weight: ["400","700"], variable: "--font-lato" });
@@ -108,8 +109,7 @@ export function FontProvider({ children }: { children: ReactNode }) {
   const [primary, setPrimary] = useState<keyof typeof availableFonts>("PlayfairDisplay");
   const [secondary, setSecondary] = useState<keyof typeof availableFonts>("Lato");
   const [dataFetched, setDataFetched] = useState(false);
-  const { homepageDataFetched, updateSection } = usePageContent();
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const Fonts = current?.find((section: any) => section.sectionName === "fonts")?.data?.fontsData;
 
   useEffect(() => {
@@ -131,17 +131,31 @@ export function FontProvider({ children }: { children: ReactNode }) {
     fetchFontsData();
   }, []);
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local
+  useEffect(() => {
+    if (!homepageDataFetched || !Fonts) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    setPrimary(Fonts.primary);
+    setSecondary(Fonts.secondary);
+  }, [homepageDataFetched, Fonts]);
+
+  // ✅ Local → DB
   useEffect(() => {
     if (!dataFetched) return;
-    updateSection("fonts", "fontsData", { primary, secondary });
-  }, [primary, secondary, dataFetched]);
 
-  useEffect(() => {
-    if (homepageDataFetched && Fonts) {
-      setPrimary(Fonts.primary);
-      setSecondary(Fonts.secondary);
+    const newData = { primary, secondary };
+    if (!isEqual(Fonts, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("fonts", "fontsData", newData);
     }
-  }, [homepageDataFetched, Fonts]);
+  }, [primary, secondary, dataFetched]);
 
   return (
     <FontContext.Provider value={{ primary, secondary, setPrimary, setSecondary }}>

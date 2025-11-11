@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   FilePlus2,
@@ -30,6 +30,7 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import { useTheme } from "../../store/ThemeContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackHeroData = {
   layout: 7,
@@ -62,10 +63,10 @@ export default function Hero({
 }) {
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-
-  const { current } = useWebsiteHistory();
+  
+  const isUpdatingRef = useRef(false);
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const HeroData = Homepage?.data?.hero;
 
@@ -150,28 +151,70 @@ export default function Hero({
     setEditingImageId(id);
   }
 
-  useEffect(() => {
-    if (!homepageDataFetched) return;
-    updateSection("homepage", "hero", {
-      layout,
-      header,
-      subHeader,
-      image,
-      images,
-      buttons,
-    });
-  }, [layout, header, subHeader, image, images, buttons]);
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "hero", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     image,
+  //     images,
+  //     buttons,
+  //   });
+  // }, [layout, header, subHeader, image, images, buttons]);
+
+  // useEffect(() => {
+  //   if (homepageDataFetched && HeroData) {
+  //     setLayout(HeroData?.layout || fallbackHeroData.layout);
+  //     setHeader(HeroData?.header || fallbackHeroData.header);
+  //     setSubHeader(HeroData?.subHeader || fallbackHeroData.subHeader);
+  //     setImage(HeroData?.image || fallbackHeroData.image);
+  //     setImages(HeroData?.images || fallbackHeroData.images);
+  //     setButtons(HeroData?.buttons || fallbackHeroData.buttons);
+  //   }
+  // }, [HeroData]);
 
   useEffect(() => {
-    if (homepageDataFetched && HeroData) {
-      setLayout(HeroData?.layout || fallbackHeroData.layout);
-      setHeader(HeroData?.header || fallbackHeroData.header);
-      setSubHeader(HeroData?.subHeader || fallbackHeroData.subHeader);
-      setImage(HeroData?.image || fallbackHeroData.image);
-      setImages(HeroData?.images || fallbackHeroData.images);
-      setButtons(HeroData?.buttons || fallbackHeroData.buttons);
+    if (!homepageDataFetched || !HeroData) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
     }
-  }, [HeroData]);
+
+    const newData = {
+      layout: HeroData?.layout || fallbackHeroData.layout,
+      header: HeroData?.header || fallbackHeroData.header,
+      subHeader: HeroData?.subHeader || fallbackHeroData.subHeader,
+      image: HeroData?.image || fallbackHeroData.image,
+      images: HeroData?.images || fallbackHeroData.images,
+      buttons: HeroData?.buttons || fallbackHeroData.buttons,
+    };
+
+    const oldData = { layout, header, subHeader, image, images, buttons };
+
+    if (!isEqual(newData, oldData)) {
+      setLayout(newData.layout);
+      setHeader(newData.header);
+      setSubHeader(newData.subHeader);
+      setImage(newData.image);
+      setImages(newData.images);
+      setButtons(newData.buttons);
+    }
+  }, [HeroData, homepageDataFetched]);
+
+  useEffect(() => {
+    if (!homepageDataFetched) return;
+
+    const oldData = HeroData ?? fallbackHeroData;
+    const newData = { layout, header, subHeader, image, images, buttons };
+
+    if (!isEqual(oldData, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "hero", newData);
+    }
+  }, [layout, header, subHeader, image, images, buttons, homepageDataFetched]);
+
 
   const [ready, setReady] = useState(false);
 
@@ -188,6 +231,7 @@ export default function Hero({
 
   return (
     <div className="">
+
       <div className="relative container mx-auto">
         <div className="absolute top-24 sm:top-32 right-3 flex flex-col bg-fuviiblue rounded z-30">
           <p className="text-white font-medium px-2 pt-1 text-sm">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -24,6 +24,7 @@ import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
 import EditModal from "../../components/ui/EditModal";
+import { isEqual } from "lodash";
 
 interface Blog {
   title: string;
@@ -78,9 +79,8 @@ export default function Blogs({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Blogs = Homepage?.data?.blogs;
 
@@ -199,26 +199,41 @@ export default function Blogs({
     }
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Blogs) return;
 
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = Blogs || fallbackBlogsData;
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setBlogs(data.blogs);
     setButtons(data.buttons ?? []);
-  }, [Blogs]);
+  }, [Blogs, homepageDataFetched]);
 
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "blogs", {
+
+    const newData = {
       layout,
       header,
       blogs,
       buttons,
-    });
-  }, [layout, header, blogs, buttons]);
+    };
+
+    if (!isEqual(Blogs, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "blogs", newData);
+    }
+  }, [layout, header, blogs, buttons, homepageDataFetched]);
 
   return (
     <div

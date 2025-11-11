@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
@@ -22,6 +22,7 @@ import EditButtonModal from "../../../ui/EditButtonModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -56,9 +57,8 @@ export default function LayoutEight({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const Layout8 = Homepage?.data?.layout8;
 
@@ -123,24 +123,39 @@ export default function LayoutEight({
     setEditingButtonId(null);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout8) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout8 };
-  
+
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons ?? []);
-  }, [Layout8]);
+  }, [Layout8, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout8", {
+
+    const newData = {
       imageSrc,
       texts,
       buttons,
-    });
-  }, [imageSrc, texts, buttons]);
+    };
+
+    if (!isEqual(Layout8, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "layout8", newData);
+    }
+  }, [imageSrc, texts, buttons, homepageDataFetched]);
 
   return (
     <div className="relative pt-15" style={{ color: theme["--text"] }}>

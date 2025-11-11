@@ -13,7 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeProvider>
           <div className="w-full mx-auto">
             <Header />
-            <Navbar />          
+            <Navbar />
             {children}
             <Footer />
             <ScrollToTopButton/>

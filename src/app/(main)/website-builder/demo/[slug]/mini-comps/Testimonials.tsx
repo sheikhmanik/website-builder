@@ -8,7 +8,7 @@ import testimonials from "../../components/testimonial/data/testimonial.json";
 import EditModal from "../../components/ui/EditModal";
 import AddItemButton from "../../components/ui/AddItemButton";
 import Slider from "react-slick";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -29,6 +29,7 @@ import { usePageContent } from "../../components/store/PageContent";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Testimonials {
   id: number;
@@ -106,9 +107,8 @@ export default function Testimonials({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Testimonials = Homepage?.data?.testimonials;
 
@@ -264,26 +264,41 @@ export default function Testimonials({
     setTestimonialsData((prev) => [...prev, newTestimonial]);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Testimonials) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Testimonials };
-  
+
     setLayout(data.layout);
     setHeadline(data.headline);
     setTestimonialsData(data.testimonialsData || []);
     setButtons(data.buttons ?? []);
-  }, [Testimonials]);
+  }, [Testimonials, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "testimonials", {
+
+    const newData = {
       headline,
       layout,
       testimonialsData,
       buttons,
-    });
-  }, [headline, layout, testimonialsData, buttons]);
+    };
+
+    if (!isEqual(Testimonials, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "testimonials", newData);
+    }
+  }, [headline, layout, testimonialsData, buttons, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto my-10 px-4">

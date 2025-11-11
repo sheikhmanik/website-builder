@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import reviews from "../../components/testimonial/data/review.json";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -28,6 +28,7 @@ import Image from "next/image";
 import ImageBoard from "../../components/ui/ImageBoard";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -136,9 +137,8 @@ export default function Reviews({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Reviews = Homepage?.data?.reviews;
 
@@ -284,28 +284,45 @@ export default function Reviews({
     setEditingId(reviewId);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Reviews) return;
-  
+
+    // Avoid overwriting local edits right after an updateSection call
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Reviews };
-  
+
     setLayout(data.layout);
     setHeadline(data.headline);
     setSubHeader(data.subHeader);
     setReviewsData(data.reviewsData || []);
     setButtons(data.buttons ?? []);
-  }, [Reviews]);
+  }, [Reviews, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "reviews", {
+
+    const newData = {
       layout,
       headline,
       subHeader,
       reviewsData,
       buttons,
-    });
-  }, [layout, headline, reviewsData, buttons]);
+    };
+
+    // Prevent unnecessary/infinite updates
+    if (!isEqual(Reviews, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "reviews", newData);
+    }
+  }, [layout, headline, subHeader, reviewsData, buttons, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto px-4 py-10 pt-15">

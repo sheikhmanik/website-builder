@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
@@ -22,6 +22,7 @@ import EditWithAIModal from "../../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -60,9 +61,8 @@ export default function LayoutFour({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const Layout4 = Homepage?.data?.layout4;
 
@@ -168,24 +168,39 @@ export default function LayoutFour({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout4) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout4 };
-  
+
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons ?? []);
-  }, [Layout4]);
+  }, [Layout4, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout4", {
+
+    const newData = {
       imageSrc,
       texts,
       buttons,
-    });
-  }, [imageSrc, texts, buttons]);
+    };
+
+    if (!isEqual(Layout4, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "layout4", newData);
+    }
+  }, [imageSrc, texts, buttons, homepageDataFetched]);
 
   return (
     <div

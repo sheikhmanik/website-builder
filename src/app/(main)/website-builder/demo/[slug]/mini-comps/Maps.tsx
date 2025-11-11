@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -22,6 +22,7 @@ import { usePageContent } from "../../components/store/PageContent";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -91,9 +92,8 @@ export default function HomeMap({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Map = Homepage?.data?.map;
 
@@ -240,26 +240,41 @@ export default function HomeMap({
     setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Map) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Map };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setAddressData(data.addressData);
     setButtons(data.buttons ?? []);
-  }, [Map]);
+  }, [Map, homepageDataFetched]);
 
+  // ✅ Local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "map", {
+
+    const newData = {
       layout,
       header,
       addressData,
       buttons,
-    });
-  }, [layout, header, addressData, buttons]);
+    };
+
+    if (!isEqual(Map, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "map", newData);
+    }
+  }, [layout, header, addressData, buttons, homepageDataFetched]);
 
   return (
     <div>

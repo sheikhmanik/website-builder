@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../components/store/ThemeContext";
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import AddItemButton from "../../../components/ui/AddItemButton";
 import { useFont, availableFonts } from "../../../components/store/FontContext";
 import AddDashedButton from "../../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -64,14 +65,13 @@ export default function LayoutSix({
   openModalButton,
   movePosition,
   deleteComponent,
+  pageSlug,
 }: SectionProps) {
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
-  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const { homepageDataFetched, updateSection, current } = usePageContent();
+  const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Layout6 = Homepage?.data?.layout6;
 
   const [header, setHeader] = useState<string>("Delicious cuisine meals!");
@@ -170,24 +170,35 @@ export default function LayoutSix({
     setEditingButtonId(null);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout6) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout6 };
-  
+
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
   }, [homepageDataFetched, Layout6]);
 
+  // ✅ Sync Local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout6", {
-      header,
-      objects,
-      buttons,
-    });
-  }, [header, objects, buttons]);
+
+    const newData = { header, objects, buttons };
+
+    if (!isEqual(Layout6, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "layout6", newData);
+    }
+  }, [header, objects, buttons, homepageDataFetched]);
 
   return (
     <div

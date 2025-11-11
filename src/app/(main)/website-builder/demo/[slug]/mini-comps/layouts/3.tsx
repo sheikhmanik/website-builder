@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../components/store/ThemeContext";
 import {
   ArrowDown,
@@ -22,6 +22,7 @@ import EditWithAIModal from "../../../components/ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../components/store/FontContext";
 import AddDashedButton from "../../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -56,14 +57,13 @@ export default function LayoutThree({
   openModalButton,
   movePosition,
   deleteComponent,
+  pageSlug,
 }: SectionProps) {
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
-  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const { homepageDataFetched, updateSection, current } = usePageContent();
+  const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Layout3 = Homepage?.data?.layout3;
 
   const [imageSrc, setImageSrc] = useState<string>(
@@ -167,24 +167,35 @@ export default function LayoutThree({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout3) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout3 };
-  
+
     setImageSrc(data.imageSrc);
     setTexts(data.texts);
     setButtons(data.buttons ?? []);
-  }, [Layout3]);
+  }, [Layout3, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout3", {
-      imageSrc,
-      texts,
-      buttons,
-    });
-  }, [imageSrc, texts, buttons]);
+
+    const newData = { imageSrc, texts, buttons };
+
+    if (!isEqual(Layout3, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "layout3", newData);
+    }
+  }, [imageSrc, texts, buttons, homepageDataFetched]);
 
   return (
     <div

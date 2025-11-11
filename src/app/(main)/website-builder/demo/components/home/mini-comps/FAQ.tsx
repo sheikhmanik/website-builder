@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../ui/EditModal";
 import {
   RotateCw,
@@ -24,6 +24,7 @@ import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface FAQItem {
   question: string;
@@ -83,9 +84,8 @@ export default function FAQ({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const FAQ = Homepage?.data?.faq;
 
@@ -248,26 +248,62 @@ export default function FAQ({
     setLoading(false);
   };
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !FAQ) return;
+  
+  //   const data = { ...fallbackData, ...FAQ };
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setFaqs(data.faqs || []);
+  //   setButtons(data.buttons ?? []);
+  // }, [FAQ]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "faq", {
+  //     layout,
+  //     header,
+  //     faqs,
+  //     buttons,
+  //   });
+  // }, [layout, header, faqs, buttons, dataFetched]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !FAQ) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...FAQ };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setFaqs(data.faqs || []);
     setButtons(data.buttons ?? []);
-  }, [FAQ]);
+  }, [FAQ, homepageDataFetched]);
 
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "faq", {
+
+    const newData = {
       layout,
       header,
       faqs,
       buttons,
-    });
-  }, [layout, header, faqs, buttons, dataFetched]);
+    };
+
+    if (!isEqual(FAQ, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "faq", newData);
+    }
+  }, [layout, header, faqs, buttons, homepageDataFetched]);
 
   return (
     <div

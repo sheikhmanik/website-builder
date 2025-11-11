@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -30,6 +30,7 @@ import { useUser } from "@/context/customer_auth_context";
 import { getShareUrl } from "@/api";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -73,9 +74,8 @@ export default function Referral({
   const { theme } = useTheme();
   const { secondary } = useFont();
   const { userId, setPopupLogin } = useUser();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase);
   const Referral = Homepage?.data?.referral;
   
@@ -246,11 +246,20 @@ export default function Referral({
     // setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Referral) return;
-  
+
+    // Prevent overwriting local edits right after updateSection
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Referral };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
@@ -258,11 +267,13 @@ export default function Referral({
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
     setReferralLink(data.referralLink);
-  }, [Referral]);
+  }, [Referral, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "referral", {
+
+    const newData = {
       layout,
       header,
       subHeader,
@@ -270,8 +281,23 @@ export default function Referral({
       images,
       buttons,
       referralLink,
-    });
-  }, [layout, header, subHeader, image, images, buttons, referralLink]);
+    };
+
+    // Prevent unnecessary/infinite updates
+    if (!isEqual(Referral, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "referral", newData);
+    }
+  }, [
+    layout,
+    header,
+    subHeader,
+    image,
+    images,
+    buttons,
+    referralLink,
+    homepageDataFetched,
+  ]);
 
   return (
     <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>

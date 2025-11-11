@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../components/store/ThemeContext";
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import EditWithAIModal from "../../../components/ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../components/store/FontContext";
 import AddDashedButton from "../../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -43,14 +44,13 @@ export default function CardTwo({
   openModalButton,
   movePosition,
   deleteComponent,
+  pageSlug,
 }: SectionProps) {
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
-  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const { homepageDataFetched, updateSection, current } = usePageContent();
+  const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Card2 = Homepage?.data?.card2;
 
   const [imageSrc, setImageSrc] = useState<string>(
@@ -128,24 +128,35 @@ export default function CardTwo({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Card2) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Card2 };
-  
+
     setImageSrc(data.imageSrc);
     setText(data.text);
     setButtons(data.buttons ?? []);
-  }, [Card2]);
+  }, [homepageDataFetched, Card2]);
 
+  // ✅ Sync Local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "card2", {
-      imageSrc,
-      text,
-      buttons,
-    });
-  }, [imageSrc, text, buttons]);
+
+    const newData = { imageSrc, text, buttons };
+
+    if (!isEqual(Card2, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "card2", newData);
+    }
+  }, [imageSrc, text, buttons, homepageDataFetched]);
 
   return (
     <div

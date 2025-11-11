@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../components/ui/EditModal";
 import {
   ArrowDown,
@@ -20,6 +20,7 @@ import { usePageContent } from "../../components/store/PageContent";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Component {
   header: string;
@@ -69,9 +70,8 @@ export default function Services({
   
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Services = Homepage?.data?.services;
 
@@ -186,30 +186,55 @@ export default function Services({
     setIsModalOpen(false);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Services) return;
-  
+
+    // Avoid overwriting right after updateSection
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Services };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setComponent1(data.component1);
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [Services]);
+  }, [Services, homepageDataFetched]);
 
+  // ✅ Sync Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "services", {
+
+    const newData = {
       layout,
       header,
       component1,
       component2,
       component3,
       buttons,
-    });
-  }, [layout, header, component1, component2, component3, buttons]);
+    };
+
+    // Prevent redundant updates or infinite loops
+    if (!isEqual(Services, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "services", newData);
+    }
+  }, [
+    layout,
+    header,
+    component1,
+    component2,
+    component3,
+    buttons,
+    homepageDataFetched,
+  ]);
 
   return (
     <div className="relative container mx-auto pt-15 px-5">

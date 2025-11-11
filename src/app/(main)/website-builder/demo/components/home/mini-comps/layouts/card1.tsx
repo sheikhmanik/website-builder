@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import EditWithAIModal from "../../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -47,9 +48,8 @@ export default function CardOne({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const Card1 = Homepage?.data?.card1;
 
@@ -127,24 +127,39 @@ export default function CardOne({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Card1) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Card1 };
-  
+
     setImageSrc(data.imageSrc);
     setText(data.text);
     setButtons(data.buttons ?? []);
-  }, [Card1]);
+  }, [Card1, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "card1", {
+
+    const newData = {
       imageSrc,
       text,
       buttons,
-    });
-  }, [imageSrc, text, buttons]);
+    };
+
+    if (!isEqual(Card1, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "card1", newData);
+    }
+  }, [imageSrc, text, buttons, homepageDataFetched]);
 
   return (
     <div

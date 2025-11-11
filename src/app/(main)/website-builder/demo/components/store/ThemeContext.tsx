@@ -6,6 +6,7 @@ import {
   useState,
   useEffect,
   ReactNode,
+  useRef,
 } from "react";
 import { usePageContent } from "./PageContent";
 import { useWebsiteHistory } from "./websiteHistory";
@@ -334,8 +335,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
-  const { updateSection } = usePageContent();
-  const { current } = useWebsiteHistory();
+  const { updateSection, current } = usePageContent();
 
   useEffect(() => {
     const themeData = current.find((section: any) => section.sectionName === "theme" );
@@ -356,21 +356,47 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [current, themeName]);
 
+  // const setThemeByName = async (name: ThemeName) => {
+  //   if (name === "custom") {
+  //     setThemeName("custom");
+  //     return;
+  //   }
+  //   if (!themes[name]) return;
+  //   setThemeName(name);
+  //   setTheme(themes[name]);
+  //   updateSection("theme", "activeTheme", { activeTheme: name });
+  // };
+
+  // const updateCustomTheme = async (variable: string, value: string) => {
+  //   const updated = { ...theme, [variable]: value };
+  //   setTheme(updated);
+  //   setThemeName("custom");
+  //   updateSection("theme", "customTheme", { customTheme: updated });
+  //   updateSection("theme", "activeTheme", { activeTheme: "custom" });
+  // };
+
+  const isUpdatingRef = useRef(false);
   const setThemeByName = async (name: ThemeName) => {
     if (name === "custom") {
       setThemeName("custom");
       return;
     }
     if (!themes[name]) return;
+  
     setThemeName(name);
     setTheme(themes[name]);
+  
+    // Prevent loop
+    isUpdatingRef.current = true;
     updateSection("theme", "activeTheme", { activeTheme: name });
   };
-
+  
   const updateCustomTheme = async (variable: string, value: string) => {
     const updated = { ...theme, [variable]: value };
     setTheme(updated);
     setThemeName("custom");
+  
+    isUpdatingRef.current = true;
     updateSection("theme", "customTheme", { customTheme: updated });
     updateSection("theme", "activeTheme", { activeTheme: "custom" });
   };

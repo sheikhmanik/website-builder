@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../components/ui/EditModal";
 import {
   ArrowDown,
@@ -24,6 +24,7 @@ import EditWithAIModal from "../../components/ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Component {
   header: string;
@@ -73,9 +74,8 @@ export default function Highlights({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Highlights = Homepage?.data?.highlights;
 
@@ -253,29 +253,44 @@ export default function Highlights({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local
   useEffect(() => {
     if (!homepageDataFetched || !Highlights) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Highlights };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setComponent1(data.component1);
     setComponent2(data.component2);
     setComponent3(data.component3);
     setButtons(data.buttons ?? []);
-  }, [Highlights]);
+  }, [Highlights, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "highlights", {
+
+    const newData = {
       layout,
       header,
       component1,
       component2,
       component3,
       buttons,
-    });
+    };
+
+    if (!isEqual(Highlights, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "highlights", newData);
+    }
   }, [
     layout,
     header,
@@ -283,6 +298,7 @@ export default function Highlights({
     component2,
     component3,
     buttons,
+    homepageDataFetched,
   ]);
 
   return (

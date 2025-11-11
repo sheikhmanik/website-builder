@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../components/ui/EditModal";
 import {
   RotateCw,
@@ -24,6 +24,7 @@ import EditWithAIModal from "../../components/ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface FAQItem {
   question: string;
@@ -84,9 +85,8 @@ export default function FAQ({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const FAQ = Homepage?.data?.faq;
 
@@ -249,26 +249,41 @@ export default function FAQ({
     setLoading(false);
   };
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !FAQ) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...FAQ };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setFaqs(data.faqs || []);
     setButtons(data.buttons ?? []);
-  }, [FAQ]);
+  }, [FAQ, homepageDataFetched]);
 
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "faq", {
+
+    const newData = {
       layout,
       header,
       faqs,
       buttons,
-    });
-  }, [layout, header, faqs, buttons, dataFetched]);
+    };
+
+    if (!isEqual(FAQ, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "faq", newData);
+    }
+  }, [layout, header, faqs, buttons, homepageDataFetched]);
 
   return (
     <div

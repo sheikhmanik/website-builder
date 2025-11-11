@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -68,9 +69,8 @@ export default function LayoutSix({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const Layout6 = Homepage?.data?.layout6;
 
@@ -170,24 +170,39 @@ export default function LayoutSix({
     setEditingButtonId(null);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout6) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout6 };
-  
+
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
-  }, [homepageDataFetched, Layout6]);
+  }, [Layout6, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout6", {
+
+    const newData = {
       header,
       objects,
       buttons,
-    });
-  }, [header, objects, buttons]);
+    };
+
+    if (!isEqual(Layout6, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "layout6", newData);
+    }
+  }, [header, objects, buttons, homepageDataFetched]);
 
   return (
     <div

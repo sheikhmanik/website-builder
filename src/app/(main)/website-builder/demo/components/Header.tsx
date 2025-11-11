@@ -11,11 +11,11 @@ import Signup from "@/components/signup";
 import { useRestaurant } from "@/context/restaurant_context";
 import { toast } from "react-toastify";
 import axios from "axios";
-import { useWebsiteHistory } from "./store/websiteHistory";
+import { usePageContent } from "./store/PageContent";
 
 export default function Header() {
   
-  const { undo, redo } = useWebsiteHistory();
+  const { undo, redo } = usePageContent();
   
   const { setIsModalFromOutside } = useModalContext();
 

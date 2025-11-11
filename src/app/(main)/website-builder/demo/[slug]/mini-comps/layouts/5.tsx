@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../components/store/ThemeContext";
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import AddItemButton from "../../../components/ui/AddItemButton";
 import { useFont, availableFonts } from "../../../components/store/FontContext";
 import AddDashedButton from "../../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -37,6 +38,7 @@ export default function LayoutFive({
   openModalButton,
   movePosition,
   deleteComponent,
+  pageSlug,
 }: SectionProps) {
 
   const fallbackData = {
@@ -63,10 +65,8 @@ export default function LayoutFive({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
-  const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
+  const { homepageDataFetched, updateSection, current } = usePageContent();
+  const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Layout5 = Homepage?.data?.layout5;
 
   const [header, setHeader] = useState<string>(
@@ -162,24 +162,35 @@ export default function LayoutFive({
     setEditingButtonId(null);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Layout5) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Layout5 };
-  
+
     setHeader(data.header);
     setObjects(data.objects);
     setButtons(data.buttons ?? []);
-  }, [Layout5]);
+  }, [Layout5, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "layout5", {
-      header,
-      objects,
-      buttons,
-    });
-  }, [header, objects, buttons]);
+
+    const newData = { header, objects, buttons };
+
+    if (!isEqual(Layout5, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "layout5", newData);
+    }
+  }, [header, objects, buttons, homepageDataFetched]);
 
   return (
     <div

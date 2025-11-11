@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -24,6 +24,7 @@ import EditWithAIModal from "../../ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -64,9 +65,8 @@ export default function AboutUs({
   
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const AboutData = Homepage?.data?.about;
   
@@ -176,30 +176,79 @@ export default function AboutUs({
     setLoading(false);
   };
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !AboutData) return;
+  
+  //   const data = AboutData || fallbackData;
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setSubHeader(data.subHeader);
+  //   setImage(data.image);
+  //   setImages(data.images ?? []);
+  //   setButtons(data.buttons ?? []);
+  // }, [AboutData]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "about", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     image,
+  //     images,
+  //     buttons,
+  //   });
+  // }, [layout, header, subHeader, image, images, buttons]);
+  
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !AboutData) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = AboutData || fallbackData;
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [AboutData]);
+  }, [AboutData, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "about", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       image,
       images,
       buttons,
-    });
-  }, [layout, header, subHeader, image, images, buttons]);
+    };
+
+    if (!isEqual(AboutData, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "about", newData);
+    }
+  }, [
+    layout,
+    header,
+    subHeader,
+    image,
+    images,
+    buttons,
+    homepageDataFetched,
+  ]);
+
 
   return (
     <div className="relative px-5 pt-15" style={{ color: theme["--text"] }}>

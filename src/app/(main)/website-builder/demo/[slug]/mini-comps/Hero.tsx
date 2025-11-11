@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../components/ui/EditModal";
 import {
   FilePlus2,
@@ -30,6 +30,7 @@ import { useFont, availableFonts } from "../../components/store/FontContext";
 import { useTheme } from "../../components/store/ThemeContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackHeroData = {
   layout: 1,
@@ -64,10 +65,9 @@ export default function Hero({
 }) {
   const { theme } = useTheme();
   const { primary, secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase() );
   const HeroData = Homepage?.data?.hero;
 
@@ -152,28 +152,45 @@ export default function Hero({
     setEditingImageId(id);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local
+  useEffect(() => {
+    if (!homepageDataFetched || !HeroData) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackHeroData, ...HeroData };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setImage(data.image);
+    setImages(data.images);
+    setButtons(data.buttons);
+  }, [HeroData, homepageDataFetched]);
+
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "hero", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       image,
       images,
       buttons,
-    });
-  }, [layout, header, subHeader, image, images, buttons]);
+    };
 
-  useEffect(() => {
-    if (homepageDataFetched && HeroData) {
-      setLayout(HeroData?.layout || fallbackHeroData.layout);
-      setHeader(HeroData?.header || fallbackHeroData.header);
-      setSubHeader(HeroData?.subHeader || fallbackHeroData.subHeader);
-      setImage(HeroData?.image || fallbackHeroData.image);
-      setImages(HeroData?.images || fallbackHeroData.images);
-      setButtons(HeroData?.buttons || fallbackHeroData.buttons);
+    if (!isEqual(HeroData, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "hero", newData);
     }
-  }, [HeroData]);
+  }, [layout, header, subHeader, image, images, buttons, homepageDataFetched]);
 
   const [ready, setReady] = useState(false);
 

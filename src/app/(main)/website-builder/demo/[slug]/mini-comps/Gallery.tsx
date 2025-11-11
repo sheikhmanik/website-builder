@@ -13,7 +13,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../../components/ui/EditModal";
 import { useTheme } from "../../components/store/ThemeContext";
 import { SectionProps } from "../page";
@@ -24,6 +24,7 @@ import { useFont, availableFonts } from "../../components/store/FontContext";
 import LargeImageModal from "../../components/ui/LargeImageModal";
 import AddDashedButton from "../../components/ui/AddDashedButton";
 import { useWebsiteHistory } from "../../components/store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -70,9 +71,8 @@ export default function HomepageGallery({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
   const Gallery = Homepage?.data?.gallery;
 
@@ -181,28 +181,43 @@ export default function HomepageGallery({
     setIsImageModalOpen(true);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Gallery) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackHomepageGalleryData, ...Gallery };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
     setPhotos(data.photos);
     setButtons(data.buttons ?? []);
-  }, [Gallery]);
+  }, [Gallery, homepageDataFetched]);
 
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "gallery", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       photos,
       buttons,
-    });
-  }, [layout, header, subHeader, photos, buttons, dataFetched]);
+    };
+
+    if (!isEqual(Gallery, newData)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "gallery", newData);
+    }
+  }, [layout, header, subHeader, photos, buttons, homepageDataFetched]);
 
   return (
     <div

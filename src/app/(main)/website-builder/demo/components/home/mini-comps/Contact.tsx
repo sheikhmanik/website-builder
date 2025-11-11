@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   ArrowDown,
@@ -23,6 +23,7 @@ import CustomButton from "../../ui/CustomButton";
 import EditButtonModal from "../../ui/EditButtonModal";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -53,9 +54,8 @@ export default function MiniContactDetails({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Contact = Homepage?.data?.contactus;
 
@@ -128,11 +128,47 @@ export default function MiniContactDetails({
     setEditingButtonId(null);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Contact) return;
+  
+  //   const data = { ...fallbackData, ...Contact };
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setSubHeader(data.subHeader);
+  //   setEmail(data.email);
+  //   setAddress(data.address);
+  //   setNumber(data.number);
+  //   setImage(data.image);
+  // }, [Contact]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "contactus", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     email,
+  //     address,
+  //     number,
+  //     image,
+  //     buttons,
+  //   });
+  // }, [layout, header, subHeader, email, address, number, image, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !Contact) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Contact };
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
@@ -140,11 +176,14 @@ export default function MiniContactDetails({
     setAddress(data.address);
     setNumber(data.number);
     setImage(data.image);
-  }, [Contact]);
+    setButtons(data.buttons ?? []);
+  }, [Contact, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "contactus", {
+
+    const newData = {
       layout,
       header,
       subHeader,
@@ -153,8 +192,13 @@ export default function MiniContactDetails({
       number,
       image,
       buttons,
-    });
-  }, [layout, header, subHeader, email, address, number, image, buttons]);
+    };
+
+    if (!isEqual(Contact, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "contactus", newData);
+    }
+  }, [layout, header, subHeader, email, address, number, image, buttons, homepageDataFetched]);
 
   return (
     <div

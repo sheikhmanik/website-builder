@@ -8,7 +8,7 @@ import testimonials from "../../testimonial/data/testimonial.json";
 import EditModal from "../../ui/EditModal";
 import AddItemButton from "../../ui/AddItemButton";
 import Slider from "react-slick";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -30,6 +30,7 @@ import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 interface Testimonials {
   id: number;
@@ -106,9 +107,8 @@ export default function Testimonials({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Testimonials = Homepage?.data?.testimonials;
 
@@ -264,26 +264,64 @@ export default function Testimonials({
     setTestimonialsData((prev) => [...prev, newTestimonial]);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Testimonials) return;
+  
+  //   const data = { ...fallbackData, ...Testimonials };
+  
+  //   setLayout(data.layout);
+  //   setHeadline(data.headline);
+  //   setTestimonialsData(data.testimonialsData || []);
+  //   setButtons(data.buttons ?? []);
+  // }, [Testimonials]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "testimonials", {
+  //     headline,
+  //     layout,
+  //     testimonialsData,
+  //     buttons,
+  //   });
+  // }, [headline, layout, testimonialsData, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Testimonials) return;
-  
+
+    // prevent re-triggering after updateSection
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Testimonials };
-  
+
     setLayout(data.layout);
     setHeadline(data.headline);
     setTestimonialsData(data.testimonialsData || []);
     setButtons(data.buttons ?? []);
-  }, [Testimonials]);
+  }, [Testimonials, homepageDataFetched]);
 
+  // ✅ Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "testimonials", {
-      headline,
+
+    const newData = {
       layout,
+      headline,
       testimonialsData,
       buttons,
-    });
-  }, [headline, layout, testimonialsData, buttons]);
+    };
+
+    // only update if data is actually different
+    if (!isEqual(Testimonials, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "testimonials", newData);
+    }
+  }, [layout, headline, testimonialsData, buttons, homepageDataFetched]);
 
   return (
     <div className="relative container mx-auto my-10 px-4">

@@ -36,6 +36,7 @@ import { useWebsiteHistory } from "../components/store/websiteHistory";
 import AddButtonModal from "../components/ui/AddButtonModal";
 import { useParams } from "next/navigation";
 import axios from "axios";
+import { isEqual } from "lodash";
 
 export type Comp =
   | "aboutus"
@@ -108,49 +109,24 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
 
 type SectionItem = { id: string; type: Comp };
 
-export default function Homepage() {
+export default function VisitedPageHomepage() {
 
   const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, content } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
   const { slug } = useParams();
   const pageSlug = Array.isArray(slug) ? slug[0] : slug ?? "";
-  const [pageData, setPageData] = useState<any>();
-  const [sectionOrder, setSectionOrder] = useState<SectionItem[] | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
-  const { history, current, future } = useWebsiteHistory();
-  // const Homepage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
-  // const sectionOrder = Homepage?.data?.sections?.sections;
-  useEffect(() => {
-
-    async function fetchPageData() {
-      try {
-        const slug = window.localStorage.getItem("website_slug");
-        const res = await axios.post(
-          "https://api.fuvii.com/website/draft/get", { slug }, {
-            headers: { "Content-Type": "application/json" },
-          }
-        );
-  
-        const Page = res.data?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
-        console.log("✅ Fetched page data:", Page);
-        const sectionOrder = Page?.data?.sections?.sections;
-        setSectionOrder(sectionOrder ?? []);
-        setDataFetched(true);
-      } catch {
-        console.error("Failed to fetch page data");
-      } finally {
-        setDataFetched(true);
-      }
-    }
-    fetchPageData();
-  }, [pageSlug]);
-
-  useEffect(() => {
-    console.log("Current:", current);
-  }, [current, content]);
+  const VisitedPage = current?.find((section: any) => section.sectionName.toLowerCase() === pageSlug.toLowerCase());
+  if (!VisitedPage) {
+    return (
+      <div className="flex items-center justify-center px-5 py-15">
+        <p>There is no page in this directory.</p>
+      </div>
+    )
+  }
+  const sectionOrder = VisitedPage?.data?.sections?.sections;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -172,8 +148,8 @@ export default function Homepage() {
   }
 
   const [sections, setSections] = useState<SectionItem[]>([
-    { id: randomString(10), type: "aboutus" },
-    { id: randomString(10), type: "commitment" },
+    // { id: randomString(10), type: "aboutus" },
+    // { id: randomString(10), type: "commitment" },
     // { id: randomString(10), type: "homemenu" },
     // { id: randomString(10), type: "tableReservation" },
     // { id: randomString(10), type: "homegallery" },
@@ -256,16 +232,31 @@ export default function Homepage() {
     setSections((prev) => prev.filter((s) => s.id !== id));
   }
 
-  useEffect(() => {
-    if (sectionOrder && dataFetched) setSections(sectionOrder ?? []);
-  }, [sectionOrder]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → Local state
+  useEffect(() => {
+    if (!homepageDataFetched || !sectionOrder) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    setSections(sectionOrder ?? []);
+  }, [sectionOrder, homepageDataFetched]);
+
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection(pageSlug, "sections", {
-      sections,
-    });
-  }, [sections]);
+
+    const newData = { sections };
+
+    if (!isEqual(sectionOrder, newData.sections)) {
+      isUpdatingRef.current = true;
+      updateSection(pageSlug, "sections", newData);
+    }
+  }, [sections, homepageDataFetched]);
 
   const [ready, setReady] = useState(false);
 

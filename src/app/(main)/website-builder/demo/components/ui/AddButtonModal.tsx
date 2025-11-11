@@ -39,8 +39,7 @@ export default function AddButtonModal({
   onGenerate,
 }: ButtonModalProps) {
 
-  const { current } = useWebsiteHistory();
-  const { updateSection } = usePageContent();
+  const { updateSection, current } = usePageContent();
 
   const [selectedName, setSelectedName] = useState<Comp | null>(null);
   const [addSection, setAddSection] = useState<"name" | "layout" | "page">("name");
@@ -98,18 +97,19 @@ export default function AddButtonModal({
       ];
 
       const existingPage = current?.find(
-        (sec: any) =>
-          sec.sectionName.toLowerCase() === pageUrl.toLowerCase() ||
-          commonPages.includes(sec.sectionName.toLowerCase())
+        (sec: any) => sec.sectionName.toLowerCase() === pageUrl
       );
 
-      if (existingPage) {
-        alert(`Page "${pageData.name}" already exists. Opening it now.`);
+      if (existingPage || commonPages.includes(pageUrl)) {
+        alert(`Page "${pageData.name}" already exists or is a reserved name. Opening it now.`);
         router.push(`/website-builder/demo/${pageUrl}`);
         return;
       }
 
-      updateSection(pageUrl, "data", {
+      const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
+      const existingNavItem = navbarData?.navbarItems ?? [];
+
+      await updateSection(pageUrl, "data", {
         name: pageData.name,
         slug: pageUrl,
         label: pageData.label || "",
@@ -117,32 +117,9 @@ export default function AddButtonModal({
         description: pageData.description || "",
         keywords: pageData.keywords || "",
         createdAt: new Date().toISOString(),
-        Hero: {
-          layout: 3,
-          header: "Welcome to " + pageData.name,
-          subHeader: "This is your new page.",
-          heroImg:
-            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/58bd0e556e7c491caf167e61881c2758.jpg",
-        },
-        Comp1: {
-          layout: 1,
-          header: "Echoes Beyond the Horizon",
-          subHeader:
-            "No one remembers when the signal first appeared — faint, rhythmic, and older than language itself. Some say it’s a call, others think it’s a memory of something that never happened.",
-          image:
-            "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/450466fbbc4247bab020f44c4d8570b8.jpg",
-          foundingHeader: "The Awakening of Dust",
-          foundingStory1:
-            "In the forgotten district of Vehlis, long after the skies turned copper, a handful of wanderers gathered around an obsidian monument humming with static. They claimed the monument responded to thought — bending faint echoes of time into visible strands of light. No record remains of their language, but the inscriptions left behind seem to describe a moment where silence itself began to pulse.",
-          foundingStory2:
-            "Centuries later, explorers rediscovered the monument buried beneath glass dunes. When they touched its surface, the surrounding air resonated with patterns identical to a heartbeat. Some believed it was the world’s memory rebooting — others, that something ancient was finally waking. Whatever it was, the story of Vehlis became the first known trace of the Resonant Age — an age where even shadows could dream.",
-        }
       });
 
-      const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
-      const existingNavItem = navbarData?.navbarItems;
-
-      updateSection("navbar", "navbarData", {
+      await updateSection("navbar", "navbarData", {
         ...navbarData,
         navbarItems: [
           ...existingNavItem,
@@ -151,11 +128,11 @@ export default function AddButtonModal({
             label: pageData.label,
             title: pageData.title,
             description: pageData.description,
-            keywords: pageData.keywords
-          }
-        ]
+            keywords: pageData.keywords,
+          },
+        ],
       });
-      
+
       router.push(`/website-builder/demo/${pageUrl}`);
 
       setSelectedName(null);

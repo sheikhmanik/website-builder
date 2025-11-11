@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../store/ThemeContext";
 import {
   ArrowDown,
@@ -20,6 +20,7 @@ import { usePageContent } from "../../../store/PageContent";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -45,9 +46,8 @@ export default function CardFour({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find( (section: any) => section.sectionName === "homepage" );
   const Card4 = Homepage?.data?.card4;
 
@@ -95,24 +95,39 @@ export default function CardFour({
     setEditingButtonId(null);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → Local state
   useEffect(() => {
     if (!homepageDataFetched || !Card4) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = { ...fallbackData, ...Card4 };
-  
+
     setImageSrc(data.imageSrc);
     setText(data.text);
     setButtons(data.buttons ?? []);
-  }, [Card4]);
+  }, [Card4, homepageDataFetched]);
 
+  // ✅ Sync from Local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "card4", {
+
+    const newData = {
       imageSrc,
       text,
       buttons,
-    });
-  }, [imageSrc, text, buttons]);
+    };
+
+    if (!isEqual(Card4, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "card4", newData);
+    }
+  }, [imageSrc, text, buttons, homepageDataFetched]);
 
   return (
     <div

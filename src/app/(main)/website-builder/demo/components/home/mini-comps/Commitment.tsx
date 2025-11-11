@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -13,7 +13,6 @@ import {
   FilePlus2,
   Plus,
 } from "lucide-react";
-import axios from "axios";
 import EditModal from "../../ui/EditModal";
 import { useTheme } from "../../store/ThemeContext";
 import { SectionProps } from "../Homepage";
@@ -23,6 +22,7 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import EditButtonModal from "../../ui/EditButtonModal";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { useWebsiteHistory } from "../../store/websiteHistory";
+import { isEqual } from "lodash";
 
 type CustomButton = {
   id: number;
@@ -63,9 +63,8 @@ export default function Commitment({
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const Homepage = current?.find((section: any) => section.sectionName === "homepage");
   const Commitment = Homepage?.data?.commitment;
 
@@ -146,30 +145,70 @@ export default function Commitment({
     setEditingButtonId(null);
   }
 
+  // useEffect(() => {
+  //   if (!homepageDataFetched || !Commitment) return;
+  
+  //   const data = Commitment || fallbackCommitmentData;
+  
+  //   setLayout(data.layout);
+  //   setHeader(data.header);
+  //   setSubHeader(data.subHeader);
+  //   setImage(data.image);
+  //   setImages(data.images ?? []);
+  //   setButtons(data.buttons ?? []);
+  // }, [Commitment]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepage", "commitment", {
+  //     layout,
+  //     header,
+  //     subHeader,
+  //     image,
+  //     images,
+  //     buttons,
+  //   });
+  // }, [layout, header, subHeader, image, images, buttons]);
+
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
     if (!homepageDataFetched || !Commitment) return;
-  
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
     const data = Commitment || fallbackCommitmentData;
-  
+
     setLayout(data.layout);
     setHeader(data.header);
     setSubHeader(data.subHeader);
     setImage(data.image);
     setImages(data.images ?? []);
     setButtons(data.buttons ?? []);
-  }, [Commitment]);
+  }, [Commitment, homepageDataFetched]);
 
+  // ✅ Sync from local → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepage", "commitment", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       image,
       images,
       buttons,
-    });
-  }, [layout, header, subHeader, image, images, buttons]);
+    };
+
+    if (!isEqual(Commitment, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("homepage", "commitment", newData);
+    }
+  }, [layout, header, subHeader, image, images, buttons, homepageDataFetched]);
 
   return (
     <div className="relative text-[var(--text)] px-5 pt-15">

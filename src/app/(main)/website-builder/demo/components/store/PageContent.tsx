@@ -1,58 +1,33 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  ReactNode,
-} from "react";
 import axios from "axios";
-import { useWebsiteHistory } from "./websiteHistory";
 import { isEqual } from "lodash";
+import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
-type HomepageSections = {
-  blogs?: any[];
-  commitment?: any;
-  faq?: any[];
-  aboutus?: any;
-  menu?: any;
-  testimonial?: any[];
-  [key: string]: any;
-};
-
-type PageContentType = {
-  homepage?: HomepageSections;
-  about?: any;
-  blog?: any;
-  contact?: any;
-  gallery?: any;
-  map?: any;
-  menu?: any;
-  testimonial?: any;
-  footer?: any;
-  [key: string]: any;
+type PageSection = {
+  sectionName: string;
+  data: any;
 };
 
 type PageContentContextType = {
-  content: PageContentType;
-  updateSection: (
-    page: keyof PageContentType,
-    section: string,
-    data: any,
-  ) => void;
+  current: PageSection[];
+  updateSection: (page: string, section: string, data: any) => void;
   homepageDataFetched: boolean;
   logoSize: number;
   setLogoSize: any;
+  undo: () => void;
+  redo: () => void;
 };
 
 const PageContentContext = createContext<PageContentContextType | undefined>(undefined);
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
-  const [content, setContent] = useState<PageContentType>({});
+  const [Data, setData] = useState<PageSection[]>([]);
+  const [current, setCurrent] = useState<PageSection[]>([]);
+  const [history, setHistory] = useState<PageSection[][]>([]);
+  const [future, setFuture] = useState<PageSection[][]>([]);
   const [logoSize, setLogoSize] = useState<number>(0);
-  const { current, setSnapshot, setCurrentDirectly } = useWebsiteHistory();
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
 
   async function fetchHomepageData() {
@@ -65,9 +40,10 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         }
       );
 
-      const Data = res.data;
-      if(Array.isArray(Data)) setContent(Data);
-      console.log("✅ Fetched homepage data:", Data);
+      const DATA = res.data;
+      if(Array.isArray(DATA) && DATA.length > 0) setCurrent(DATA);
+      if(Array.isArray(DATA) && DATA.length > 0) setData(DATA);
+      console.log("✅ Fetched homepage data:", DATA);
 
     } catch (error: any) {
       if (error.response) {
@@ -84,7 +60,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
-  const sendContentToAPI = async (payload: PageContentType | any[]) => {
+  const sendContentToAPI = async (payload: any[]) => {
     try {
       // Handle array or object input
       const formattedPayload = Array.isArray(payload)
@@ -108,6 +84,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         { content: formattedPayload, slug },
         { headers: { "Content-Type": "application/json" } }
       );
+      console.log(formattedPayload);
     } catch (error: any) {
       console.error(
         "❌ Error updating content:",
@@ -116,64 +93,56 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const updateSection = (
-    page: keyof PageContentType,
-    section: string,
-    data: any
-  ) => {
-
-    const currentPage = Array.isArray(current)
-    ? current.find((p) => p.sectionName === page)
-    : null;
-
-    const currentSectionData = currentPage?.data?.[section];
-  
-    if (JSON.stringify(currentSectionData) !== JSON.stringify(data)) {
-      setCurrentDirectly((prevArray: any[]) => {
-        const prev = Array.isArray(prevArray)
-          ? [...prevArray]
-          : Object.entries(prevArray || {}).map(([key, value]) => ({
-              sectionName: key,
-              data: value,
-            }));
-    
-        const pageIndex = prev.findIndex((s) => s.sectionName === page);
-        let updatedArray = [...prev];
-    
-        if (pageIndex !== -1) {
-          const pageData = { ...updatedArray[pageIndex].data };
-          updatedArray[pageIndex] = {
-            ...updatedArray[pageIndex],
-            data: {
-              ...pageData,
-              [section]: {
-                ...pageData?.[section],
-                ...data,
+  const updateSection = (page: string, section: string, data: any) => {
+    console.log("Current data changed");
+    setHistory((prev) => [...prev, current]);  
+    setCurrent((prev) => {
+      const updated = prev.map((item) =>
+        item.sectionName === page
+          ? {
+              ...item,
+              data: {
+                ...item.data,
+                [section]: {
+                  ...item.data?.[section],
+                  ...data,
+                },
               },
-            },
-          };
-        } else {
-          updatedArray.push({
-            sectionName: page,
-            data: { [section]: data },
-          });
-        }
-        setSnapshot(updatedArray);
-        return updatedArray;
-      });
-    }
+            }
+          : item
+      );
+  
+      // if the section doesn't exist yet, push a new one
+      if (!updated.find((item) => item.sectionName === page)) {
+        updated.push({
+          sectionName: page,
+          data: { [section]: data },
+        });
+      }
+  
+      if (isEqual(prev, updated)) return prev;
+      return updated;
+    });
+  };
+
+  const undo = () => {
+    if (history.length === 0) return;
+    const previous = history[history.length - 1];
+    setHistory((prev) => prev.slice(0, -1));
+    setFuture((prev) => [current, ...prev]);
+    setCurrent(previous);
+  };
+  
+  const redo = () => {
+    if (future.length === 0) return;
+    const next = future[0];
+    setFuture((prev) => prev.slice(1));
+    setHistory((prev) => [...prev, current]);
+    setCurrent(next);
   };
 
   useEffect(() => {
     fetchHomepageData();
-  }, []);
-
-  useEffect(() => {
-    if (homepageDataFetched && Array.isArray(content) && content.length > 0) {
-      if (!isEqual(current, content)) {
-        setSnapshot(content);
-      }
-    }
   }, []);
 
   useEffect(() => {
@@ -184,16 +153,18 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [current, homepageDataFetched]);
+  }, [current]);
 
   return (
     <PageContentContext.Provider
       value={{
-        content,
+        current,
         updateSection,
         homepageDataFetched,
         logoSize,
         setLogoSize,
+        undo,
+        redo,
       }}
     >
       {children}

@@ -34,6 +34,7 @@ import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
 import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 export type Comp =
   | "aboutus"
@@ -107,15 +108,15 @@ type SectionItem = { id: string; type: Comp };
 export default function Homepage() {
   const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, content } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { history, current, future } = useWebsiteHistory();
+  const isUpdatingRef = useRef(false);
   const Homepage = current?.find((section: any) => section.sectionName === "homepageSectionsOrder");
   const sectionOrder = Homepage?.data?.sections?.sections;
 
   useEffect(() => {
     console.log("Current:", current);
-  }, [current, content]);
+  }, [current]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -221,20 +222,48 @@ export default function Homepage() {
     setSections((prev) => prev.filter((s) => s.id !== id));
   }
 
+  // useEffect(() => {
+  //   if (sectionOrder) {
+  //     if (sectionOrder !== sections) {
+  //       setSections(sectionOrder ?? []);
+  //     }
+  //   }
+  // }, [sectionOrder]);
+
+  // useEffect(() => {
+  //   if (!homepageDataFetched) return;
+  //   updateSection("homepageSectionsOrder", "sections", {
+  //     sections,
+  //   });
+  // }, [sections]);
+
   useEffect(() => {
-    if (sectionOrder) {
-      if (sectionOrder !== sections) {
-        setSections(sectionOrder ?? []);
-      }
+    if (!sectionOrder) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    if (!isEqual(sectionOrder, sections)) {
+      setSections(sectionOrder);
     }
   }, [sectionOrder]);
 
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("homepageSectionsOrder", "sections", {
-      sections,
-    });
-  }, [sections]);
+
+    const Homepage = current?.find(
+      (section) => section.sectionName === "homepageSectionsOrder"
+    );
+    const oldSections = Homepage?.data?.sections?.sections ?? [];
+
+    if (!isEqual(oldSections, sections)) {
+      isUpdatingRef.current = true;
+      updateSection("homepageSectionsOrder", "sections", { sections });
+    }
+  }, [sections, homepageDataFetched]);
+
 
   const [ready, setReady] = useState(false);
 
