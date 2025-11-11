@@ -29,7 +29,6 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import { usePageContent } from "../../store/PageContent";
 import { useFont, availableFonts } from "../../store/FontContext";
 import AddDashedButton from "../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 interface Testimonials {

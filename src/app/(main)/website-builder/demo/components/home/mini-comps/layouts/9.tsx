@@ -21,7 +21,6 @@ import ImageBoard from "../../../ui/ImageBoard";
 import EditButtonModal from "../../../ui/EditButtonModal";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

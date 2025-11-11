@@ -14,7 +14,6 @@ import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
 import axios from "axios";
 import AddDashedButton from "../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

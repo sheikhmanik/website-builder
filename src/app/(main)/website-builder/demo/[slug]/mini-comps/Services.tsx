@@ -19,7 +19,6 @@ import EditButtonModal from "../../components/ui/EditButtonModal";
 import { usePageContent } from "../../components/store/PageContent";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
-import { useWebsiteHistory } from "../../components/store/websiteHistory";
 import { isEqual } from "lodash";
 
 interface Component {

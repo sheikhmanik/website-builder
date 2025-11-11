@@ -29,7 +29,6 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import { useUser } from "@/context/customer_auth_context";
 import { getShareUrl } from "@/api";
 import AddDashedButton from "../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

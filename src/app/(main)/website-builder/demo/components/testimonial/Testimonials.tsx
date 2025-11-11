@@ -6,7 +6,7 @@ import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
 import testimonials from "./data/testimonial.json";
 import Slider from "react-slick";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddItemButton from "../ui/AddItemButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw, Trash2 } from "lucide-react";
@@ -15,7 +15,7 @@ import ImageBoard from "../ui/ImageBoard";
 import { useTheme } from "../store/ThemeContext";
 import axios from "axios";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -25,9 +25,7 @@ const fallbackData = {
 
 export default function Testimonials() {
 
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
   const Testimonials = TestimonialPage?.data?.testimonialsSection;
   
@@ -136,22 +134,38 @@ export default function Testimonials() {
     setIsModalOpen(false);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = { ...fallbackData, ...Testimonials };
-      setLayout(data.layout);
-      setHeadline(data.headline);
-      setTestimonialsData(data.testimonialsData);
-    }
-  }, [Testimonials]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !Testimonials) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...Testimonials };
+
+    setLayout(data.layout);
+    setHeadline(data.headline);
+    setTestimonialsData(data.testimonialsData);
+  }, [Testimonials, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("testimonial", "testimonialsSection", {
+
+    const newData = {
       layout,
       headline,
       testimonialsData,
-    });
+    };
+
+    if (!isEqual(Testimonials, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("testimonial", "testimonialsSection", newData);
+    }
   }, [layout, headline, testimonialsData, homepageDataFetched]);
 
   return (

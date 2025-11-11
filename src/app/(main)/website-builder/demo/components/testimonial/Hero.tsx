@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddDashedButton from "../ui/CustomButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw, Upload } from "lucide-react";
@@ -9,7 +9,7 @@ import { testimonialMetadata } from "../metadata/testimonial";
 import { useFont, availableFonts } from "../store/FontContext";
 import Image from "next/image";
 import ImageBoard from "../ui/ImageBoard";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -21,9 +21,7 @@ const fallbackData = {
 
 export default function Hero() {
 
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
   const TestimonialHero = TestimonialPage?.data?.heroSection;
 
@@ -61,24 +59,40 @@ export default function Hero() {
     }
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = { ...fallbackData, ...TestimonialHero };
-      setLayout(data.layout);
-      setHeader(data.header);
-      setSubHeader(data.subHeader);
-      setHeroImg(data.heroImg);
-    }
-  }, [TestimonialHero]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !TestimonialHero) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...TestimonialHero };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setHeroImg(data.heroImg);
+  }, [TestimonialHero, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("testimonial", "heroSection", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       heroImg,
-    });
+    };
+
+    if (!isEqual(TestimonialHero, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("testimonial", "heroSection", newData);
+    }
   }, [layout, header, subHeader, heroImg, homepageDataFetched]);
 
   return (

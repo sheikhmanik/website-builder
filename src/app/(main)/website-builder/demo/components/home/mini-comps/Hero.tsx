@@ -29,7 +29,6 @@ import { homepageMetadata } from "../../metadata/homepage";
 import { useFont, availableFonts } from "../../store/FontContext";
 import { useTheme } from "../../store/ThemeContext";
 import AddDashedButton from "../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 const fallbackHeroData = {

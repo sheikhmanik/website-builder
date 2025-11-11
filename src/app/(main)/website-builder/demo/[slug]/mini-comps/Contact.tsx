@@ -22,7 +22,6 @@ import { useFont, availableFonts } from "../../components/store/FontContext";
 import CustomButton from "../../components/ui/CustomButton";
 import EditButtonModal from "../../components/ui/EditButtonModal";
 import AddDashedButton from "../../components/ui/AddDashedButton";
-import { useWebsiteHistory } from "../../components/store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

@@ -17,7 +17,6 @@ import {
 import { useTheme } from "./store/ThemeContext";
 import { usePageContent } from "./store/PageContent";
 import { useFont, availableFonts } from "./store/FontContext";
-import { useWebsiteHistory } from "./store/websiteHistory";
 import { isEqual } from "lodash";
 
 type fields =

@@ -19,7 +19,6 @@ import { usePageContent } from "../../../store/PageContent";
 import AddItemButton from "../../../ui/AddItemButton";
 import { useFont, availableFonts } from "../../../store/FontContext";
 import AddDashedButton from "../../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

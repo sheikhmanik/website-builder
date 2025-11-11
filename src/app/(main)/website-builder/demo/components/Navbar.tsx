@@ -21,8 +21,6 @@ import ImageBoard from "./ui/ImageBoard";
 import Link from "next/link";
 import { usePageContent } from "./store/PageContent";
 import ColorThief from "color-thief-browser";
-import axios from "axios";
-import { useWebsiteHistory } from "./store/websiteHistory";
 import { isEqual } from "lodash";
 
 export default function Navbar() {

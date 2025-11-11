@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import reviews from "./data/review.json";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddItemButton from "../ui/AddItemButton";
 import EditModal from "../ui/EditModal";
 import { RotateCw, Trash2 } from "lucide-react";
@@ -12,7 +12,7 @@ import { usePageContent } from "../store/PageContent";
 import { useTheme } from "../store/ThemeContext";
 import axios from "axios";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -24,9 +24,7 @@ const fallbackData = {
 
 export default function Reviews() {
 
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const TestimonialPage = current?.find((section: any) => section.sectionName === "testimonial");
   const Reviews = TestimonialPage?.data?.reviewsSection;
   
@@ -130,26 +128,42 @@ export default function Reviews() {
     setIsModalOpen(false);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = { ...fallbackData, ...Reviews };
-      setLayout(data.layout);
-      setHeadline1(data.headline1);
-      setHeadline2(data.headline2);
-      setHeadline3(data.headline3);
-      setReviewsData(data.reviewsData);
-    }
-  }, [Reviews]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !Reviews) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...Reviews };
+
+    setLayout(data.layout);
+    setHeadline1(data.headline1);
+    setHeadline2(data.headline2);
+    setHeadline3(data.headline3);
+    setReviewsData(data.reviewsData);
+  }, [Reviews, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("testimonial", "reviewsSection", {
+
+    const newData = {
       layout,
       headline1,
       headline2,
       headline3,
       reviewsData,
-    });
+    };
+
+    if (!isEqual(Reviews, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("testimonial", "reviewsSection", newData);
+    }
   }, [layout, headline1, headline2, headline3, reviewsData, homepageDataFetched]);
 
   return (

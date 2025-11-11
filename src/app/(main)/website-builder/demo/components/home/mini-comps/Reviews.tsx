@@ -27,7 +27,6 @@ import { useFont, availableFonts } from "../../store/FontContext";
 import Image from "next/image";
 import ImageBoard from "../../ui/ImageBoard";
 import AddDashedButton from "../../ui/AddDashedButton";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { isEqual } from "lodash";
 
 type CustomButton = {

@@ -33,7 +33,6 @@ import CardOne from "./mini-comps/layouts/Card1";
 import CardTwo from "./mini-comps/layouts/Card2";
 import CardThree from "./mini-comps/layouts/Card3";
 import CardFour from "./mini-comps/layouts/Card4";
-import { useWebsiteHistory } from "../store/websiteHistory";
 import { isEqual } from "lodash";
 
 export type Comp =
@@ -63,7 +62,8 @@ export type Comp =
   | "card1"
   | "card2"
   | "card3"
-  | "card4";
+  | "card4"
+;
 
 export type SectionProps = {
   // sectionId?: string;

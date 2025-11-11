@@ -23,7 +23,6 @@ import { usePageContent } from "../../components/store/PageContent";
 import EditWithAIModal from "../../components/ui/EditWithAIModal";
 import { useFont, availableFonts } from "../../components/store/FontContext";
 import AddDashedButton from "../../components/ui/AddDashedButton";
-import { useWebsiteHistory } from "../../components/store/websiteHistory";
 import { isEqual } from "lodash";
 
 interface FAQItem {

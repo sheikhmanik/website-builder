@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import EditModal from "../ui/EditModal";
 import {
   RotateCw,
@@ -18,7 +18,7 @@ import { useTheme } from "../store/ThemeContext";
 import { usePageContent } from "../store/PageContent";
 import { mapMetadata } from "../metadata/map";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -30,8 +30,7 @@ const fallbackData = {
 
 export default function Map() {
   
-  const { homepageDataFetched, updateSection } = usePageContent();
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const MapPage = current?.find((section: any) => section.sectionName === "map");
   const Map = MapPage?.data?.mapData;
 
@@ -162,19 +161,40 @@ export default function Map() {
     setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = { ...fallbackData, ...Map };
-      setLayout(data.layout);
-      setHeader(data.header);
-      setSubHeader(data.subHeader);
-      setAddressData(data.addressData);
-    };
-  }, [Map]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !Map) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...Map };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setAddressData(data.addressData);
+  }, [Map, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("map", "mapData", { layout, header, subHeader, addressData });
+
+    const newData = {
+      layout,
+      header,
+      subHeader,
+      addressData,
+    };
+
+    if (!isEqual(Map, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("map", "mapData", newData);
+    }
   }, [layout, header, subHeader, addressData, homepageDataFetched]);
 
   return (

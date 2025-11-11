@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../ui/EditModal";
 import { RotateCw, SquarePen, Upload } from "lucide-react";
 import { useTheme } from "../store/ThemeContext";
@@ -9,16 +9,15 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { aboutUsMetadata } from "../metadata/about";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 export default function AboutUs() {
   const [metadata, setMetadata] = useState(aboutUsMetadata);
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const AboutPage = current?.find((section: any) => section.sectionName === "about");
   const About = AboutPage?.data?.aboutus;
 
@@ -81,30 +80,46 @@ export default function AboutUs() {
     setEditingField(null);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched && About) {
+  const isUpdatingRef = useRef(false);
 
-      setLayout(About.layout);
-      setHeader(About.header);
-      setSubHeader(About.subHeader);
-      setImage(About.image);
-      setFoundingHeader(About.foundingHeader);
-      setFoundingStory1(About.foundingStory1);
-      setFoundingStory2(About.foundingStory2);
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !About) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
     }
-  }, [About]);
 
+    const data = About || {};
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setImage(data.image);
+    setFoundingHeader(data.foundingHeader);
+    setFoundingStory1(data.foundingStory1);
+    setFoundingStory2(data.foundingStory2);
+  }, [About, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
-    if (homepageDataFetched) {
-      updateSection("about", "aboutus", {
-        layout,
-        header,
-        subHeader,
-        image,
-        foundingHeader,
-        foundingStory1,
-        foundingStory2,
-      });
+    if (!homepageDataFetched) return;
+
+    const newData = {
+      layout,
+      header,
+      subHeader,
+      image,
+      foundingHeader,
+      foundingStory1,
+      foundingStory2,
+    };
+
+    // Only update if data actually changed
+    if (!isEqual(About, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("about", "aboutus", newData);
     }
   }, [
     layout,
@@ -114,7 +129,7 @@ export default function AboutUs() {
     foundingHeader,
     foundingStory1,
     foundingStory2,
-    homepageDataFetched
+    homepageDataFetched,
   ]);
 
   return (

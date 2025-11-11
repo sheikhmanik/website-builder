@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   RotateCw,
   SquarePen,
@@ -16,7 +16,7 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { menuMetadata } from "../metadata/menu";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -29,9 +29,7 @@ const fallbackData = {
 
 export default function Menus() {
 
-  const { homepageDataFetched, updateSection } = usePageContent();
-
-  const { current } = useWebsiteHistory();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
   const MenuPage = current?.find((section: any) => section.sectionName === "menu");
   const Menu = MenuPage?.data?.menuData;
 
@@ -127,26 +125,42 @@ export default function Menus() {
     setMenusData([...menusData, newMenu]);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = {...fallbackData, ...Menu};
-      setLayout(data.layout);
-      setHeader(data.header);
-      setSubHeader(data.subHeader);
-      setMenuImg(data.menuImg);
-      setMenusData(data.menusData);
-    }
-  }, [Menu]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !Menu) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...Menu };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setMenuImg(data.menuImg);
+    setMenusData(data.menusData);
+  }, [Menu, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("menu", "menuData", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       menuImg,
       menusData,
-    });
+    };
+
+    if (!isEqual(Menu, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("menu", "menuData", newData);
+    }
   }, [layout, header, subHeader, menuImg, menusData, homepageDataFetched]);
 
   return (

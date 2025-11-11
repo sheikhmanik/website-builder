@@ -1,19 +1,9 @@
 "use client";
 
-import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  Plus,
-  RotateCw,
-  Save,
-  SquarePen,
-  Trash,
-  Upload,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { RotateCw, SquarePen, Upload } from "lucide-react";
 import Image from "next/image";
-import { debounce } from "lodash";
+import { isEqual } from "lodash";
 import { useTheme } from "../store/ThemeContext";
 import EditModal from "../ui/EditModal";
 import AddItemButton from "../ui/AddItemButton";
@@ -21,7 +11,6 @@ import { usePageContent } from "../store/PageContent";
 import { blogsMetadata } from "../metadata/blog";
 import { useFont, availableFonts } from "../store/FontContext";
 import ImageBoard from "../ui/ImageBoard";
-import { useWebsiteHistory } from "../store/websiteHistory";
 
 interface Blog {
   title: string;
@@ -34,9 +23,8 @@ export default function Blogs() {
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const BlogPage = current?.find((section: any) => section.sectionName === "blogs");
   const Blog = BlogPage?.data?.blogData;
 
@@ -124,23 +112,41 @@ export default function Blogs() {
     setLayout((prevLayout) => (prevLayout % 2) + 1);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched && Blog) {
-      setLayout(Blog.layout);
-      setHeader(Blog.header);
-      setSubHeader(Blog.subHeader);
-      setBlogs(Blog.blogs);
-    }
-  }, [Blog]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !Blog) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = Blog || {};
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setBlogs(data.blogs ?? []);
+  }, [Blog, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("blogs", "blogData", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       blogs,
-    });
+    };
+
+    // Only update if data actually changed
+    if (!isEqual(Blog, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("blogs", "blogData", newData);
+    }
   }, [layout, header, subHeader, blogs, homepageDataFetched]);
 
   return (

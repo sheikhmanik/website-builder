@@ -5,7 +5,6 @@ import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, Locate
 import { Comp } from "../home/Homepage";
 import { usePages } from "../store/usePages";
 import { useRouter } from "next/navigation";
-import { useWebsiteHistory } from "../store/websiteHistory";
 import { usePageContent } from "../store/PageContent";
 
 interface ButtonModalProps {

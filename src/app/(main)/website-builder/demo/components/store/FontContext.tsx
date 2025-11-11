@@ -31,7 +31,6 @@ import {
 } from "next/font/google";
 import { usePageContent } from "./PageContent";
 import axios from "axios";
-import { useWebsiteHistory } from "./websiteHistory";
 import { isEqual } from "lodash";
 
 const playfairDisplay = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-playfair-display" });

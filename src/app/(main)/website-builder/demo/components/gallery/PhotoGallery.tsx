@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Plus, RotateCw, SquarePen, Trash, Upload } from "lucide-react";
 import EditModal from "../ui/EditModal";
 import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import LargeImageModal from "../ui/LargeImageModal";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -30,9 +30,8 @@ const fallbackData = {
 
 export default function PhotoGallery() {
 
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const GalleryPage = current?.find((section: any) => section.sectionName === "gallery");
   const GalleryPhotos = GalleryPage?.data?.gallerySection;
 
@@ -125,24 +124,40 @@ export default function PhotoGallery() {
     setIsImageModalOpen(true);
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = { ...fallbackData, ...GalleryPhotos };
-      setLayout(data.layout);
-      setHeader(data.header);
-      setSubHeader(data.subHeader);
-      setPhotos(data.photos);
-    }
-  }, [GalleryPhotos]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !GalleryPhotos) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...GalleryPhotos };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setPhotos(data.photos);
+  }, [GalleryPhotos, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("gallery", "gallerySection", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       photos,
-    });
+    };
+
+    if (!isEqual(GalleryPhotos, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("gallery", "gallerySection", newData);
+    }
   }, [layout, header, subHeader, photos, homepageDataFetched]);
 
   return (

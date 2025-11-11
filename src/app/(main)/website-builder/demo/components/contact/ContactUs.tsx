@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import EditModal from "../ui/EditModal";
 import Form from "./Form";
 
@@ -19,16 +19,15 @@ import ImageBoard from "../ui/ImageBoard";
 import { usePageContent } from "../store/PageContent";
 import { contactMetadata } from "../metadata/contact";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 export default function ContactUs() {
   const [metadata, setMetadata] = useState(contactMetadata);
 
   const { theme } = useTheme();
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const ContactPage = current?.find((section: any) => section.sectionName === "contact");
   const Contact = ContactPage?.data?.contactus;
 
@@ -76,22 +75,33 @@ export default function ContactUs() {
     setIsModalOpen(false);
   }
 
+  const isUpdatingRef = useRef(false);
+
+  // ✅ Sync from DB → local state
   useEffect(() => {
-    if (homepageDataFetched && Contact) {
-      setLayout(Contact.layout);
-      setHeader(Contact.header);
-      setSubHeader(Contact.subHeader);
-      setEmail(Contact.email);
-      setAddress(Contact.address);
-      setNumber(Contact.number);
-      setImage(Contact.image);
+    if (!homepageDataFetched || !Contact) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
     }
 
-  }, [Contact]);
+    const data = Contact || {};
 
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setEmail(data.email);
+    setAddress(data.address);
+    setNumber(data.number);
+    setImage(data.image);
+  }, [Contact, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("contact", "contactus", {
+
+    const newData = {
       layout,
       header,
       subHeader,
@@ -99,7 +109,12 @@ export default function ContactUs() {
       address,
       number,
       image,
-    });
+    };
+
+    if (!isEqual(Contact, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("contact", "contactus", newData);
+    }
   }, [layout, header, subHeader, email, address, number, image, homepageDataFetched]);
 
   return (

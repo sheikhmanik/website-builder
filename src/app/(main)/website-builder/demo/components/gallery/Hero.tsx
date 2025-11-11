@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EditModal from "../ui/EditModal";
 import {
   ArrowDown,
@@ -18,7 +18,7 @@ import { usePageContent } from "../store/PageContent";
 import axios from "axios";
 import { galleryMetadata } from "../metadata/gallery";
 import { useFont, availableFonts } from "../store/FontContext";
-import { useWebsiteHistory } from "../store/websiteHistory";
+import { isEqual } from "lodash";
 
 const fallbackData = {
   layout: 1,
@@ -30,9 +30,8 @@ const fallbackData = {
 export default function Hero() {
   const [metadata, setMetadata] = useState(galleryMetadata);
   const { secondary } = useFont();
-  const { homepageDataFetched, updateSection } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { current } = useWebsiteHistory();
   const GalleryPage = current?.find((section: any) => section.sectionName === "gallery");
   const GalleryHero = GalleryPage?.data?.hero;
 
@@ -66,24 +65,40 @@ export default function Hero() {
     }
   }
 
-  useEffect(() => {
-    if (homepageDataFetched) {
-      const data = {...fallbackData, ...GalleryHero};
-      setLayout(data.layout);
-      setHeader(data.header);
-      setSubHeader(data.subHeader);
-      setImage(data.image);
-    }
-  }, [GalleryHero]);
+  const isUpdatingRef = useRef(false);
 
+  // ✅ Sync from DB → local state
+  useEffect(() => {
+    if (!homepageDataFetched || !GalleryHero) return;
+
+    if (isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
+
+    const data = { ...fallbackData, ...GalleryHero };
+
+    setLayout(data.layout);
+    setHeader(data.header);
+    setSubHeader(data.subHeader);
+    setImage(data.image);
+  }, [GalleryHero, homepageDataFetched]);
+
+  // ✅ Sync from local state → DB
   useEffect(() => {
     if (!homepageDataFetched) return;
-    updateSection("gallery", "hero", {
+
+    const newData = {
       layout,
       header,
       subHeader,
       image,
-    });
+    };
+
+    if (!isEqual(GalleryHero, newData)) {
+      isUpdatingRef.current = true;
+      updateSection("gallery", "hero", newData);
+    }
   }, [layout, header, subHeader, image, homepageDataFetched]);
 
   return (
