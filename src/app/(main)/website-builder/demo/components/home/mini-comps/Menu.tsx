@@ -715,6 +715,7 @@ export default function Homemenu({
                 width={1200}
                 height={300}
                 src={menuImg}
+                loading="lazy"
                 className="w-full h-[300px] object-cover object-center"
               />
               <div className="absolute inset-0 bg-black/20 w-full h-full"></div>
@@ -955,6 +956,7 @@ export default function Homemenu({
                 fill
                 alt="Menu Banner"
                 src={menuImg}
+                loading="lazy"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 group-hover:bg-black/20 transition-all duration-300 w-full h-full"></div>
@@ -1060,6 +1062,7 @@ export default function Homemenu({
                       alt={menu.category}
                       width={400}
                       height={400}
+                      loading="lazy"
                       className="rounded-xl shadow-lg object-cover"
                     />
                     <div className="flex items-center justify-center absolute inset-0 transition-all duration-300">

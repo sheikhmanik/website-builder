@@ -678,6 +678,7 @@ export default function Reviews({
                         width={700}
                         height={700}
                         src={review.image}
+                        loading="lazy"
                         className="w-32 md:w-36 aspect-square rounded-full border-4 border-white shadow-md object-cover"
                       />
                       <div

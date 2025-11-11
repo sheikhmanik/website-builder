@@ -528,6 +528,7 @@ export default function Highlights({
               src={component2.src}
               alt={component2.header}
               fill
+              loading="lazy"
               className="object-cover rounded-xl"
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">
@@ -556,6 +557,7 @@ export default function Highlights({
               src={component3.src}
               alt={component3.header}
               fill
+              loading="lazy"
               className="object-cover rounded-xl"
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">

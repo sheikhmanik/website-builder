@@ -12,7 +12,6 @@ import EditButtonModal from "../../ui/EditButtonModal";
 import EditModal from "../../ui/EditModal";
 import ImageBoard from "../../ui/ImageBoard";
 import { usePageContent } from "../../store/PageContent";
-import axios from "axios";
 import AddDashedButton from "../../ui/AddDashedButton";
 import { isEqual } from "lodash";
 
@@ -302,7 +301,7 @@ export default function TableReservation({  openModalButton, movePosition, delet
               </div>
             </div>
             <div className="relative group w-full max-w-[400px]">
-              <Image alt="" width={500} height={500} src={image} className="object-cover rounded-xl"/>
+              <Image alt="" width={500} height={500} src={image} loading="lazy" className="object-cover rounded-xl"/>
               <div
                 className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl"
                 onClick={() => setIsImageModalOpen(true)}

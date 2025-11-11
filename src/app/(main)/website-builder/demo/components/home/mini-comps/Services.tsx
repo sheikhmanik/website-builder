@@ -337,6 +337,7 @@ export default function Services({
                   src={comp.src}
                   alt={comp.header}
                   fill
+                  loading="lazy"
                   className="object-cover rounded-xl"
                 />
                 <div
@@ -406,6 +407,7 @@ export default function Services({
                   src={comp.src}
                   alt={comp.header}
                   fill
+                  loading="lazy"
                   className="object-cover rounded-xl"
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer rounded-xl">

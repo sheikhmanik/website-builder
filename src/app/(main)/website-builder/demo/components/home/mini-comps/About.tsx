@@ -366,6 +366,7 @@ export default function AboutUs({
                 fill
                 src={image}
                 alt="About Us"
+                loading="lazy"
                 className="object-cover w-full h-full rounded-xl"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl">
@@ -390,6 +391,7 @@ export default function AboutUs({
               fill
               src={image}
               alt="About Us"
+              loading="lazy"
               className="object-cover w-full h-full brightness-70 cursor-pointer rounded-2xl"
             />
             <div className="relative z-10 flex flex-col items-center text-center px-6 text-white">
@@ -597,6 +599,7 @@ export default function AboutUs({
                         src={img.src}
                         width={300}
                         height={300}
+                        loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover rounded-xl"
                       />
                       <div className="z-10 absolute inset-0 flex items-center justify-center">
@@ -619,6 +622,7 @@ export default function AboutUs({
                       src={images[2].src}
                       width={300}
                       height={600}
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover rounded-xl"
                     />
                     <div className="z-10 absolute inset-0 flex items-center justify-center">

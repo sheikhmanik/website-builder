@@ -344,6 +344,7 @@ export default function Blogs({
                   src={blog.image}
                   alt={blog.title}
                   fill
+                  loading="lazy"
                   className="object-cover md:rounded-l-xl"
                 />
                 <div
@@ -419,6 +420,7 @@ export default function Blogs({
                   src={blog.image}
                   alt={blog.title}
                   fill
+                  loading="lazy"
                   className="object-cover"
                 />
                 <div

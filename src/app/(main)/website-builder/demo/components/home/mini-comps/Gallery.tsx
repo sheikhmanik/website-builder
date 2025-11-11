@@ -97,7 +97,6 @@ export default function HomepageGallery({
 
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
-  const [dataFetched, setDataFetched] = useState(false);
 
   const [isLargeImageOpen, setIsLargeImageOpen] = useState(false);
   const [largeImageIndex, setLargeImageIndex] = useState(0);
@@ -475,7 +474,7 @@ export default function HomepageGallery({
                     alt={`Gallery ${idx + 1}`}
                     width={500}
                     height={500}
-                    loading="eager"
+                    loading="lazy"
                     className="w-full h-auto rounded-lg object-cover hover:scale-105 transition-transform duration-500"
                   />
 

@@ -409,6 +409,7 @@ export default function Testimonials({
                       alt={t.name}
                       width={100}
                       height={100}
+                      loading="lazy"
                       className="rounded-full object-cover flex-shrink-0 w-20 h-20 sm:w-28 sm:h-28 cursor-pointer"
                       onClick={() => imageClicked(idx)}
                     />
@@ -480,6 +481,7 @@ export default function Testimonials({
                       alt={t.name}
                       width={80}
                       height={80}
+                      loading="lazy"
                       className="rounded-full border-4 border-orange-200 object-cover w-28 h-28"
                       onClick={() => imageClicked(idx)}
                     />

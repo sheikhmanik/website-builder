@@ -275,6 +275,7 @@ export default function Hero({
             fill
             src={image}
             alt="Testimonial Image"
+            loading="eager"
             className="w-full h-full object-cover"
           />
 
@@ -357,6 +358,7 @@ export default function Hero({
             fill
             src={image}
             alt="Testimonial Image"
+            loading="eager"
             className="w-full h-full object-cover"
           />
 
@@ -442,6 +444,7 @@ export default function Hero({
             fill
             src={image}
             alt="Image"
+            loading="eager"
             className="w-full h-full object-cover"
           />
 
@@ -523,6 +526,7 @@ export default function Hero({
             fill
             src={image}
             alt="Testimonial Image"
+            loading="eager"
             className="w-full h-full object-cover"
           />
           <div
@@ -610,6 +614,7 @@ export default function Hero({
             fill
             src={image}
             alt="Testimonial Image"
+            loading="eager"
             className="w-full h-full object-cover"
           />
 
@@ -852,6 +857,7 @@ export default function Hero({
                       src={img.src}
                       width={300}
                       height={500}
+                      loading="eager"
                       className="absolute inset-0 w-full h-full object-cover rounded-lg sm:rounded-xl lg:rounded-2xl shadow-xl"
                     />
                     <div className="z-10 absolute right-1/2 left-1/2 top-9 flex items-center justify-center scale-75 md:scale-100">
@@ -946,6 +952,7 @@ export default function Hero({
                 alt="Testimonial Image"
                 width={500}
                 height={500}
+                loading="eager"
                 className="absolute object-cover w-full h-full"
               />
               <div className="z-10 absolute inset-0 flex items-center justify-center">
@@ -1057,6 +1064,7 @@ export default function Hero({
                 alt="Testimonial Image"
                 width={500}
                 height={500}
+                loading="eager"
                 className="absolute object-cover w-full h-full"
               />
               <div className="z-10 absolute inset-0 flex items-center justify-center">
@@ -1217,6 +1225,7 @@ export default function Hero({
                       src={img.src}
                       width={300}
                       height={300}
+                      loading="eager"
                       className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
                     />
                     <div className="z-10 absolute inset-0 flex items-center justify-center">
@@ -1238,6 +1247,7 @@ export default function Hero({
                       src={images[2].src}
                       width={300}
                       height={600}
+                      loading="eager"
                       className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-xl"
                     />
                     <div className="z-10 absolute inset-0 flex items-center justify-center">
