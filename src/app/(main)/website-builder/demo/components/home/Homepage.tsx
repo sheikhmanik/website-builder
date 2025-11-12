@@ -222,21 +222,6 @@ export default function Homepage() {
     setSections((prev) => prev.filter((s) => s.id !== id));
   }
 
-  // useEffect(() => {
-  //   if (sectionOrder) {
-  //     if (sectionOrder !== sections) {
-  //       setSections(sectionOrder ?? []);
-  //     }
-  //   }
-  // }, [sectionOrder]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepageSectionsOrder", "sections", {
-  //     sections,
-  //   });
-  // }, [sections]);
-
   useEffect(() => {
     if (!sectionOrder) return;
 

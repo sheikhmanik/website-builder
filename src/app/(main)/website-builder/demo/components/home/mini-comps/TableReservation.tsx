@@ -105,27 +105,6 @@ export default function TableReservation({  openModalButton, movePosition, delet
     setIsModalOpen(false);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !TableReservation) return;
-  
-  //   const data = { ...fallbackData, ...TableReservation };
-  
-  //   setLayout(data.layout);
-  //   setAddress(data.address);
-  //   setImage(data.image);
-  //   setButtons(data.buttons ?? []);
-  // }, [TableReservation]);
-  
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "tableReservation", {
-  //     layout,
-  //     address,
-  //     image,
-  //     buttons,
-  //   });
-  // }, [layout, address, image, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state

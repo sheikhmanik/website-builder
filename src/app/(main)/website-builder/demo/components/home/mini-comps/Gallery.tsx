@@ -178,29 +178,6 @@ export default function HomepageGallery({
     setIsImageModalOpen(true);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Gallery) return;
-  
-  //   const data = { ...fallbackHomepageGalleryData, ...Gallery };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setPhotos(data.photos);
-  //   setButtons(data.buttons ?? []);
-  // }, [Gallery]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "gallery", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     photos,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, photos, buttons, dataFetched]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync from DB → Local state

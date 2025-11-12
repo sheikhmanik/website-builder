@@ -198,27 +198,6 @@ export default function Blogs({
     }
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Blogs) return;
-
-  //   const data = Blogs || fallbackBlogsData;
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setBlogs(data.blogs);
-  //   setButtons(data.buttons ?? []);
-  // }, [Blogs]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "blogs", {
-  //     layout,
-  //     header,
-  //     blogs,
-  //     buttons,
-  //   });
-  // }, [layout, header, blogs, buttons]);
-
   useEffect(() => {
     if (!homepageDataFetched || !Blogs) return;
 

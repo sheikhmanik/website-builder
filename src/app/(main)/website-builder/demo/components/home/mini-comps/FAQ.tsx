@@ -247,27 +247,6 @@ export default function FAQ({
     setLoading(false);
   };
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !FAQ) return;
-  
-  //   const data = { ...fallbackData, ...FAQ };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setFaqs(data.faqs || []);
-  //   setButtons(data.buttons ?? []);
-  // }, [FAQ]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "faq", {
-  //     layout,
-  //     header,
-  //     faqs,
-  //     buttons,
-  //   });
-  // }, [layout, header, faqs, buttons, dataFetched]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync from DB → Local state

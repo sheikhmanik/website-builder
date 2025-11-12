@@ -144,31 +144,6 @@ export default function Commitment({
     setEditingButtonId(null);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Commitment) return;
-  
-  //   const data = Commitment || fallbackCommitmentData;
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setImage(data.image);
-  //   setImages(data.images ?? []);
-  //   setButtons(data.buttons ?? []);
-  // }, [Commitment]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "commitment", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     image,
-  //     images,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, image, images, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync from DB → local state

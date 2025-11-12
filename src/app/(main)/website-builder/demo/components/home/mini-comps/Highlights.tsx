@@ -251,38 +251,6 @@ export default function Highlights({
     setLoading(false);
   };
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Highlights) return;
-  
-  //   const data = { ...fallbackData, ...Highlights };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setComponent1(data.component1);
-  //   setComponent2(data.component2);
-  //   setComponent3(data.component3);
-  //   setButtons(data.buttons ?? []);
-  // }, [Highlights]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "highlights", {
-  //     layout,
-  //     header,
-  //     component1,
-  //     component2,
-  //     component3,
-  //     buttons,
-  //   });
-  // }, [
-  //   layout,
-  //   header,
-  //   component1,
-  //   component2,
-  //   component3,
-  //   buttons,
-  // ]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state

@@ -244,33 +244,6 @@ export default function Referral({
     // setLoading(false);
   };
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Referral) return;
-  
-  //   const data = { ...fallbackData, ...Referral };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setImage(data.image);
-  //   setImages(data.images ?? []);
-  //   setButtons(data.buttons ?? []);
-  //   setReferralLink(data.referralLink);
-  // }, [Referral]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "referral", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     image,
-  //     images,
-  //     buttons,
-  //     referralLink,
-  //   });
-  // }, [layout, header, subHeader, image, images, buttons, referralLink]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state

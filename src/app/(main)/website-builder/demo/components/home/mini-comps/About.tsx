@@ -174,31 +174,6 @@ export default function AboutUs({
     }
     setLoading(false);
   };
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !AboutData) return;
-  
-  //   const data = AboutData || fallbackData;
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setImage(data.image);
-  //   setImages(data.images ?? []);
-  //   setButtons(data.buttons ?? []);
-  // }, [AboutData]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "about", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     image,
-  //     images,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, image, images, buttons]);
   
   const isUpdatingRef = useRef(false);
 

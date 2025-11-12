@@ -282,29 +282,6 @@ export default function Reviews({
     setEditingId(reviewId);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Reviews) return;
-  
-  //   const data = { ...fallbackData, ...Reviews };
-  
-  //   setLayout(data.layout);
-  //   setHeadline(data.headline);
-  //   setSubHeader(data.subHeader);
-  //   setReviewsData(data.reviewsData || []);
-  //   setButtons(data.buttons ?? []);
-  // }, [Reviews]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "reviews", {
-  //     layout,
-  //     headline,
-  //     subHeader,
-  //     reviewsData,
-  //     buttons,
-  //   });
-  // }, [layout, headline, reviewsData, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state

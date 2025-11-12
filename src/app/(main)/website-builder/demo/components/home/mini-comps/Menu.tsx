@@ -541,33 +541,6 @@ export default function Homemenu({
     setMenusData([...menusData, newMenu]);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Menu) return;
-  
-  //   const data = { ...fallbackData, ...Menu };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setMenuImg(data.menuImg);
-  //   setMenusData(data.menusData ?? []);
-  //   setCompleteMenu(data.completeMenu ?? []);
-  //   setButtons(data.buttons ?? []);
-  // }, [Menu]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "menu", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     menuImg,
-  //     menusData,
-  //     completeMenu,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, menuImg, menusData, completeMenu, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state

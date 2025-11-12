@@ -150,29 +150,6 @@ export default function Hero({
     setEditingImageId(id);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "hero", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     image,
-  //     images,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, image, images, buttons]);
-
-  // useEffect(() => {
-  //   if (homepageDataFetched && HeroData) {
-  //     setLayout(HeroData?.layout || fallbackHeroData.layout);
-  //     setHeader(HeroData?.header || fallbackHeroData.header);
-  //     setSubHeader(HeroData?.subHeader || fallbackHeroData.subHeader);
-  //     setImage(HeroData?.image || fallbackHeroData.image);
-  //     setImages(HeroData?.images || fallbackHeroData.images);
-  //     setButtons(HeroData?.buttons || fallbackHeroData.buttons);
-  //   }
-  // }, [HeroData]);
-
   useEffect(() => {
     if (!homepageDataFetched || !HeroData) return;
 

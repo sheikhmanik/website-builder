@@ -127,34 +127,6 @@ export default function MiniContactDetails({
     setEditingButtonId(null);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Contact) return;
-  
-  //   const data = { ...fallbackData, ...Contact };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setSubHeader(data.subHeader);
-  //   setEmail(data.email);
-  //   setAddress(data.address);
-  //   setNumber(data.number);
-  //   setImage(data.image);
-  // }, [Contact]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "contactus", {
-  //     layout,
-  //     header,
-  //     subHeader,
-  //     email,
-  //     address,
-  //     number,
-  //     image,
-  //     buttons,
-  //   });
-  // }, [layout, header, subHeader, email, address, number, image, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync from DB → local state

@@ -263,27 +263,6 @@ export default function Testimonials({
     setTestimonialsData((prev) => [...prev, newTestimonial]);
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Testimonials) return;
-  
-  //   const data = { ...fallbackData, ...Testimonials };
-  
-  //   setLayout(data.layout);
-  //   setHeadline(data.headline);
-  //   setTestimonialsData(data.testimonialsData || []);
-  //   setButtons(data.buttons ?? []);
-  // }, [Testimonials]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "testimonials", {
-  //     headline,
-  //     layout,
-  //     testimonialsData,
-  //     buttons,
-  //   });
-  // }, [headline, layout, testimonialsData, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ DB → Local state

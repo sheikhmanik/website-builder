@@ -106,21 +106,21 @@ export default function ColorTheme() {
   useEffect(() => {
     if (!homepageDataFetched || !navbarData) return;
 
-    if (isUpdatingRef.current) {
-      isUpdatingRef.current = false;
-      return;
+    if (!isEqual(navbarData.logo, logo)) {
+      isUpdatingRef.current = true;
+      setLogo(navbarData.logo);
     }
-    
-    setLogo(navbarData.logo);
   }, [navbarData, homepageDataFetched]);
 
   // ✅ Sync from local → DB
   useEffect(() => {
-    if (!homepageDataFetched) return;
+    if (!homepageDataFetched || isUpdatingRef.current) {
+      isUpdatingRef.current = false;
+      return;
+    }
 
     if (!isEqual(navbarData?.logo, logo)) {
-      isUpdatingRef.current = true;
-      updateSection("navbar", "navbarData", { ...navbarData, logo});
+      updateSection("navbar", "navbarData", { ...navbarData, logo });
     }
   }, [logo, homepageDataFetched]);
 
@@ -243,7 +243,7 @@ export default function ColorTheme() {
             setLogo(logo);
             handleImageColorTheme(logo);
           }}
-        />, document.body
+        />,document.body
       )}
 
     </>

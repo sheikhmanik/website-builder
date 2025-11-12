@@ -238,27 +238,6 @@ export default function HomeMap({
     setSelectedMapUrl(newMap.mapUrl); // auto-select the newly added map
   }
 
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !Map) return;
-  
-  //   const data = { ...fallbackData, ...Map };
-  
-  //   setLayout(data.layout);
-  //   setHeader(data.header);
-  //   setAddressData(data.addressData);
-  //   setButtons(data.buttons ?? []);
-  // }, [Map]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("homepage", "map", {
-  //     layout,
-  //     header,
-  //     addressData,
-  //     buttons,
-  //   });
-  // }, [layout, header, addressData, buttons]);
-
   const isUpdatingRef = useRef(false);
 
   // ✅ Sync DB → Local state
