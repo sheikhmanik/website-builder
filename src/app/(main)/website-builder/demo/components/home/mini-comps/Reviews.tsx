@@ -673,14 +673,15 @@ export default function Reviews({
                 >
                   <div className="absolute -top-16 md:-top-18 flex justify-center w-full">
                     <div className="relative group">
-                      <Image
-                        alt=""
-                        width={700}
-                        height={700}
-                        src={review.image}
-                        loading="lazy"
-                        className="w-32 md:w-36 aspect-square rounded-full border-4 border-white shadow-md object-cover"
-                      />
+                    <Image
+                      alt=""
+                      src={review.image}
+                      sizes="(max-width: 768px) 128px, 144px"
+                      width={144}
+                      height={144}
+                      loading="lazy"
+                      className="w-32 md:w-36 aspect-square rounded-full border-4 border-white shadow-md object-cover"
+                    />
                       <div
                         className="absolute bg-black/40 rounded-full inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
                         onClick={() => imageClicked(review.id)}

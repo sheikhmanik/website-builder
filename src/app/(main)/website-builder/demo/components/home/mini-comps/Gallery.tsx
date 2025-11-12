@@ -373,7 +373,7 @@ export default function HomepageGallery({
                           fill
                           src={p}
                           alt={`Photo ${idx + 2}`}
-                          loading="eager"
+                          loading="lazy"
                           className="object-cover hover:scale-105 transition-transform duration-300"
                         />
 
@@ -425,7 +425,7 @@ export default function HomepageGallery({
                   fill
                   src={p}
                   alt={`Gallery Photo ${idx + 1}`}
-                  loading="eager"
+                  loading="lazy"
                   className="object-cover hover:scale-105 transition-transform duration-300"
                 />
 

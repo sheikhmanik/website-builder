@@ -109,7 +109,6 @@ export default function Hero({
 
   const [isButtonModification, setIsButtonModification] = useState(false);
   const [editingButtonId, setEditingButtonId] = useState<number | null>(null);
-  // const [dataFetched, setDataFetched] = useState(false);
 
   function handleAddButton() {
     const id = Date.now();
