@@ -39,7 +39,6 @@ export default function Navbar() {
   const [navbarEdit, setNavbarEdit] = useState(false);
   const [isCallUsModalOpen, setIsCallUsModalOpen] = useState(false);
 
-
   const navbarData = current?.find((section: any) => section.sectionName === "navbar")?.data?.navbarData;
 
   const [logo, setLogo] = useState("/images/demo_logo.png");
@@ -315,7 +314,6 @@ export default function Navbar() {
     callUs,
     homepageDataFetched,
   ]);
-
 
   // ======================= CONVERTING IMAGE TO THEME =========================
 

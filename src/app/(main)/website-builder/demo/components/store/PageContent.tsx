@@ -23,7 +23,6 @@ const PageContentContext = createContext<PageContentContextType | undefined>(und
 
 export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
-  const [Data, setData] = useState<PageSection[]>([]);
   const [current, setCurrent] = useState<PageSection[]>([]);
   const [history, setHistory] = useState<PageSection[][]>([]);
   const [future, setFuture] = useState<PageSection[][]>([]);
@@ -42,7 +41,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
       const DATA = res.data;
       if(Array.isArray(DATA) && DATA.length > 0) setCurrent(DATA);
-      if(Array.isArray(DATA) && DATA.length > 0) setData(DATA);
       console.log("✅ Fetched homepage data:", DATA);
 
     } catch (error: any) {

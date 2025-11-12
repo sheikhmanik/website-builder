@@ -11,7 +11,7 @@ import { usePageContent } from "../store/PageContent";
 export default function Brand() {
   const { theme, updateCustomTheme } = useTheme();
   const { primary, secondary, setPrimary, setSecondary } = useFont();
-  const { homepageDataFetched, navbarData, logoSize, setLogoSize } = usePageContent();
+  const { homepageDataFetched, logoSize, setLogoSize } = usePageContent();
 
   const variables = [
     { name: "--background", label: "Background" },
@@ -31,9 +31,9 @@ export default function Brand() {
   const [activePicker, setActivePicker] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!homepageDataFetched || !navbarData) return;
-    setLogoSize(navbarData?.logoSize ?? 0);
-  }, [navbarData]);
+    if (!homepageDataFetched || !logoSize) return;
+    setLogoSize(logoSize ?? 0);
+  }, [logoSize]);
 
   return (
     <div className="max-w-3xl mx-auto overflow-y-auto space-y-5">
