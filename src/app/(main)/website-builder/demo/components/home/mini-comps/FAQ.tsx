@@ -519,7 +519,7 @@ export default function FAQ({
                         }}
                       />
                     </div>
-                    <div className="flex items-center justify-center gap-2">
+                    <div className="flex items-center justify-center gap-4">
                       <button
                         className="text-2xl font-bold text-gray-500 focus:outline-none cursor-pointer"
                         onClick={() => setOpenIndex(openIndex === index ? null : index)}
@@ -527,10 +527,10 @@ export default function FAQ({
                         {openIndex === index ? "-" : "+"}
                       </button>
                       <div
-                        className="bg-red-500 text-white p-1 rounded-md cursor-pointer"
+                        className="text-red-500 p-1 rounded-md cursor-pointer"
                         onClick={() => deleteFAQ(index)}
                       >
-                        <Trash2 size={12} />
+                        <Trash2 size={15} />
                       </div>
                     </div>
                   </div>

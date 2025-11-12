@@ -694,7 +694,7 @@ export default function Reviews({
                   </div>
                   <div className="relative group">
                     <p
-                      className="text-sm sm:text-lg md:text-xl text-center border border-transparent hover:border-dashed hover:border-white"
+                      className="text-center border border-transparent hover:border-dashed hover:border-white"
                       onClick={() => handleEditClick("review", review.id)}
                       dangerouslySetInnerHTML={{ __html: review.review }}
                     />
@@ -709,8 +709,8 @@ export default function Reviews({
                       <Image
                         key={idx}
                         alt="star"
-                        width={100}
-                        height={100}
+                        width={28}
+                        height={28}
                         src="/images/star4.png"
                         className="w-6 sm:w-7"
                       />
@@ -718,7 +718,7 @@ export default function Reviews({
                   </div>
                   <div className="relative group">
                     <p
-                      className="text-md sm:text-lg md:text-xl font-bold border border-transparent hover:border-dashed hover:border-white"
+                      className="text-lg border border-transparent hover:border-dashed hover:border-white"
                       onClick={() => handleEditClick("name", review.id)}
                       dangerouslySetInnerHTML={{ __html: review.name }}
                     />

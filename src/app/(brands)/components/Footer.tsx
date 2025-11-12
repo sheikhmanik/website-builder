@@ -9,7 +9,7 @@ export default function Footer(payload: { slug: string }) {
   const { secondaryFont } = useFont();
   const footerFallbackData = {
     layout: 1,
-    header: "No 1 Restaurant in Surat",
+    header: "The Best Dining Experience",
     subHeader: "Experience the best dining with us",
     links: "Quick Links",
     about: "About Us",

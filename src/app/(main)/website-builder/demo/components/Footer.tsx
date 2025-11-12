@@ -99,10 +99,8 @@ export default function Footer() {
     setFooterItems((prev) => [...prev, itemToRestore]);
   };
 
-  const [header, setHeader] = useState("No 1 Restaurant in Surat");
-  const [subHeader, setSubHeader] = useState(
-    "Experience the best dining with us"
-  );
+  const [header, setHeader] = useState("The Best Dining Experience");
+  const [subHeader, setSubHeader] = useState("Experience the best dining with us");
   const [links, setLinks] = useState("Quick Links");
   const [about, setAbout] = useState("About Us");
   const [features, setFeatures] = useState("Features");

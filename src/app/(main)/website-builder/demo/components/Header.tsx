@@ -139,21 +139,25 @@ export default function Header() {
   return (
     <>
       <header className="p-2 sticky top-0 bg-white z-40">
-        <div className="flex sm:hidden items-end justify-end gap-2 p-2 text-blue-500">
-          <button onClick={undo} className="cursor-pointer">
+        <div className="flex sm:hidden items-end justify-end gap-4 p-2 text-blue-500">
+          <button onClick={undo} className="flex items-center justify-center cursor-pointer gap-1">
             <Undo2 size={21} />
+            <span className="text-xs mt-1">Undo</span>
           </button>
-          <button onClick={redo} className="cursor-pointer">
+          <button onClick={redo} className="flex items-center justify-center cursor-pointer gap-1">
             <Redo2 size={21} />
+            <span className="text-xs mt-1">Redo</span>
           </button>
         </div>
         <div className="container mx-auto flex items-center justify-end gap-3 sm:gap-5">
-          <div className="hidden sm:flex items-end justify-end gap-2 p-2 text-blue-500">
-            <button onClick={undo} className="cursor-pointer">
-              <Undo2 size={23} />
+          <div className="hidden sm:flex items-end justify-end gap-4 p-2 text-blue-500">
+            <button onClick={undo} className="flex items-center justify-center cursor-pointer gap-1">
+              <Undo2 size={21} />
+              <span className="text-xs mt-1">Undo</span>
             </button>
-            <button onClick={redo} className="cursor-pointer">
-              <Redo2 size={23} />
+            <button onClick={redo} className="flex items-center justify-center cursor-pointer gap-1">
+              <Redo2 size={21} />
+              <span className="text-xs mt-1">Redo</span>
             </button>
           </div>
           <div
