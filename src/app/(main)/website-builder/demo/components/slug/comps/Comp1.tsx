@@ -6,7 +6,6 @@ import { RotateCw, SquarePen, Upload } from "lucide-react";
 import { useTheme } from "../../store/ThemeContext";
 import { availableFonts, useFont } from "../../store/FontContext";
 import { usePageContent } from "../../store/PageContent";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import EditModal from "../../ui/EditModal";
 import ImageBoard from "../../ui/ImageBoard";
 
@@ -25,26 +24,31 @@ const fallbackData = {
 };
 
 interface Comp1Props {
-  Comp1: any,
-  PageName: string,
+  Comp1: any;
+  PageName: string;
 }
 
 export default function CompOne({ Comp1, PageName }: Comp1Props) {
-
   const { theme } = useTheme();
   const { secondary } = useFont();
   const { homepageDataFetched, updateSection } = usePageContent();
 
-  // const { current } = useWebsiteHistory();
-  // const AboutPage = current?.find((section: any) => section.sectionName === "about");
-  // const About = AboutPage?.data?.aboutus;
-
-  const [layout, setLayout] = useState<number>(Comp1.layout ?? fallbackData.layout);
+  const [layout, setLayout] = useState<number>(
+    Comp1.layout ?? fallbackData.layout
+  );
   const [header, setHeader] = useState(Comp1.header ?? fallbackData.header);
-  const [subHeader, setSubHeader] = useState(Comp1.subHeader ?? fallbackData.subHeader);
-  const [foundingHeader, setFoundingHeader] = useState(Comp1.foundingHeader ?? fallbackData.foundingHeader);
-  const [foundingStory1, setFoundingStory1] = useState<string>(Comp1.foundingStory1 ?? fallbackData.foundingStory1);
-  const [foundingStory2, setFoundingStory2] = useState<string>(Comp1.foundingStory2 ?? fallbackData.foundingStory2);
+  const [subHeader, setSubHeader] = useState(
+    Comp1.subHeader ?? fallbackData.subHeader
+  );
+  const [foundingHeader, setFoundingHeader] = useState(
+    Comp1.foundingHeader ?? fallbackData.foundingHeader
+  );
+  const [foundingStory1, setFoundingStory1] = useState<string>(
+    Comp1.foundingStory1 ?? fallbackData.foundingStory1
+  );
+  const [foundingStory2, setFoundingStory2] = useState<string>(
+    Comp1.foundingStory2 ?? fallbackData.foundingStory2
+  );
   const [image, setImage] = useState<string>(Comp1.image ?? fallbackData.image);
 
   function regenerate() {
@@ -114,7 +118,7 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
           foundingHeader,
           foundingStory1,
           foundingStory2,
-        }
+        },
       });
     }
   }, [
@@ -125,7 +129,7 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
     foundingHeader,
     foundingStory1,
     foundingStory2,
-    homepageDataFetched
+    homepageDataFetched,
   ]);
 
   return (
@@ -133,7 +137,6 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
       <div className="relative container mx-auto py-15 px-5 max-w-[1280px]">
-        
         <div className="relative container mx-auto top-10">
           <div className="absolute right-0 flex bg-fuviiblue rounded z-30">
             {[
@@ -158,7 +161,6 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
         </div>
 
         <div className="pt-20">
-          
           {layout === 1 && (
             <>
               <div className="relative  w-full min-h-[400px] flex items-center justify-center py-10">
@@ -226,7 +228,9 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
                     onClick={() => handleEditClick("foundingHeader")}
                   />
                 </div>
-                <div className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}>
+                <div
+                  className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}
+                >
                   <div className="p-4 bg-black/5 rounded-xl">
                     <div className="relative group">
                       <p
@@ -350,7 +354,9 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
                   </div>
                 </div>
 
-                <div className={`${availableFonts[secondary].className} bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}>
+                <div
+                  className={`${availableFonts[secondary].className} bg-black/5 p-6 rounded-lg shadow-inner hover:shadow-md transition-shadow`}
+                >
                   <div className="relative group">
                     <p
                       className="leading-relaxed border border-transparent group-hover:border-dashed group-hover:border-[var(--text)] p-1"
@@ -438,7 +444,9 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
                     onClick={() => handleEditClick("foundingHeader")}
                   />
                 </div>
-                <div className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}>
+                <div
+                  className={`${availableFonts[secondary].className} border-l-4 border-orange-500 pl-8 space-y-12`}
+                >
                   <div className="p-4 bg-black/5 rounded-xl">
                     <div className="relative group">
                       <p
@@ -471,7 +479,6 @@ export default function CompOne({ Comp1, PageName }: Comp1Props) {
               </div>
             </>
           )}
-
         </div>
 
         <EditModal

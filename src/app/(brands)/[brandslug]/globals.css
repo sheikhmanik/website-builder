@@ -14,6 +14,17 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  backface-visibility: hidden; /* prevents flicker on scroll */
+  -webkit-font-smoothing: antialiased;
+}
+
 .slick-next {
   right: 10px;
   background: rgb(243, 243, 243) !important;

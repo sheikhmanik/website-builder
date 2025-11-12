@@ -9,7 +9,6 @@ import {
   useRef,
 } from "react";
 import { usePageContent } from "./PageContent";
-import { useWebsiteHistory } from "./websiteHistory";
 
 export type ThemeName =
   | "theme1"
@@ -32,8 +31,7 @@ export type ThemeName =
   | "theme18"
   | "theme19"
   | "theme20"
-  | "custom"
-;
+  | "custom";
 
 const themes: Record<string, Theme> = {
   theme1: {
@@ -332,22 +330,23 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  
   const [theme, setTheme] = useState<Theme>(themes.theme1);
   const [themeName, setThemeName] = useState<ThemeName>("theme1");
   const { updateSection, current } = usePageContent();
 
   useEffect(() => {
-    const themeData = current.find((section: any) => section.sectionName === "theme" );
-    if ( !themeData ) {
+    const themeData = current.find(
+      (section: any) => section.sectionName === "theme"
+    );
+    if (!themeData) {
       setThemeName("theme1");
       setTheme(themes.theme1);
       updateSection("theme", "activeTheme", { activeTheme: "theme1" });
       return;
-    };
+    }
     const activeTheme = themeData?.data?.activeTheme?.activeTheme as ThemeName;
     const customTheme = themeData?.data?.customTheme?.customTheme;
-    if(activeTheme === "custom" && customTheme) {
+    if (activeTheme === "custom" && customTheme) {
       setThemeName("custom");
       setTheme(customTheme);
     } else if (activeTheme && themes[activeTheme]) {
@@ -382,20 +381,20 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
     if (!themes[name]) return;
-  
+
     setThemeName(name);
     setTheme(themes[name]);
-  
+
     // Prevent loop
     isUpdatingRef.current = true;
     updateSection("theme", "activeTheme", { activeTheme: name });
   };
-  
+
   const updateCustomTheme = async (variable: string, value: string) => {
     const updated = { ...theme, [variable]: value };
     setTheme(updated);
     setThemeName("custom");
-  
+
     isUpdatingRef.current = true;
     updateSection("theme", "customTheme", { customTheme: updated });
     updateSection("theme", "activeTheme", { activeTheme: "custom" });
@@ -403,7 +402,14 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, themeName, setThemeName, setThemeByName, updateCustomTheme }}
+      value={{
+        theme,
+        setTheme,
+        themeName,
+        setThemeName,
+        setThemeByName,
+        updateCustomTheme,
+      }}
     >
       {children}
     </ThemeContext.Provider>

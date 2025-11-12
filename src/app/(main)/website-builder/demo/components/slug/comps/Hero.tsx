@@ -1,6 +1,5 @@
 import { RotateCw, Upload } from "lucide-react";
 import { usePageContent } from "../../store/PageContent";
-import { useWebsiteHistory } from "../../store/websiteHistory";
 import { availableFonts, useFont } from "../../store/FontContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -11,28 +10,35 @@ const fallbackData = {
   layout: 3,
   header: "New page",
   subHeader: "Welcome to new page",
-  heroImg: "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/115f7b0b3e794bee88ce5cb7afde54fe.jpg",
-}
+  heroImg:
+    "https://d17ah0ewcdkzjx.cloudfront.net/fuvii-input-video/115f7b0b3e794bee88ce5cb7afde54fe.jpg",
+};
 
 interface HeroProps {
   // HeroData: any,
-  PageName: string,
+  PageName: string;
 }
 
-export default function Hero({PageName }: HeroProps) {
+export default function Hero({ PageName }: HeroProps) {
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { homepageDataFetched, updateSection } = usePageContent();
-    
-  const { current } = useWebsiteHistory();
-  const Page = current?.find((section: any) => section.sectionName === "testimonial");
+  const Page = current?.find(
+    (section: any) => section.sectionName === "testimonial"
+  );
   const HeroData = Page?.data?.heroSection;
 
   const { primary, secondary } = useFont();
-  
-  const [layout, setLayout] = useState<number>(HeroData?.layout ?? fallbackData.layout);
+
+  const [layout, setLayout] = useState<number>(
+    HeroData?.layout ?? fallbackData.layout
+  );
   const [header, setHeader] = useState(HeroData?.header ?? fallbackData.header);
-  const [subHeader, setSubHeader] = useState(HeroData?.subHeader ?? fallbackData.subHeader);
-  const [heroImg, setHeroImg] = useState<string>(HeroData?.heroImg ?? fallbackData.heroImg);
+  const [subHeader, setSubHeader] = useState(
+    HeroData?.subHeader ?? fallbackData.subHeader
+  );
+  const [heroImg, setHeroImg] = useState<string>(
+    HeroData?.heroImg ?? fallbackData.heroImg
+  );
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const [editingField, setEditingField] = useState<
@@ -75,13 +81,12 @@ export default function Hero({PageName }: HeroProps) {
         header,
         subHeader,
         heroImg,
-      }
+      },
     });
   }, [layout, header, subHeader, heroImg, homepageDataFetched]);
 
   return (
     <div className="relative">
-
       <div className="relative container mx-auto top-10">
         <div className="absolute top-15 right-3 flex bg-fuviiblue rounded z-30">
           {[
@@ -230,7 +235,6 @@ export default function Hero({PageName }: HeroProps) {
         onClose={() => setIsImageModalOpen(false)}
         onSelectImage={(imgUrl: string) => setHeroImg(imgUrl)}
       />
-
     </div>
-  )
+  );
 }

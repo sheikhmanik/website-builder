@@ -2,8 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   //output: "export",
+  // images: {
+  //   unoptimized: true,
+  // },
   images: {
-    unoptimized: true,
+    remotePatterns: [new URL("https://d17ah0ewcdkzjx.cloudfront.net/**")],
   },
   typescript: {
     ignoreBuildErrors: true,

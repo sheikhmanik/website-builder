@@ -2,7 +2,6 @@
 
 import { useParams } from "next/navigation";
 import Hero from "./comps/Hero";
-import { useWebsiteHistory } from "../store/websiteHistory";
 import { useEffect, useRef, useState } from "react";
 import AddButtonModal from "../ui/AddButtonModal";
 import { useTheme } from "../store/ThemeContext";
@@ -106,22 +105,23 @@ const componentMap: Record<Comp, React.ComponentType<SectionProps>> = {
 type SectionItem = { id: string; type: Comp };
 
 export default function DynamicPage() {
-  
   const { slug } = useParams();
   const pageSlug = Array.isArray(slug) ? slug[0] : slug ?? "";
   const [pageData, setPageData] = useState<any>();
 
   const { theme } = useTheme();
   const { isModalFromOutside, setIsModalFromOutside } = useModalContext();
-  const { homepageDataFetched, updateSection, content } = usePageContent();
+  const { homepageDataFetched, updateSection, current } = usePageContent();
 
-  const { history, current, future } = useWebsiteHistory();
-  const Page = current?.find((section: any) => section?.sectionName?.toLowerCase() === pageSlug?.toLowerCase())?.data?.data;
+  const Page = current?.find(
+    (section: any) =>
+      section?.sectionName?.toLowerCase() === pageSlug?.toLowerCase()
+  )?.data?.data;
   const sectionsOrder = Page?.sectionsOrder?.sections ?? [];
 
-  useEffect(() => {
-    console.log("Current:", current);
-  }, [current, content]);
+  // useEffect(() => {
+  //   console.log("Current:", current);
+  // }, [current, content]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -252,31 +252,32 @@ export default function DynamicPage() {
       style={{ backgroundColor: theme["--background"], color: theme["--text"] }}
     >
       <Hero PageName={pageSlug} />
-      
+
       <div className="flex flex-col items-center justify-center">
         <div className="pb-15 w-full xl:w-[75%]">
-          {Array.isArray(sections) && sections?.map((section) => {
-            const Component = componentMap[section.type];
-            return (
-              <div
-                key={section.id}
-                ref={(el) => {
-                  sectionRefs.current[section.id] = el;
-                }}
-                tabIndex={-1}
-                className="scroll-mt-20"
-              >
-                <Component
-                  // sectionId={section.id}
-                  openModalButton={() => handleButtonModalClick(section.type)}
-                  movePosition={(id, dir) =>
-                    handleMovePosition(section.id, dir)
-                  }
-                  deleteComponent={() => handleDeleteComponent(section.id)}
-                />
-              </div>
-            );
-          })}
+          {Array.isArray(sections) &&
+            sections?.map((section) => {
+              const Component = componentMap[section.type];
+              return (
+                <div
+                  key={section.id}
+                  ref={(el) => {
+                    sectionRefs.current[section.id] = el;
+                  }}
+                  tabIndex={-1}
+                  className="scroll-mt-20"
+                >
+                  <Component
+                    // sectionId={section.id}
+                    openModalButton={() => handleButtonModalClick(section.type)}
+                    movePosition={(id, dir) =>
+                      handleMovePosition(section.id, dir)
+                    }
+                    deleteComponent={() => handleDeleteComponent(section.id)}
+                  />
+                </div>
+              );
+            })}
         </div>
       </div>
 
