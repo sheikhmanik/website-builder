@@ -472,8 +472,8 @@ export default function HomepageGallery({
                   <Image
                     src={p}
                     alt={`Gallery ${idx + 1}`}
-                    width={500}
-                    height={500}
+                    width={250}
+                    height={250}
                     loading="lazy"
                     className="w-full h-auto rounded-lg object-cover hover:scale-105 transition-transform duration-500"
                   />
