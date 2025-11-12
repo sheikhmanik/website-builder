@@ -1,9 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { X, Book, Utensils, Images, Mail, HelpCircle, Handshake, Sparkle, LocateFixed, Settings, Star, Quote, Edit3, CalendarClock, UserPlus } from "lucide-react";
+import {
+  X,
+  Book,
+  Utensils,
+  Images,
+  Mail,
+  HelpCircle,
+  Handshake,
+  Sparkle,
+  LocateFixed,
+  Settings,
+  Star,
+  Quote,
+  Edit3,
+  CalendarClock,
+  UserPlus,
+} from "lucide-react";
 import { Comp } from "../home/Homepage";
-import { usePages } from "../store/usePages";
 import { useRouter } from "next/navigation";
 import { usePageContent } from "../store/PageContent";
 
@@ -43,8 +58,7 @@ export default function AddButtonModal({
   const [selectedName, setSelectedName] = useState<Comp | null>(null);
   const [addSection, setAddSection] = useState<"name" | "layout" | "page">("name");
   const [selectedLayout, setSelectedLayout] = useState<Comp | null>(null);
-  
-  const { addPage } = usePages();
+
   const router = useRouter();
   const [isCreated, setIsCreated] = useState(false);
   const [pageData, setPageData] = useState({
@@ -70,7 +84,6 @@ export default function AddButtonModal({
 
   const handleCreatePage = () => {
     if (!pageData.name.trim()) return alert("Please enter a page name.");
-    addPage(pageData.name);
     setIsCreated(true);
   };
 

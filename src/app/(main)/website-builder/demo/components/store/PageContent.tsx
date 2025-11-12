@@ -41,7 +41,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
 
       const DATA = res.data;
       if(Array.isArray(DATA) && DATA.length > 0) setCurrent(DATA);
-      console.log("✅ Fetched homepage data:", DATA);
 
     } catch (error: any) {
       if (error.response) {
@@ -92,7 +91,6 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const updateSection = (page: string, section: string, data: any) => {
-    console.log("Current data changed");
     setHistory((prev) => [...prev, current]);  
     setCurrent((prev) => {
       const updated = prev.map((item) =>
