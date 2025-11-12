@@ -18,6 +18,17 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  backface-visibility: hidden; /* prevents flicker on scroll */
+  -webkit-font-smoothing: antialiased;
+}
+
 input:focus,
 textarea:focus,
 select:focus {
