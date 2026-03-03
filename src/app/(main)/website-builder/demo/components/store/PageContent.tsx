@@ -17,6 +17,8 @@ type PageContentContextType = {
   setLogoSize: any;
   undo: () => void;
   redo: () => void;
+  previewMode: "normal" | "desktop" | "tablet" | "mobile";
+  setPreviewMode: (mode: "normal" | "desktop" | "tablet" | "mobile") => void;
 };
 
 const PageContentContext = createContext<PageContentContextType | undefined>(undefined);
@@ -28,6 +30,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
   const [future, setFuture] = useState<PageSection[][]>([]);
   const [logoSize, setLogoSize] = useState<number>(0);
   const [homepageDataFetched, setHomepageDataFetched] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"normal" | "desktop" | "tablet" | "mobile">("normal");
 
   async function fetchHomepageData() {
     try {
@@ -55,7 +58,7 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       setHomepageDataFetched(true);
     }
-  }
+  };
 
   const sendContentToAPI = async (payload: any[]) => {
     try {
@@ -161,6 +164,8 @@ export const PageContentProvider = ({ children }: { children: ReactNode }) => {
         setLogoSize,
         undo,
         redo,
+        previewMode,
+        setPreviewMode,
       }}
     >
       {children}

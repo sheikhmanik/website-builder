@@ -15,7 +15,7 @@ import { usePageContent } from "./store/PageContent";
 
 export default function Header() {
   
-  const { undo, redo } = usePageContent();
+  const { undo, redo, previewMode, setPreviewMode } = usePageContent();
   
   const { setIsModalFromOutside } = useModalContext();
 
@@ -139,7 +139,17 @@ export default function Header() {
   return (
     <>
       <header className="p-2 sticky top-0 bg-white z-40">
-        <div className="flex sm:hidden items-end justify-end gap-4 p-2 text-blue-500">
+        <div className="flex md:hidden items-end justify-end gap-4 p-2 text-blue-500">
+          <select
+            className="border p-[2px] px-1 rounded"
+            onChange={(e) => setPreviewMode(e.target.value as "normal" | "desktop" | "tablet" | "mobile")}
+            value={previewMode}
+          >
+            <option value="normal">Normal Mode</option>
+            <option value="desktop">Desktop</option>
+            <option value="tablet">Tablet</option>
+            <option value="mobile">Mobile</option>
+          </select>
           <button onClick={undo} className="flex items-center justify-center cursor-pointer gap-1">
             <Undo2 size={21} />
             <span className="text-xs mt-1">Undo</span>
@@ -150,7 +160,17 @@ export default function Header() {
           </button>
         </div>
         <div className="container mx-auto flex items-center justify-end gap-3 sm:gap-5">
-          <div className="hidden sm:flex items-end justify-end gap-4 p-2 text-blue-500">
+          <div className="hidden md:flex items-end justify-end gap-4 p-2 text-blue-500">
+            <select
+              className="border p-[2px] px-1 rounded"
+              onChange={(e) => setPreviewMode(e.target.value as "normal" | "desktop" | "tablet" | "mobile")}
+              value={previewMode}
+            >
+              <option value="normal">Normal Mode</option>
+              <option value="desktop">Desktop</option>
+              <option value="tablet">Tablet</option>
+              <option value="mobile">Mobile</option>
+            </select>
             <button onClick={undo} className="flex items-center justify-center cursor-pointer gap-1">
               <Undo2 size={21} />
               <span className="text-xs mt-1">Undo</span>

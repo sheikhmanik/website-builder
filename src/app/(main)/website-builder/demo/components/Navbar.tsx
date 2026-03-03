@@ -113,6 +113,9 @@ export default function Navbar() {
   };
 
   const normalize = (path: string) => path.replace(/\/+$/, "");
+  // const normalize = (path?: string | null) => {
+  //   return (path ?? "").replace(/\/+$/, "");
+  // };
 
   const [deletedItems, setDeletedItems] = useState<NavbarItem[]>([
     {
@@ -212,48 +215,6 @@ export default function Navbar() {
     }
     setIsModalOpen(false);
   }
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched || !navbarData) return;
-  //   setLayout(navbarData.layout);
-  //   setLogo(navbarData.logo);
-  //   setLogoSize(navbarData.logoSize);
-  //   setBusinessName(navbarData.businessName ?? {});
-  //   setNavbarItems(navbarData.navbarItems ?? []);
-  //   let delItems = navbarData.deletedItems ?? [];
-  //   deletedItems.forEach((nav, idx) => {
-  //     const indx = delItems.findIndex((n: any) => n.href == nav.href);
-  //     if (indx < 0) {
-  //       delItems.push(nav);
-  //     }
-  //   });
-  //   setDeletedItems([
-  //     ...new Map(delItems.map((item: any) => [item.href, item])).values(),
-  //   ] as any);
-  //   setCallUs(navbarData.callUs);
-  // }, [navbarData]);
-
-  // useEffect(() => {
-  //   if (!homepageDataFetched) return;
-  //   updateSection("navbar", "navbarData", {
-  //     layout,
-  //     logo,
-  //     logoSize,
-  //     businessName,
-  //     navbarItems,
-  //     deletedItems,
-  //     callUs,
-  //   });
-  // }, [
-  //   layout,
-  //   logo,
-  //   logoSize,
-  //   businessName,
-  //   navbarItems,
-  //   deletedItems,
-  //   callUs,
-  //   homepageDataFetched,
-  // ]);
 
   const isUpdatingRef = useRef(false);
 
@@ -1335,7 +1296,7 @@ export default function Navbar() {
           style={{
             backgroundColor: isScrolled ? theme["--navbar-bg"] : "transparent",
           }}
-          className="fixed top-23 sm:top-14 w-full mx-auto z-40 transition-all duration-500"
+          className="fixed top-25 md:top-15 w-full mx-auto z-40 transition-all duration-500"
         >
           <nav className="w-full mx-auto sticky top-0">
             {/* ================= Mobile Navbar ================= */}
